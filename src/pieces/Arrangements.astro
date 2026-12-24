@@ -1,0 +1,204 @@
+---
+import NumberField from './controls/NumberField.astro';
+import Reveal from './controls/Reveal.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { FIELDS, FIG, HIGH, WIDE, drawing, goal, numbersOf, placeNames, read, sets, tileStyle } from './arrangements.ts';
+const { tiles } = sets[0]!, fallback = sets[1]!.tiles;
+---
+<section class="piece" id="arrangements" aria-label="Swap tiles to make numbers, and add the numbers up">
+  <p class="ar-goal" data-goal>{goal('find', numbersOf(tiles).length)}</p>
+  <div class="ar-stage" data-stage>
+    <svg viewBox={`0 0 ${WIDE} ${HIGH}`} aria-hidden="true">
+      <rect width={WIDE} height={HIGH} fill="#f6e6c0" /><path d={`M0 0H${WIDE}V70H0Z`} fill="#b07a4e" /><path d={`M0 64H${WIDE}V70H0Z`} fill="#8f5c36" />
+      <g data-art set:html={drawing(tiles, new Set([read(tiles)]), false)} />
+    </svg>
+    <div role="group" aria-label="Tiles. Choose two to swap them.">
+      {[0, 1, 2, 3].map((i) => <button type="button" class="ar-tile" data-tile={i} aria-pressed="false" hidden={i >= tiles.length} style={i < tiles.length ? tileStyle(tiles, i) : ''} aria-label={i < tiles.length ? `${tiles[i]}, ${placeNames(tiles.length)[i]}` : `${fallback[i]}, ${placeNames(fallback.length)[i]}`}>{tiles[i] ?? fallback[i]}</button>)}
+    </div>
+  </div>
+  <p class="sr" data-words></p>
+  <div class="controls">
+    <form class="ar-sum" data-form novalidate>
+      <NumberField name="sum" min={1} max={99999} value={0}>Sum of all the numbers:</NumberField>
+      <button type="submit" class="main" data-check disabled>Check</button>
+    </form>
+    <Verdict />
+    <div>
+      <p class="ar-ask" id="ar-sets">Tiles to use</p>
+      <div class="ar-choices" role="group" aria-labelledby="ar-sets">
+        {sets.map((s, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}>{s.name}</button>)}
+      </div>
+    </div>
+    <div class="ar-own" data-own hidden>
+      {FIELDS.map((f, i) => <NumberField name={f} min={1} max={9} value={sets[2]!.tiles[i]!}><span class="sr">{f} digit</span></NumberField>)}
+    </div>
+    <Reveal panel="ar-how" locked="Check a sum to see the method" />
+  </div>
+  <div class="ar-how" id="ar-how" hidden>
+    <svg viewBox={`0 0 ${FIG.w} ${FIG.h}`} data-figure aria-hidden="true"></svg>
+    <StepThrough room="var(--ar-room)" counted />
+  </div>
+</section>
+
+<style is:global>
+  #arrangements .ar-goal { margin: 0 0 0.75rem; font-weight: 600; min-height: 1.5rem; }
+  #arrangements .ar-stage { position: relative; container-type: inline-size; width: min(calc(100% + 2rem), 33rem); margin: 0 max(-1rem, calc((100% - 33rem) / 2)) 1rem; }
+  #arrangements .ar-tile { position: absolute; min-height: 0; padding: 0; border: 1.5px solid #5e3a1c; border-radius: 9px; color: #2d2216; font-size: 8.4cqw; font-weight: 700; line-height: 1; box-shadow: 0 3px 0 #5e3a1c; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  #arrangements .ar-tile[aria-pressed='true'], #arrangements .ar-tile[data-over='true'] { outline: 3px solid #fff; outline-offset: 0; }
+  #arrangements .ar-tile[aria-pressed='true'] { translate: 0 -5px; box-shadow: 0 8px 0 #5e3a1c; }
+  #arrangements .ar-tile:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  #arrangements .ar-tile[data-held='true'] { z-index: 2; cursor: grabbing; }
+  #arrangements .ar-sum { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; font-weight: 600; }
+  #arrangements .ar-sum input { width: 6rem; }
+  #arrangements .ar-ask { margin: 0 0 0.5rem; font-weight: 600; }
+  #arrangements .ar-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+  #arrangements .ar-choices button { padding: 0.3rem 0.1rem; font-size: 0.9rem; line-height: 1.25; }
+  #arrangements .ar-choices [aria-pressed='true'] { background: var(--good); box-shadow: inset 0 0 0 1px var(--leaf); }
+  #arrangements .ar-own { display: flex; gap: 0.5rem; }
+  #arrangements .ar-own input { width: 4rem; }
+  #arrangements .ar-how { --ar-room: 7.5rem; max-width: 30rem; margin: 1rem auto 0; }
+  #arrangements .n { white-space: nowrap; }
+  @media (max-width: 36rem) {
+    #arrangements .ar-how { --ar-room: 12rem; }
+    #arrangements .ar-goal { min-height: 3rem; }
+    #arrangements .verdict { min-height: 5.7rem; }
+    #arrangements .ar-sum { align-items: end; }
+    #arrangements .ar-sum .number { flex-direction: column; align-items: start; }
+  }
+</style>
+
+<script>
+  import { numberFields, reveal, stepThrough, verdict } from './controls/controls.ts';
+  import { FIELDS, NO_GUESS, OWN_WRONG, WIDE, type Stage, afterSwap, drawing, goal, inWords, judge, method, numbersOf, opening, over, placeNames, playable, read, sets, swap, tileStyle } from './arrangements.ts';
+
+  const root = document.querySelector<HTMLElement>('#arrangements')!;
+  const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+  const stage = $<HTMLElement>('[data-stage]'), buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-tile]')];
+  const choices = [...root.querySelectorAll<HTMLButtonElement>('[data-choice]')], how = $<HTMLElement>('#ar-how');
+  const input = $<HTMLInputElement>('[data-field=sum]'), check = $<HTMLButtonElement>('[data-check]');
+  const say = verdict(root), open = reveal(root), sum = numberFields(root, ['sum'], () => {}), own = numberFields(root, FIELDS, typed);
+  let tiles: readonly number[] = sets[0]!.tiles, steps = method(tiles), lifted = -1, solved = false, playing = true;
+  const found = new Set<string>();
+  const walk = stepThrough(root, (at) => { $('[data-figure]').innerHTML = steps[at]!.art; return steps[at]!.caption; });
+
+  function draw() {
+    const count = numbersOf(tiles).length, stageNow: Stage = solved ? 'done' : found.size === count ? 'add' : 'find';
+    $('[data-goal]').textContent = goal(stageNow, count);
+    $('[data-art]').innerHTML = drawing(tiles, found, solved);
+    $('[data-words]').textContent = inWords(tiles, found, solved);
+    buttons.forEach((b, i) => {
+      b.hidden = i >= tiles.length;
+      b.disabled = !playing;
+      b.setAttribute('aria-pressed', String(i === lifted));
+      if (b.hidden) return;
+      b.style.cssText = tileStyle(tiles, i);
+      b.textContent = String(tiles[i]);
+      b.setAttribute('aria-label', `${tiles[i]}, ${placeNames(tiles.length)[i]}`);
+    });
+    // Checking the sum is the main thing to do until it is right, and the method after that.
+    $('[data-reveal]').classList.toggle('main', solved);
+    input.disabled = check.disabled = !playing || stageNow !== 'add';
+  }
+
+  /** A new set of tiles is a new guess, so the method closes and is locked again. */
+  function start(next: readonly number[]) {
+    tiles = next;
+    steps = method(tiles);
+    lifted = -1;
+    solved = false;
+    playing = true;
+    found.clear();
+    found.add(read(tiles));
+    input.value = '';
+    input.removeAttribute('aria-invalid');
+    if (!how.hidden) $<HTMLButtonElement>('[data-reveal]').click();
+    open.enable(false);
+    walk.start(steps.length);
+    say({ right: false, words: opening(tiles) });
+    draw();
+  }
+
+  /** Slides a tile to its place from `from` pixels away. */
+  function slide(b: HTMLElement, from: number) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    b.animate([{ transform: `translateX(${from}px)` }, { transform: 'none' }], { duration: 260, easing: 'ease-out' });
+  }
+  /** Swaps two tiles. `dropped` is how far the first one had been dragged. */
+  function trade(a: number, b: number, dropped = 0) {
+    const gap = buttons[b]!.offsetLeft - buttons[a]!.offsetLeft;
+    tiles = swap(tiles, a, b);
+    lifted = -1;
+    if (!solved) say({ right: false, words: afterSwap(tiles, a, b, found) });
+    found.add(read(tiles));
+    draw();
+    slide(buttons[b]!, dropped - gap);
+    slide(buttons[a]!, gap);
+  }
+
+  buttons.forEach((b, i) => {
+    let from = 0, dragged = false, target = i;
+    const mark = (t: number) => buttons.forEach((o, k) => { o.dataset.over = String(k === t && k !== i); });
+    const drop = () => { b.style.transform = ''; b.dataset.held = 'false'; mark(-1); };
+    b.addEventListener('pointerdown', (e) => { if (e.button) return; from = e.clientX; dragged = false; target = i; b.setPointerCapture(e.pointerId); });
+    b.addEventListener('pointermove', (e) => {
+      if (!b.hasPointerCapture(e.pointerId)) return;
+      const moved = e.clientX - from;
+      if (!dragged && Math.abs(moved) < 7) return;
+      dragged = true;
+      b.dataset.held = 'true';
+      b.style.transform = `translateX(${moved}px)`;
+      const place = b.offsetLeft + b.offsetWidth / 2 + moved;
+      mark(target = over(tiles.length, (place / stage.clientWidth) * WIDE));
+    });
+    b.addEventListener('pointerup', (e) => {
+      if (!dragged) return;
+      const moved = e.clientX - from;
+      drop();
+      if (target !== i) trade(i, target, moved); else slide(b, moved);
+    });
+    b.addEventListener('pointercancel', () => { dragged = false; drop(); });
+    b.addEventListener('click', (e) => {
+      // The click that ends a drag is not a tap. A click from the keyboard has no detail.
+      if (dragged && e.detail) { dragged = false; return; }
+      if (lifted < 0 || lifted === i) { lifted = lifted === i ? -1 : i; draw(); } else trade(lifted, i);
+    });
+  });
+
+  $<HTMLFormElement>('[data-form]').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (check.disabled) return;
+    const guess = sum.read();
+    if (!guess || !Number.isInteger(guess.sum)) { say({ right: false, words: NO_GUESS }); return; }
+    const told = judge(tiles, guess.sum);
+    say(told);
+    open.enable(true);
+    if (!told.right) return;
+    solved = true;
+    draw();
+    // The field is switched off now, so the keyboard goes on to the method.
+    $<HTMLButtonElement>('[data-reveal]').focus({ preventScroll: true });
+  });
+
+  function typed() {
+    const v = own.read(), next = v && FIELDS.map((f) => v[f]);
+    if (next && playable(next)) { start(next); return; }
+    playing = false;
+    lifted = -1;
+    if (!how.hidden) $<HTMLButtonElement>('[data-reveal]').click();
+    open.enable(false);
+    draw();
+    say({ right: false, words: OWN_WRONG });
+  }
+
+  choices.forEach((b, i) => b.addEventListener('click', () => {
+    if (b.getAttribute('aria-pressed') === 'true') return;
+    choices.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    const set = sets[i]!;
+    $<HTMLElement>('[data-own]').hidden = !set.own;
+    if (set.own) own.write({ first: set.tiles[0]!, second: set.tiles[1]!, third: set.tiles[2]! });
+    if (set.own) own.read();
+    start(set.tiles);
+  }));
+  start(tiles);
+</script>

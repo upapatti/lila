@@ -1,0 +1,28 @@
+---
+// A town square at nightfall, with a lamp 3 1/2 cubits high (241). There is no stick, because the page asks for its shadow.
+const u = 30; // one cubit
+const ground = 212, lamp = 1270, flame = ground - 3.5 * u;
+const homes = [[60, 120, 62], [230, 90, 44], [380, 150, 70], [620, 110, 50], [800, 130, 64], [1430, 120, 56], [1590, 160, 74], [1810, 100, 46], [1960, 140, 66], [2190, 130, 54]] as const;
+const trees = [200, 560, 990, 1770, 2130, 2360];
+---
+<svg viewBox="0 0 2400 240" aria-hidden="true">
+  <path d="M0 96Q600 74 1200 92T2400 84V240H0Z" fill="#e9b9b4" opacity=".55" />
+  <path d="M0 134Q500 112 1200 130T2400 122V240H0Z" fill="#f4bd8a" opacity=".75" />
+  <path d="M1532 34a24 24 0 1 0 22 34 20 20 0 1 1-22-34Z" fill="#fff6dc" />
+  <path d="M0 164Q240 118 520 154T1080 146 1620 156 2060 138 2400 156V240H0Z" fill="#7d6aa0" />
+  <path d="M0 184Q360 164 820 180T1660 176 2400 182V240H0Z" fill="#51457c" />
+  {homes.map(([x, w, h], i) => (
+    <g>
+      <path d={`M${x} ${ground - 4}V${ground - 4 - h}H${x + w}V${ground - 4}Z`} fill={i % 2 ? '#3d3364' : '#352c59'} /><path d={`M${x - 6} ${ground - 4 - h}H${x + w + 6}V${ground - 12 - h}H${x - 6}Z`} fill="#2a234a" />
+      {[0.22, 0.62].map((f, j) => (i + j) % 3 !== 2 && <path d={`M${x + w * f} ${ground - 14}V${ground - 32}q8-10 16 0V${ground - 14}Z`} fill="#f6bd58" />)}
+    </g>
+  ))}
+  {trees.map((x) => <g fill="#2f3a5c"><rect x={x - 4} y="160" width="8" height="50" /><circle cx={x} cy="146" r="26" /><circle cx={x - 19} cy="162" r="18" /><circle cx={x + 19} cy="161" r="19" /></g>)}
+  <rect y={ground - 6} width="2400" height="40" fill="#5d4a72" />
+  <ellipse cx={lamp - 30} cy={ground + 4} rx="235" ry="13" fill="#b98579" /><ellipse cx={lamp - 20} cy={ground + 4} rx="165" ry="9" fill="#e3ae7c" />
+  <circle cx={lamp} cy={flame} r="36" fill="#ffd98a" opacity=".28" /><circle cx={lamp} cy={flame} r="22" fill="#ffe2a0" opacity=".5" />
+  <path d={`M${lamp} ${ground + 4}V${flame + 14}`} stroke="#3a2548" stroke-width="8" /><path d={`M${lamp - 18} ${ground + 6}H${lamp + 18}V${ground - 4}H${lamp - 18}Z`} fill="#3a2548" />
+  <path d={`M${lamp - 17} ${flame + 8}H${lamp + 17}Q${lamp + 9} ${flame + 19} ${lamp} ${flame + 19}T${lamp - 17} ${flame + 8}Z`} fill="#b0702a" />
+  <path d={`M${lamp} ${flame - 12}Q${lamp + 11} ${flame + 2} ${lamp} ${flame + 9}Q${lamp - 11} ${flame + 2} ${lamp} ${flame - 12}Z`} fill="#f08a1c" /><circle cx={lamp} cy={flame + 2} r="3.6" fill="#fff2c0" />
+  <path d="M0 231Q600 226 1300 230T2400 228V240H0Z" fill="#463660" />
+</svg>

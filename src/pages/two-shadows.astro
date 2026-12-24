@@ -1,0 +1,65 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Dusk from '../scenes/Dusk.astro';
+import TwoShadows from '../pieces/TwoShadows.astro';
+import TwoShadowsStick from '../pieces/TwoShadowsStick.astro';
+import { twoShadows } from '../maths/two-shadows.ts';
+import { add, mul, sub } from '../maths/fraction.ts';
+import { link } from '../data/link.ts';
+import { text } from '../pieces/show.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const r = twoShadows({ stick: 12, shadows: 19, slants: 13 })!, f = r.found!;
+const longs = mul(2, f.longSlant), shadows = mul(2, f.long);
+---
+<Page theme="dusk" heading="Two shadows" title="Two shadows · Līlāvatī" description="Two shadows of one stick differ by 19 fingers, and their slanting lines by 13. Slide them into place, and see why the rule finds them.">
+  <Dusk slot="scene" />
+  <div class="problem">
+    <p>A stick of 12 fingers has two shadows, which differ by 19. The slanting lines from its top to their tips differ by 13. Whoever can tell the shadows, says Bhāskara, knows all of algebra as well as arithmetic.</p>
+  </div>
+  <TwoShadows />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 239, retold from Colebrooke’s 1817 translation. Think of one lamp put at two distances, as John Taylor’s translation of 1816 explains.</p>
+
+  <p>Sliding finds the place. To find it without sliding, leave the stick out at first.</p>
+  <TwoShadowsStick />
+
+  <p><strong>The rule</strong> is entry 238. Square both differences, and take the smaller square from the larger. Divide 576 by what is left, and add 1. Take the square root, and multiply it by the difference of the slanting lines. Add the difference of the shadows to this product, and also take it away. Half of each result is a shadow.</p>
+
+  <p><strong>Why it works.</strong> Both triangles share the stick, so there are as many 13s in the two shadows as 19s in the two lines. The larger that number, the taller the stick, and the root finds the one number for a stick of 12. The equal products behind this are in Gaṇeśa’s note to entry 238. Counting in 13s and 19s, and the growing stick, are ours.</p>
+
+  <details>
+    <summary>The solution in words</summary>
+    <p>19 × 19 = 361 and 13 × 13 = 169. The difference is {text(r.between)}. Divide {text(r.four)} by it: {text(r.quotient)}. Add 1: {text(r.more)}. The square root is {text(f.root)}. Multiply the 13 by it: {text(f.sum)}. This is the sum of the shadows.</p>
+    <p>{text(f.sum)} + 19 = {text(add(f.sum, 19))}, and half of it is the long shadow, {text(f.long)} fingers. {text(f.sum)} − 19 = {text(sub(f.sum, 19))}, and half of it is the short one, {text(f.short)}.</p>
+    <p>The book then finds the slanting lines from the stick and the shadows, by the rule of entry 134. They are {text(f.longSlant)} and {text(f.shortSlant)}.</p>
+    <p>The full sum behind the tiles is ours. Call the number of 13s and 19s n. Twice the long line is both lines and 13 more, and twice the long shadow is both shadows and 19 more:</p>
+    <div class="scroll" set:html={tex('\\begin{aligned}(19n+13)^2&=361n^2+494n+169\\\\(13n+19)^2&=169n^2+494n+361\\end{aligned}')} />
+    <p>The middle parts are equal. So the difference, which is the square of twice the stick, is 192 × n² − 192. For n = {text(f.root)} the two squares are {text(longs)}² = {text(mul(longs, longs))} and {text(shadows)}² = {text(mul(shadows, shadows))}, and they differ by {text(sub(mul(longs, longs), mul(shadows, shadows)))}.</p>
+    <p>For n = 1 nothing is left. Lines that make 19 together and differ by 13 are 16 and 3. The long shadow is half of 13 + 19, which is 16 too. A line no longer than its shadow lies flat on the ground, so there is no stick.</p>
+    <p>In modern notation, with stick g, difference of the shadows a and difference of the slanting lines b, the shadows are:</p>
+    <div class="scroll" set:html={tex('\\frac{1}{2}\\left(b\\,\\sqrt{1+\\frac{4g^2}{a^2-b^2}}\\;\\pm\\;a\\right)')} />
+  </details>
+  <details>
+    <summary>Where the parts of the rule come from</summary>
+    <p>The reason starts from the <a href={link('/triangle')}>right triangle</a>. The square of a slanting line is the square of its shadow plus the square of the stick, so the lines’ squares differ by as much as the shadows’ squares. A difference of two squares is the sum times the difference (entry 57, on the page <a href={link('/sum-and-difference')}>Two hidden numbers</a>). That gives 19 times both shadows and 13 times both lines, as equal products.</p>
+    <p>Gaṇeśa has this much, with 11 and 7. He goes on with algebra. He finds the square of the long line in two ways from the unknown sum of the shadows, and sets the two equal.</p>
+    <p>576 is the square of 24, twice the stick. The stick in these rules is always 12 fingers. For another stick, take four times its square instead.</p>
+  </details>
+  <details>
+    <summary>When there is no answer</summary>
+    <p>The shadows always differ by more than the slanting lines. Each line is longer than its shadow, so both lines together are longer than both shadows together. The sum times the difference is the same for both, so the lines must have the smaller difference. For numbers that say otherwise, the rule would divide by 0, or by less than nothing.</p>
+    <p>If the lines differ by too little, the rule gives one shadow below nothing. Then the two shadows fall on opposite sides of the stick. With 19 and 13 that happens when the number of 13s is less than 19 ÷ 13, about 1.5. So the slider doesn’t go below that. In step 3 of the method, with one of each, the short shadow is even 3 below nothing. (Our remarks.)</p>
+  </details>
+
+  <Source entries={[238, 239]}>
+    <p><strong>One step is the wrong way round in the translation above.</strong> In both entries it takes the product from the difference of the shadows. The right way is to take the difference of the shadows from the product: {text(f.sum)} less 19, not 19 less {text(f.sum)}. John Taylor’s translation of 1816 has it so (pages 104 and 105), the 1893 edition corrects it in square brackets (pages 139 and 141), and the printed answer needs it.</p>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 238 and 239, pages 106 to 108. The translation calls the stick a “gnomon” and the slanting line a “hypotenuse”. The stick’s length is not in the question. The statement adds it in square brackets.</p>
+    <p>Gaṇeśa’s reason is in note 4 to entry 238. His figure sets the two triangles back to back on one stick, like our second piece. He works with differences of 11 and 7, the second pair in both pieces. He doesn’t finish the example: the sum 21, the shadows 16 and 5 and the lines 20 and 13 are ours. In note 4 to entry 164 he says why the two differences of squares are equal: the same amount is taken from both.</p>
+    <p>The 1893 edition leaves his note out as very long and not clear, and puts a proof in modern algebra in its place, with a figure like his (page 140). Taylor’s translation, in note A on page 104, explains the 576 as the square of twice the stick, which is always 12 in these rules, and says that the shadows come from a lamp placed at different distances. The 1893 edition says sunlight at two hours of the day, or artificial light.</p>
+    <p>Note 2 to entry 238 says that all the commentators put this rule first in the chapter, except Sūryadāsa, who puts it after entry 244.</p>
+    <p>The sliding pair of tips, the hanging lamp, the gauge, the number slider, the folded triangle, the cut squares, the tiles, the colours and the evening are ours.</p>
+  </Source>
+</Page>

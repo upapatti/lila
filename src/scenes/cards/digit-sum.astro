@@ -1,0 +1,11 @@
+---
+// A string of beads across a palm leaf, with two dividers standing in it.
+const beads = Array.from({ length: 27 }, (_, i) => ({ x: -390 + i * 39, at: i - 10 }));
+const colour = (at: number) => (at < 2 ? '#f0b64a' : at < 5 ? '#e9a184' : '#a5c9a4');
+---
+<rect x="-400" y="-60" width="1040" height="200" fill="#efdcb2" />
+<rect x="-400" y="112" width="1040" height="28" fill="#7d4a2e" /><path d="M-400 112H640V118H-400Z" fill="#9a6240" />
+<rect x="-400" y="92" width="1040" height="26" fill="#e3c48c" /><path d="M-400 92H640" stroke="#b98f52" stroke-width="2" />
+<path d="M-400 74H640" stroke="#7d5a2a" stroke-width="4" />
+{beads.map(({ x, at }) => <><circle cx={x} cy="74" r="17" fill={colour(at)} stroke="#5e3a1c" stroke-width="2" /><circle cx={x - 5} cy="68" r="4" fill="#fff" opacity=".5" /></>)}
+{[58.5, 175.5].map((x) => <g transform={`translate(${x} 0)`}><path d="M0 28V104" stroke="#fff6dc" stroke-width="12" stroke-linecap="round" /><path d="M0 28V104" stroke="#8c3320" stroke-width="7" stroke-linecap="round" /><circle cy="26" r="13" fill="#8c3320" stroke="#fff" stroke-width="2.5" /></g>)}

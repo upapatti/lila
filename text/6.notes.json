@@ -1,0 +1,2111 @@
+[
+  {
+    "entry": 133,
+    "kind": "rule",
+    "plain": "Pick one side of a figure and call it the side. The side that runs in the other direction is the upright. This holds for triangles and for four-sided figures.",
+    "speaker": "The rule is the author's, marked \"Rule\". Note 1, on the chapter title, gives Ganesa's meaning of the title and his list of figures, and says Ranganatha divides figures as the commentator of Brahmegupta does. The other two notes are signed Ganesa and Suryadasa. The unsigned last sentence, that the upright is the cathetus, comes after their names.",
+    "sums": [
+      "2 + 4 + 6 + 1 + 1 = 14"
+    ],
+    "editions": [
+      {
+        "colebrooke": "note 1: plane surface, bounded by a figure",
+        "banerji": "plane surface bounded by lines, straight or curved",
+        "verdict": "1893 is clearer. 1817 defines the surface by the word it is explaining."
+      },
+      {
+        "colebrooke": "note 1: Ranganatha distinguishes the sorts of plane figure as the commentator of Brahmegupta does. See Chat. on Brahm. 12, § 21",
+        "banerji": "",
+        "verdict": "1893 leaves this out, so the section number could not be checked there."
+      },
+      {
+        "colebrooke": "note 1: 3d., oblong quadrangle, an oblique parallelogram, among the figures with equal diagonals",
+        "banerji": "an oblique parallelogram; [this is not correct ...]",
+        "verdict": "The words agree, but the editor of 1893 objects, rightly: a parallelogram with equal diagonals is a rectangle or a square."
+      }
+    ],
+    "rulings": [],
+    "settled": "Checked at 300 and 400 dpi. Note 1 on page 154 belongs to the chapter title. The mark over the i of \"trapezoïd\" is a diaeresis whose dots have run together. The count of fourteen fits two sorts of triangle, four and six of quadrangle, the circle and the bow."
+  },
+  {
+    "entry": 134,
+    "kind": "rule",
+    "plain": "The diagonal is the square root of the sum of the squares of the two legs. The upright is the square root of the square of the diagonal less the square of the side. The side is found from the diagonal and upright in the same way.",
+    "speaker": "The rule is the author's and follows on from entry 133. Note 2 is from Suryadasa, Ranganatha and others, with an unsigned addition on triangles. Note 3 is unsigned and reads as Colebrooke's: it reports which commentators prove the rule and cites Bhascara's own proof.",
+    "sums": [],
+    "noSums": "A rule in words. Its sums are under entries 136 and 137.",
+    "editions": [
+      {
+        "colebrooke": "note 3: the first demonstration is exhibited, both with and without algebra, by Suryadasa",
+        "banerji": "the algebraical proof is also given by Suryadasa",
+        "verdict": "1893 does not say that Suryadasa also proves it without algebra."
+      }
+    ],
+    "rulings": [],
+    "settled": "Checked at 400 dpi. \"Vij.\" in note 3 has only its dots, while note 5 on the same page has an accent. The sign of note * is in note 3, after \"geometrically\". The broken letter in \"Cshétragatópapatti\" is an s."
+  },
+  {
+    "entry": 135,
+    "kind": "rule",
+    "plain": "Take two numbers. Twice their product, plus the square of their difference, is the sum of their squares. Their sum times their difference is the difference of their squares.",
+    "speaker": "The rule is the author's. The notes are unsigned: one names the metre, the other reports which proofs Ganesa gives and points to the Vija-ganita.",
+    "sums": [],
+    "noSums": "A rule in words. Its sums are under entry 136.",
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 136,
+    "kind": "example",
+    "plain": "The upright is 4 and the side 3. The hypotenuse is 5. Then find the upright from the hypotenuse and side, and the side from the hypotenuse and upright. The answers are 4 and 3.",
+    "speaker": "The question is the example. Worked answer; the page does not name its author. It uses the two shortcuts of entry 135. The square brackets mark an addition.",
+    "sums": [
+      "3^2 + 4^2 = 25",
+      "2 * 3 * 4 = 24",
+      "(4 - 3)^2 = 1",
+      "24 + 1 = 25",
+      "sqrt(25) = 5",
+      "5^2 - 3^2 = 16",
+      "5 + 3 = 8",
+      "5 - 3 = 2",
+      "8 * 2 = 16",
+      "sqrt(16) = 4",
+      "5^2 - 4^2 = 9",
+      "(5 + 4) * (5 - 4) = 9",
+      "sqrt(9) = 3"
+    ],
+    "editions": [
+      {
+        "colebrooke": "second figure: 3 on the base, 5 on the hypotenuse",
+        "banerji": "3 on the upright, 5 on the hypotenuse",
+        "verdict": "1817 is right. Here 3 is the given side, and the upright, 4, is what is sought."
+      }
+    ],
+    "rulings": [],
+    "settled": "Checked at 200 dpi. Two lines on page 156 are indented and begin with a figure, so each starts a paragraph. The known sides are labelled in each figure, and the unknown one is left bare."
+  },
+  {
+    "entry": 137,
+    "kind": "example",
+    "plain": "The side is three and a quarter, and so is the upright. How long is the hypotenuse? The sum of the squares is 169/8, which has no exact root. The next rule shows how to get close.",
+    "speaker": "The question is the example. Worked answer; the page does not name its author. The words in square brackets are additions.",
+    "sums": [
+      "3 + 1/4 = 13/4",
+      "(13/4)^2 + (13/4)^2 = 338/16",
+      "338/16 = 169/8"
+    ],
+    "editions": [
+      {
+        "colebrooke": "Statement: the figure alone, with 13/4 on the upright and on the base",
+        "banerji": "Statement: side 13/4; upright 13/4, and the figure",
+        "verdict": "1893 puts the labels of the figure into words as well. The numbers agree."
+      }
+    ],
+    "rulings": [],
+    "settled": "Checked at 400 dpi. The mark after \"[follows:]\" is smaller and fainter than the full stops on the page, so it is taken as a speck."
+  },
+  {
+    "entry": 138,
+    "kind": "rule",
+    "plain": "To get close to the square root of a fraction, multiply top by bottom, and that by a large square number. Take the square root. Divide it by the bottom times the root of the large square. For 169/8, with 10000, this gives 4 477/800.",
+    "speaker": "The rule is the author's. Worked answer; the page does not name its author. Note 1 is Ganesa's. Note 2, the reason for the rule, is from Ganesa and others, and adds that a like rule is in Sridhara's compendium. Note 3 is unsigned.",
+    "sums": [
+      "169 * 8 = 1352",
+      "100^2 = 10000",
+      "1352 * 10000 = 13520000",
+      "3676^2 < 13520000 < 3677^2",
+      "3677^2 = 13520329",
+      "13520329 - 13520000 = 329",
+      "13520000 - 3676^2 = 7024",
+      "8 * 100 = 800",
+      "3677 / 800 = 4 + 477/800"
+    ],
+    "editions": [
+      {
+        "colebrooke": "the product is 23520000",
+        "banerji": "the product is 13520000",
+        "verdict": "A misprint in 1817. 1352 times 10000 is 13520000, and the root 3677 fits only that."
+      },
+      {
+        "colebrooke": "This irrational hypotenuse 169/8 [is proposed]",
+        "banerji": "The square of the above hypotenuse, 169/8 (is proposed)",
+        "verdict": "1893 is right: 169/8 is the square of the hypotenuse, as entry 137 shows."
+      },
+      {
+        "colebrooke": "note 2: the reason for the rule, and a like rule in Sridhara's compendium, § 138",
+        "banerji": "",
+        "verdict": "1893 leaves this note out, so the section number could not be checked there."
+      },
+      {
+        "colebrooke": "note 3: The remainder being unnoticed",
+        "banerji": "The remainder being unnoticed",
+        "verdict": "The same in both, but 3677 squared is 13520329, which is 329 more than the product. So 3677 is the nearest root rounded up, and no remainder is dropped. The root with a remainder would be 3676."
+      }
+    ],
+    "rulings": []
+  },
+  {
+    "entry": 139,
+    "kind": "rule",
+    "plain": "Given one side, find an upright and hypotenuse. Pick a number. Multiply the side by twice that number and divide by its square less one: that is the upright. Multiply the upright by the number and take away the side: that is the hypotenuse. Such a triangle is called right-angled.",
+    "speaker": "The rule is the author's. The note opens with one-line summaries signed Suryadasa and Ganesa, then unsigned remarks that read as Colebrooke's. It goes on with Suryadasa's proof of this rule, and a proof of the second rule (entry 140) by Ganesa, with Suryadasa and Ranganatha said to give a similar one.",
+    "sums": [],
+    "noSums": "A rule in words. Its sums are under entry 141.",
+    "editions": [
+      {
+        "colebrooke": "note 1: the side is taken at one less than the assumed number",
+        "banerji": "",
+        "verdict": "A slip in 1817. It should be one less than the square of the assumed number, as the rule says and as the note itself says two sentences later. With 2 the small triangle is 3, 4 and 5, so its side is 3, not 1. 1893 leaves the passage out and explains the proof in its own words, with the square."
+      },
+      {
+        "colebrooke": "note 1: See Brahm. 12, § 35",
+        "banerji": "",
+        "verdict": "1893 leaves this out, so the section number could not be checked there."
+      }
+    ],
+    "rulings": [],
+    "settled": "Checked at 400 dpi. The quotation from Suryadasa opens and is never closed. The paragraph at the head of the notes on page 158 has no sign and continues note 1 of page 157. \"Gańéśá\" there has an accent on the last letter, unlike elsewhere."
+  },
+  {
+    "entry": 140,
+    "kind": "rule",
+    "plain": "Another way, given one side. Divide its square by any number you like. Add that number to the result and halve: that is the hypotenuse. Take it away and halve: that is the upright. The same works from the upright, to give the side and hypotenuse. All come out as exact numbers.",
+    "speaker": "The rule is the author's, a second method after entry 139. Its proof is in the note to entry 139.",
+    "sums": [],
+    "noSums": "A rule in words. Its sums are under entry 141.",
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 141,
+    "kind": "example",
+    "plain": "The side is 12. Find several uprights and hypotenuses that are exact, by both methods. The first method gives 16 and 20, 9 and 15, 5 and 13. The second gives 35 and 37, 16 and 20, 9 and 15.",
+    "speaker": "The question is the example. Worked answer; the page does not name its author. The note, which starts from an upright of 16, is from Gangadhara and Suryadasa.",
+    "sums": [
+      "2 * 2 = 4",
+      "12 * 4 = 48",
+      "2^2 - 1 = 3",
+      "48 / 3 = 16",
+      "16 * 2 = 32",
+      "32 - 12 = 20",
+      "12^2 + 16^2 = 20^2",
+      "12 * 6 / (3^2 - 1) = 9",
+      "9 * 3 - 12 = 15",
+      "12^2 + 9^2 = 15^2",
+      "12 * 10 / (5^2 - 1) = 5",
+      "5 * 5 - 12 = 13",
+      "12^2 + 5^2 = 13^2",
+      "12^2 = 144",
+      "144 / 2 = 72",
+      "(72 - 2) / 2 = 35",
+      "(72 + 2) / 2 = 37",
+      "12^2 + 35^2 = 37^2",
+      "144 / 4 = 36",
+      "(36 - 4) / 2 = 16",
+      "(36 + 4) / 2 = 20",
+      "144 / 6 = 24",
+      "(24 - 6) / 2 = 9",
+      "(24 + 6) / 2 = 15",
+      "16^2 = 256",
+      "256 / 2 = 128",
+      "128 - 2 = 126",
+      "128 + 2 = 130",
+      "126 / 2 = 63",
+      "130 / 2 = 65",
+      "63^2 + 16^2 = 65^2"
+    ],
+    "editions": [
+      {
+        "colebrooke": "two figures, labelled 16, 20, 12 and 35, 37, 12",
+        "banerji": "",
+        "verdict": "1893 leaves the figures out. The numbers in the text agree."
+      }
+    ],
+    "rulings": []
+  },
+  {
+    "entry": 142,
+    "kind": "rule",
+    "plain": "Given the hypotenuse, find a side and upright that are exact. Pick a number. Multiply twice the hypotenuse by it and divide by its square plus one: that is the upright. Multiply the upright by the number. The difference between that and the hypotenuse is the side.",
+    "speaker": "The rule is the author's. Note 2 is Ganesa's, with an unsigned remark after it. Note 3, the proof, is Suryadasa's.",
+    "sums": [],
+    "noSums": "A rule in words. Its sums are under entry 143.",
+    "editions": [
+      {
+        "colebrooke": "note 3: Suryadasa's proof, by proportion from a triangle with upright twice the assumed number and hypotenuse its square plus one",
+        "banerji": "",
+        "verdict": "1893 leaves it out and says only that it is like his proof in entry 139."
+      }
+    ],
+    "rulings": []
+  },
+  {
+    "entry": 143,
+    "kind": "example",
+    "plain": "The hypotenuse is 85. Which exact uprights and sides fit it? With 2 as the chosen number they are 68 and 51. With 4 they are 40 and 75.",
+    "speaker": "The question is the example. Worked answer; the page does not name its author.",
+    "sums": [
+      "85 * 2 = 170",
+      "170 * 2 = 340",
+      "2^2 + 1 = 5",
+      "340 / 5 = 68",
+      "68 * 2 = 136",
+      "136 - 85 = 51",
+      "68^2 + 51^2 = 85^2",
+      "170 * 4 / (4^2 + 1) = 40",
+      "40 * 4 - 85 = 75",
+      "40^2 + 75^2 = 85^2"
+    ],
+    "editions": [
+      {
+        "colebrooke": "two figures, labelled 68, 85, 51 and 40, 85, 75",
+        "banerji": "",
+        "verdict": "1893 leaves the figures out. The numbers in the text agree."
+      }
+    ],
+    "rulings": []
+  },
+  {
+    "entry": 144,
+    "kind": "rule",
+    "plain": "Another way, given the hypotenuse. Double it and divide by the square of a chosen number plus one. The hypotenuse less this result is the upright. The result times the chosen number is the side. With 85 and 2 the upright and side are 51 and 68. With 4 they are 75 and 40. Compared with entry 143, only the names have changed places.",
+    "speaker": "The rule is the author's. The lines on 85 and on the names are a worked answer and a remark; the page does not name their author. The note's first part is Suryadasa's. Its last sentence, unsigned, comes after his name and reads as Colebrooke's.",
+    "sums": [
+      "85 * 2 = 170",
+      "170 / (2^2 + 1) = 34",
+      "85 - 34 = 51",
+      "34 * 2 = 68",
+      "51^2 + 68^2 = 85^2",
+      "170 / (4^2 + 1) = 10",
+      "85 - 10 = 75",
+      "10 * 4 = 40",
+      "75^2 + 40^2 = 85^2"
+    ],
+    "editions": [
+      {
+        "colebrooke": "note 1, first part: Suryadasa's proof, in which the hypotenuse less the quotient is called the side",
+        "banerji": "",
+        "verdict": "1893 leaves this part out. The rule itself calls that length the upright. Suryadasa keeps the names of the rule before, entry 142, as the last part of the note explains."
+      }
+    ],
+    "rulings": []
+  },
+  {
+    "entry": 145,
+    "kind": "rule",
+    "plain": "Pick any two numbers. Twice their product is the upright, the difference of their squares is the side, and the sum of their squares is the hypotenuse. All three come out exact.",
+    "speaker": "The rule is the author's. Note 2 is Ganesa's, with an unsigned remark after it. Note 3, which gets the rule by algebra from the fraction 2/3, is signed Ganesa at its end on page 160. The two * notes give its references.",
+    "sums": [
+      "(3/2 - 2/3) / 2 = 5/12",
+      "(3/2 + 2/3) / 2 = 13/12",
+      "(5/12)^2 + 1 = (13/12)^2",
+      "3^2 - 2^2 = 5",
+      "2 * 2 * 3 = 12",
+      "2^2 + 3^2 = 13",
+      "5^2 + 12^2 = 13^2"
+    ],
+    "editions": [
+      {
+        "colebrooke": "note 3: Ganesa's proof, with roots 5/12 and 13/12 and the triangle 5, 12, 13. It cites Vij. gan. § 95 twice, and chapters 2 and 3 in the * notes",
+        "banerji": "",
+        "verdict": "1893 leaves the proof and its references out, and calls it very obscure. The numbers in 1817 are right."
+      }
+    ],
+    "rulings": [],
+    "settled": "Checked at 400 dpi. The accent in the first \"gán.\" of note 3 is over the a, and in the second over the n. No full stop follows 13/12. In both * notes the first i has only its dot, unlike \"Víj.\" in note 3. The two * notes belong to the two pages of note 3: the first sign follows \"affected square\", the second \"pulverizer\"."
+  },
+  {
+    "entry": 146,
+    "kind": "example",
+    "plain": "Name three numbers that make a right triangle, with none given. From 1 and 2 come 4, 3 and 5. From 2 and 3 come 12, 5 and 13. From 2 and 4 come 16, 12 and 20. There are many more.",
+    "speaker": "The question is the example. Worked answer; the page does not name its author. The words in square brackets are additions.",
+    "sums": [
+      "2 * 1 * 2 = 4",
+      "2^2 - 1^2 = 3",
+      "1^2 + 2^2 = 5",
+      "3^2 + 4^2 = 5^2",
+      "2 * 2 * 3 = 12",
+      "3^2 - 2^2 = 5",
+      "2^2 + 3^2 = 13",
+      "5^2 + 12^2 = 13^2",
+      "2 * 2 * 4 = 16",
+      "4^2 - 2^2 = 12",
+      "2^2 + 4^2 = 20",
+      "12^2 + 16^2 = 20^2"
+    ],
+    "editions": [
+      {
+        "colebrooke": "the side, upright and hypotenuse are found, 4, 3, 5",
+        "banerji": "the side, upright and hypotenuse are found, 4, 3, 5",
+        "verdict": "The same in both, but the names are the other way round from the rule in entry 145, which makes twice the product (4) the upright and the difference of the squares (3) the side. The Sanskrit working in the 1893 edition (page 59 of its appendix) agrees with the rule: upright, side and hypotenuse, 4, 3, 5. The same goes for 12, 5, 13 and 16, 12, 20. Entry 144 says the difference is only in name."
+      }
+    ],
+    "rulings": [],
+    "settled": "Checked at 400 dpi. The two marks between \"side\" and \"and\" are specks: they are uneven and stand in the word space."
+  },
+  {
+    "entry": 147,
+    "kind": "rule",
+    "plain": "For a bent bamboo whose tip touches the ground: square the distance from root to tip and divide by the length of the bamboo. Add the result to the length and halve: that is the broken part, the hypotenuse. Take it from the length and halve: that is the part still standing, the upright.",
+    "speaker": "The rule is the author's. Note 1 is Ganesa's, with an unsigned remark after it. Note 2, the reason for the rule, is signed Ganesa. The square brackets mark additions.",
+    "sums": [],
+    "noSums": "A rule in words. Its sums are under entry 148.",
+    "editions": [
+      {
+        "colebrooke": "note 2: divided by the sum of the hypotenuse and side, is their difference",
+        "banerji": "divided by the sum of hypotenuse and upright, is their difference",
+        "verdict": "A slip in 1817. The whole bamboo is the hypotenuse and the upright, as the note itself says just before, and it is their sum that divides the square of the side."
+      }
+    ],
+    "rulings": [],
+    "settled": "Checked at 400 dpi. The marks near the name at the end of note 2 are specks."
+  },
+  {
+    "entry": 148,
+    "kind": "example",
+    "plain": "A bamboo 32 cubits tall is broken by the wind, and its tip touches the ground 16 cubits from the root. How high is the break? The upper part is 20 cubits and the lower part 12.",
+    "speaker": "The question is the example. Worked answer; the page does not name its author. The note is unsigned and reads as Colebrooke's.",
+    "sums": [
+      "16^2 = 256",
+      "256 / 32 = 8",
+      "(32 + 8) / 2 = 20",
+      "(32 - 8) / 2 = 12",
+      "20 + 12 = 32",
+      "12^2 + 16^2 = 20^2"
+    ],
+    "editions": [
+      {
+        "colebrooke": "note 3: the same example is in the Arithmetic of Brahmegupta, under § 41, and in Vij.-gan. § 124",
+        "banerji": "",
+        "verdict": "1893 leaves this out, so the section numbers could not be checked there."
+      }
+    ],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: right triangle with the right angle at the lower left, its upright continued straight up above the triangle; the hypotenuse is a dotted line from a point on the upright down to the right end of the base; 20 on the left of the upper part of the upright, 32 set sideways on the left of the upright near the point where the dotted line meets it, 20 along the dotted line, 12 on the left of the lower part of the upright, 16 under the base]",
+        "b": "[Figure: right triangle, right angle at the lower left, its upright continued upward beyond the triangle, its hypotenuse a dotted line from a point on the upright down to the right end of the base; 20 on the left of the upper part of the upright, 32 set sideways on the left of the upright near the point where the dotted line meets it, 20 set slantwise above the dotted line, 12 on the left of the lower part of the upright, 16 under the base]",
+        "take": "[Figure: right triangle with the right angle at the lower left, its upright continued straight up above the triangle; the hypotenuse is a dotted line from a point on the upright down to the right end of the base; 20 on the left of the upper part of the upright, 32 set sideways on the left of the upright near the point where the dotted line meets it, 20 along the dotted line, 12 on the left of the lower part of the upright, 16 under the base]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 20, 32 sideways and 12 at the left of the upright, 20 along the dotted line, 16 under the base. Reading A has them all."
+      }
+    ]
+  },
+  {
+    "entry": 149,
+    "kind": "rule",
+    "plain": "To find where the snake and the peacock meet: square the height of the pillar, divide by the snake's distance from the hole, and take the result from that distance. They meet at half of what is left, measured from the hole.",
+    "speaker": "The rule is the author's. Note 1 is Ganesa's. Note 2 is unsigned. The square brackets mark an addition.",
+    "sums": [],
+    "noSums": "A rule in words. Its sums are under entry 150.",
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 150,
+    "kind": "example",
+    "plain": "A peacock sits on a pillar with a snake's hole at its foot. It sees the snake at three times the pillar's height away, gliding to the hole, and pounces. Both travel the same distance. How far from the hole do they meet? The pillar is 9 cubits and the distance 27, and they meet at 12.",
+    "speaker": "The question is the example. Worked answer; the page does not name its author. Note 3 is unsigned and reads as Colebrooke's. Note 4 is Suryadasa's.",
+    "sums": [
+      "9 * 3 = 27",
+      "9^2 / 27 = 3",
+      "(27 - 3) / 2 = 12",
+      "27 - 12 = 15",
+      "9^2 + 12^2 = 15^2"
+    ],
+    "editions": [
+      {
+        "colebrooke": "at the foot of a pillar, and a peacock is perched on its summit",
+        "banerji": "at the foot of a pillar, nine cubits high, and a peacock is perched on its summit",
+        "verdict": "In 1817 the question never gives the height, which first appears in the statement as 9. 1893 has it in the question, where it is needed."
+      },
+      {
+        "colebrooke": "note 3: it is in some copies of the Vija-ganita after § 139, and comes from the Arithmetic of Brahmegupta under § 41, with a rat and a cat",
+        "banerji": "",
+        "verdict": "1893 leaves this out, so the section numbers could not be checked there."
+      }
+    ],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: right triangle with the right angle at the lower left, its base continued to the right beyond the triangle; 15 along the hypotenuse, 9 on the left of the upright, 12 inside the triangle above the base, 15 above the continued part of the base, 27 under the whole base line]",
+        "b": "[Figure: right triangle, right angle at the lower left, its base continued to the right beyond the triangle; 15 set slantwise above the hypotenuse, 9 on the left of the upright, 12 inside the triangle above the base, 15 above the continued part of the base, 27 under the whole base line]",
+        "take": "[Figure: right triangle with the right angle at the lower left, its base continued to the right beyond the triangle; 15 along the hypotenuse, 9 on the left of the upright, 12 inside the triangle above the base, 15 above the continued part of the base, 27 under the whole base line]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 9, 15 along the slope, 12 inside, 15 above the rest of the line, 27 below. Reading A has them all."
+      }
+    ]
+  },
+  {
+    "entry": 151,
+    "kind": "rule",
+    "plain": "You know one side, and how much longer the hypotenuse is than the upright. Square the side and divide by that difference. Take the difference from the result and halve: that is the upright. Add it and halve: that is the hypotenuse. A wise mathematician can use this widely.",
+    "speaker": "The rule is the author's. The notes are Ganesa's. By note 3, the last sentence covers everything from the broken bamboo on, entry 147. The square brackets mark additions.",
+    "sums": [],
+    "noSums": "A rule in words. Its sums are under entry 153.",
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 152,
+    "kind": "note",
+    "plain": "How the lotus problem fits the rule. The distance from where the lotus stood to where it went under is the side. The part seen above the water is the difference between hypotenuse and upright. The stalk under water is the upright, which is the depth asked for.",
+    "speaker": "The author speaks to a friend. The note, from Suryadasa and Ganesa, says that the sides of the next example are set out here to help the student. The square brackets mark additions.",
+    "sums": [],
+    "noSums": "It only says which length is which. The numbers are in entry 153.",
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 153,
+    "kind": "example",
+    "plain": "The tip of a lotus bud stood a span above the water of a lake. The wind pushed it over until it went under two cubits away. How deep is the water? The span is taken as half a cubit. The depth is 15/4 cubits and the whole stalk 17/4.",
+    "speaker": "The question is the example. Worked answer; the page does not name its author. The notes are unsigned: one says where else the example is found, the other gives a Latin name for the geese.",
+    "sums": [
+      "2^2 / (1/2) = 8",
+      "(8 - 1/2) / 2 = 15/4",
+      "(8 + 1/2) / 2 = 17/4",
+      "15/4 + 1/2 = 17/4",
+      "(15/4)^2 + 2^2 = (17/4)^2"
+    ],
+    "editions": [
+      {
+        "colebrooke": "note 5: the same example is in the Arithmetic of Brahmegupta, under § 41, and in Vij.-gan. § 125",
+        "banerji": "",
+        "verdict": "1893 leaves this out, so the section numbers could not be checked there."
+      }
+    ],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: right triangle standing on its point, with the right angle at the upper left, the side along the top, and the upright continued a little above the side; 1/2 on the left of the short part of the upright above the side, 2 above the side, 15/4 on the left of the upright, 17/4 on the right of the hypotenuse]",
+        "b": "[Figure: right triangle standing on its point, right angle at the upper left, its side along the top and its upright on the left, the upright continued a little above the top side; 1/2 on the left of the continued part of the upright, 2 above the top side, 15/4 on the left of the upright, 17/4 on the right of the hypotenuse]",
+        "take": "[Figure: right triangle standing on its point, with the right angle at the upper left, the side along the top, and the upright continued a little above the side; 1/2 on the left of the short part of the upright above the side, 2 above the side, 15/4 on the left of the upright, 17/4 on the right of the hypotenuse]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 1/2, 2, 15/4 and 17/4. Reading A has them all."
+      }
+    ]
+  },
+  {
+    "entry": 154,
+    "kind": "rule",
+    "plain": "A tree stands some way from a pond. Multiply its height by that distance. Divide by twice the height plus the distance. The result is the height of the leap.",
+    "speaker": "The rule is the author's. The first part of the note is Ganesa's. The rest is unsigned and reads as Colebrooke's.",
+    "sums": [],
+    "noSums": "A rule in words. Its numbers are in entry 155.",
+    "editions": [
+      {
+        "colebrooke": "note 7: to discriminate the portion of the upright from the hypotenuse",
+        "banerji": "to discriminate the upper portion of the upright from the hypotenuse",
+        "verdict": "1893 is clearer. The lower portion is already known, so the upper one is meant."
+      },
+      {
+        "colebrooke": "note 7: the same problem is in Brahmegupta's Arithmetic, § 39, and in the Vija-ganita, § 126",
+        "banerji": "",
+        "verdict": "1893 leaves this out, so the section numbers could not be checked there."
+      }
+    ],
+    "rulings": [],
+    "settled": "Checked at 400 dpi. The mark above the comma after \"pond\" is a speck like others on the lines beside it. 1893 has a comma, and the sentence needs one."
+  },
+  {
+    "entry": 155,
+    "kind": "example",
+    "plain": "A tree is 100 cubits high and a pond is 200 cubits away. One ape climbs down and walks to the pond. Another leaps some way up from the tree, then goes straight down the slope to the pond. Both travel the same distance. How high was the leap? The answer is 50.",
+    "speaker": "The question is the example. Worked answer; the page does not name its author. The note is unsigned.",
+    "sums": [
+      "100 * 200 / (2 * 100 + 200) = 50",
+      "100 + 50 = 150",
+      "150^2 + 200^2 = 250^2",
+      "50 + 250 = 100 + 200"
+    ],
+    "editions": [
+      {
+        "colebrooke": "note *: the hypotenuse is 250 and the entire upright 150. The figure also has 250",
+        "banerji": "",
+        "verdict": "1893 leaves out the note and the figure. Both numbers are right."
+      }
+    ],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: right triangle, right angle at the lower left, the upper part of the upright and the hypotenuse dotted, 50 on the left of the dotted part of the upright, 250 along the hypotenuse, 100 on the left of the solid part of the upright, 200 under the base]",
+        "b": "[Figure: right triangle, right angle at the lower left, the upper part of the upright dotted and the lower part solid, the hypotenuse dotted, the base solid, 50 beside the dotted part of the upright, 250 along the hypotenuse, 100 beside the solid part of the upright, 200 under the base]",
+        "take": "[Figure: right triangle, right angle at the lower left, the upper part of the upright and the hypotenuse dotted, 50 on the left of the dotted part of the upright, 250 along the hypotenuse, 100 on the left of the solid part of the upright, 200 under the base]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 50, 100, 250 and 200. Reading A has them all."
+      }
+    ],
+    "settled": "Checked at 400 dpi. The sign of the note at the foot of the page is blotted, but the sign in the text is a clear *."
+  },
+  {
+    "entry": 156,
+    "kind": "rule",
+    "plain": "You know the hypotenuse and the sum of the side and upright. Double the square of the hypotenuse and take away the square of the sum. Take the square root. Subtract it from the sum and halve, and add it to the sum and halve. These are the side and upright.",
+    "speaker": "The rule is the author's. Note 2 is Ganesa's. Note 3 begins with Ganesa's remark. The sentence after his name, on using the difference, is unsigned. The principle of the rule is signed Ganesa and Suryadasa.",
+    "sums": [],
+    "noSums": "A rule in words. Its sums are under entries 157 and 158.",
+    "editions": [
+      {
+        "colebrooke": "note 3: the same rule is applicable. Using the difference instead of the sum",
+        "banerji": "the same rule is applicable. [A slight variation will be necessary ...]",
+        "verdict": "1893 is clearer. When the difference is given, the root is the sum. The given number is then taken from the root, not the root from the given number. See entry 158."
+      }
+    ],
+    "rulings": [],
+    "settled": "Checked at 400 dpi. The mark after \"is the square of the difference.\" is paler than the full stop and is a speck. The closing \"Gań.\" has its accent, with a second small mark beside it."
+  },
+  {
+    "entry": 157,
+    "kind": "example",
+    "plain": "The hypotenuse is 17, and the side and upright add up to 23. What are they? They are 8 and 15.",
+    "speaker": "The question is the example, put to a friend. Worked answer; the page does not name its author.",
+    "sums": [
+      "2 * 17^2 - 23^2 = 49",
+      "sqrt(49) = 7",
+      "(23 - 7) / 2 = 8",
+      "(23 + 7) / 2 = 15",
+      "8 + 15 = 23",
+      "8^2 + 15^2 = 17^2"
+    ],
+    "editions": [
+      {
+        "colebrooke": "the side and upright are found 8 and 15, but the figure has 8 on the upright and 15 under the base",
+        "banerji": "the side and upright are found 8 and 15; no figure",
+        "verdict": "The words and the figure in 1817 do not match: by the words, 8 is the side and 15 the upright. The question fits either way round."
+      }
+    ],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: right triangle, right angle at the lower left, 17 above the hypotenuse, 8 on the left of the upright, 15 under the base]",
+        "b": "[Figure: right triangle, right angle at the lower left, 17 beside the hypotenuse, 8 beside the upright, 15 under the base]",
+        "take": "[Figure: right triangle, right angle at the lower left, 17 above the hypotenuse, 8 on the left of the upright, 15 under the base]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 8, 17 and 15. Reading A has them all."
+      }
+    ],
+    "settled": "Checked at 400 dpi. The dot above the full stop after \"my friend\" is smaller and paler, so it is a speck and not part of a colon. 1893 has a full stop."
+  },
+  {
+    "entry": 158,
+    "kind": "example",
+    "plain": "The side and upright differ by 7, and the hypotenuse is 13. What are they? They are 5 and 12.",
+    "speaker": "The question is the example. Worked answer; the page does not name its author. The note is unsigned and reads as Colebrooke's. It says that Suryadasa leaves this example out, Ganesa has it, and copies of the text vary.",
+    "sums": [
+      "2 * 13^2 - 7^2 = 289",
+      "sqrt(289) = 17",
+      "(17 - 7) / 2 = 5",
+      "(17 + 7) / 2 = 12",
+      "12 - 5 = 7",
+      "5^2 + 12^2 = 13^2"
+    ],
+    "editions": [],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: right triangle, right angle at the lower left, 12 on the left of the upright, 13 on the right of the hypotenuse, 5 under the base]",
+        "b": "[Figure: right triangle, right angle at the lower left, 12 beside the upright, 13 beside the hypotenuse, 5 under the base]",
+        "take": "[Figure: right triangle, right angle at the lower left, 12 on the left of the upright, 13 on the right of the hypotenuse, 5 under the base]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 12, 13 and 5. Reading A has them all."
+      }
+    ],
+    "settled": "Checked at 400 dpi. The accents in \"Gańéśa\" stand to the right of the letters N, E and S, and each goes with the letter before it. The marks after \"omitted\", \"text\" and \"omitting,\" are specks, paler than the stops."
+  },
+  {
+    "entry": 159,
+    "kind": "rule",
+    "plain": "Two bamboos stand upright. A thread runs from the foot of each to the tip of the other. Multiply the two heights and divide by their sum: that is how high the threads cross. Pick any distance between the bamboos. Multiply it by each height and divide by the sum of the heights: these are the two parts of the ground, on either side of the crossing.",
+    "speaker": "The rule is the author's. Note 2 is from Ganesa and Suryadasa, each signing one sentence. Note 3, a list of Sanskrit words for the perpendicular, is unsigned. The square brackets mark additions.",
+    "sums": [],
+    "noSums": "A rule in words. Its sums are under entry 160.",
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 160,
+    "kind": "example",
+    "plain": "Two bamboos are 15 and 10 cubits high, and nobody says how far apart they are. Strings run from the foot of each to the top of the other. How high do the strings cross? At 6 cubits, whatever the distance. If the ground is 5, its parts are 3 and 2. If it is 10, they are 6 and 4. If it is 15, they are 9 and 6.",
+    "speaker": "The question is the example. Worked answer; the page does not name its author. The proof by the rule of three at the end is part of it. Note 4 is unsigned. Note * and the long note on page 165 are Ganesa's.",
+    "sums": [
+      "15 * 10 / (15 + 10) = 6",
+      "15 * 5 / 25 = 3",
+      "10 * 5 / 25 = 2",
+      "3 + 2 = 5",
+      "15 * 10 / 25 = 6",
+      "10 * 10 / 25 = 4",
+      "6 + 4 = 10",
+      "15 * 15 / 25 = 9",
+      "10 * 15 / 25 = 6",
+      "9 + 6 = 15",
+      "15 * 2 / 5 = 6",
+      "15 * 4 / 10 = 6",
+      "15 * 6 / 15 = 6",
+      "10 * 3 / 5 = 6"
+    ],
+    "editions": [
+      {
+        "colebrooke": "note 4: See Vija-ganita, § 127",
+        "banerji": "",
+        "verdict": "1893 leaves this out, so the section number could not be checked there."
+      }
+    ],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: two uprights on one base, the taller on the left, a slanting line from the top of each to the foot of the other, and a short upright from their crossing to the base, 15 on the left of the taller upright, 10 on the right of the shorter upright, 6 set sideways on the short upright, 3 and 2 under the two parts of the base] [Figure: two uprights on one base, the taller on the left, a slanting line from the top of each to the foot of the other, and a short upright from their crossing to the base, 15 on the left of the taller upright, 10 on the right of the shorter upright, 6 set sideways on the short upright, 6 and 4 under the two parts of the base] [Figure: two uprights on one base, the taller on the left, a slanting line from the top of each to the foot of the other, and a short upright from their crossing to the base, 15 on the left of the taller upright, 10 on the right of the shorter upright, 6 set sideways on the short upright, 9 and 6 under the two parts of the base]",
+        "b": "[Figure: two uprights on one base, the left one taller, a slanted line from the top of each to the foot of the other, a perpendicular from their crossing to the base, 15 beside the left upright, 10 beside the right upright, 6 set sideways on the perpendicular, 3 under the left part of the base, 2 under the right part of the base] [Figure: two uprights on one base, the left one taller, a slanted line from the top of each to the foot of the other, a perpendicular from their crossing to the base, 15 beside the left upright, 10 beside the right upright, 6 set sideways on the perpendicular, 6 under the left part of the base, 4 under the right part of the base] [Figure: two uprights on one base, the left one taller, a slanted line from the top of each to the foot of the other, a perpendicular from their crossing to the base, 15 beside the left upright, 10 beside the right upright, 6 set sideways on the perpendicular, 9 under the left part of the base, 6 under the right part of the base]",
+        "take": "[Figure: two uprights on one base, the taller on the left, a slanting line from the top of each to the foot of the other, and a short upright from their crossing to the base, 15 on the left of the taller upright, 10 on the right of the shorter upright, 6 set sideways on the short upright, 3 and 2 under the two parts of the base] [Figure: two uprights on one base, the taller on the left, a slanting line from the top of each to the foot of the other, and a short upright from their crossing to the base, 15 on the left of the taller upright, 10 on the right of the shorter upright, 6 set sideways on the short upright, 6 and 4 under the two parts of the base] [Figure: two uprights on one base, the taller on the left, a slanting line from the top of each to the foot of the other, and a short upright from their crossing to the base, 15 on the left of the taller upright, 10 on the right of the shorter upright, 6 set sideways on the short upright, 9 and 6 under the two parts of the base]",
+        "why": "The same three drawings in other words. Every label checked at 400 dpi: 15, 10 and 6 in each, with 3 and 2, 6 and 4, and 9 and 6 below. Reading A has them all."
+      }
+    ],
+    "settled": "Checked at 400 dpi. The number on each short upright is a 6 lying on its side with the line through it, and 6 is the answer in the text. The dots after 10 in the first two figures are specks, as the third has none. The full stop after \"the least bambu\" has dropped below the line."
+  },
+  {
+    "entry": 161,
+    "kind": "note",
+    "plain": "If someone names the sides of a straight-sided figure, and one side is as long as all the others together, or longer, there is no such figure.",
+    "speaker": "The saying is the author's, headed \"Aphorism\". Note 2 is made of remarks by Suryadasa, by Ganesa, by Suryadasa again, and one marked \"Caum. Rang.\". Note 3 is marked \"Gan. Caum. Rang.\".",
+    "sums": [],
+    "noSums": "A statement in words. Its numbers are in entry 162.",
+    "editions": [
+      {
+        "colebrooke": "notes 2 and 3: Caum. Rang.",
+        "banerji": "note 2: Kaumudi cited by Ranganatha; note 3: Kaum. Rang.",
+        "verdict": "1893 explains the names in note 2: the remark is from the Kaumudi, as quoted by Ranganatha."
+      }
+    ],
+    "rulings": [],
+    "settled": "Checked at 400 dpi. The comma after \"the other sides\" has a small pale speck above it. 1893 has a comma, and the sentence needs one. The second dot after \"Rang.\" in note 3 is paler and is a speck."
+  },
+  {
+    "entry": 162,
+    "kind": "example",
+    "plain": "Someone proposes a four-sided figure with sides 2, 3, 6 and 12, or a triangle with sides 3, 6 and 9. Neither exists. Lay straight rods of these lengths on the ground and you will see it.",
+    "speaker": "The question is the example. Worked answer; the page does not name its author. The note is Suryadasa's.",
+    "sums": [
+      "2 + 3 + 6 = 11 < 12",
+      "3 + 6 = 9"
+    ],
+    "editions": [],
+    "rulings": [],
+    "settled": "Checked at 400 dpi. The dot after \"incongruity\" at the end of the line is a speck: the sentence goes on, and 1893 has no stop."
+  },
+  {
+    "entry": 163,
+    "kind": "rule",
+    "plain": "To split the base of a triangle at the foot of its perpendicular: multiply the sum of the other two sides by their difference, and divide by the base. Subtract the result from the base and halve, and add it to the base and halve. These are the two parts of the base, each next to its own side.",
+    "speaker": "The rule is the author's, printed as 163-164 and going on in 164. Note 5 is from Ganesa and Suryadasa, with an unsigned addition that the rule is taken from Brahmegupta. Note 6 explains the Sanskrit words. Only its last paragraph ends with the names of Ganesa and Suryadasa, and the page does not say how far back they reach. The sentence on Ganesa's use of the word reads as Colebrooke's. Note 1 on page 166 is Ganesa's.",
+    "sums": [],
+    "noSums": "A rule in words. Its sums are under entries 165 and 166.",
+    "editions": [
+      {
+        "colebrooke": "note 5: It is taken from Brahmegupta, 12, § 22",
+        "banerji": "",
+        "verdict": "1893 leaves this out, so the section number could not be checked there."
+      },
+      {
+        "colebrooke": "note 6: the two portions of the ground on their respective sides [or, if the perpendicular fall without the figure in an obtuse-angled one, on the same side]",
+        "banerji": "These segments are internal in an acute-angled triangle, but external in an obtuse-angled one",
+        "verdict": "1893 rewords this. In an obtuse-angled triangle with the perpendicular outside, one segment is outside the base and the other covers all of it, as in entry 166. 1817 says it better."
+      },
+      {
+        "colebrooke": "note 6: It is the product of multiplication of length by breadth",
+        "banerji": "",
+        "verdict": "1893 leaves out this sentence on area."
+      }
+    ],
+    "rulings": [],
+    "settled": "Checked at 400 dpi. The heading is 163-164, and 164 follows with its own number. The dot in \"§. 159\" is as dark as the full stops near it, so it is kept. The mark under the stop after \"simply sides\" is a speck. The paragraphs of note 6 that begin \"Lamba\", \"Ábád'há\" and \"Phala\" have no sign of their own and follow note 6, so they stay in it. The accent in \"cósht́a\" stands over the t."
+  },
+  {
+    "entry": 164,
+    "kind": "rule",
+    "plain": "Square a side and square its own part of the base. The square root of the difference is the perpendicular. Half the base times the perpendicular is the exact area of a triangle.",
+    "speaker": "The rule is the author's. Note 2 is Ganesa's. Note 3 is unsigned. In note 4, the first proof and the cutting of the triangle into an oblong are Ganesa's, the proof by the rule of three and what follows it are Suryadasa's, and the last sentence is Ganesa's. The square brackets mark an addition.",
+    "sums": [
+      "12 / 2 = 6",
+      "9 + 5 = 14",
+      "6 * 14 = 84",
+      "14 / 2 * 12 = 84"
+    ],
+    "editions": [
+      {
+        "colebrooke": "note 3: See Arithm. of Brahm. § 21",
+        "banerji": "",
+        "verdict": "1893 leaves out this reference, so the section number could not be checked there."
+      },
+      {
+        "colebrooke": "note 4: Suryadasa's proof, with § 74, § 55 and § 134",
+        "banerji": "",
+        "verdict": "1893 leaves the proof out as practically the same as Ganesa's. The three section numbers do fit: entry 74 is the inverse rule of three, 55 the rule of concurrence, and 134 the rule for the upright."
+      },
+      {
+        "colebrooke": "note 4, figure: 15, 13, 6, 6, 6, 9, 5, 14 and 12",
+        "banerji": "the same figure without numbers",
+        "verdict": "The numbers in 1817 are those of entry 165, with 6 for half the perpendicular. They are right."
+      },
+      {
+        "colebrooke": "note 4: So, subtracting the square of the other side",
+        "banerji": "So, subtracting the square of the other side",
+        "verdict": "The same in both, but the sense needs \"from the square of the other side\": it is the square of the perpendicular that is subtracted."
+      },
+      {
+        "colebrooke": "note 4: Dividing the triangle by a line across the middle",
+        "banerji": "Dividing the triangle by a line across the middle (of the perpendicular)",
+        "verdict": "1893 is clearer."
+      }
+    ],
+    "rulings": [
+      {
+        "where": "note 166 4",
+        "a": "[Figure: triangle with a perpendicular from the top to the base, and a dotted oblong on the same base reaching half the height of the triangle, its top crossing the triangle, 15 on the left of the left side, 13 on the right of the right side, 6 on the left of the left end of the oblong, 6 on the left of the lower half of the perpendicular, 6 on the right of the right end of the oblong, 9 and 5 above the two parts of the base, 14 under the left part of the base, 12 set sideways under the foot of the perpendicular]",
+        "b": "[Figure: triangle with a perpendicular from the top to the base, and a dotted oblong of half its height on the same base, 15 beside the left side, 13 beside the right side, 6 beside the left end of the oblong, 6 beside the lower half of the perpendicular, 6 beside the right end of the oblong, 9 above the left part of the base, 5 above the right part of the base, 14 under the left part of the base, 12 set sideways under the foot of the perpendicular]",
+        "take": "[Figure: triangle with a perpendicular from the top to the base, and a dotted oblong on the same base reaching half the height of the triangle, its top crossing the triangle, 15 on the left of the left side, 13 on the right of the right side, 6 on the left of the left end of the oblong, 6 on the left of the lower half of the perpendicular, 6 on the right of the right end of the oblong, 9 and 5 above the two parts of the base, 14 under the left part of the base, 12 set sideways under the foot of the perpendicular]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 15, 13, three times 6, 9, 5, 14 and the sideways 12. Reading A has them all."
+      }
+    ],
+    "settled": "Checked at 400 dpi. The number under the perpendicular in the figure is 12 set sideways. Its 2 is blotted, but 12 is twice the 6 beside the half perpendicular. The accents in \"Sphut́a\" and \"asphut́a\" stand over the t. The mark above the stop after \"half the quadrilateral\" is a speck."
+  },
+  {
+    "entry": 165,
+    "kind": "example",
+    "plain": "A triangle has base 14 and sides 13 and 15. Find the perpendicular, the two parts of the base and the area. The parts are 5 and 9, the perpendicular is 12 and the area is 84.",
+    "speaker": "The question is the example. Worked answer; the page does not name its author.",
+    "sums": [
+      "(15 + 13) * (15 - 13) / 14 = 4",
+      "(14 - 4) / 2 = 5",
+      "(14 + 4) / 2 = 9",
+      "13^2 - 5^2 = 144",
+      "15^2 - 9^2 = 144",
+      "sqrt(144) = 12",
+      "14 / 2 * 12 = 84"
+    ],
+    "editions": [],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: triangle with a perpendicular from the top to the base, 15 on the left of the left side, 13 on the right of the right side, 9 and 5 under the two parts of the base, 12 set sideways between them under the foot of the perpendicular]",
+        "b": "[Figure: triangle with a perpendicular from the top to the base, 15 beside the left side, 13 beside the right side, 9 under the left part of the base, 12 set sideways under the foot of the perpendicular, 5 under the right part of the base]",
+        "take": "[Figure: triangle with a perpendicular from the top to the base, 15 on the left of the left side, 13 on the right of the right side, 9 and 5 under the two parts of the base, 12 set sideways between them under the foot of the perpendicular]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 15, 13, 9, 5 and the sideways 12. Reading A has them all."
+      }
+    ]
+  },
+  {
+    "entry": 166,
+    "kind": "example",
+    "plain": "A triangle has sides 10 and 17 and base 9. The rule gives 21, which is more than the base, so the base is taken from it instead. Half of what is left is 6. It is negative, which means it lies the other way, outside the triangle. The two parts are 6 and 15, the perpendicular is 8 and the area is 36.",
+    "speaker": "The question is the example. Worked answer; the page does not name its author. The first part of the note is Ganesa's and the second Suryadasa's. The reference to the Vija-ganita comes after both names and is unsigned.",
+    "sums": [
+      "(17 + 10) * (17 - 10) / 9 = 21",
+      "21 > 9",
+      "(21 - 9) / 2 = 6",
+      "(21 + 9) / 2 = 15",
+      "(9 - 21) / 2 = -6",
+      "15 - 6 = 9",
+      "10^2 - 6^2 = 64",
+      "17^2 - 15^2 = 64",
+      "sqrt(64) = 8",
+      "9 / 2 * 8 = 36"
+    ],
+    "editions": [],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: right triangle, right angle at the lower left, a slanting line from the top of the upright to a point on the base, 10 on the left of the slanting line, 17 above the hypotenuse near its lower end, 6 and 9 under the two parts of the base]",
+        "b": "[Figure: right triangle, right angle at the lower left, a slanted line from the top of the upright to a point on the base, 10 beside the slanted line on its left, 17 beside the hypotenuse, 6 under the left part of the base, 9 under the right part of the base]",
+        "take": "[Figure: right triangle, right angle at the lower left, a slanting line from the top of the upright to a point on the base, 10 on the left of the slanting line, 17 above the hypotenuse near its lower end, 6 and 9 under the two parts of the base]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 10, 17, 6 and 9. Reading A has them all. The perpendicular, 8, has no label."
+      }
+    ]
+  },
+  {
+    "entry": 167,
+    "kind": "rule",
+    "plain": "Add all the sides and halve. Write this down four times and take one side from each. Multiply the four results and take the square root. For a four-sided figure this is only a rough area. For a triangle it is exact.",
+    "speaker": "The rule is the author's. Note 1 is from Ganesa, Ranganatha and the \"Caum.\", and its end, with the references to Sridhara and Brahmegupta, is unsigned. The first paragraph of note 2 is Ganesa's and the second Suryadasa's.",
+    "sums": [],
+    "noSums": "A rule in words. Its sums are under entry 168.",
+    "editions": [
+      {
+        "colebrooke": "note 1: Excepting an equidiagonal quadrilateral, from the Caum.",
+        "banerji": "",
+        "verdict": "1893 leaves out this exception."
+      },
+      {
+        "colebrooke": "note 1: Sridhara's rule, which is here censured, is in his compendium, § 126. See also Brahmegupta's Arithmetic, § 21",
+        "banerji": "",
+        "verdict": "1893 names Sridhara but leaves out both references and the remark that his rule is censured here. The section numbers could not be checked there."
+      },
+      {
+        "colebrooke": "note 2, first paragraph: in a triangle the three sides are taken away in three places, and the fourth stays as it is",
+        "banerji": "",
+        "verdict": "1893 leaves out this paragraph by Ganesa. It is the one that says how the rule in four places works for three sides."
+      }
+    ],
+    "rulings": [],
+    "settled": "Checked at 400 dpi. The mark over the a in the \"Gań.\" of note 2 is paler than the accent beside it and is a speck. \"square-root\" is broken at the end of a line there, and has its hyphen in the middle of a line in the same note."
+  },
+  {
+    "entry": 168,
+    "kind": "example",
+    "plain": "A four-sided figure has base 14, top 9, sides 13 and 12, and perpendicular 12. What is its area by the old rule? The rule gives the square root of 19800, a little under 141. That is not the true area, which is 138 by the method of entry 175. For the triangle with sides 13, 14 and 15, the same rule gives 84, which is right.",
+    "speaker": "The question is the example. Worked answer; the page does not name its author. Note 3 begins with Ganesa's definition. What follows his name, that it is too restricted, is unsigned and reads as Colebrooke's. Note 4 is unsigned.",
+    "sums": [
+      "(14 + 9 + 13 + 12) / 2 = 24",
+      "(24 - 14) * (24 - 9) * (24 - 13) * (24 - 12) = 19800",
+      "140^2 < 19800 < 141^2",
+      "(14 + 9) / 2 * 12 = 138",
+      "(14 - 9)^2 + 12^2 = 13^2",
+      "(13 + 14 + 15) / 2 = 21",
+      "21 * (21 - 13) * (21 - 14) * (21 - 15) = 7056",
+      "sqrt(7056) = 84"
+    ],
+    "editions": [
+      {
+        "colebrooke": "note 3: The notion of it is taken from Brahmegupta. Arithm. § 38",
+        "banerji": "",
+        "verdict": "1893 leaves this out, so the section number could not be checked there."
+      }
+    ],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: quadrilateral with upright left side and slanted right side, a dotted perpendicular from the upper right corner to the base; 9 above the summit, 12 left of the left side, 12 left of the perpendicular, 13 right of the right side, 14 below the base]",
+        "b": "[Figure: quadrilateral with parallel summit and base, the left side upright and the right side slanting outwards to the base, a dotted perpendicular from the right end of the summit to the base, 9 above the summit, 12 on the left side, 12 beside the dotted perpendicular, on its left, 13 on the right side, 14 below the base]",
+        "take": "[Figure: quadrilateral with upright left side and slanted right side, a dotted perpendicular from the upper right corner to the base; 9 above the summit, 12 left of the left side, 12 left of the perpendicular, 13 right of the right side, 14 below the base]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 9, 12 on the left side, 12 beside the dotted line, 13 and 14. Reading A has them all."
+      },
+      {
+        "where": "text",
+        "a": "[Figure: triangle, a dotted perpendicular from the top corner to the base; 15 left of the left side, 13 right of the right side, 12 left of the perpendicular, 14 below the base]",
+        "b": "[Figure: triangle, a dotted perpendicular from the top to the base, 15 on the left side, 13 on the right side, 12 beside the dotted perpendicular, on its left, 14 below the base]",
+        "take": "[Figure: triangle, a dotted perpendicular from the top corner to the base; 15 left of the left side, 13 right of the right side, 12 left of the perpendicular, 14 below the base]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 15, 12, 13 and 14. Reading A has them all."
+      }
+    ],
+    "settled": "Checked at 400 dpi. After \"the same\" the lower dot of the colon has a small tail, but the page has colons in this place elsewhere, as in \"the same: viz. 6\" in entry 160. The short mark after \"Arithm.\" in note 3 is a speck. The section number there is 38, with the 3 a little worn. The first letter of \"vadana\" is an italic v that looks like an r, and 1893 has v."
+  },
+  {
+    "entry": 169,
+    "kind": "note",
+    "plain": "In a four-sided figure the sides do not fix the diagonals, so they do not fix the area. The diagonals that the old writers found by assumption do not fit other cases. Push two opposite corners together and their diagonal gets shorter, while the other two corners move apart and theirs gets longer. The sides stay the same, but the area changes.",
+    "speaker": "The saying is the author's, headed \"Aphorism\". The second paragraph explains it and quotes its words with \"it is said\"; the page does not name who wrote it. The note, on who the ancients are, is Ganesa's.",
+    "sums": [],
+    "noSums": "A statement in words, with no numbers.",
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 171,
+    "kind": "note",
+    "plain": "How can anyone ask for the other lines of a four-sided figure without giving a perpendicular or a diagonal? How can they ask for a definite area, when these are not fixed?",
+    "speaker": "The author speaks. The note is Ganesa's.",
+    "sums": [],
+    "noSums": "A statement in words, with no numbers.",
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 172,
+    "kind": "note",
+    "plain": "Whoever asks such a question is a blundering devil. Whoever answers it is worse, because they do not see that the lines of a four-sided figure are not fixed.",
+    "speaker": "The author speaks. Both notes are Suryadasa's.",
+    "sums": [],
+    "noSums": "A statement in words, with no numbers.",
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 173,
+    "kind": "rule",
+    "plain": "A four-sided figure has four equal sides, and one diagonal is given. Subtract its square from four times the square of the side. The square root is the other diagonal.",
+    "speaker": "The rule is the author's, printed as 173-175 and going on in 174 and 175. The first sentence of the note is Ganesa's. The rest is signed Suryadasa. The square brackets mark additions.",
+    "sums": [],
+    "noSums": "A rule in words. Its sums are under entry 176.",
+    "editions": [
+      {
+        "colebrooke": "note 1: equi-perpendicular tetragon [trapezoid]; the rhomb",
+        "banerji": "equiperpendicular tetragon (trapezium); the rhombus",
+        "verdict": "The names of the figures differ, not the figures. The one meant has two parallel sides."
+      }
+    ],
+    "rulings": [],
+    "settled": "The heading is 173-175, and 174 and 175 follow with their own numbers, so this passage is 173 only."
+  },
+  {
+    "entry": 174,
+    "kind": "rule",
+    "plain": "When the four sides are equal and the diagonals are not, half the product of the diagonals is the exact area. When the diagonals are equal too, or in an oblong, the area is the side times the upright.",
+    "speaker": "The rule is the author's. The note is Ganesa's.",
+    "sums": [],
+    "noSums": "A rule in words. Its sums are under entry 176.",
+    "editions": [],
+    "rulings": [],
+    "settled": "Checked at 400 dpi. The small dot above the stop after \"Gań.\" is a speck beside the accent."
+  },
+  {
+    "entry": 175,
+    "kind": "rule",
+    "plain": "In any other four-sided figure whose perpendiculars are equal, add the base and the top, halve, and multiply by the perpendicular. That is the area.",
+    "speaker": "The rule is the author's. The first sentence of the note is Suryadasa's and the second Ranganatha's. The square brackets mark an addition.",
+    "sums": [],
+    "noSums": "A rule in words. Its sums are under entry 168.",
+    "editions": [
+      {
+        "colebrooke": "note 3: any quadrilateral with two or three equal sides, or with all unequal, but having equal perpendiculars",
+        "banerji": "",
+        "verdict": "1893 leaves this note out. In a bracketed note of its own it says that a trapezium is meant."
+      }
+    ],
+    "rulings": []
+  },
+  {
+    "entry": 176,
+    "kind": "example",
+    "plain": "A figure has four sides of 25. Find its diagonals and area, and its area when the diagonals are equal. Find also the area of an oblong 6 by 8. With equal diagonals, each is the square root of 1250 and the area is 625. If one diagonal is 30, the other is 40 and the area 600. If one is 14, the other is 48 and the area 336. The oblong is 48.",
+    "speaker": "The question is the example, put to a mathematician. Worked answer; the page does not name its author. The square brackets mark an addition.",
+    "sums": [
+      "5^2 = 25",
+      "25^2 + 25^2 = 1250",
+      "35^2 < 1250 < 36^2",
+      "25 * 25 = 625",
+      "4 * 25^2 - 30^2 = 1600",
+      "sqrt(1600) = 40",
+      "30 * 40 / 2 = 600",
+      "4 * 25^2 - 14^2 = 2304",
+      "sqrt(2304) = 48",
+      "14 * 48 / 2 = 336",
+      "6 * 8 = 48"
+    ],
+    "editions": [
+      {
+        "colebrooke": "the square comes first, then the figures with diagonals 30 and 14",
+        "banerji": "the two figures with unequal diagonals come first, then the square",
+        "verdict": "1893 follows the order of the question. The numbers agree."
+      },
+      {
+        "colebrooke": "figures: the diagonals are labelled √1250, 30 and 40, 48 and 14",
+        "banerji": "figures: only the sides are labelled",
+        "verdict": "The labels in 1817 are right."
+      }
+    ],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: square, a dotted diagonal from the upper left corner to the lower right corner; 25 left of the left side, √1250 slanted along the diagonal, below it, 25 below the base]",
+        "b": "[Figure: square, a dotted diagonal from the upper left corner to the lower right corner, 25 on the left side, √1250 along the diagonal, below it, 25 below the base]",
+        "take": "[Figure: square, a dotted diagonal from the upper left corner to the lower right corner; 25 left of the left side, √1250 slanted along the diagonal, below it, 25 below the base]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 25, √1250 and 25. Reading A has them all."
+      },
+      {
+        "where": "text",
+        "a": "[Figure: rhomb, both diagonals dotted, one upright and one level; 25 beside the upper left side, 30 left of the upright diagonal above the level one, 40 below the level diagonal left of the upright one, 25 beside the lower left side]",
+        "b": "[Figure: rhombus, two dotted diagonals, one upright and one level, 25 on the upper left side, 30 beside the upper half of the upright diagonal, on its left, 40 below the left half of the level diagonal, 25 on the lower left side]",
+        "take": "[Figure: rhomb, both diagonals dotted, one upright and one level; 25 beside the upper left side, 30 left of the upright diagonal above the level one, 40 below the level diagonal left of the upright one, 25 beside the lower left side]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 25, 30, 40 and 25. Reading A has them all."
+      },
+      {
+        "where": "text",
+        "a": "[Figure: flat rhomb, both diagonals dotted, one upright and one level; 25 beside the upper left side, 48 above the level diagonal left of the upright one, 14 left of the upright diagonal below the level one, 25 beside the lower left side]",
+        "b": "[Figure: rhombus, wider than it is high, two dotted diagonals, one upright and one level, 25 on the upper left side, 48 above the left half of the level diagonal, 14 beside the lower half of the upright diagonal, on its left, 25 on the lower left side]",
+        "take": "[Figure: flat rhomb, both diagonals dotted, one upright and one level; 25 beside the upper left side, 48 above the level diagonal left of the upright one, 14 left of the upright diagonal below the level one, 25 beside the lower left side]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 25, 48, 14 and 25. Reading A has them all."
+      },
+      {
+        "where": "text",
+        "a": "[Figure: oblong, no lines inside; 6 left of the left side, 8 below the base]",
+        "b": "[Figure: oblong, 6 on the left side, 8 below the base]",
+        "take": "[Figure: oblong, no lines inside; 6 left of the left side, 8 below the base]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 6 and 8. Reading A has them all."
+      }
+    ],
+    "settled": "Checked at 400 dpi. The root sign before 1250 in the first figure is a slanted tick with no bar. It is written √1250."
+  },
+  {
+    "entry": 177,
+    "kind": "example",
+    "plain": "A four-sided figure has summit 11, base 22, flanks 13 and 20, and perpendicular 12. What is its area? The rough rule gives 250. The true area is 198. It can be shown by cutting the figure into three parts, finding the area of each and adding them.",
+    "speaker": "The question is the author's, marked \"Example\". A worked answer follows; the page does not name its author.",
+    "sums": [
+      "11 * 2 = 22",
+      "(11 + 22 + 13 + 20) / 2 = 33",
+      "250^2 < (33 - 11) * (33 - 22) * (33 - 13) * (33 - 20) < 251^2",
+      "(22 + 11) / 2 * 12 = 198",
+      "5 + 6 = 11",
+      "6 + 16 = 22",
+      "5^2 + 12^2 = 13^2",
+      "16^2 + 12^2 = 20^2",
+      "5 * 12 / 2 + 6 * 12 + 16 * 12 / 2 = 198"
+    ],
+    "editions": [
+      {
+        "colebrooke": "the three portions are not worked out",
+        "banerji": "we get 30, 72, 96, and summing up we get for the total area 198 as before",
+        "verdict": "1893 adds the three areas. They are right."
+      }
+    ],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: quadrilateral with a level summit and a level base, the left side sloping down to the right and the right side sloping down to the right, a dotted perpendicular from the right end of the summit to the base, 11 above the summit, 13 on the left side, 12 on the left of the perpendicular, 20 on the right side, 22 below the base]",
+        "b": "[Figure: quadrilateral with parallel summit and base, the left side leaning in toward the base and the right side sloping out to the base; a dotted perpendicular from the right end of the summit to the base; 11 above the summit, 13 beside the left side, 12 on the left of the perpendicular, 20 beside the right side, 22 under the base]",
+        "take": "[Figure: quadrilateral with a level summit and a level base, the left side sloping down to the right and the right side sloping down to the right, a dotted perpendicular from the right end of the summit to the base, 11 above the summit, 13 on the left side, 12 on the left of the perpendicular, 20 on the right side, 22 below the base]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 11, 13, 12, 20, 22. Reading A has them all."
+      },
+      {
+        "where": "text",
+        "a": "[Figure: quadrilateral with a level summit and a level base, the left side sloping down to the right and the right side sloping down to the right, a dotted perpendicular from the left end of the base to the summit, a dotted perpendicular from the right end of the summit to the base, 11 above the summit, 5 below the left part of the summit, 6 below the right part of the summit, 13 on the left side, 12 on the left of the right perpendicular, 20 on the right side, 6 above the left part of the base, 16 above the right part of the base, 22 below the base]",
+        "b": "[Figure: the same quadrilateral with two dotted perpendiculars, one from the left end of the base up to the summit and one from the right end of the summit down to the base; 11 above the summit, 5 and 6 under the two parts of the summit, 13 beside the left side, 12 on the left of the right perpendicular, 20 beside the right side, 6 and 16 above the two parts of the base, 22 under the base]",
+        "take": "[Figure: quadrilateral with a level summit and a level base, the left side sloping down to the right and the right side sloping down to the right, a dotted perpendicular from the left end of the base to the summit, a dotted perpendicular from the right end of the summit to the base, 11 above the summit, 5 below the left part of the summit, 6 below the right part of the summit, 13 on the left side, 12 on the left of the right perpendicular, 20 on the right side, 6 above the left part of the base, 16 above the right part of the base, 22 below the base]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 11, 5, 6, 13, 12, 20, 16, 22. Reading A has them all."
+      }
+    ]
+  },
+  {
+    "entry": 178,
+    "kind": "example",
+    "plain": "A four-sided figure has summit 51, base 75, left side 68 and the other side 40. Find its diagonal, its perpendicular and its area.",
+    "speaker": "The question is the author's, marked \"Example\". The answers come in the entries that follow, up to 184.",
+    "sums": [
+      "2 * 20 = 40"
+    ],
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 179,
+    "kind": "rule",
+    "plain": "If the perpendicular is known, so is the diagonal, and the other way round. Once they are fixed, so is the area. If the diagonal is not fixed, neither is the perpendicular. To find the perpendicular, use the triangle inside the figure made by the diagonal, a side and the base, and work as before. Take the diagonal as 77. With sides 68 and 77 and base 75, the parts of the base are 144/5 and 231/5, and the perpendicular is 308/5.",
+    "speaker": "The saying is headed \"Aphorism\" and is the author's. The sentence after it, ending \"Such is the meaning\", explains it; the page does not name who wrote it. The rule under \"179 continued\" is the author's, and its working follows without a name. Note 1 is Ganesa's and note 3 Ranganatha's. Note 2 is unsigned.",
+    "sums": [
+      "(75 - (77^2 - 68^2) / 75) / 2 = 144 / 5",
+      "(75 + (77^2 - 68^2) / 75) / 2 = 231 / 5",
+      "144 / 5 + 231 / 5 = 75",
+      "sqrt(68^2 - (144 / 5)^2) = 308 / 5",
+      "sqrt(77^2 - (231 / 5)^2) = 308 / 5"
+    ],
+    "editions": [
+      {
+        "colebrooke": "last paragraph: the perpendicular, 308/3",
+        "banerji": "308/5",
+        "verdict": "1817 is wrong, or its scan has swapped a 3 for a 5. The sum gives 308/5, and so do the 1817 figure and entry 180."
+      },
+      {
+        "colebrooke": "note 3, signed Ranganatha: the summit is the base of the second triangle",
+        "banerji": "",
+        "verdict": "1893 leaves it out. It tells how to use the other half of the figure."
+      }
+    ],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: quadrilateral with a level base, an upright right side, and a summit sloping down to the right, a perpendicular from the top of the left side to the base, a diagonal from the top of the left side to the right end of the base, 51 above the summit, 68 on the left side, 77 along the diagonal on its right, 308/5 on the right of the perpendicular, 40 on the right side, 144/5 above the left part of the base, 231/5 above the right part of the base, 75 below the base]",
+        "b": "[Figure: quadrilateral with an upright right side, its highest point at the upper left; a perpendicular from that point to the base, and a diagonal from the same point to the lower right corner; 51 above the summit, 68 beside the left side, 77 along the diagonal, above it, 308/5 on the right of the perpendicular, 40 beside the right side, 144/5 and 231/5 above the two parts of the base, 75 under the base]",
+        "take": "[Figure: quadrilateral with a level base, an upright right side, and a summit sloping down to the right, a perpendicular from the top of the left side to the base, a diagonal from the top of the left side to the right end of the base, 51 above the summit, 68 on the left side, 77 along the diagonal on its right, 308/5 on the right of the perpendicular, 40 on the right side, 144/5 above the left part of the base, 231/5 above the right part of the base, 75 below the base]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 51, 68, 77, 308/5, 40, 144/5, 231/5, 75. Reading A has them all."
+      }
+    ],
+    "settled": "Checked at 1200 dpi. The lower figure of 308/3 is the same shape as the 3 above it and is kept as printed. The lower figure of 231/5 has the flag of a 5 and is worn. That of 144/5 is blotted but is a 5. The number 179 is printed twice, the second time as \"179 continued\". Both parts are kept here."
+  },
+  {
+    "entry": 180,
+    "kind": "rule",
+    "plain": "To find the diagonal when the perpendicular is known: subtract the square of the perpendicular from the square of the side next to it. The square root is the segment. Take the segment from the base, square the rest, and add the square of the perpendicular. The square root is the diagonal. With the perpendicular 308/5, the segment is 144/5 and the diagonal is 77.",
+    "speaker": "The rule is the author's. The working follows; the page does not name its author.",
+    "sums": [
+      "sqrt(68^2 - (308 / 5)^2) = 144 / 5",
+      "sqrt((75 - 144 / 5)^2 + (308 / 5)^2) = 77"
+    ],
+    "editions": [],
+    "rulings": [],
+    "settled": "Checked at 1200 dpi. The lower figure of 308/5 is a 5, unlike the 3 in entry 179. The last 4 of 144/5 is broken."
+  },
+  {
+    "entry": 181,
+    "kind": "rule",
+    "plain": "To find the second diagonal, first take a value for one diagonal. It cuts the figure into two triangles. Use it as the base of both, and find their perpendiculars and segments. Take the difference of the two segments on the same side, and the sum of the perpendiculars. Add their squares. The square root is the second diagonal. With the first diagonal 77, the perpendiculars are 24 and 60, the difference 13 and the sum 84, so the second diagonal is 85.",
+    "speaker": "The rule is the author's. The square brackets mark an addition. The working follows; the page does not name its author. Note 1 is Ganesa's and note 2 Gangadhara's. Note 3 is unsigned. Note 4, with its figure, is Ganesa's, and its last paragraph is signed \"Ibid.\", the same.",
+    "sums": [
+      "45 + 32 = 77",
+      "sqrt(51^2 - 45^2) = 24",
+      "sqrt(40^2 - 32^2) = 24",
+      "sqrt(68^2 - 32^2) = 60",
+      "sqrt(75^2 - 45^2) = 60",
+      "45 - 32 = 13",
+      "13^2 = 169",
+      "24 + 60 = 84",
+      "84^2 = 7056",
+      "169 + 7056 = 7225",
+      "sqrt(7225) = 85",
+      "32 + 13 + 32 = 77",
+      "61 + 3 / 5 = 308 / 5"
+    ],
+    "editions": [
+      {
+        "colebrooke": "note 2 is signed Gang.",
+        "banerji": "signed Gan.",
+        "verdict": "A different commentator. 1817 is clearly printed, and note 1 above it is signed Gań., so 1817 is kept."
+      },
+      {
+        "colebrooke": "note 4: no interval between the perpendiculars in an equilateral tetragon, and in a trapezium of which the greatest side is the base and the least is the summit",
+        "banerji": "in an equilateral tetragon only",
+        "verdict": "1893 is right to leave the second case out. The figure in entry 177 has its greatest side as base and its least as summit, but its diagonals do not cross at right angles, so there is an interval."
+      },
+      {
+        "colebrooke": "figure: 61 3/5 on the perpendicular to the base",
+        "banerji": "figure: that perpendicular has no number",
+        "verdict": "The number is right. It is 308/5, from entry 179."
+      }
+    ],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: quadrilateral with a level base, an upright right side, and a summit sloping down to the right, a perpendicular from the top of the left side to the base, a diagonal from the top of the left side to the right end of the base, a diagonal from the left end of the base to the top of the right side, a perpendicular from the left end of the base to the first diagonal, a perpendicular from the top of the right side to the first diagonal, 51 above the summit, 32 along the upper part of the first diagonal on its left, 45 along the first diagonal on its right, 68 on the left side, 61 3/5 along the perpendicular to the base on its left, 60 along the perpendicular from the left end of the base, 24 along the perpendicular from the top of the right side, 85 along the second diagonal, 32 along the lower part of the first diagonal on its right, 40 on the right side, 75 below the base]",
+        "b": "[Figure: quadrilateral with an upright right side, its highest point at the upper left; a perpendicular from that point to the base; a diagonal from the same point to the lower right corner; a second diagonal from the lower left corner to the upper right corner; a perpendicular to the first diagonal from the lower left corner, and another from the upper right corner; 51 above the summit, 32 along the upper part of the first diagonal, below it, 45 along the same diagonal, above it, 61 3/5 along the perpendicular to the base, on its left, 68 beside the left side, 60 along the perpendicular from the lower left corner, 24 along the perpendicular from the upper right corner, 85 along the second diagonal, below it, 32 along the lower part of the first diagonal, 40 beside the right side, 75 under the base]",
+        "take": "[Figure: quadrilateral with a level base, an upright right side, and a summit sloping down to the right, a perpendicular from the top of the left side to the base, a diagonal from the top of the left side to the right end of the base, a diagonal from the left end of the base to the top of the right side, a perpendicular from the left end of the base to the first diagonal, a perpendicular from the top of the right side to the first diagonal, 51 above the summit, 32 along the upper part of the first diagonal on its left, 45 along the first diagonal on its right, 68 on the left side, 61 3/5 along the perpendicular to the base on its left, 60 along the perpendicular from the left end of the base, 24 along the perpendicular from the top of the right side, 85 along the second diagonal, 32 along the lower part of the first diagonal on its right, 40 on the right side, 75 below the base]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 51, 32, 45, 68, 61 3/5, 60, 24, 85, 40, 75. Reading A has them all."
+      },
+      {
+        "where": "note 172 4",
+        "a": "[Figure: quadrilateral with a level base, an upright right side, and a summit sloping down to the right, a perpendicular from the top of the left side to the base, a diagonal from the top of the left side to the right end of the base, a diagonal from the left end of the base to the top of the right side, a perpendicular from the left end of the base to the first diagonal, a perpendicular from the top of the right side to the first diagonal continued beyond the base to a point below it, a short line from the left end of the base to that point, 51 above the summit, 32 along the upper part of the first diagonal on its right, 77 along the upper part of the first diagonal on its left, 68 on the left side, 61 3/5 along the perpendicular to the base on its left, 60 along the perpendicular from the left end of the base, 13 along the middle part of the first diagonal on its right, 24 along the perpendicular from the top of the right side, 32 along the lower part of the first diagonal on its right, 40 on the right side, 85 along the second diagonal, 75 below the base, 13 along the short line, 84 along the continued perpendicular below the base]",
+        "b": "[Figure: the same quadrilateral, with the perpendicular to the base, both diagonals and both perpendiculars to the first diagonal; the perpendicular from the upper right corner is continued beyond the base, and a short line joins its end to the lower left corner; 51 above the summit, 32 along the upper part of the first diagonal, above it, 77 along the same part, below it, 61 3/5 along the perpendicular to the base, on its left, 68 beside the left side, 60 along the perpendicular from the lower left corner, 13 along the middle part of the first diagonal, 24 along the perpendicular from the upper right corner, 32 along the lower part of the first diagonal, 40 beside the right side, 85 along the second diagonal, below it, 75 under the base, 13 along the short line, 84 along the continued perpendicular]",
+        "take": "[Figure: quadrilateral with a level base, an upright right side, and a summit sloping down to the right, a perpendicular from the top of the left side to the base, a diagonal from the top of the left side to the right end of the base, a diagonal from the left end of the base to the top of the right side, a perpendicular from the left end of the base to the first diagonal, a perpendicular from the top of the right side to the first diagonal continued beyond the base to a point below it, a short line from the left end of the base to that point, 51 above the summit, 32 along the upper part of the first diagonal on its right, 77 along the upper part of the first diagonal on its left, 68 on the left side, 61 3/5 along the perpendicular to the base on its left, 60 along the perpendicular from the left end of the base, 13 along the middle part of the first diagonal on its right, 24 along the perpendicular from the top of the right side, 32 along the lower part of the first diagonal on its right, 40 on the right side, 85 along the second diagonal, 75 below the base, 13 along the short line, 84 along the continued perpendicular below the base]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 51, 32, 77, 68, 61 3/5, 60, 13, 24, 40, 85, 75, 84. Reading A has them all."
+      }
+    ],
+    "settled": "Checked at 400 dpi. In the figure of note 4 the 4s of 24 and 84 have lost part of their strokes. The text and the first figure have 24, and 24 + 60 is 84. The 77 there is faint and touches the diagonal, but is clear."
+  },
+  {
+    "entry": 183,
+    "kind": "rule",
+    "plain": "A diagonal cannot be given just any value. It has two sides of the figure on one side of it and two on the other. Add the shorter pair, and use the sum as the base of a triangle, with the other two sides as its legs. Find the perpendicular. Do the same for the other diagonal. A diagonal cannot be longer than its own base, or shorter than the perpendicular found for the other. The reason given is that a four-sided figure squeezed at two opposite corners ends as a triangle.",
+    "speaker": "The rule is the author's. The square brackets mark additions. The second paragraph gives the reason; the page does not name its author.",
+    "sums": [],
+    "noSums": "A rule in words, with no numbers.",
+    "editions": [
+      {
+        "colebrooke": "headed 183—184, and 184 follows with its own number",
+        "banerji": "headed 183",
+        "verdict": "1893 is clearer. The stanza and a half here and the half stanza of 184 make two stanzas."
+      }
+    ],
+    "rulings": [],
+    "settled": "The heading is 183—184, and 184 follows with its own number, so this passage is 183 only. Checked at 900 dpi: the a of \"stánza\" has a clear stroke over it. It is kept as printed, though the word has no accent anywhere else."
+  },
+  {
+    "entry": 184,
+    "kind": "rule",
+    "plain": "The area of the figure is the sum of the areas of the two triangles on either side of the diagonal. Here they are 924 and 2310, so the area is 3234.",
+    "speaker": "The rule is the author's. The working follows; the page does not name its author. The note is signed by both Ganesa and Suryadasa.",
+    "sums": [
+      "77 * 24 / 2 = 924",
+      "77 * 60 / 2 = 2310",
+      "924 + 2310 = 3234"
+    ],
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 185,
+    "kind": "rule",
+    "plain": "This is for a figure whose perpendiculars are equal. Make a triangle whose base is the base less the summit, with the flanks as its legs. Find its perpendicular and segments. Take a segment from the base of the figure, square the rest, and add the square of the perpendicular. The square root is a diagonal. In such a figure the base and the shorter flank together are more than the summit and the other flank.",
+    "speaker": "The rule is the author's. The square brackets mark additions. Note 2 is unsigned. Note 3 is Ganesa's.",
+    "sums": [],
+    "noSums": "A rule in words. Its sums are under entries 187-189.",
+    "editions": [
+      {
+        "colebrooke": "trapezoid, for a figure with equal perpendiculars",
+        "banerji": "trapezium",
+        "verdict": "The word differs, not the figure. The one meant has two parallel sides."
+      },
+      {
+        "colebrooke": "note 2: the equal perpendiculars are a sufficient limitation of the problem",
+        "banerji": "",
+        "verdict": "1893 leaves this note out. It says why the diagonals can be found here without being given one."
+      },
+      {
+        "colebrooke": "note 3: Ganesa's proof in words",
+        "banerji": "a proof in letters, with a figure, said to be his",
+        "verdict": "The argument is the same: join the two outer triangles into one."
+      }
+    ],
+    "rulings": []
+  },
+  {
+    "entry": 187,
+    "kind": "example",
+    "plain": "A figure has sides 52 and 39, summit 25 and base 60. Older writers gave it unequal perpendiculars and the fixed diagonals 56 and 63. Find other diagonals for it, and those it has when its perpendiculars are equal. If one diagonal is 63 the other is 56. If one is 32 the other is the sum of the roots of 621 and 2700, about 76 22/25. With equal perpendiculars, the perpendicular is the root of 38016/25, about 38 622/625. The diagonals are the roots of 5049 and 2176, about 71 1/25 and 46 16/25. So the same sides allow many diagonals, though Brahmegupta and others looked for fixed ones.",
+    "speaker": "The question is the author's. The page does not head it \"Example\", but the text calls it one given by former writers. A worked answer follows; the page does not name its author. The square brackets mark an addition.",
+    "sums": [
+      "40 - 1 = 39",
+      "48 + 15 = 63",
+      "sqrt(60^2 - 48^2) = sqrt(39^2 - 15^2)",
+      "sqrt(60^2 - 48^2) + sqrt(52^2 - 48^2) = 56",
+      "30 + 2 = 32",
+      "39^2 - 30^2 = 25^2 - 2^2 = 621",
+      "60^2 - 30^2 = 52^2 - 2^2 = 2700",
+      "((76 + 22 / 25)^2 - 621 - 2700)^2 < 4 * 621 * 2700 < (77^2 - 621 - 2700)^2",
+      "60 - 25 = 35",
+      "(35 - (52^2 - 39^2) / 35) / 2 = 3 / 5",
+      "(35 + (52^2 - 39^2) / 35) / 2 = 172 / 5",
+      "172 / 5 = 34 + 2 / 5",
+      "39^2 - (3 / 5)^2 = 38016 / 25",
+      "52^2 - (172 / 5)^2 = 38016 / 25",
+      "(38 + 622 / 625)^2 < 38016 / 25 < 39^2",
+      "60 - 3 / 5 = 297 / 5",
+      "(297 / 5)^2 = 88209 / 25",
+      "88209 / 25 + 38016 / 25 = 126225 / 25 = 5049",
+      "60 - 172 / 5 = 128 / 5",
+      "(128 / 5)^2 = 16384 / 25",
+      "16384 / 25 + 38016 / 25 = 54400 / 25 = 2176",
+      "(71 + 1 / 25)^2 < 5049 < 72^2",
+      "(46 + 16 / 25)^2 < 2176 < 47^2",
+      "39 + 60 = 99",
+      "25 + 52 = 77",
+      "3 / 5 + 25 + 34 + 2 / 5 = 60"
+    ],
+    "editions": [
+      {
+        "colebrooke": "no heading before the question",
+        "banerji": "headed Example",
+        "verdict": "1893 adds the word."
+      },
+      {
+        "colebrooke": "the second diagonal is worked out: 128/5, 16384/25, 54400/25, 2176",
+        "banerji": "Similarly, the square of the other diagonal is 2176",
+        "verdict": "1893 shortens the working. The missing steps are right in 1817."
+      },
+      {
+        "colebrooke": "figures: every side, diagonal and perpendicular has its number",
+        "banerji": "figures: letters only",
+        "verdict": "The numbers in 1817 are right."
+      }
+    ],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: quadrilateral with a level base and a summit sloping up to the right, both diagonals, 25 above the summit, 63 along the diagonal from the top of the left side to the right end of the base, 39 on the left side, 52 on the right side, 56 along the diagonal from the left end of the base to the top of the right side, 60 below the base] [Figure: quadrilateral with a level base and a summit sloping down to the right, both diagonals, 25 along the summit, 52 along the right side, 39 on the left side, 32 along the diagonal from the left end of the base to the top of the right side, 76 22/25 along the diagonal from the top of the left side to the right end of the base, 60 below the base]",
+        "b": "[Figure: quadrilateral with its highest point at the upper right; both diagonals; 25 above the summit, 63 along the diagonal from the upper left corner to the lower right corner, above it, 39 beside the left side, 52 beside the right side, 56 along the diagonal from the lower left corner to the upper right corner, below it, 60 under the base] [Figure: quadrilateral with its highest point at the upper left and a long sloping right side; both diagonals; 25 along the summit, above it, 52 along the right side, above it, 39 beside the left side, 32 along the diagonal from the lower left corner, 76 22/25 along the diagonal from the upper left corner to the lower right corner, below it, 60 under the base]",
+        "take": "[Figure: quadrilateral with a level base and a summit sloping up to the right, both diagonals, 25 above the summit, 63 along the diagonal from the top of the left side to the right end of the base, 39 on the left side, 52 on the right side, 56 along the diagonal from the left end of the base to the top of the right side, 60 below the base] [Figure: quadrilateral with a level base and a summit sloping down to the right, both diagonals, 25 along the summit, 52 along the right side, 39 on the left side, 32 along the diagonal from the left end of the base to the top of the right side, 76 22/25 along the diagonal from the top of the left side to the right end of the base, 60 below the base]",
+        "why": "The same 2 drawings in other words. Every label checked at 400 dpi: 25, 63, 39, 52, 56, 60, 32, 76 22/25. Reading A has them all."
+      },
+      {
+        "where": "text",
+        "a": "[Figure: triangle with a level base, a perpendicular from the top to the base near its left end, 38 622/625 along the perpendicular on its right, 39 on the left side, 52 on the right side, 3/5 above the left part of the base, 34 2/5 above the right part of the base, 35 below the base]",
+        "b": "[Figure: triangle with a perpendicular from the top to the base, close to the left side; 38 622/625 along the perpendicular, on its right, 39 beside the left side, 52 beside the right side, 3/5 and 34 2/5 above the two parts of the base, 35 under the base]",
+        "take": "[Figure: triangle with a level base, a perpendicular from the top to the base near its left end, 38 622/625 along the perpendicular on its right, 39 on the left side, 52 on the right side, 3/5 above the left part of the base, 34 2/5 above the right part of the base, 35 below the base]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 38 622/625, 39, 52, 3/5, 34 2/5, 35. Reading A has them all."
+      },
+      {
+        "where": "text",
+        "a": "[Figure: quadrilateral with a level summit and a level base, a perpendicular from each end of the summit to the base, both diagonals, 25 above the summit, 38 622/625 along the left perpendicular on its right, 39 on the left side, 52 on the right side, 46 16/25 along the diagonal from the left end of the base to the right end of the summit, 71 1/25 along the diagonal from the left end of the summit to the right end of the base, 38 622/625 along the right perpendicular on its left, 3/5 above the left part of the base, 25 above the middle part of the base, 34 2/5 above the right part of the base, 60 below the base]",
+        "b": "[Figure: quadrilateral with parallel summit and base; perpendiculars from both ends of the summit to the base, the left one close to the left side; both diagonals; 25 above the summit, 38 622/625 along the left perpendicular, on its right, 39 beside the left side, 52 beside the right side, 46 16/25 along the diagonal from the lower left corner, below it, 71 1/25 along the diagonal to the lower right corner, above it, 38 622/625 along the right perpendicular, on its left, 3/5, 25 and 34 2/5 above the three parts of the base, 60 under the base]",
+        "take": "[Figure: quadrilateral with a level summit and a level base, a perpendicular from each end of the summit to the base, both diagonals, 25 above the summit, 38 622/625 along the left perpendicular on its right, 39 on the left side, 52 on the right side, 46 16/25 along the diagonal from the left end of the base to the right end of the summit, 71 1/25 along the diagonal from the left end of the summit to the right end of the base, 38 622/625 along the right perpendicular on its left, 3/5 above the left part of the base, 25 above the middle part of the base, 34 2/5 above the right part of the base, 60 below the base]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 25, 38 622/625, 39, 52, 46 16/25, 71 1/25, 3/5, 34 2/5, 60. Reading A has them all."
+      }
+    ],
+    "settled": "Checked at 1200 dpi. The middle figure of 297/5 has lost its tail and looks partly like a 0. It is a worn 9, like the last figure of 88209, and 1893 has 297. The fraction in 46 16/25 is faint but readable, and the last figure repeats it clearly."
+  },
+  {
+    "entry": 190,
+    "kind": "rule",
+    "plain": "This is the rule of the older writers. For each diagonal, multiply the two sides that meet at one of its ends, multiply the two that meet at the other end, and add the products. Divide each of the two sums by the other. Multiply each quotient by the sum of the products of opposite sides. The square roots are the diagonals. (Our remark: this holds only when all four corners lie on one circle, which the page does not say.) The author objects that this is long work, and promises a shorter way.",
+    "speaker": "The author quotes the rule: the sentence before it, at the end of entry 189, calls it the rule of Brahmegupta and others, and the note says it is a couplet cited from him. The second paragraph is the author's objection, in the first person. The note is unsigned.",
+    "sums": [],
+    "noSums": "A rule in words. Its sums are under entries 191-192, where the diagonals are found \"by the former method\".",
+    "editions": [
+      {
+        "colebrooke": "the diagonals in a trapezium",
+        "banerji": "the diagonals in a quadrilateral",
+        "verdict": "The word differs, not the figure. What 1817 calls a trapezium here, 1893 calls a quadrilateral."
+      },
+      {
+        "colebrooke": "the rule for the diagonals, with no condition",
+        "banerji": "the same rule, with a bracketed note that it applies only to a quadrilateral that can be drawn in a circle",
+        "verdict": "The editor of 1893 is right. The same four sides allow many pairs of diagonals, as the lines before this rule say, and the rule gives only one pair: 56 and 63 for sides 60, 52, 25 and 39."
+      }
+    ],
+    "rulings": []
+  },
+  {
+    "entry": 191,
+    "kind": "rule",
+    "plain": "Take two right triangles. Multiply the upright and side of each by the hypotenuse of the other. The four products are the sides of a four-sided figure: the greatest is the base, the least the summit, and the other two the flanks. One diagonal is the product of the uprights plus the product of the sides. The other is each upright times the other triangle's side, added together. The author does not know why older writers did it the long way. From 3, 4, 5 and 5, 12, 13 the sides are 60, 52, 39 and 25, and the diagonals 56 and 63. If the summit and a flank change places, the second diagonal is the product of the hypotenuses, 65.",
+    "speaker": "The rule is the author's. A worked answer follows; the page does not name its author. The square brackets mark additions. Notes 2 and 3 on page 176 are unsigned; note 2 reports an objection that Ganesa answers. The long note 1 on page 177, with its figures, and note 2 on page 178 are signed Ganesa. The * note, on the manuscripts of that note, is unsigned.",
+    "sums": [
+      "12 * 5 = 60",
+      "4 * 13 = 52",
+      "3 * 13 = 39",
+      "5 * 5 = 25",
+      "3 * 12 = 36",
+      "4 * 5 = 20",
+      "36 + 20 = 56",
+      "4 * 12 = 48",
+      "3 * 5 = 15",
+      "48 + 15 = 63",
+      "13 * 5 = 65",
+      "(60 * 25 + 52 * 39) * (60 * 39 + 52 * 25) / (60 * 52 + 25 * 39) = 56^2",
+      "(60 * 25 + 52 * 39) * (60 * 52 + 25 * 39) / (60 * 39 + 52 * 25) = 63^2",
+      "3^2 + 4^2 = 5^2",
+      "5^2 + 12^2 = 13^2",
+      "15^2 + 36^2 = 39^2",
+      "20^2 + 48^2 = 52^2",
+      "15^2 + 20^2 = 25^2",
+      "36^2 + 48^2 = 60^2",
+      "36 - 20 = 16",
+      "sqrt(16^2 + (48 + 15)^2) = 65",
+      "8^2 + 15^2 = 17^2",
+      "15 * 5 = 75",
+      "4 * 17 = 68",
+      "3 * 17 = 51",
+      "8 * 5 = 40",
+      "4 * 8 + 3 * 15 = 77",
+      "4 * 15 + 3 * 8 = 84",
+      "5 * 17 = 85"
+    ],
+    "editions": [
+      {
+        "colebrooke": "note 1 on page 177: the two portions of the first diagonal (viz. 48 and 13)",
+        "banerji": "48 and 15",
+        "verdict": "1817 is wrong. The portions are 4 x 12 = 48 and 3 x 5 = 15, as the figures and the text have them."
+      },
+      {
+        "colebrooke": "note 1 on page 177: last paragraph, From the demonstration of Brahmegupta's rule, with two figures",
+        "banerji": "",
+        "verdict": "1893 leaves out this second proof and both figures, so their labels could not be checked there. They agree with the four triangles above them."
+      },
+      {
+        "colebrooke": "note 2 on page 178: the product of the hypotenuse of the two rectangular triangles",
+        "banerji": "the product of the hypotenuses (5 and 17) of the two right-angled triangles",
+        "verdict": "1893 is right: there are two hypotenuses, and their product is 85."
+      },
+      {
+        "colebrooke": "text: two figures, with sides 25, 39, 52, 60 and with sides 39, 25, 52, 60",
+        "banerji": "",
+        "verdict": "1893 sends the reader to the figures in its note, which are drawn the other way round, with 52 on the left. The numbers agree."
+      }
+    ],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: right triangle, right angle at the lower left, 4 on the upright, 3 below the base, 5 on the hypotenuse] [Figure: right triangle, right angle at the lower left, 12 on the upright, 5 below the base, 13 on the hypotenuse]",
+        "b": "[Figure: right triangle, right angle at the lower left, 4 on the upright, 5 on the hypotenuse, 3 on the base] [Figure: right triangle, right angle at the lower left, 12 on the upright, 13 on the hypotenuse, 5 on the base]",
+        "take": "[Figure: right triangle, right angle at the lower left, 4 on the upright, 3 below the base, 5 on the hypotenuse] [Figure: right triangle, right angle at the lower left, 12 on the upright, 5 below the base, 13 on the hypotenuse]",
+        "why": "The same 2 drawings in other words. Every label checked at 400 dpi: 4, 3, 5, 12, 13. Reading A has them all."
+      },
+      {
+        "where": "text",
+        "a": "[Figure: quadrilateral with a level base and a slanting summit, higher at the right, and both diagonals drawn, crossing inside; 25 above the summit, 39 beside the left flank, 52 beside the right flank, 60 below the base; 56 along the diagonal from the lower left corner to the upper right corner, 63 along the diagonal from the upper left corner to the lower right corner]",
+        "b": "[Figure: quadrilateral, with its upper right corner higher than its upper left, both diagonals drawn, 25 on the summit, 39 on the left flank, 52 on the right flank, 56 along the diagonal from the upper right to the lower left, 63 along the diagonal from the upper left to the lower right, 60 on the base]",
+        "take": "[Figure: quadrilateral with a level base and a slanting summit, higher at the right, and both diagonals drawn, crossing inside; 25 above the summit, 39 beside the left flank, 52 beside the right flank, 60 below the base; 56 along the diagonal from the lower left corner to the upper right corner, 63 along the diagonal from the upper left corner to the lower right corner]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 25, 39, 52, 60, 56, 63. Reading A has them all."
+      },
+      {
+        "where": "text",
+        "a": "[Figure: quadrilateral with a level base and a slanting summit, higher at the right, and both diagonals drawn, crossing inside; 39 above the summit, 25 beside the left flank, 52 beside the right flank, 60 below the base; 56 along the diagonal from the lower left corner to the upper right corner, 65 along the diagonal from the upper left corner to the lower right corner]",
+        "b": "[Figure: quadrilateral, with its upper right corner higher than its upper left, both diagonals drawn, 39 on the summit, 25 on the left flank, 52 on the right flank, 56 along the diagonal from the upper right to the lower left, 65 along the diagonal from the upper left to the lower right, 60 on the base]",
+        "take": "[Figure: quadrilateral with a level base and a slanting summit, higher at the right, and both diagonals drawn, crossing inside; 39 above the summit, 25 beside the left flank, 52 beside the right flank, 60 below the base; 56 along the diagonal from the lower left corner to the upper right corner, 65 along the diagonal from the upper left corner to the lower right corner]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 39, 25, 52, 60, 56, 65. Reading A has them all."
+      },
+      {
+        "where": "note 177 1",
+        "a": "[Figure: right triangle, right angle at the lower left, 4 on the upright, 3 below the base, 5 on the hypotenuse] [Figure: right triangle, right angle at the lower left, 12 on the upright, 5 below the base, 13 on the hypotenuse] [Figure: right triangle, right angle at the lower left, 36 on the upright, 15 below the base, 39 on the hypotenuse] [Figure: right triangle, right angle at the lower left, 48 on the upright, 20 below the base, 52 on the hypotenuse] [Figure: right triangle, right angle at the lower left, 20 on the upright, 15 below the base, 25 on the hypotenuse] [Figure: right triangle, right angle at the lower left, 48 on the upright, 36 below the base, 60 on the hypotenuse] [Figure: quadrilateral with a level base and a slanting summit, higher at the left, and both diagonals drawn, crossing inside; 25 above the summit, 52 beside the left flank, 39 beside the right flank, 60 below the base; along the diagonal from the upper left corner to the lower right corner, 20 above the crossing and 36 below it; along the diagonal from the upper right corner to the lower left corner, 15 above the crossing and 48 below it]",
+        "b": "[Figure: right triangle, right angle at the lower left, 4 on the upright, 5 on the hypotenuse, 3 on the base] [Figure: right triangle, right angle at the lower left, 12 on the upright, 13 on the hypotenuse, 5 on the base] [Figure: right triangle, right angle at the lower left, 36 on the upright, 39 on the hypotenuse, 15 on the base] [Figure: right triangle, right angle at the lower left, 48 on the upright, 52 on the hypotenuse, 20 on the base] [Figure: right triangle, right angle at the lower left, 20 on the upright, 25 on the hypotenuse, 15 on the base] [Figure: right triangle, right angle at the lower left, 48 on the upright, 60 on the hypotenuse, 36 on the base] [Figure: quadrilateral, with its upper left corner higher than its upper right, both diagonals drawn, 25 on the summit, 52 on the left flank, 39 on the right flank, 20 and 36 along the upper and lower parts of the diagonal from the upper left to the lower right, 15 and 48 along the upper and lower parts of the diagonal from the upper right to the lower left, 60 on the base]",
+        "take": "[Figure: right triangle, right angle at the lower left, 4 on the upright, 3 below the base, 5 on the hypotenuse] [Figure: right triangle, right angle at the lower left, 12 on the upright, 5 below the base, 13 on the hypotenuse] [Figure: right triangle, right angle at the lower left, 36 on the upright, 15 below the base, 39 on the hypotenuse] [Figure: right triangle, right angle at the lower left, 48 on the upright, 20 below the base, 52 on the hypotenuse] [Figure: right triangle, right angle at the lower left, 20 on the upright, 15 below the base, 25 on the hypotenuse] [Figure: right triangle, right angle at the lower left, 48 on the upright, 36 below the base, 60 on the hypotenuse] [Figure: quadrilateral with a level base and a slanting summit, higher at the left, and both diagonals drawn, crossing inside; 25 above the summit, 52 beside the left flank, 39 beside the right flank, 60 below the base; along the diagonal from the upper left corner to the lower right corner, 20 above the crossing and 36 below it; along the diagonal from the upper right corner to the lower left corner, 15 above the crossing and 48 below it]",
+        "why": "The same 7 drawings in other words. Every label checked at 400 dpi: 4, 3, 5, 12, 13, 36, 15, 39, 48, 20, 52, 25, 60. Reading A has them all."
+      },
+      {
+        "where": "note 177 1",
+        "a": "[Figure: quadrilateral with a level base and a slanting summit, higher at the left; one diagonal drawn, from the upper left corner to the lower right corner; a line from the lower left corner to that diagonal, and a shorter line from the upper right corner to the same diagonal, meeting it lower down; 39 above the summit, 52 beside the left flank, 25 beside the right flank, 60 below the base; along the diagonal, 20 near the upper left corner, 36 on the upper side and 36 on the lower side between the two meeting points, and 20 near the lower right corner; 15 along the shorter line, 48 along the longer line]",
+        "b": "[Figure: quadrilateral, with its upper left corner higher than its upper right, the diagonal from the upper left to the lower right drawn, a line from the lower left corner to the upper part of this diagonal, and a line from the upper right corner to a lower point of it, 39 on the summit, 52 on the left flank, 25 on the right flank, 20 along the diagonal above the upper meeting point, 36 along the right side of the diagonal between the two meeting points, 36 along the left side of the diagonal below the upper meeting point, 15 along the line from the upper right corner, 20 along the diagonal below the lower meeting point, 48 along the line from the lower left corner, 60 on the base]",
+        "take": "[Figure: quadrilateral with a level base and a slanting summit, higher at the left; one diagonal drawn, from the upper left corner to the lower right corner; a line from the lower left corner to that diagonal, and a shorter line from the upper right corner to the same diagonal, meeting it lower down; 39 above the summit, 52 beside the left flank, 25 beside the right flank, 60 below the base; along the diagonal, 20 near the upper left corner, 36 on the upper side and 36 on the lower side between the two meeting points, and 20 near the lower right corner; 15 along the shorter line, 48 along the longer line]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 39, 52, 25, 60, 20, 36, 15, 48. Reading A has them all."
+      },
+      {
+        "where": "note 177 1",
+        "a": "[Figure: quadrilateral with a level base and a slanting summit, higher at the left; the diagonal from the lower left corner to the upper right corner drawn; a dotted upright line from the upper left corner down to that diagonal, and a dotted line from the point where it meets the diagonal to the lower right corner; 39 above the summit, 52 beside the left flank, 25 beside the right flank, 60 below the base] [Figure: rectangle divided by an upright line from top to bottom into a wide left part and a narrow right part; in the left part a level line from the left side to the upright line, and two slanting lines from the same point of the left side to the top and to the bottom of the upright line; in the right part a level line, lower down, from the upright line to the right side, and two slanting lines from the same point of the right side to the top and to the bottom of the upright line; 48 and 15 above the top, 20 and 36 beside the left side, 52 on the upper and 60 on the lower slanting line of the left part, 39 on the upper and 25 on the lower slanting line of the right part, 36 and 20 beside the right side, 48 and 15 below the bottom]",
+        "b": "[Figure: quadrilateral, with its upper left corner higher than its upper right, the diagonal from the upper right to the lower left drawn, a dotted upright line from the upper left corner down to this diagonal, and a dotted line from there to the lower right corner, 39 on the summit, 52 on the left flank, 25 on the right flank, 60 on the base] [Figure: rectangle, divided by an upright line into a wide left part and a narrow right part, a level line across the left part, a level line lower down across the right part, lines from the left end of the first level line to the top and the bottom of the upright line, lines from the right end of the second level line to the top and the bottom of the upright line, 48 and 15 above the top side, 20 and 36 on the left side, 52 along the upper slanted line and 60 along the lower slanted line of the left part, 39 along the upper slanted line and 25 along the lower slanted line of the right part, 36 and 20 on the right side, 48 and 15 below the base]",
+        "take": "[Figure: quadrilateral with a level base and a slanting summit, higher at the left; the diagonal from the lower left corner to the upper right corner drawn; a dotted upright line from the upper left corner down to that diagonal, and a dotted line from the point where it meets the diagonal to the lower right corner; 39 above the summit, 52 beside the left flank, 25 beside the right flank, 60 below the base] [Figure: rectangle divided by an upright line from top to bottom into a wide left part and a narrow right part; in the left part a level line from the left side to the upright line, and two slanting lines from the same point of the left side to the top and to the bottom of the upright line; in the right part a level line, lower down, from the upright line to the right side, and two slanting lines from the same point of the right side to the top and to the bottom of the upright line; 48 and 15 above the top, 20 and 36 beside the left side, 52 on the upper and 60 on the lower slanting line of the left part, 39 on the upper and 25 on the lower slanting line of the right part, 36 and 20 beside the right side, 48 and 15 below the bottom]",
+        "why": "The same 2 drawings in other words. Every label checked at 400 dpi: 39, 52, 25, 60, 48, 15, 20, 36. Reading A has them all."
+      },
+      {
+        "where": "note 178 2",
+        "a": "[Figure: right triangle, right angle at the lower left, 4 on the upright, 3 below the base, 5 on the hypotenuse] [Figure: right triangle, right angle at the lower left, 15 on the upright, 8 below the base, 17 on the hypotenuse]",
+        "b": "[Figure: right triangle, right angle at the lower left, 4 on the upright, 5 on the hypotenuse, 3 on the base] [Figure: right triangle, right angle at the lower left, 15 on the upright, 17 on the hypotenuse, 8 on the base]",
+        "take": "[Figure: right triangle, right angle at the lower left, 4 on the upright, 3 below the base, 5 on the hypotenuse] [Figure: right triangle, right angle at the lower left, 15 on the upright, 8 below the base, 17 on the hypotenuse]",
+        "why": "The same 2 drawings in other words. Every label checked at 400 dpi: 4, 3, 5, 15, 8, 17. Reading A has them all."
+      },
+      {
+        "where": "note 178 2",
+        "a": "[Figure: quadrilateral with a level base and a slanting summit, higher at the left, and both diagonals drawn, crossing inside; 40 above the summit, 68 beside the left flank, 51 beside the right flank, 75 below the base; 77 along the diagonal from the upper left corner to the lower right corner, 84 along the diagonal from the lower left corner to the upper right corner] [Figure: quadrilateral with a level base and a slanting summit, higher at the left, and both diagonals drawn, crossing inside; 51 above the summit, 68 beside the left flank, 40 beside the right flank, 75 below the base; 77 along the diagonal from the upper left corner to the lower right corner, 85 along the diagonal from the lower left corner to the upper right corner]",
+        "b": "[Figure: quadrilateral, with its upper left corner higher than its upper right, both diagonals drawn, 40 on the summit, 68 on the left flank, 51 on the right flank, 77 along the diagonal from the upper left to the lower right, 84 along the diagonal from the upper right to the lower left, 75 on the base] [Figure: quadrilateral, with its upper left corner higher than its upper right, both diagonals drawn, 51 on the summit, 68 on the left flank, 40 on the right flank, 77 along the diagonal from the upper left to the lower right, 85 along the diagonal from the upper right to the lower left, 75 on the base]",
+        "take": "[Figure: quadrilateral with a level base and a slanting summit, higher at the left, and both diagonals drawn, crossing inside; 40 above the summit, 68 beside the left flank, 51 beside the right flank, 75 below the base; 77 along the diagonal from the upper left corner to the lower right corner, 84 along the diagonal from the lower left corner to the upper right corner] [Figure: quadrilateral with a level base and a slanting summit, higher at the left, and both diagonals drawn, crossing inside; 51 above the summit, 68 beside the left flank, 40 beside the right flank, 75 below the base; 77 along the diagonal from the upper left corner to the lower right corner, 85 along the diagonal from the lower left corner to the upper right corner]",
+        "why": "The same 2 drawings in other words. Every label checked at 400 dpi: 40, 68, 51, 75, 77, 84, 85. Reading A has them all."
+      }
+    ],
+    "settled": "Checked at 400 dpi. The number in \"48 and 13\" is clearly printed 13. The 8 of 182 in \"§ 181—182\" is worn and looks like an S. The three accents of Ganesa's name stand after the N, over the E and over or just after the S; they are written on those letters. The 5 of 52 in the fourth triangle is broken, but the figure at the end of the row has a clear 52. In note 1, \"Gań.\" is printed before the last two figures and is kept there. The sign of note 2 is on page 177 and the note is on page 178."
+  },
+  {
+    "entry": 193,
+    "kind": "example",
+    "plain": "A figure has base 300, summit 125, flanks 260 and 195, diagonals 280 and 315, and perpendiculars 189 and 224. Find the parts of the perpendiculars and diagonals below the points where they cross. Find the perpendicular from the point where the diagonals cross, and the parts it cuts the base into. Then extend the flanks until they meet, in what is called the needle. Find its perpendicular, the parts of the base on each side of that, and its two sides.",
+    "speaker": "The question is the author's, marked \"Example\" and put to a mathematician. The statement lists its numbers; the page does not name who set it out. In note 1 the first sentence is Ganesa's, the second Gangadhara's, and the third comes from the Manoranjana. Its second paragraph, on Brahmegupta, is unsigned. Note 2 names the Manoranjana as the source of the words in brackets.",
+    "sums": [
+      "195^2 - 189^2 = 48^2",
+      "260^2 - 224^2 = 132^2",
+      "sqrt(280^2 - 224^2) = 300 - 132",
+      "sqrt(315^2 - 189^2) = 300 - 48",
+      "sqrt((300 - 48 - 132)^2 + (224 - 189)^2) = 125"
+    ],
+    "editions": [
+      {
+        "colebrooke": "note 1: his numbers being here reduced to fifths",
+        "banerji": "his numbers being here increased five-fold",
+        "verdict": "The two say opposite things. The sides here are five times 60, 25, 52 and 39, the sides in entries 187-189, which fits 1893. Brahmegupta's own numbers are not on the page."
+      },
+      {
+        "colebrooke": "note 1: The author proposes a question in the form of an example.—Gang.",
+        "banerji": "",
+        "verdict": "1893 leaves this sentence out, and with it one of the three commentators."
+      },
+      {
+        "colebrooke": "figure: every side, perpendicular and lower portion has its number",
+        "banerji": "figure: letters only",
+        "verdict": "The numbers in 1817 are right. The lower portions 64, 80, 99 and 165 are worked out in entries 195-196."
+      }
+    ],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: quadrilateral with a level base and a slanting summit, higher at the right; both diagonals drawn, and an upright line from each upper corner to the base; both flanks continued upward as dotted lines until they meet in a point, and a dotted upright line from that point to the base; 125 above the summit, 195 beside the left flank, 260 beside the right flank; on the left upright line 189 near the top and 64 near the bottom; on the right upright line 224 near the top and 99 near the bottom; 80 along the lower end of the diagonal from the lower left corner, 165 along the lower end of the diagonal from the lower right corner; below the base, from left to right, 280 slanted at the lower left corner, 48, 189 under the left upright line, 300, 224 under the right upright line, 132, and 315 slanted at the lower right corner]",
+        "b": "[Figure: quadrilateral, with its upper right corner higher than its upper left, both diagonals drawn, perpendiculars from both upper corners to the base, the flanks continued in dotted lines until they meet above, a dotted perpendicular from their meeting point to the base, 125 on the summit, 195 on the left flank, 189 along the upper part of the left perpendicular, 224 along the upper part of the right perpendicular, 260 on the right flank, 80 along the lower part of the diagonal from the lower left corner, 64 along the lower part of the left perpendicular, 99 along the lower part of the right perpendicular, 165 along the lower part of the diagonal from the lower right corner, 280 slanted outside the lower left corner, 48 below the base left of the left perpendicular, 189 below the foot of the left perpendicular, 300 below the middle of the base, 224 below the foot of the right perpendicular, 132 below the base right of the right perpendicular, 315 slanted outside the lower right corner]",
+        "take": "[Figure: quadrilateral with a level base and a slanting summit, higher at the right; both diagonals drawn, and an upright line from each upper corner to the base; both flanks continued upward as dotted lines until they meet in a point, and a dotted upright line from that point to the base; 125 above the summit, 195 beside the left flank, 260 beside the right flank; on the left upright line 189 near the top and 64 near the bottom; on the right upright line 224 near the top and 99 near the bottom; 80 along the lower end of the diagonal from the lower left corner, 165 along the lower end of the diagonal from the lower right corner; below the base, from left to right, 280 slanted at the lower left corner, 48, 189 under the left upright line, 300, 224 under the right upright line, 132, and 315 slanted at the lower right corner]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 125, 195, 260, 189, 64, 224, 99, 80, 165, 280, 48, 300, 132, 315. Reading A has them all."
+      }
+    ],
+    "settled": "Checked at 400 dpi. In note 1 the u of \"suchí\" has no accent; the same word in entry 198 has one. Every number in the figure is clear."
+  },
+  {
+    "entry": 195,
+    "kind": "rule",
+    "plain": "The part of the base between a perpendicular and its flank is called the link. The rest of the base is the complement. Write down the link beside the part you want, twice. Multiply it once by the other perpendicular and once by the diagonal. Divide both by the other perpendicular's complement. The results are the lower parts of the perpendicular and the diagonal. Here the links are 48 and 132 and the complements 252 and 168. The lower parts are 64 and 80 for the first perpendicular, and 99 and 165 for the second.",
+    "speaker": "The rule is the author's. The square brackets mark additions. The statement and working follow; the page does not name their author. The note, on the two Sanskrit words, is unsigned.",
+    "sums": [
+      "sqrt(195^2 - 189^2) = 48",
+      "300 - 48 = 252",
+      "sqrt(260^2 - 224^2) = 132",
+      "300 - 132 = 168",
+      "48 * 224 / 168 = 64",
+      "48 * 280 / 168 = 80",
+      "132 * 189 / 252 = 99",
+      "132 * 315 / 252 = 165"
+    ],
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 197,
+    "kind": "rule",
+    "plain": "Multiply each perpendicular by the base and divide by its own complement. This gives two upright poles, one at each end of the base. From them find, by the earlier rule, the perpendicular from the point where the diagonals cross and the parts of the base. Here the poles are 225 and 400, the perpendicular is 144, and the parts of the base are 108 and 192.",
+    "speaker": "The rule is the author's. The statement gives the answers; the page does not name its author. The note is unsigned.",
+    "sums": [
+      "189 * 300 / 252 = 225",
+      "224 * 300 / 168 = 400",
+      "225 * 400 / (225 + 400) = 144",
+      "225 * 300 / (225 + 400) = 108",
+      "400 * 300 / (225 + 400) = 192",
+      "108 + 192 = 300"
+    ],
+    "editions": [
+      {
+        "colebrooke": "figure: every side, both poles and the parts of the base have their numbers",
+        "banerji": "figure: letters only",
+        "verdict": "The numbers in 1817 agree with the text of both editions."
+      }
+    ],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: quadrilateral with a level base and a slanting summit, higher at the right; both diagonals drawn, and an upright line from their crossing to the base; a dotted upright line from each upper corner to the base; both flanks continued upward as dotted lines until they meet in a point; a dotted upright line at each end of the base, the right one taller, and each diagonal continued upward as a dotted line to the top of one of them; 125 above the summit, 195 along the left flank, 260 along the right flank, 225 beside the left dotted upright, 400 beside the right dotted upright, 144 on the upright line from the crossing; above the base 108 to the left of that line and 192 to the right of it; below the base 280 slanted at the lower left corner, 300, and 315 slanted at the lower right corner]",
+        "b": "[Figure: quadrilateral, with its upper right corner higher than its upper left, both diagonals drawn, a perpendicular from their intersection to the base, dotted perpendiculars from both upper corners to the base, the flanks continued in dotted lines until they meet above, a dotted upright at each end of the base, the diagonals continued in dotted lines to the tops of these uprights, 125 on the summit, 225 on the left dotted upright, 195 along the left flank, 260 along the right flank, 400 on the right dotted upright, 144 along the perpendicular from the intersection, 108 above the base left of that perpendicular, 192 above the base right of it, 280 slanted outside the lower left corner, 300 below the base, 315 slanted outside the lower right corner]",
+        "take": "[Figure: quadrilateral with a level base and a slanting summit, higher at the right; both diagonals drawn, and an upright line from their crossing to the base; a dotted upright line from each upper corner to the base; both flanks continued upward as dotted lines until they meet in a point; a dotted upright line at each end of the base, the right one taller, and each diagonal continued upward as a dotted line to the top of one of them; 125 above the summit, 195 along the left flank, 260 along the right flank, 225 beside the left dotted upright, 400 beside the right dotted upright, 144 on the upright line from the crossing; above the base 108 to the left of that line and 192 to the right of it; below the base 280 slanted at the lower left corner, 300, and 315 slanted at the lower right corner]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 125, 195, 260, 225, 400, 144, 108, 192, 280, 300, 315. Reading A has them all."
+      }
+    ]
+  },
+  {
+    "entry": 198,
+    "kind": "rule",
+    "plain": "To find the needle, the triangle made by extending the flanks until they meet: multiply a perpendicular's link by the other perpendicular and divide by its own. This is the mean. The mean plus the other link is the divisor. Multiply the mean and the other link by the base and divide by the divisor. These are the parts of the needle's base. The other perpendicular times the base, over the divisor, is the needle's perpendicular. Each flank times that, over its own perpendicular, is a leg of the needle. The mean is 891/8 and the divisor 1275/8. The parts of the base are 1536/17 and 3564/17, the perpendicular 6048/17 and the legs 6240/17 and 7020/17. It all rests on the rule of three.",
+    "speaker": "The rule is the author's. The square brackets mark additions. The working and the last paragraph follow; the page does not name their author. Note 1 on page 181, on the Sanskrit words, is unsigned. Note 2, with its two figures, is signed Ganesa. Note 1 on page 182 is signed Suryadasa.",
+    "sums": [
+      "132 * 189 / 224 = 891 / 8",
+      "891 / 8 + 48 = 1275 / 8",
+      "48 * 300 / (1275 / 8) = 1536 / 17",
+      "891 / 8 * 300 / (1275 / 8) = 3564 / 17",
+      "1536 / 17 + 3564 / 17 = 300",
+      "189 * 300 / (1275 / 8) = 6048 / 17",
+      "195 * (6048 / 17) / 189 = 6240 / 17",
+      "260 * (6048 / 17) / 224 = 7020 / 17"
+    ],
+    "editions": [
+      {
+        "colebrooke": "text: the segments of the needle's base 1336/17",
+        "banerji": "1536/17",
+        "verdict": "1817 is wrong, or its scan has swapped a 3 for a 5. The sum gives 1536/17, and the 1817 figure has it too."
+      },
+      {
+        "colebrooke": "note 2 on page 181: Ganesa's proof, with two figures",
+        "banerji": "",
+        "verdict": "1893 replaces it with a proof in letters, said to be his, so this note could not be checked there. The labels in its figures agree with the text."
+      },
+      {
+        "colebrooke": "note 1 on page 182, signed Suryadasa",
+        "banerji": "",
+        "verdict": "1893 leaves it out. It says only that the parts follow by proportion."
+      }
+    ],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: triangle with a level base; inside it a slanting line between the two sides, higher at the right, and an upright line from the top corner to the base; 125 above the slanting line; above the base 1536/17 at the left, crossed by the upright line, and 3564/17 at the right; below the base 6240/17 slanted at the lower left corner, 6048/17 under the upright line, and 1020/17 slanted at the lower right corner]",
+        "b": "[Figure: triangle, a perpendicular from the top to the base, a slanted line across the triangle from the left side up to the right side, 125 on the slanted line, 1536/17 above the base at the left, 3564/17 above the base at the right, 6240/17 slanted outside the lower left corner, 6048/17 below the foot of the perpendicular, 7020/17 slanted outside the lower right corner]",
+        "take": "[Figure: triangle with a level base; inside it a slanting line between the two sides, higher at the right, and an upright line from the top corner to the base; 125 above the slanting line; above the base 1536/17 at the left, crossed by the upright line, and 3564/17 at the right; below the base 6240/17 slanted at the lower left corner, 6048/17 under the upright line, and 7020/17 slanted at the lower right corner]",
+        "why": "The same drawing in other words, but A read 1020/17 at the lower right corner. At 1200 dpi, turned upright, the first digit is the same shape as the 7 of the 17 below it, so it is 7020/17. The other labels were checked at 400 dpi. Reading A is used with that number corrected."
+      },
+      {
+        "where": "note 181 2",
+        "a": "[Figure: triangle with a level base; inside it a slanting line between the two sides, higher at the right, an upright line from the top corner to the base, and an upright line from each end of the slanting line to the base; another line from the upper right end of the slanting line down to the left, to the base just right of the foot of the middle upright line; 125 above the slanting line, 195 beside the left side, 260 beside the right side; above the base 48 in the left corner and 132 in the right corner; below the base 189 under the left upright line, 300, and 224 under the right upright line]",
+        "b": "[Figure: triangle, a perpendicular from the top to the base, a slanted line across the triangle from the left side up to the right side, perpendiculars from both ends of this line to the base, a line from the right end of the slanted line down to the base just right of the middle perpendicular, 125 on the slanted line, 195 on the left side, 260 on the right side, 48 above the base at the left, 132 above the base at the right, 189 below the foot of the left perpendicular, 300 below the middle of the base, 224 below the foot of the right perpendicular]",
+        "take": "[Figure: triangle with a level base; inside it a slanting line between the two sides, higher at the right, an upright line from the top corner to the base, and an upright line from each end of the slanting line to the base; another line from the upper right end of the slanting line down to the left, to the base just right of the foot of the middle upright line; 125 above the slanting line, 195 beside the left side, 260 beside the right side; above the base 48 in the left corner and 132 in the right corner; below the base 189 under the left upright line, 300, and 224 under the right upright line]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 125, 195, 260, 48, 132, 189, 300, 224. Reading A has them all."
+      },
+      {
+        "where": "note 181 2",
+        "a": "[Figure: triangle with a level base; inside it a slanting line between the two sides, higher at the right, an upright line from the top corner to the base, and an upright line from each end of the slanting line to the base; another line from the lower left end of the slanting line down to the right, to the foot of the right upright line; 125 above the slanting line, 195 beside the left side, 260 beside the right side; above the base 48 in the left corner and 132 in the right corner; below the base 189 under the left upright line, 300, and 224 under the right upright line]",
+        "b": "[Figure: triangle, a perpendicular from the top to the base, a slanted line across the triangle from the left side up to the right side, perpendiculars from both ends of this line to the base, a line from the left end of the slanted line down to the foot of the right perpendicular, 125 on the slanted line, 195 on the left side, 260 on the right side, 48 above the base at the left, 132 above the base at the right, 189 below the foot of the left perpendicular, 300 below the middle of the base, 224 below the foot of the right perpendicular]",
+        "take": "[Figure: triangle with a level base; inside it a slanting line between the two sides, higher at the right, an upright line from the top corner to the base, and an upright line from each end of the slanting line to the base; another line from the lower left end of the slanting line down to the right, to the foot of the right upright line; 125 above the slanting line, 195 beside the left side, 260 beside the right side; above the base 48 in the left corner and 132 in the right corner; below the base 189 under the left upright line, 300, and 224 under the right upright line]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 125, 195, 260, 48, 132, 189, 300, 224. Reading A has them all."
+      }
+    ],
+    "settled": "Checked at 1200 dpi. In the text the second digit of 1336/17 is the same shape as the 3 after it, and unlike the 5 in 3564/17, so 1336 is kept as printed. In the figure the first digit of 7020/17 was read as a 1 by one reader. Turned upright, it is the same shape as the 7 in the 17 below it and not the 1, so it is a 7. The dot before 6240/17 in the text is a speck. In note 2 the first letter of \"contiguous\" is a worn c. Sign 1 stands after \"needle\" and again after \"mean;\", for one note."
+  },
+  {
+    "entry": 201,
+    "kind": "rule",
+    "plain": "To get the circumference of a circle, multiply the diameter by 3927 and divide by 1250. That is close. For everyday use, multiply by 22 and divide by 7. That is rougher.",
+    "speaker": "The rule is the author's. Note 1 is Ganesa's. Note 2, on the words, is unsigned. The first part of note 3 is signed Gangadhara and Suryadasa; what follows, on Brahmagupta, is unsigned and refers to Colebrooke's translation. Note 4 is Ganesa's.",
+    "sums": [
+      "3927 / 1250 = 3 + 177 / 1250",
+      "22 / 7 = 3 + 1 / 7",
+      "3927 / 1250 < 22 / 7",
+      "50^2 - 25^2 = 1875",
+      "43^2 < 1875 < 44^2",
+      "6^2 + 25^2 < 673 < 7^2 + 25^2",
+      "1250^2 = 1562500",
+      "98683 * 1562500 / 10000 = 15419218 + 3 / 4",
+      "3927^2 = 15421329",
+      "3926^2 < 98683 * 1562500 / 10000 < 3927^2"
+    ],
+    "editions": [
+      {
+        "colebrooke": "note 4: the surd 673; the surd 98683",
+        "banerji": "√673; √98683",
+        "verdict": "The same numbers in both. They are rough. Worked exactly, the square of the side of the twelve-sided figure is about 669.9, and the square of the way round the 384-sided figure is about 98694."
+      },
+      {
+        "colebrooke": "note 4: the root 3927 without remainder",
+        "banerji": "the square root 3927 without remainder",
+        "verdict": "Not exact, in either edition. The proportion gives 15419218 3/4, whose root is about 3926.7. The square of 3927 is 15421329."
+      },
+      {
+        "colebrooke": "note 4: this be the circumference, viz. the surd, 98683",
+        "banerji": "this be the square of the circumference, viz., 98683",
+        "verdict": "The same sense. 1893 puts it more clearly."
+      }
+    ],
+    "rulings": [
+      {
+        "where": "note 183 4",
+        "a": "[Figure: circle, horizontal diameter, a horizontal chord near the top, two slanted lines from the centre to the ends of the chord, an upright line from the centre to the top of the circle, two short lines from the top of the circle to the ends of the chord, √673 above the short line on the right, 100 below the diameter on the left]",
+        "b": "[Figure: circle, a horizontal diameter, two lines from the centre to the circumference at the upper left and upper right, a horizontal chord joining their ends, an upright line from the centre to the top of the circle, two short chords from the top of the circle to the ends of the horizontal chord, √673 slanted outside the circle above the right short chord, 100 under the left half of the diameter]",
+        "take": "[Figure: circle, horizontal diameter, a horizontal chord near the top, two slanted lines from the centre to the ends of the chord, an upright line from the centre to the top of the circle, two short lines from the top of the circle to the ends of the chord, √673 above the short line on the right, 100 below the diameter on the left]",
+        "why": "The same drawing in other words. Every label checked at 800 dpi: √673 and 100. Both readings have them all."
+      }
+    ],
+    "settled": "Checked at 700 and 800 dpi. The dot over the r of Śríd'hara is a speck, and 1893 has none. The root sign before 673 in the figure is a slanted V with no bar. It is written √673. The word before \"value\" in note 3 is \"neat\", as in 1893."
+  },
+  {
+    "entry": 202,
+    "kind": "example",
+    "plain": "The diameter is 7. What is the circumference? It is 21 1239/1250, or roughly 22. The circumference is 22. What is the diameter? Swap the multiplier and the divisor: it is 7 11/3927, or roughly 7.",
+    "speaker": "The question is the example, put to a friend. Worked answer; the page does not name its author.",
+    "sums": [
+      "7 * 3927 / 1250 = 21 + 1239 / 1250",
+      "7 * 22 / 7 = 22",
+      "22 * 1250 / 3927 = 7 + 11 / 3927",
+      "22 * 7 / 22 = 7"
+    ],
+    "editions": [],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: circle, horizontal diameter, 7 above the diameter]",
+        "b": "[Figure: circle, a horizontal diameter, 7 above the diameter]",
+        "take": "[Figure: circle, horizontal diameter, 7 above the diameter]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 7. Both readings have them all."
+      },
+      {
+        "where": "text",
+        "a": "[Figure: circle, horizontal diameter, 22 above the circle]",
+        "b": "[Figure: circle, a horizontal diameter, 22 above the circle]",
+        "take": "[Figure: circle, horizontal diameter, 22 above the circle]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 22. Both readings have them all."
+      }
+    ]
+  },
+  {
+    "entry": 203,
+    "kind": "rule",
+    "plain": "A quarter of the diameter times the circumference is the area of a circle. Four times that is the surface of the ball, like a net around it. The surface times the diameter, divided by six, is the volume of the ball.",
+    "speaker": "The rule is the author's. Note 1 is Ganesa's. Note 2, on the words, is unsigned. Note 3 is signed Ganesa once, at its end on the next page. The * note is unsigned.",
+    "sums": [
+      "14 / 2 = 7",
+      "7 * (21 + 1239 / 1250) = 153 + 1173 / 1250",
+      "1 / 2 * (1 / 2) = 1 / 4",
+      "1 / 4 * 4 = 1",
+      "1 / 2 * (1 / 3) = 1 / 6"
+    ],
+    "editions": [
+      {
+        "colebrooke": "note 3: one-third of a regular equilateral excavation",
+        "banerji": "one-third of an excavation in the form of a rectangular parallelopiped of the same base and height",
+        "verdict": "1893 states the solid correctly and in full."
+      },
+      {
+        "colebrooke": "note 3, signed Gan. once, at the end",
+        "banerji": "signed after each of its three parts",
+        "verdict": "1893 gives all three parts to Ganesa. 1817 does not show whether the middle one, on the Golad'hyaya, is his."
+      },
+      {
+        "colebrooke": "note 3, figures: 22, 14, 22; 22, 7, 7, 22; 7, 22 or 21 1239/1250",
+        "banerji": "the same figures without numbers",
+        "verdict": "The numbers in 1817 are right. They belong to a circle with diameter 14."
+      }
+    ],
+    "rulings": [
+      {
+        "where": "note 184 3",
+        "a": "[Figure: on the left, two half circles, the upper with its diameter below, the lower with its diameter above, 22 above the upper half, 14 between the two diameters, 22 below the lower half; on the right, two rows of eight narrow triangles, the upper row pointing down from a horizontal line, the lower row pointing up from a horizontal line, 22 above the upper row, 7 to the right of the upper row, 7 to the left of the lower row, 22 below the lower row]",
+        "b": "[Figure: two half circles, one above the other, the upper with its diameter below, the lower with its diameter above, 22 above the upper, 14 between the two diameters, 22 below the lower] [Figure: two rows of eight narrow pointed triangles, one above the other, the upper hanging point downwards from a horizontal line, the lower standing point upwards on a horizontal line, 22 above the upper row, 7 to the right of the upper row, 7 to the left of the lower row, 22 below the lower row]",
+        "take": "[Figure: on the left, two half circles, the upper with its diameter below, the lower with its diameter above, 22 above the upper half, 14 between the two diameters, 22 below the lower half; on the right, two rows of eight narrow triangles, the upper row pointing down from a horizontal line, the lower row pointing up from a horizontal line, 22 above the upper row, 7 to the right of the upper row, 7 to the left of the lower row, 22 below the lower row]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 22, 14 and 7. Both readings have them all."
+      },
+      {
+        "where": "note 184 3",
+        "a": "[Figure: oblong, divided by upright and slanted lines into narrow triangles, 7 to the left, 22 or 21 1239/1250 below]",
+        "b": "[Figure: oblong, divided by alternate upright and slanted lines into narrow pointed triangles, 7 to the left, 22 or 21 1239/1250 below]",
+        "take": "[Figure: oblong, divided by upright and slanted lines into narrow triangles, 7 to the left, 22 or 21 1239/1250 below]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 7, 22 and 21 1239/1250. Both readings have them all."
+      }
+    ],
+    "settled": "Checked at 400 dpi. The small fraction under the oblong is 1239/1250, with its two first figures run together; it is the fraction of entry 202. The mark after \"semidiameter\" on page 185 is a worn comma, and 1893 has a comma. The sign * is in the part of note 3 that stands on page 185."
+  },
+  {
+    "entry": 204,
+    "kind": "example",
+    "plain": "The diameter is 7. What is the area of the circle, the surface of a ball of that size, and its volume? They are 38 2423/5000, 153 1173/1250 and 179 1487/2500.",
+    "speaker": "The question is the example, put to an \"intelligent friend\". Worked answer; the page does not name its author.",
+    "sums": [
+      "7 / 4 * (21 + 1239 / 1250) = 38 + 2423 / 5000",
+      "4 * (38 + 2423 / 5000) = 153 + 1173 / 1250",
+      "(153 + 1173 / 1250) * 7 / 6 = 179 + 1487 / 2500"
+    ],
+    "editions": [],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: circle, horizontal diameter, 7 above the diameter]",
+        "b": "[Figure: circle, a horizontal diameter, 7 above the diameter]",
+        "take": "[Figure: circle, horizontal diameter, 7 above the diameter]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 7. Both readings have them all."
+      }
+    ]
+  },
+  {
+    "entry": 205,
+    "kind": "rule",
+    "plain": "Multiply the square of the diameter by 3927 and divide by 5000: that is the area of the circle, nearly exact. Or multiply by 11 and divide by 14, which is rougher. Half the cube of the diameter, with a twenty-first part of itself added, is the rough volume of the ball. For diameter 7 the area is 38 2423/5000, or roughly 38 1/2, and the rough volume is 179 2/3.",
+    "speaker": "The rule is the author's. The second paragraph works it for the circle of entry 204; the page does not name who wrote it. The notes refer to Ganesa and others and are not signed by them.",
+    "sums": [
+      "7^2 * 3927 / 5000 = 38 + 2423 / 5000",
+      "7^2 * 11 / 14 = 38 + 1 / 2",
+      "7^3 / 2 * (1 + 1 / 21) = 179 + 2 / 3",
+      "1250 * 4 = 5000",
+      "7 * 4 = 28",
+      "22 / 28 = 11 / 14",
+      "7 * 6 = 42",
+      "22 / 42 = 11 / 21",
+      "21 * (22 / 21) = 11 * 2",
+      "22 / 21 = 1 + 1 / 21"
+    ],
+    "editions": [
+      {
+        "colebrooke": "38 2423/50",
+        "banerji": "38 2423/5000",
+        "verdict": "Misprint in 1817: two noughts are missing under the line. Entry 204 has 2423/5000, and the sum confirms it."
+      },
+      {
+        "colebrooke": "notes 1 and 2: how 11/14 and 1+1/21 come from 22/7",
+        "banerji": "",
+        "verdict": "1893 leaves these notes out and gives the same steps in a bracketed note of its own."
+      }
+    ],
+    "rulings": [],
+    "settled": "Checked at 400 dpi. The fraction is 2423/50, with only two figures under the line. The 4 of 11/14 in note 1 is blotted, and the sum confirms it. The heading is 205—206, and the next one is 206—207.",
+    "open": [
+      "The book heads this passage 205—206 and the next one 206—207, in both editions: a stanza and a half each, so they appear to share verse 206. An entry can be covered only once here, so this passage is filed as 205 alone and the next as 206-207. The readers' files had \"through\": 206 for this one, and it was taken out."
+    ]
+  },
+  {
+    "entry": 206,
+    "kind": "rule",
+    "plain": "A chord cuts a circle. The arrow is the short line from the middle of the chord to the arc. To find the arrow: multiply the sum of diameter and chord by their difference, take the square root, subtract it from the diameter, and halve. To find the chord: multiply the diameter less the arrow by the arrow, take the square root, and double it. To find the diameter: divide the square of half the chord by the arrow, and add the arrow.",
+    "speaker": "The rule is the author's. Note 3 and the first paragraph of note 4 are signed Ganesa and Suryadasa. The list of words after it is unsigned. The first sentence of note 1 on the next page is Ganesa's; the rest, on Brahmagupta, is unsigned and refers to Colebrooke's translation. The proof in note 2 is Suryadasa's. Its last paragraph gives a rule that Ganesa cites from Aryabhata. The square brackets mark additions.",
+    "sums": [],
+    "noSums": "A rule in words. Its sums are under entry 208.",
+    "editions": [
+      {
+        "colebrooke": "note 2: Suryadasa's proof in words, with a figure",
+        "banerji": "a proof with letters, said to be Suryadasa's",
+        "verdict": "1893 rewrites the proof in modern form in a bracketed note. Its figure has the chord at the top."
+      },
+      {
+        "colebrooke": "note 2, last paragraph: Aryabhata's rule for the arc",
+        "banerji": "the same rule, in a bracketed note to entry 215",
+        "verdict": "The rule is the same. 1893 calls it approximate. For a half circle it makes the arc √10 times the radius."
+      }
+    ],
+    "rulings": [
+      {
+        "where": "note 186 2",
+        "a": "[Figure: circle, vertical diameter, a horizontal chord in the lower part, a slanted line from the left end of the chord through the centre to the circumference, an upright line from there down to the right end of the chord]",
+        "b": "[Figure: circle, an upright diameter, a horizontal chord across its lower part, a slanted line from the left end of the chord through the centre to the circumference at the upper right, an upright line from there down to the right end of the chord]",
+        "take": "[Figure: circle, vertical diameter, a horizontal chord in the lower part, a slanted line from the left end of the chord through the centre to the circumference, an upright line from there down to the right end of the chord]",
+        "why": "The same drawing in other words. The lines were checked at 400 dpi. There are no labels."
+      }
+    ],
+    "settled": "The heading is 206—207, after 205—206. See the open point under entry 205."
+  },
+  {
+    "entry": 208,
+    "kind": "example",
+    "plain": "In a circle with diameter 10, a chord is 6. What is the arrow? It is 1. From the arrow 1 the chord comes back as 6, and from chord and arrow the diameter comes back as 10.",
+    "speaker": "The question is the example, put to a friend. Worked answer; the page does not name its author.",
+    "sums": [
+      "(10 + 6) * (10 - 6) = 64",
+      "sqrt(64) = 8",
+      "(10 - 8) / 2 = 1",
+      "(10 - 1) * 1 = 9",
+      "2 * sqrt(9) = 6",
+      "(6 / 2)^2 / 1 + 1 = 10"
+    ],
+    "editions": [],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: circle, vertical diameter, a vertical chord to the right of it, a short horizontal line from the middle of the chord to the circumference on the right, 10 to the left of the diameter, 6 to the left of the chord, 1 above the short line]",
+        "b": "[Figure: circle, an upright diameter, an upright chord to the right of it, a short horizontal line from the middle of the chord to the circumference, 10 to the left of the diameter, 6 to the left of the chord, 1 above the short line]",
+        "take": "[Figure: circle, vertical diameter, a vertical chord to the right of it, a short horizontal line from the middle of the chord to the circumference on the right, 10 to the left of the diameter, 6 to the left of the chord, 1 above the short line]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 10, 6 and 1. Both readings have them all."
+      }
+    ]
+  },
+  {
+    "entry": 209,
+    "kind": "rule",
+    "plain": "To find the side of a regular figure drawn inside a circle, multiply the diameter by the number for that figure and divide by 120000. The numbers are 103923 for three sides, 84853 for four, 70534 for five, 60000 for six, 52055 for seven, 45922 for eight and 41031 for nine. Only the number for six sides is exact. The others are close.",
+    "speaker": "The rule is the author's. Note 1 is signed Suryadasa and Ganesa. The first paragraph of note 2 is unsigned and reports both. From \"Or the demonstration\" to the proof that \"cannot be shown in a similar manner\" is Ganesa's. The rest, from \"First to find the side of a triangle\" to the end, is Suryadasa's. The * and † notes are unsigned. The square brackets mark additions.",
+    "sums": [
+      "120000 / 2 = 60000",
+      "120000^2 - 60000^2 = 10800000000",
+      "103923^2 < 10800000000 < 103924^2",
+      "60000^2 = 3600000000",
+      "4 * 60000^2 = 14400000000",
+      "14400000000 - 3600000000 = 10800000000",
+      "2 * 60000^2 = 7200000000",
+      "84852^2 < 7200000000 < 84853^2",
+      "45922^2 < (84853 / 2)^2 + (60000 - 84853 / 2)^2 < 45923^2",
+      "41479^2 < (60000 - 37041 / 2)^2 < 41480^2",
+      "37041^2 < 120000^2 - 114140^2 < 37042^2",
+      "70525^2 < (114140 / 2)^2 + 41435^2 < 70526^2",
+      "74838^2 < 120000^2 - 93804^2 < 74839^2",
+      "22580 < (120000 - 74838) / 2 < 22582",
+      "52053^2 < (93804 / 2)^2 + 22579^2 < 52054^2",
+      "103923 / 3 = 34641",
+      "41030^2 < 34641^2 + 21989^2 < 41031^2"
+    ],
+    "editions": [
+      {
+        "colebrooke": "note 2, from \"First to find\" to the end: Suryadasa's proofs",
+        "banerji": "",
+        "verdict": "1893 leaves them out and calls them a failure, because the proofs for five, seven and nine sides are not strict."
+      },
+      {
+        "colebrooke": "note 2, five sides: chord 114140, arrow 41435, side 70534",
+        "banerji": "",
+        "verdict": "The numbers do not fit. By the rule of entry 206 the arrow is about 41479. With the printed arrow the side is about 70525. The side 70534 is right."
+      },
+      {
+        "colebrooke": "note 2, seven sides: chord 93804, arrow 22579, side 52055",
+        "banerji": "",
+        "verdict": "The numbers do not quite fit. By the rule of entry 206 the arrow is about 22581, and that gives the side 52055. With the printed arrow the side is about 52054."
+      },
+      {
+        "colebrooke": "note 2, nine sides: the perpendicular comes out 21989",
+        "banerji": "",
+        "verdict": "The method in the note gives about 26125, not 21989. The third part of the side of the triangle, 34641, is also not what the lines in the figure cut off. The side 41031 fits only the printed 21989."
+      },
+      {
+        "colebrooke": "for seven sides 52055, for nine sides 41031",
+        "banerji": "the same",
+        "verdict": "Both editions agree, and entry 212 uses these numbers. They are a little small: worked exactly they are about 52066 and 41042. The other five are right to the nearest whole number."
+      }
+    ],
+    "rulings": [
+      {
+        "where": "note 187 2",
+        "a": "[Figure: on the left, four equal circles, one in the middle and three round it, at the upper left, lower left and right, each passing through the centre of the middle one; on the right, a circle with a regular hexagon in it, an equilateral triangle with one side upright on the left, a slanted line from the upper left angle to the centre, and arcs of the three other circles meeting at the centre]",
+        "b": "[Figure: four equal circles, one in the middle and three others, at the upper left, right and lower left, each passing through the centre of the middle circle] [Figure: circle, a hexagon inside it with a corner at the left and at the right, a triangle joining the upper left, right and lower left corners, a slanted diameter from the upper left corner to the lower right corner, and arcs from the centre to the left, upper right and lower right corners, two to each]",
+        "take": "[Figure: four equal circles, one in the middle and three others, at the upper left, right and lower left, each passing through the centre of the middle circle] [Figure: circle, a hexagon inside it with a corner at the left and at the right, a triangle joining the upper left, right and lower left corners, a slanted diameter from the upper left corner to the lower right corner, and arcs from the centre to the left, upper right and lower right corners, two to each]",
+        "why": "Reading B: at 1100 dpi the slanted line runs on from the centre to the lower right corner, between two arcs. Reading A stops it at the centre. There are no labels."
+      },
+      {
+        "where": "note 187 2",
+        "a": "[Figure: circle, a square in it, the two diagonals of the square]",
+        "b": "[Figure: circle, a square inside it with level sides, its two diagonals]",
+        "take": "[Figure: circle, a square in it, the two diagonals of the square]",
+        "why": "The same drawing in other words. The lines were checked at 400 dpi. There are no labels."
+      },
+      {
+        "where": "note 187 2",
+        "a": "[Figure: circle, a regular octagon in it, a square in the octagon, the two diagonals of the square, a horizontal and a vertical diameter]",
+        "b": "[Figure: circle, an octagon inside it, a square with level sides joining four of its corners, the two diagonals of the square, an upright diameter, a horizontal diameter]",
+        "take": "[Figure: circle, a regular octagon in it, a square in the octagon, the two diagonals of the square, a horizontal and a vertical diameter]",
+        "why": "The same drawing in other words. The lines were checked at 400 dpi. There are no labels."
+      },
+      {
+        "where": "note 187 2",
+        "a": "[Figure: circle, a regular hexagon in it, two equilateral triangles crossing, one pointing up and one pointing down, a vertical diameter and two slanted diameters joining the angles]",
+        "b": "[Figure: circle, a hexagon inside it with a corner at the top and at the bottom, two triangles joining alternate corners, one pointing up and one pointing down, an upright diameter, two slanted diameters joining the other opposite corners]",
+        "take": "[Figure: circle, a regular hexagon in it, two equilateral triangles crossing, one pointing up and one pointing down, a vertical diameter and two slanted diameters joining the angles]",
+        "why": "The same drawing in other words. The lines were checked at 400 dpi. There are no labels."
+      },
+      {
+        "where": "note 187 2",
+        "a": "[Figure: circle, a horizontal and a vertical diameter, four slanted lines joining their ends in a square]",
+        "b": "[Figure: circle, a square inside it standing on a corner, an upright diameter, a horizontal diameter]",
+        "take": "[Figure: circle, a horizontal and a vertical diameter, four slanted lines joining their ends in a square]",
+        "why": "The same drawing in other words. The lines were checked at 400 dpi. There are no labels."
+      },
+      {
+        "where": "note 187 2",
+        "a": "[Figure: circle, a regular pentagon in it, a horizontal line joining the ends of the two upper sides, an upright line from the middle of it to the top angle]",
+        "b": "[Figure: circle, a pentagon inside it with a corner at the top, a horizontal line joining its left and right corners, an upright line from the top corner to the middle of that line]",
+        "take": "[Figure: circle, a regular pentagon in it, a horizontal line joining the ends of the two upper sides, an upright line from the middle of it to the top angle]",
+        "why": "The same drawing in other words. The lines were checked at 400 dpi. There are no labels."
+      },
+      {
+        "where": "note 187 2",
+        "a": "[Figure: circle, a regular heptagon in it, a horizontal line joining the ends of the two upper sides, an upright line from the centre to the top angle, two slanted lines from the centre to the ends of the horizontal line]",
+        "b": "[Figure: circle, a heptagon inside it with a corner at the top, a horizontal line joining the two corners next to the top one, lines from the centre to those two corners and to the top corner]",
+        "take": "[Figure: circle, a regular heptagon in it, a horizontal line joining the ends of the two upper sides, an upright line from the centre to the top angle, two slanted lines from the centre to the ends of the horizontal line]",
+        "why": "The same drawing in other words. The lines were checked at 400 dpi. There are no labels."
+      },
+      {
+        "where": "note 187 2",
+        "a": "[Figure: circle, a regular octagon in it, a horizontal and a vertical diameter, a horizontal line joining the ends of the two upper sides, two slanted lines from the centre to the ends of that line]",
+        "b": "[Figure: circle, an octagon inside it with a corner at the top, an upright diameter, a horizontal diameter, a horizontal line joining the two corners next to the top one, lines from the centre to those two corners]",
+        "take": "[Figure: circle, a regular octagon in it, a horizontal and a vertical diameter, a horizontal line joining the ends of the two upper sides, two slanted lines from the centre to the ends of that line]",
+        "why": "The same drawing in other words. The lines were checked at 400 dpi. There are no labels."
+      },
+      {
+        "where": "note 187 2",
+        "a": "[Figure: circle, a regular enneagon in it, an equilateral triangle pointing down, two short upright lines from its upper side to the ends of the top side of the enneagon]",
+        "b": "[Figure: circle, an enneagon inside it with a side at the top and a corner at the bottom, a triangle pointing down joining three of its corners, two short upright lines from the ends of the top side down to the horizontal side of the triangle]",
+        "take": "[Figure: circle, a regular enneagon in it, an equilateral triangle pointing down, two short upright lines from its upper side to the ends of the top side of the enneagon]",
+        "why": "The same drawing in other words. The lines were checked at 400 dpi. There are no labels."
+      }
+    ],
+    "settled": "Checked at 400 dpi, and the second figure of page 187 at 1100 dpi. In its lower right part there are two arcs and a straight line between them, so the slanted line from the upper left corner runs on through the centre to the lower right corner. The arrow for five sides is printed 41435; the scan's own text has 41433, which is wrong. The rule cited as § 181-2 is the one for the second diagonal. The sum shown there follows entry 173. Checked at 600 dpi on page 190: 'in the manner directed' is printed 'manuer', with a turned n; both readings give 'manner', which is kept.",
+    "open": [
+      "Note 2 says the side of the pentagon \"is the square-root of five times the square of the radius less the radius\". Read as it stands, that gives about 74164 for the diameter 120000, not 70534. 1893 leaves the note out. Check Suryadasa's own text before using it."
+    ]
+  },
+  {
+    "entry": 212,
+    "kind": "example",
+    "plain": "In a circle with diameter 2000, find the sides of the regular figures from three sides to nine. They are 1732 1/20, 1414 13/60, 1175 17/30, 1000, 867 7/12, 765 11/30 and 683 17/20. Other chords can be found from other diameters, as will be shown in the book on spheres, under the making of sines. A short rule for rough chords comes next.",
+    "speaker": "The question is the example. Worked answer. The closing remark says \"shown by us\", so the author speaks there.",
+    "sums": [
+      "2000 * 103923 / 120000 = 1732 + 1 / 20",
+      "2000 * 84853 / 120000 = 1414 + 13 / 60",
+      "2000 * 70534 / 120000 = 1175 + 17 / 30",
+      "2000 * 60000 / 120000 = 1000",
+      "2000 * 52055 / 120000 = 867 + 7 / 12",
+      "2000 * 45922 / 120000 = 765 + 11 / 30",
+      "2000 * 41031 / 120000 = 683 + 17 / 20"
+    ],
+    "editions": [],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: circle, horizontal diameter, 2000 above the diameter]",
+        "b": "[Figure: circle, a horizontal diameter, 2000 above the diameter]",
+        "take": "[Figure: circle, horizontal diameter, 2000 above the diameter]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 2000. Both readings have them all."
+      },
+      {
+        "where": "text",
+        "a": "[Figure: seven circles in a row, each with a regular polygon in it and a number inside the polygon: a triangle pointing down, 1732 1/20; a square, 1414 13/60; a pentagon, 1175 17/30; a hexagon, 1000; a heptagon, 867 7/12; an octagon, 765 11/30; a nonagon, 683 17/20]",
+        "b": "[Figure: seven circles in a row, each with a regular polygon inside it and a number inside the polygon under its top side: a triangle pointing down, 1732 1/20; a square, 1414 13/60; a pentagon with a corner at the bottom, 1175 17/30; a hexagon with level top and bottom sides, 1000; a heptagon with a corner at the bottom, 867 7/12; an octagon with level top and bottom sides, 765 11/30; a nonagon with a corner at the bottom, 683 17/20]",
+        "take": "[Figure: seven circles in a row, each with a regular polygon in it and a number inside the polygon: a triangle pointing down, 1732 1/20; a square, 1414 13/60; a pentagon, 1175 17/30; a hexagon, 1000; a heptagon, 867 7/12; an octagon, 765 11/30; a nonagon, 683 17/20]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 1732 1/20, 1414 13/60, 1175 17/30, 1000, 867 7/12, 765 11/30 and 683 17/20. Both readings have them all."
+      }
+    ]
+  },
+  {
+    "entry": 213,
+    "kind": "rule",
+    "plain": "To find a chord from its arc, roughly: multiply the arc by the rest of the circumference. Call this the first product. Take five times a quarter of the square of the circumference, and subtract the first product. Multiply the first product by four times the diameter and divide by that remainder. The result is the chord.",
+    "speaker": "The rule is the author's. Note 1, on the words, is unsigned. Note 2 is unsigned and reports what \"the commentators\" say.",
+    "sums": [
+      "9^2 - 8^2 = 1 * (18 - 1)",
+      "18^2 / 4 = 9^2",
+      "9 * (18 - 9) = 9^2"
+    ],
+    "editions": [
+      {
+        "colebrooke": "note 2: the principle of the rule, from the commentators",
+        "banerji": "",
+        "verdict": "1893 leaves this note out and calls the commentators' proof almost fanciful. In a bracketed note of its own it shows that the rule is close, and exact when the arc is a sixth of the circumference."
+      },
+      {
+        "colebrooke": "note 2: The difference between the squares of such upright and hypotenuse is the square of the arc and is the first product",
+        "banerji": "",
+        "verdict": "The difference is the first product, but it is not the square of the arc. With circumference 18 and arc 1 it is 81 - 64 = 17. The note treats a circle as if it were a triangle."
+      }
+    ],
+    "rulings": []
+  },
+  {
+    "entry": 214,
+    "kind": "example",
+    "plain": "The radius is 120. Take arcs of one eighteenth of the circumference, two eighteenths, and so on up to nine. Find their chords quickly. The circumference is nearly 754, but it is easier to call it 18 and the arcs 1 to 9. The chords are 42, 82, 120, 154, 184, 208, 226, 236 and 240.",
+    "speaker": "The question is the example. Worked answer; the page does not name its author. The square brackets mark additions. Note 1 is Ganesa's. Note 2 gives only Gangadhara and others as the source of the words in brackets.",
+    "sums": [
+      "5 * 18^2 / 4 = 405",
+      "4 * 240 = 960",
+      "753 < 240 * 3927 / 1250 < 754",
+      "960 * (1 * 17) / (405 - 1 * 17) = 4080 / 97",
+      "83 / 2 < 4080 / 97 < 85 / 2",
+      "960 * (2 * 16) / (405 - 2 * 16) = 30720 / 373",
+      "163 / 2 < 30720 / 373 < 165 / 2",
+      "960 * (3 * 15) / (405 - 3 * 15) = 120",
+      "960 * (4 * 14) / (405 - 4 * 14) = 53760 / 349",
+      "307 / 2 < 53760 / 349 < 309 / 2",
+      "960 * (5 * 13) / (405 - 5 * 13) = 3120 / 17",
+      "367 / 2 < 3120 / 17 < 369 / 2",
+      "960 * (6 * 12) / (405 - 6 * 12) = 7680 / 37",
+      "415 / 2 < 7680 / 37 < 417 / 2",
+      "960 * (7 * 11) / (405 - 7 * 11) = 9240 / 41",
+      "225 < 9240 / 41 < 451 / 2",
+      "960 * (8 * 10) / (405 - 8 * 10) = 3072 / 13",
+      "471 / 2 < 3072 / 13 < 473 / 2",
+      "960 * (9 * 9) / (405 - 9 * 9) = 240",
+      "42 / 2 = 21",
+      "82 / 2 = 41",
+      "120 / 2 = 60",
+      "154 / 2 = 77",
+      "184 / 2 = 92",
+      "208 / 2 = 104",
+      "226 / 2 = 113",
+      "236 / 2 = 118",
+      "240 / 2 = 120"
+    ],
+    "editions": [
+      {
+        "colebrooke": "seventh chord 226",
+        "banerji": "226",
+        "verdict": "By the rule it is 225 15/41, so 225 is the nearest whole number. The other eight are the rule's results to the nearest whole number. The exact chord is about 225.53, so 226 is closer to the truth. Its half, 113, is in the figure."
+      },
+      {
+        "colebrooke": "figure with the chords, 42 to 240, and their halves, 21 to 120",
+        "banerji": "",
+        "verdict": "1893 leaves the figure out. The numbers in 1817 are right."
+      }
+    ],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: circle, horizontal diameter, eight horizontal chords above it, an upright line from the centre to the top of the circle, 42, 82, 120, 154, 184, 208, 226, 236 and 240 down the left side at the ends of the chords and the diameter, 120, 118, 113, 104, 92, 77, 60, 41 and 21 from the top down the right side, turned sideways, 120 at the top of the upright line]",
+        "b": "[Figure: circle, a horizontal diameter, eight horizontal chords above it, an upright line from the middle of the diameter to the top of the circle, 42, 82, 120, 154, 184, 208, 226, 236 and 240 down the left outside the circle, at the left ends of the chords and of the diameter, 120, 118, 113, 104, 92, 77, 60, 41 and 21 turned on their side down the right outside the circle, from the top of the upright line to just above the right end of the diameter]",
+        "take": "[Figure: circle, a horizontal diameter, eight horizontal chords above it, an upright line from the middle of the diameter to the top of the circle, 42, 82, 120, 154, 184, 208, 226, 236 and 240 down the left outside the circle, at the left ends of the chords and of the diameter, 120, 118, 113, 104, 92, 77, 60, 41 and 21 turned on their side down the right outside the circle, from the top of the upright line to just above the right end of the diameter]",
+        "why": "The same drawing in other words. Every label checked at 400 dpi: 42, 82, 120, 154, 184, 208, 226, 236, 240, 118, 113, 104, 92, 77, 60, 41 and 21. Both readings have them all."
+      }
+    ],
+    "settled": "Checked at 400 dpi, and the top of the figure at 900 dpi. There are eight chords above the diameter. The topmost, for 42, lies just under the circle."
+  },
+  {
+    "entry": 215,
+    "kind": "rule",
+    "plain": "To find an arc from its chord, roughly: multiply the square of the circumference by a quarter of the chord and by five. Divide by the chord added to four times the diameter. Subtract that from a quarter of the square of the circumference and take the square root. Half the circumference less this root is the arc.",
+    "speaker": "The rule is the author's. The notes are unsigned.",
+    "sums": [],
+    "noSums": "A rule in words. Its sums are under entry 216.",
+    "editions": [
+      {
+        "colebrooke": "note 4: this is analogous to the preceding rule, and the complement is found roughly",
+        "banerji": "",
+        "verdict": "1893 leaves the note out and derives the rule from the one in entry 213, by solving for the arc."
+      }
+    ],
+    "rulings": []
+  },
+  {
+    "entry": 216,
+    "kind": "example",
+    "plain": "Go back from the chords just found to their arcs. With the circumference called 18, the arcs come out 1 to 9, to the nearest whole number. Multiply them by an eighteenth of the real circumference.",
+    "speaker": "The question is the example, put to a mathematician. Worked answer; the page does not name its author. Notes 1 and 2 are unsigned: they report rules and figures from Vishnu, Gangadhara, Kesava, Sridhara, Ganesa, Suryadasa and the Manoranjana, and name the source each time. The square brackets mark additions.",
+    "sums": [
+      "18^2 / 4 = 81",
+      "(15 / 2)^2 < 81 - 5 * 18^2 * 42 / (4 * (960 + 42)) < (17 / 2)^2",
+      "(13 / 2)^2 < 81 - 5 * 18^2 * 82 / (4 * (960 + 82)) < (15 / 2)^2",
+      "81 - 5 * 18^2 * 120 / (4 * (960 + 120)) = 36",
+      "9 - sqrt(36) = 3",
+      "(9 / 2)^2 < 81 - 5 * 18^2 * 154 / (4 * (960 + 154)) < (11 / 2)^2",
+      "(7 / 2)^2 < 81 - 5 * 18^2 * 184 / (4 * (960 + 184)) < (9 / 2)^2",
+      "(5 / 2)^2 < 81 - 5 * 18^2 * 208 / (4 * (960 + 208)) < (7 / 2)^2",
+      "(3 / 2)^2 < 81 - 5 * 18^2 * 226 / (4 * (960 + 226)) < (5 / 2)^2",
+      "(1 / 2)^2 < 81 - 5 * 18^2 * 236 / (4 * (960 + 236)) < (3 / 2)^2",
+      "81 - 5 * 18^2 * 240 / (4 * (960 + 240)) = 0",
+      "9 - 0 = 9"
+    ],
+    "editions": [
+      {
+        "colebrooke": "note 1, Sridhara's rule: the square of the arrow multiplied by half the sum of the chord and arrow",
+        "banerji": "the square of the arrow multiplied by the square of half the sum of the chord and arrow",
+        "verdict": "1893 makes the sense plain. Both parts must be squared for the result to be an area. The 1817 words can be read that way, but are easily read wrongly."
+      },
+      {
+        "colebrooke": "note 1, first rule: from Vishnu's Ganita-sara, and Kesava",
+        "banerji": "only Kesava is named",
+        "verdict": "1893 moves the note into a bracketed note of its own and shortens it."
+      },
+      {
+        "colebrooke": "note 2: what each of the figures is made of, with the names of the authors",
+        "banerji": "a shorter list, without the pentagon, hexagon and heptagon",
+        "verdict": "1893 shortens the note."
+      }
+    ],
+    "rulings": [],
+    "settled": "Checked at 700 dpi. The stop after the last 9 is set high and slanted, but it is the full stop that ends the sentence. Only the lower part of the last t of \"segment\" printed. The accent of \"Shad̀bhuja\" stands between the a and the d, and that of \"c'hand̀a\" between the n and the d; both are written on the d. \"two bows,\" has a comma before the dash. The * note ends with a comma, and nothing follows it."
+  }
+]

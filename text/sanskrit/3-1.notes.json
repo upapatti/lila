@@ -1,0 +1,93 @@
+[
+  {
+    "entry": 47,
+    "settled": "Seen on the page: लवाढ्योनोहरोहरः is printed as one word, with no dot under ढ, and the second letter pair in प्रसिद्धये is द्ध. The first verse ends without a number of its own. The line above the title closes the solution of 46 and is left out."
+  },
+  {
+    "entry": 49,
+    "settled": "Seen on the page at 1125 dpi. स्वत्त्र्यंशेन has one more curved stroke at the left than त्र्यं in verses 51 and 54, so it is read with a doubled त, like the same word in the solution on page 212. A thin separate stroke at the lower left is not in that one, so स्त्र्यं is not fully excluded. The reph of विवर्जितः is broken in two. The dot under the closing line is a stray mark. The last म of विलोमक्रियाम has no virama.",
+    "noMetre": "The print is faulty: the virama is missing at the end of विलोमक्रियाम, which makes the second half 39 syllables instead of 38. With the virama the verse is a regular śārdūlavikrīḍita.",
+    "open": [
+      "The last word is printed विलोमक्रियाम, without the virama under its last letter that the metre needs.",
+      "The start of त्त्र्यं in स्वत्त्र्यंशेन is worn. It could also be स्त्र्यं."
+    ]
+  },
+  {
+    "entry": 50,
+    "settled": "Seen on the page: ण्ण has its extra stroke, the anusvara stands over the avagraha, and हृतोऽंशैरहितो is printed as one word."
+  },
+  {
+    "entry": 51,
+    "settled": "र्द्व्यू has a closed lower loop that द्यू in भवेद्यूथ (page 207) does not have. In the extra verse, च in वनविचरवृतं and इ in इष्टं are clear. The extra verse is printed in brackets with a small number of its own. Its closing bracket comes after its solution, and is put here at the end of the verse. The extra verse fits the sragdharā metre."
+  },
+  {
+    "entry": 52,
+    "settled": "The dot below ष्ठै is a stray mark. The dot under ड in षड़्भिः is clear and kept. No danda is printed inside the verse. The extra verse is printed in brackets with a small number of its own. Its closing bracket comes after its solution, and is put here at the end of the verse. The extra verse fits the sragdharā metre."
+  },
+  {
+    "entry": 53,
+    "settled": "Seen on the page: काश्यांशेषाङ्घ्रिं is one word, with a visible virama under ङ, and द्ग in शेषाद्गयायाम् is a small joined letter, as in गुणित after केनचिद् on pages 207 and 213."
+  },
+  {
+    "entry": 54,
+    "settled": "हू is filled with ink, but its loop and tail are there. The marks above जा and around the closing line are specks. कर्म्म in the closing line has a doubled म."
+  },
+  {
+    "entry": 55,
+    "settled": "The dot below स is a stray mark. In the title, the lower ends of परि, the lower part of च्छ, the vowel े and दः can be seen, and they match परिच्छेदः in the other titles.",
+    "open": [
+      "The word परिच्छेदः in the title is badly damaged in our copy, and is read from what is left of its letters."
+    ]
+  },
+  {
+    "entry": 56,
+    "settled": "The dot between यो and र्यो is a speck."
+  },
+  {
+    "entry": 57,
+    "settled": "The mark before करणसूत्रं is a speck."
+  },
+  {
+    "entry": 58,
+    "settled": "The half त् in तत्कृत्योश्च is worn below, but its curve is clear."
+  },
+  {
+    "entry": 59,
+    "settled": "Seen on the page: ययो has no visarga, and the long words are printed without spaces. The marks above सैका and before the danda are specks. The example verse on page 211 has no number and no brackets, and the numbers go on from 60 to 61, so it is placed after this verse. It fits the vasantatilakā metre."
+  },
+  {
+    "entry": 61,
+    "settled": "सैकोराशी is printed as one word. The two verses on page 213 have no number and no brackets, so they are placed after this verse. Both fit the anuṣṭubh metre. The prose sentence before them ends the solution and is left out."
+  },
+  {
+    "entry": 62,
+    "settled": "क्त्वा in भक्त्वा is filled with ink, but it has a loop that क्त in युक्तस्य does not have. The virama of वृत्तद्वयम् is worn to a dot."
+  },
+  {
+    "entry": 64,
+    "settled": "The marks around the lines are specks. च्च in कुर्वच्च is thick but clear."
+  },
+  {
+    "entry": 67,
+    "settled": "ब in कर्णबधाय has its inner stroke. The dot high above या belongs to no letter. There is no dot under ड in षड्भिः here, unlike verse 52. र in शिरः is thick but clear."
+  },
+  {
+    "entry": 68,
+    "settled": "Printed with a space before the avagraha. Kept as printed."
+  },
+  {
+    "entry": 69,
+    "rulings": [
+      {
+        "a": "पाव्यां",
+        "b": "पाट्यां",
+        "take": "पाट्यां",
+        "why": "At 1800 dpi the letter hangs from the headline by a short stem at its left, and its end curls up inside the bowl, as in ट of पाटी (page 213) and पटुता (this verse). The bowl of व्य in व्यक्ते (page 212), व्यस्त (page 205) and द्रव्य (page 208) is a plain closed loop without that stem."
+      }
+    ],
+    "settled": "In the lead-in, part of भागमूलयुते shows white on black. The outlines of ग, मू, ल, यु and ते can be seen, and the word matches भागमूलोने on page 215. Only a trace of the vowel ा after भ is left.",
+    "open": [
+      "The word भागमूलयुते in the line before the verse is damaged in our copy, and is read from the outlines of its letters."
+    ]
+  }
+]

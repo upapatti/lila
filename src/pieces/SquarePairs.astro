@@ -1,0 +1,278 @@
+---
+import DragPoint from './controls/DragPoint.astro';
+import NumberField from './controls/NumberField.astro';
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { BEND_HIGH, DROP, FIG, HUNT_HIGH, LAST, LONG, MOST, OPENING, QUESTION, answers, bendGoal, huntGoal, hunts, names, picks, text, tileWords } from './square-pairs.ts';
+// The page has three small pieces: a pair to hunt for by hand, the rectangle that explains it, and the recipes. All must be on the page, because the script connects all.
+interface Props { part: 'hunt' | 'bend' | 'recipes' }
+const { part } = Astro.props;
+const hunt = hunts[0]!;
+---
+{part === 'hunt' ? (
+  <section class="piece square-pairs" id="pair-hunt" aria-label="Hunt for a pair by hand">
+    <p class="ask" data-goal set:html={huntGoal(hunt)} />
+    <svg class="scene" viewBox={`0 0 400 ${HUNT_HIGH}`} aria-hidden="true">
+      <rect width="400" height={HUNT_HIGH} fill="#f3e3bd" /><path d={`M200 0V${HUNT_HIGH}`} stroke="#dcc28c" stroke-width="2" />
+      <g data-art></g>
+    </svg>
+    <div class="controls">
+      <Slider id="pair-other" min={1} max={LAST} value={hunt.start} less="Make the other number smaller" more="Make the other number larger">The other number: <output data-other></output> <small data-tile>{tileWords(hunt)}</small></Slider>
+      <Verdict />
+      <div>
+        <p class="ask" id="pair-larger">Start from another number</p>
+        <div class="choices" role="group" aria-labelledby="pair-larger">
+          {hunts.map((h, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}>{text(h.larger)}</button>)}
+        </div>
+      </div>
+    </div>
+  </section>
+) : part === 'bend' ? (
+  <section class="piece square-pairs" id="pair-bend" aria-label="Bend a rectangle into the border between two squares">
+    <p class="ask" data-goal aria-live="polite">{bendGoal('flat')}</p>
+    <svg class="scene" viewBox={`0 0 400 ${BEND_HIGH}`} data-stage="flat" style={`--drop:${DROP}px`} aria-hidden="true">
+      <rect width="400" height={BEND_HIGH} fill="#f3e3bd" />
+      <g data-art></g>
+      <path data-hint d="M-15 -6L-22 0 -15 6M15 -6L22 0 15 6" fill="none" stroke="var(--mark)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <DragPoint name="long" fill="var(--mark)" />
+    </svg>
+    <p class="sr" data-words></p>
+    <div class="controls">
+      <Slider id="pair-long" min={LONG.least} max={LONG.most} value={LONG.start} less="Make the long side shorter" more="Make the long side longer">Long side: <output data-long></output> <small>and the short side is <span data-short></span>.</small></Slider>
+      <div class="next">
+        <button type="button" class="main" data-bend>Cut it and bend it</button>
+        <div data-question tabindex="-1" role="group" aria-labelledby="pair-will">
+          <p class="ask" id="pair-will">{QUESTION}</p>
+          <div class="choices">{answers.map((a, i) => <button type="button" data-answer={i} aria-pressed="false">{a}</button>)}</div>
+        </div>
+      </div>
+      <dl class="checks" data-checks></dl>
+      <Verdict />
+      <Reveal panel="pair-method" />
+    </div>
+    <div class="how" id="pair-method" hidden>
+      <svg viewBox={`0 0 ${FIG.w} ${FIG.h}`} data-figure aria-hidden="true"></svg>
+      <StepThrough room="9.25rem" counted />
+    </div>
+  </section>
+) : (
+  <section class="piece square-pairs" id="pair-recipes" aria-label="Three recipes that turn a number into a pair">
+    <p class="ask">Choose a recipe and a pick. Can you find a pair that fails?</p>
+    <div class="controls">
+      <div class="recipes" role="group" aria-label="Choose a recipe">
+        <span>Recipe</span>
+        {([1, 2, 3] as const).map((r) => <button type="button" data-recipe={r} aria-pressed={r === 1 ? 'true' : 'false'}>{names[r]}</button>)}
+      </div>
+      <div class="picks" role="group" aria-label="Choose your pick">
+        <span>Pick</span>
+        {picks.map((p, i) => <button type="button" data-pick={i} aria-pressed={i === OPENING ? 'true' : 'false'} aria-label={`${p.n}${p.d === 1n ? '' : `/${p.d}`}`}>{text(p)}</button>)}
+      </div>
+      <div class="own">
+        <NumberField name="top" min={1} max={MOST} value={Number(picks[OPENING]!.n)}>Or use 1 to {MOST}:</NumberField>
+        <NumberField name="bottom" min={1} max={MOST} value={Number(picks[OPENING]!.d)}>over</NumberField>
+      </div>
+      <dl class="work" data-work></dl>
+      <dl class="checks" data-checks></dl>
+      <Verdict />
+      <Reveal panel="pair-why" nudge="Try a few picks first." />
+    </div>
+    <div class="how" id="pair-why" hidden>
+      <svg viewBox={`0 0 ${FIG.w} ${FIG.h}`} data-figure aria-hidden="true"></svg>
+      <StepThrough room="11.1rem" counted />
+    </div>
+  </section>
+)}
+
+<style is:global>
+  .square-pairs .ask { margin: 0 0 0.5rem; font-weight: 600; }
+  .square-pairs small { font-size: 0.9rem; font-weight: 400; color: var(--soft); }
+  .square-pairs .choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+  .square-pairs .choices button { padding: 0.3rem 0.25rem; line-height: 1.2; }
+  .square-pairs [aria-pressed='true'] { background: var(--good); border-width: 2px; }
+  /* As wide as the card on a phone, and centred on a wide screen so that the verdict stays in view. */
+  .square-pairs svg.scene { --wide: 32rem; width: min(calc(100% + 2rem), var(--wide)); margin: 0 max(-1rem, calc((100% - var(--wide)) / 2)) 0.75rem; }
+  #pair-hunt svg.scene { --wide: 27rem; }
+  .square-pairs .how { max-width: 30rem; margin: 1rem auto 0; }
+  .square-pairs dl { margin: 0; }
+  .square-pairs dd { margin: 0; }
+  .square-pairs .checks { background: var(--well); border-radius: 9px; padding: 0.2rem 0.6rem; }
+  .square-pairs .checks > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 0.5rem; min-height: 2.6rem; }
+  .square-pairs .checks > div + div { border-top: 1px solid var(--line); }
+  .square-pairs .checks dt small { color: inherit; }
+  .square-pairs .checks span { white-space: nowrap; }
+  #pair-hunt .choices button { font-size: 1.15rem; }
+  #pair-bend .copy, #pair-bend .arm { transition: transform 0.7s ease-in-out; }
+  #pair-bend .after { opacity: 0; visibility: hidden; transition: opacity 0.4s 1.5s, visibility 0s 1.5s; }
+  #pair-bend .arm { transition-delay: 0.8s; transform-box: view-box; }
+  #pair-bend [data-stage='bent'] .copy { transform: translateY(var(--drop)); }
+  #pair-bend [data-stage='bent'] .arm { transform: rotate(90deg); }
+  #pair-bend [data-stage='bent'] .after { opacity: 1; visibility: visible; }
+  #pair-bend [data-stage='bent'] .before { visibility: hidden; }
+  /* The button gives way to the question. Both keep their room. */
+  #pair-bend .next { display: grid; align-items: center; }
+  #pair-bend .next > * { grid-area: 1 / 1; }
+  #pair-bend .off { visibility: hidden; }
+  #pair-bend .checks { min-height: 5.7rem; }
+  #pair-bend svg.scene { --wide: 28rem; }
+  #pair-recipes .recipes, #pair-recipes .picks { display: grid; gap: 0.5rem; align-items: center; }
+  #pair-recipes .recipes { grid-template-columns: 3.2rem repeat(3, 1fr); }
+  #pair-recipes .picks { grid-template-columns: 3.2rem repeat(5, 1fr); }
+  #pair-recipes .recipes button { padding: 0; }
+  #pair-recipes .picks button { padding: 0; font-size: 1.15rem; }
+  #pair-recipes .own { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  #pair-recipes .own input { width: 4rem; }
+  /* Room for the longest working, so that what is under it stays where it is. */
+  #pair-recipes .work > div { border-bottom: 1px solid var(--line); padding: 0.4rem 0; min-height: 7.9rem; }
+  #pair-recipes .work > div + div { min-height: 6.2rem; }
+  #pair-recipes .work dt { display: flex; justify-content: space-between; align-items: center; min-height: 2rem; font-weight: 700; }
+  #pair-recipes .work dt b { font-size: 1.2rem; }
+  #pair-recipes .work .low b { color: var(--mark-ink); }
+  #pair-recipes .work small { display: block; }
+  #pair-recipes .checks > div { min-height: 3.4rem; }
+  .square-pairs .verdict { min-height: 5.7rem; }
+  @media (max-width: 36rem) { .square-pairs .verdict { min-height: 7.5rem; } #pair-recipes .checks dd { font-size: 0.92rem; } }
+  @media (max-width: 22rem) { .square-pairs .verdict { min-height: 9rem; } #pair-recipes .checks > div { min-height: 5.2rem; } }
+  @media (prefers-reduced-motion: reduce) { #pair-bend :is(.copy, .arm, .after) { transition: none; } }
+</style>
+
+<script>
+  import { type Frac, equal, frac } from '../maths/fraction.ts';
+  import { type Recipe, recipe } from '../maths/square-pairs.ts';
+  import { dragPoint, numberFields, reveal, slider, stepThrough, verdict } from './controls/controls.ts';
+  import {
+    BEND_STEPS, MOST, OPENING, type Hunt, type Stage, bendDrawing, bendGoal, bendGuess, html, huntDrawing, huntGoal, huntGuess, hunts, longAt, longChecks, method, outcome,
+    picks, recipeChecks, text, tileWords, why, whySteps, working,
+  } from './square-pairs.ts';
+
+  const press = (buttons: HTMLButtonElement[], on: (b: HTMLButtonElement) => boolean) => buttons.forEach((b) => b.setAttribute('aria-pressed', String(on(b))));
+  const pressed = (b: HTMLButtonElement) => b.getAttribute('aria-pressed') === 'true';
+  const rows = (lines: { name: string; value: string }[]) => lines.map((l) => `<div><dt>${l.name}</dt><dd>${l.value}</dd></div>`).join('');
+
+  {
+    const root = document.querySelector<HTMLElement>('#pair-hunt')!;
+    const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const say = verdict(root), choices = [...root.querySelectorAll<HTMLButtonElement>('[data-choice]')], solved = new Set<Hunt>();
+    let hunt = hunts[0]!;
+    const update = () => {
+      const at = bar.input.valueAsNumber, d = huntDrawing(at, hunt), told = huntGuess(at, hunt, hunts.every((h) => h === hunt || solved.has(h)));
+      if (told.right) solved.add(hunt);
+      $('[data-art]').innerHTML = d.art;
+      $('[data-other]').textContent = d.other;
+      bar.input.setAttribute('aria-valuetext', d.spoken);
+      say(told);
+    };
+    const bar = slider(root, 'pair-other', update);
+    choices.forEach((b, i) => b.addEventListener('click', () => {
+      if (pressed(b)) return;
+      hunt = hunts[i]!;
+      press(choices, (o) => o === b);
+      bar.input.valueAsNumber = hunt.start;
+      $('[data-goal]').innerHTML = huntGoal(hunt);
+      $('[data-tile]').textContent = tileWords(hunt);
+      update();
+    }));
+    update();
+  }
+
+  {
+    const root = document.querySelector<HTMLElement>('#pair-bend')!;
+    const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const say = verdict(root), open = reveal(root), svg = $<SVGSVGElement>('svg.scene'), button = $<HTMLButtonElement>('[data-bend]'), question = $<HTMLElement>('[data-question]');
+    const answers = [...root.querySelectorAll<HTMLButtonElement>('[data-answer]')];
+    let stage: Stage = 'flat', answer = -1;
+    const tell = () => {
+      $('[data-goal]').textContent = bendGoal(stage);
+      $('[data-checks]').innerHTML = rows(longChecks(stage, bar.input.valueAsNumber));
+      $('[data-words]').textContent = stage === 'flat' ? '' : bendDrawing(bar.input.valueAsNumber).words;
+      button.classList.toggle('off', stage !== 'flat');
+      question.classList.toggle('off', stage === 'flat');
+      say(bendGuess(stage, bar.input.valueAsNumber, answer));
+    };
+    const update = () => {
+      const d = bendDrawing(bar.input.valueAsNumber);
+      $('[data-art]').innerHTML = d.art;
+      $('[data-long]').textContent = d.long;
+      $('[data-short]').textContent = d.short;
+      bar.input.setAttribute('aria-valuetext', d.spoken);
+      $('[data-hint]').setAttribute('transform', `translate(${d.end})`);
+      point.place(...d.end);
+      steps.refresh();
+      tell();
+    };
+    const steps = stepThrough(root, (at) => {
+      const s = method(bar.input.valueAsNumber, at);
+      $('[data-figure]').innerHTML = s.art;
+      return s.caption;
+    });
+    const bar = slider(root, 'pair-long', update);
+    const point = dragPoint(root, 'long', (x) => { const to = longAt(x); if (to !== bar.input.valueAsNumber) { bar.input.valueAsNumber = to; update(); } });
+    // The drawing is left as it is, so that its parts move to their new places.
+    button.addEventListener('click', () => {
+      if (stage !== 'flat') return;
+      const focused = document.activeElement === button;
+      stage = 'bent';
+      svg.dataset.stage = 'bent';
+      tell();
+      // A second tap on the same spot must not answer the question.
+      answers.forEach((b) => { b.disabled = true; });
+      setTimeout(() => answers.forEach((b) => { b.disabled = false; }), 600);
+      if (focused) question.focus({ preventScroll: true });
+    });
+    answers.forEach((b, i) => b.addEventListener('click', () => {
+      if (pressed(b)) return;
+      press(answers, (o) => o === b);
+      stage = 'guessed';
+      answer = i;
+      tell();
+      open.enable(true);
+    }));
+    open.enable(false);
+    steps.start(BEND_STEPS);
+    update();
+  }
+
+  {
+    const root = document.querySelector<HTMLElement>('#pair-recipes')!;
+    const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const say = verdict(root), recipes = [...root.querySelectorAll<HTMLButtonElement>('[data-recipe]')], quick = [...root.querySelectorAll<HTMLButtonElement>('[data-pick]')];
+    /** Every pair that has gone through both checks, so that 1 and 3/2 count once in any order. */
+    const tried = new Set<string>();
+    let which: Recipe = 1, pick: Frac = picks[OPENING]!, last = '', told = outcome(which, pick, 1);
+    reveal(root);
+    const reason = stepThrough(root, (at) => {
+      const s = why(which, pick, at);
+      $('[data-figure]').innerHTML = s.art;
+      return s.caption;
+    });
+    const update = () => {
+      const r = recipe(which, pick);
+      const pair = `${text(r.larger)} ${text(r.smaller).replace('−', '')}`, now = `${which} ${text(pick)}`;
+      // The same pick again changes nothing, so its message stays.
+      if (now !== last) { const again = tried.has(pair); tried.add(pair); told = outcome(which, pick, tried.size, again); last = now; }
+      press(recipes, (b) => Number(b.dataset.recipe) === which);
+      press(quick, (b) => equal(picks[Number(b.dataset.pick)]!, pick));
+      $('[data-work]').innerHTML = working(which, pick).map((w) => `<div${w.low ? ' class="low"' : ''}><dt>${w.name} <b>${w.value}</b></dt><dd><small>${w.how}</small>${w.line}</dd></div>`).join('');
+      $('[data-checks]').innerHTML = rows(recipeChecks(which, pick));
+      say(told);
+      reason.refresh();
+    };
+    const own = numberFields(root, ['top', 'bottom'], () => {
+      const typed = own.read();
+      if (!typed) return say({ right: false, words: `There is room here for whole numbers from 1 to ${MOST}, above and below. The table still shows ${html(pick)}.` });
+      pick = frac(typed.top, typed.bottom);
+      update();
+    });
+    // Another recipe has another reason, so it starts again. The pick can change under the reader's eyes.
+    recipes.forEach((b) => b.addEventListener('click', () => { if (pressed(b)) return; which = Number(b.dataset.recipe) as Recipe; reason.start(whySteps[which]); update(); }));
+    quick.forEach((b) => b.addEventListener('click', () => {
+      pick = picks[Number(b.dataset.pick)]!;
+      own.write({ top: Number(pick.n), bottom: Number(pick.d) });
+      own.read();
+      update();
+    }));
+    reason.start(whySteps[which]);
+    update();
+  }
+</script>

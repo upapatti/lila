@@ -1,0 +1,27 @@
+---
+const every = (step: number, from = 0) => Array.from({ length: Math.ceil((2400 - from) / step) }, (_, i) => from + i * step);
+const spin = (n: number) => Array.from({ length: n }, (_, i) => (360 / n) * i);
+---
+<svg viewBox="0 0 2400 240" aria-hidden="true">
+  <circle cx="1545" cy="52" r="30" fill="#f6d774" />
+  <path d="M0 168C200 110 380 150 600 140S980 114 1200 138 1580 172 1800 132 2180 118 2400 160V240H0Z" fill="#b4d8b0" />
+  <path d="M0 190C260 160 480 196 760 178S1140 164 1330 184 1760 204 1980 176 2280 176 2400 188V240H0Z" fill="#8cc08a" />
+  {[220, 530, 1740, 2100].map((x, i) => (
+    <g transform={`translate(${x} ${i % 2 ? 180 : 186})`}>
+      <path d="M-5 10C-3-20-6-38-2-62H4C3-38 5-20 8 10Z" fill="#7a5638" />
+      <path d="M-58-60C-70-92-38-118-16-108 0-132 40-124 44-102 72-98 72-62 50-54 24-38-36-38-58-60Z" fill="#3f8459" />
+      {[[-34, -70], [-10, -92], [22, -98], [42, -72], [8, -62]].map(([a, b]) => (
+        <g transform={`translate(${a} ${b})`}>{spin(12).map((r) => <line y1="-4" y2="-9" stroke="#f3ab63" stroke-width="1.6" transform={`rotate(${r})`} />)}<circle r="5.5" fill="#dc7420" /></g>
+      ))}
+    </g>
+  ))}
+  {every(150, 60).map((x, i) => (
+    <g transform={`translate(${x} ${212 + (i % 3) * 6})`}>
+      <path d="M0 24C2 8-2-6 0-20M0 6C-10 2-14-4-16-10M0 10C10 6 14 0 16-6" fill="none" stroke="#2d6b45" stroke-width="2.5" stroke-linecap="round" />
+      <g transform="translate(0 -24)">{spin(i % 2 ? 5 : 6).map((r) => <ellipse cy="-7" rx="4" ry="7" fill={i % 2 ? '#fff' : '#b57dca'} transform={`rotate(${r})`} />)}<circle r="3.4" fill="#f4cf52" /></g>
+    </g>
+  ))}
+  <path d="M0 232C300 218 700 238 1200 228S2000 222 2400 232V240H0Z" fill="#5fa168" />
+  <path d="M1060 172C1090 124 1140 176 1172 134S1230 112 1262 126" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round" />
+  {[[1268, 126], [1180, 150], [1092, 178], [905, 150], [1470, 128], [620, 130], [1660, 124]].map(([x, y]) => <g transform={`translate(${x} ${y}) scale(1.25)`}><use href="#bee" /></g>)}
+</svg>

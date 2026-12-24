@@ -1,0 +1,80 @@
+[
+  {
+    "entry": 70,
+    "settled": "Seen on the page at 600 dpi: the last sign of समानजाती is the single closed loop of ी, as in जीवानां (75), not the two strokes of ौ. The mark under the reph in विधिर्विलोमे is a piece of the reph, not an anusvara. The reph over the same letters in 85 is broken in the same way."
+  },
+  {
+    "entry": 71,
+    "settled": "Seen on the page: ब in बणिग्वर has its inner stroke, and the letter after ग् is व. हि in ब्रूहि is filled with ink, but its outline is that of ह in उदाहरणम्."
+  },
+  {
+    "entry": 72,
+    "settled": "The joined letter in किमाचक्ष्व is the older form of क्ष्व: at 1200 dpi it has the same strokes as in प्रचक्ष्व (176, page 257). The dot between कि and मा stands well above the height of an anusvara and is a speck, and so is the faint mark over ल्ल."
+  },
+  {
+    "entry": 75,
+    "rulings": [
+      {
+        "a": "",
+        "b": "यत्र इच्छावृद्धौ फले ह्रासः ह्रासे वा फले वृद्धिस्तत्र व्यस्तं त्रैराशिकं स्यात् ।",
+        "take": "",
+        "why": "Both readers saw this sentence and copied it alike. It explains verse 74 in prose, and the rules leave out explanations. Only तद्यथा, which introduces this verse, is kept."
+      }
+    ],
+    "settled": "Seen on the page: the prose sentence stands between verses 74 and 75, and तद्यथा with a long dash ends its last line. The dash is written as –, because the check does not accept the longer one."
+  },
+  {
+    "entry": 76,
+    "settled": "Seen on the page at 1200 dpi: under ध in द्विधूर्वहो an arch with a tail to the right and a dot are left. They fall on the upper curve and the inner end of a whole ू, as in मूल्यं (83), and don't fit the open bowl of ु. The metre fits either, so it does not help here. ति in विंशतिवत्सरा is blotted, but the arch and upright of त show. The stroke at the foot of the first प्राप्नोति is a stray mark. षोड़श has a dot under ड.",
+    "open": [
+      "The vowel sign ू in द्विधूर्वहो is broken in our copy, and is read from what is left of it."
+    ]
+  },
+  {
+    "entry": 77,
+    "settled": "Seen on the page: the lower part of द्ग in चेद्गद्यानक is filled with ink, but it has the small hanging ग. In दशवर्णं and सुवर्णं the anusvara stands inside the reph."
+  },
+  {
+    "entry": 78,
+    "settled": "Seen on the page: ढ has a dot under it both times, and शस्यस्य begins with श. The dot above पञ्चाढ़केन is too high to belong to a letter."
+  },
+  {
+    "entry": 79,
+    "settled": "Seen on the page: there is a narrow gap after पञ्च, kept as a space. ब in बधे and बध has its inner stroke, as in बहु. The marks above स्वल्प are specks."
+  },
+  {
+    "entry": 80,
+    "settled": "Seen on the page: पञ्चकलान्तरं is one word, and षोड़शानाम् has a dot under ड."
+  },
+  {
+    "entry": 81,
+    "settled": "त्र्यं in सत्र्यंश has the same strokes at 1200 dpi as in verses 51 and 54 (pages 206 and 209), with the inner stroke that त्य in सप्तत्या (73) does not have. The higher dot near कलान्तरं is a speck; the anusvara stands over रं. पञ्चसपञ्चमांशाः is one word."
+  },
+  {
+    "entry": 82,
+    "settled": "Under द्र in चेद्रूपै only a small piece of a vowel sign is left. Its shape would fit ु or ू. The metre needs a long syllable here, so it is read as ू. The dot over the danda after शतम् is a speck. Both ब in बणिग्बाणिज्यकं have their inner stroke, and ग् has a virama.",
+    "open": [
+      "The vowel sign ू in चेद्रूपैरुत्कट… is almost gone in our copy. A trace shows that there was a sign, and the metre shows that it was the long one."
+    ]
+  },
+  {
+    "entry": 83,
+    "settled": "Seen on the page: चतुर्वर्गाङ्गुलाविस्तृतौ and पट्टादीर्घतया are each printed without a space, with a clear ा. The marks around the last two lines are specks."
+  },
+  {
+    "entry": 84,
+    "settled": "Seen on the page: प्रमित- ends a line and योगव्यूतिमात्रे begins the next, with no space before गव्यूति. भाटकः has a visarga, and ट् in षट्के has a virama."
+  },
+  {
+    "entry": 85,
+    "settled": "The reph over वि in विधिर्विपर्य्यय is broken in two pieces, and there is no anusvara. हि is filled with ink, but its outline is clear.",
+    "noMetre": "The verse is half a stanza, as its lead-in says, and its two lines have different lengths: 12 syllables as in vaṃśastha (LGLGGLLGLGLG), then 11 as in upajāti (LGLGGLLGLGG). Each line is regular, but the check knows no metre that mixes them. The page was read again and has no letter too many.",
+    "open": [
+      "No metre label is shown above because the automated check does not recognise a mixed half-stanza: the first line fits vaṃśastha (12 syllables) and the second fits upajāti (11 syllables)."
+    ]
+  },
+  {
+    "entry": 86,
+    "settled": "Seen on the page: the tail of द in वदाशु is broken, and the mark below it is its end. दाड़िमानि has a dot under ड both times."
+  }
+]

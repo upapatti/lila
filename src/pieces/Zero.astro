@@ -1,0 +1,122 @@
+---
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import Verdict from './controls/Verdict.astro';
+import { LARGEST, SIZE, TRY, VIEW, bars, drawing, goal, guesses, method, question } from './zero.ts';
+// The page has two pieces: the puzzle with its zeros, and the same chain with a small number. The script connects both, so both must be on the page.
+interface Props { part: 'puzzle' | 'small' }
+const { part } = Astro.props;
+---
+{part === 'puzzle' ? (
+  <section class="piece zero" id="zero-puzzle" aria-label="Find the number that ends as 63">
+    <p class="ask">{goal}</p>
+    <svg class="scene" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true" data-art set:html={drawing(TRY.start, 0)} />
+    <p class="sr" data-spoken></p>
+    <div class="controls">
+      <Slider id="zero-try" min={TRY.min} max={TRY.max} value={TRY.start} less="One less" more="One more">Your number: <output data-out>{TRY.start}</output></Slider>
+      <button type="button" class="main" data-send>Send it through</button>
+      <Verdict />
+      <Reveal panel="zero-how" locked="Send a number to see the method" />
+    </div>
+    <div class="how" id="zero-how" hidden><ol class="steps">{method().map((s) => <li set:html={s} />)}</ol></div>
+  </section>
+) : (
+  <section class="piece zero" id="zero-small" aria-label="Put a small number in place of the zeros">
+    <p class="ask">{question}</p>
+    <div class="three" role="group" aria-label="What the red bar will do">{guesses.map((g, i) => <button type="button" data-guess={i} aria-pressed="false">{g}</button>)}</div>
+    <svg class="scene" viewBox={`0 0 ${VIEW.w} ${VIEW.h}`} aria-hidden="true" data-art set:html={bars(LARGEST)} />
+    <p class="sr" data-spoken></p>
+    <div class="controls">
+      <Slider id="zero-z" min={0} max={LARGEST} value={LARGEST} less="Make z smaller" more="Make z larger">z = <output data-out></output></Slider>
+      <Verdict />
+    </div>
+  </section>
+)}
+
+<style is:global>
+  .zero .ask { margin: 0 0 0.6rem; font-weight: 600; min-height: 1.5rem; }
+  .piece.zero svg.scene { width: min(calc(100% + 2rem), 34rem); margin: 0.5rem max(-1rem, calc((100% - 34rem) / 2)) 0.5rem; }
+  .zero .sum { white-space: nowrap; }
+  .zero .verdict { min-height: 4.5rem; }
+  #zero-small .verdict { min-height: 5.75rem; }
+  .zero .three { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.5rem; }
+  .zero .three button { padding: 0.3rem 0.4rem; line-height: 1.25; }
+  .zero [aria-pressed='true'] { background: var(--good); border-width: 2px; }
+  .zero .how { max-width: 34rem; margin: 0.5rem auto 0; }
+  @media (max-width: 36rem) {
+    #zero-small .ask { min-height: 3rem; }
+    #zero-puzzle .verdict { min-height: 7.3rem; }
+    #zero-small .verdict { min-height: 9rem; }
+  }
+</style>
+
+<script>
+  import { reveal, slider, verdict } from './controls/controls.ts';
+  import { spokenOf } from './show.ts';
+  import { DONE, LARGEST, barWords, bars, decimal, drawing, inWords, judge, running, sizes, told, waiting } from './zero.ts';
+
+  const ends = (root: HTMLElement, input: HTMLInputElement) => { for (const b of root.querySelectorAll<HTMLButtonElement>('[data-step]')) b.disabled = input.disabled || input.value === (b.dataset.step === '1' ? input.max : input.min); };
+  {
+    const root = document.querySelector<HTMLElement>('#zero-puzzle')!, $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const say = verdict(root), how = reveal(root);
+    let timer = 0;
+    const draw = (at: number) => {
+      const n = pick.input.valueAsNumber;
+      $('[data-art]').innerHTML = drawing(n, at);
+      $('[data-spoken]').textContent = spokenOf(inWords(n, at));
+    };
+    /** The filled button is the one to press now: the method, once the number is found. */
+    const found = (yes: boolean) => { $('[data-send]').classList.toggle('main', !yes); $('[data-reveal]').classList.toggle('main', yes); };
+    const fresh = () => {
+      clearTimeout(timer);
+      found(false);
+      $('[data-out]').textContent = pick.input.value;
+      ends(root, pick.input);
+      draw(0);
+      say({ right: false, words: waiting(pick.input.valueAsNumber) });
+    };
+    const pick = slider(root, 'zero-try', fresh);
+    $('[data-send]').addEventListener('click', () => {
+      clearTimeout(timer);
+      const go = (at: number) => {
+        draw(at);
+        if (at < DONE) { timer = window.setTimeout(() => go(at + 1), 550); return; }
+        const now = judge(pick.input.valueAsNumber);
+        say(now);
+        found(now.right);
+        // The method prints the answer, so it waits for a first guess.
+        how.enable(true);
+      };
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return go(DONE);
+      say({ right: false, words: running });
+      go(1);
+    });
+    how.enable(false);
+    fresh();
+  }
+  {
+    const root = document.querySelector<HTMLElement>('#zero-small')!, $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const say = verdict(root), buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-guess]')];
+    let guess: number | null = null;
+    const draw = () => {
+      const at = z.input.valueAsNumber, name = decimal(sizes[at]!);
+      $('[data-art]').innerHTML = bars(at);
+      $('[data-spoken]').textContent = barWords(at);
+      $('[data-out]').textContent = name;
+      z.input.setAttribute('aria-valuetext', name);
+      say(told(guess, at));
+      ends(root, z.input);
+    };
+    const z = slider(root, 'zero-z', draw);
+    buttons.forEach((b, i) => b.addEventListener('click', () => {
+      if (guess === i) return;
+      guess = i;
+      buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      z.enable(true);
+      z.input.valueAsNumber = LARGEST;
+      draw();
+    }));
+    z.enable(false);
+    draw();
+  }
+</script>

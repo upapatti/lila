@@ -1,0 +1,171 @@
+---
+import DragPoint from './controls/DragPoint.astro';
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { BALL, COUNTS, CUT, FIRST, FLAG, ROLL, ROOM, answers, ballDrawing, ballWords, rollGoal, rows, sliceGoal, table, wheels } from './circle-and-ball.ts';
+import { html, text } from './show.ts';
+// The page has two pieces, a wheel to roll and a circle to slice, and a still picture of the ball. The first two must both be on the page, because the script connects both.
+interface Props { part: 'wheel' | 'slices' | 'ball' }
+const { part } = Astro.props;
+---
+{part === 'wheel' ? (
+  <section class="piece circle-ball" id="circle-wheel" aria-label="Guess how far a wheel rolls in one turn">
+    <p class="ask" data-goal set:html={rollGoal(wheels[0]!)} />
+    <svg class="scene" viewBox={`0 0 ${ROLL.w} ${ROLL.h}`} aria-hidden="true">
+      <rect width="400" height="128" fill="var(--sky)" /><rect y="128" width="400" height="68" fill="#e9d0ab" />
+      <g data-art></g>
+      <DragPoint name="flag" fill="var(--mark)" />
+    </svg>
+    <div class="controls">
+      <Slider id="circle-flag" min={FLAG.min} max={FLAG.max} value={FLAG.start} less="Move the flag left" more="Move the flag right">The flag: <output data-out></output></Slider>
+      <button type="button" class="main" data-roll>Roll the wheel one turn</button>
+      <Verdict />
+      <div>
+        <p class="ask" id="circle-other">Another wheel</p>
+        <div class="choices" role="group" aria-labelledby="circle-other">
+          {wheels.map((w, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}>{text(w)} across</button>)}
+        </div>
+      </div>
+    </div>
+  </section>
+) : part === 'slices' ? (
+  <section class="piece circle-ball" id="circle-slices" aria-label="Cut a circle into slices and lay them out">
+    <p class="ask">{sliceGoal}</p>
+    <svg class="scene" viewBox={`0 0 ${CUT.w} ${CUT.h}`} aria-hidden="true">
+      <rect width="400" height={CUT.h} fill="var(--sky)" />
+      <g data-art></g>
+    </svg>
+    <div class="controls">
+      <Slider id="circle-count" min={0} max={COUNTS.length - 1} value={FIRST} less="Fewer slices" more="More slices">Slices: <output data-out></output></Slider>
+      <div>
+        <p class="ask" id="circle-answer">The long side is</p>
+        <div class="choices three" role="group" aria-labelledby="circle-answer">
+          {answers.map((a, i) => <button type="button" data-answer={i} aria-pressed="false">{a}</button>)}
+        </div>
+      </div>
+      <Verdict />
+      <Reveal panel="circle-how" />
+    </div>
+    <div class="how" id="circle-how" hidden>
+      <svg viewBox={`0 0 ${ROOM.w} ${ROOM.h}`} data-method aria-hidden="true"></svg>
+      <StepThrough room="10.5rem" counted />
+    </div>
+  </section>
+) : (
+  <section class="piece circle-ball" id="circle-ball-still" aria-label="The numbers for a circle and a ball 7 across">
+    <svg viewBox={`0 0 ${BALL.w} ${BALL.h}`} aria-hidden="true" set:html={ballDrawing()} />
+    <p class="caption">{ballWords}</p>
+    <table>
+      <thead><tr><th scope="col">7 across</th><th scope="col">Closer</th><th scope="col">Everyday</th></tr></thead>
+      <tbody>{rows.map(([name, key]) => <tr><th scope="row">{name}</th>{table.map((t) => <td set:html={html(t[key])} />)}</tr>)}</tbody>
+    </table>
+  </section>
+)}
+
+<style is:global>
+  .circle-ball .ask { margin: 0 0 0.5rem; font-weight: 600; }
+  .circle-ball .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .circle-ball .choices.three { grid-template-columns: repeat(3, 1fr); }
+  .circle-ball .choices button { padding: 0.3rem 0.35rem; line-height: 1.25; }
+  .circle-ball .choices.three button { font-size: 0.95rem; }
+  .circle-ball .choices [aria-pressed='true'] { background: var(--good); border-width: 2px; }
+  .circle-ball .verdict { min-height: 4.5rem; }
+  #circle-slices svg.scene { width: min(calc(100% + 2rem), 28rem); margin-inline: max(-1rem, calc((100% - 28rem) / 2)); }
+  .circle-ball .how { max-width: 28rem; margin: 1rem auto 0; }
+  #circle-ball-still svg { max-width: 30rem; margin-inline: auto; }
+  #circle-ball-still table { border-collapse: collapse; width: 100%; }
+  #circle-ball-still th, #circle-ball-still td { padding: 0.35rem 0.3rem; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+  #circle-ball-still th:first-child { text-align: left; }
+  #circle-ball-still tbody th { font-weight: 400; }
+  @media (max-width: 36rem) { .circle-ball .verdict { min-height: 7.5rem; } }
+</style>
+
+<script>
+  import { dragPoint, reveal, slider, stepThrough, verdict } from './controls/controls.ts';
+  import { COUNTS, FLAG, STEPS, type Rolling, flagAt, flagWords, method, rollDrawing, rollGoal, rollGuess, sliceDrawing, sliceGuess, wheels } from './circle-and-ball.ts';
+
+  const press = (buttons: HTMLButtonElement[], on: HTMLButtonElement | null) => buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === on)));
+  /** How long one turn of the wheel takes, in milliseconds. */
+  const TURN = 2400;
+
+  {
+    const root = document.querySelector<HTMLElement>('#circle-wheel')!;
+    const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const say = verdict(root), roll = $<HTMLButtonElement>('[data-roll]'), choices = [...root.querySelectorAll<HTMLButtonElement>('[data-choice]')];
+    let across = wheels[0]!, state: Rolling = 'before', turn = 0, frame = 0;
+    const draw = () => {
+      const d = rollDrawing(bar.input.valueAsNumber, turn, across);
+      $('[data-art]').innerHTML = d.art;
+      flag.place(...d.handle);
+    };
+    const update = () => {
+      const at = bar.input.valueAsNumber;
+      draw();
+      $('[data-out]').textContent = flagWords(at);
+      bar.input.setAttribute('aria-valuetext', flagWords(at));
+      say(rollGuess(at, state, across));
+    };
+    const bar = slider(root, 'circle-flag', update);
+    const flag = dragPoint(root, 'flag', (x) => { bar.input.valueAsNumber = flagAt(x); update(); });
+    roll.addEventListener('click', () => {
+      cancelAnimationFrame(frame);
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { state = 'done'; turn = 1; return update(); }
+      state = 'rolling';
+      turn = 0;
+      update();
+      let began: number | undefined;
+      const go = (now: number) => {
+        began ??= now;
+        const t = Math.min(1, (now - began) / TURN);
+        turn = t * t * (3 - 2 * t);
+        if (t < 1) { draw(); frame = requestAnimationFrame(go); } else { turn = 1; state = 'done'; update(); }
+      };
+      frame = requestAnimationFrame(go);
+    });
+    choices.forEach((b, i) => b.addEventListener('click', () => {
+      if (across === wheels[i]) return;
+      cancelAnimationFrame(frame);
+      across = wheels[i]!;
+      state = 'before';
+      turn = 0;
+      press(choices, b);
+      bar.input.valueAsNumber = FLAG.start;
+      $('[data-goal]').innerHTML = rollGoal(across);
+      update();
+    }));
+    update();
+  }
+
+  {
+    const root = document.querySelector<HTMLElement>('#circle-slices')!;
+    const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const say = verdict(root), panel = $<HTMLElement>('.how'), buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-answer]')];
+    let answer: number | null = null;
+    const count = () => COUNTS[bar.input.valueAsNumber]!;
+    const update = () => {
+      const n = count();
+      $('[data-art]').innerHTML = sliceDrawing(n, answer);
+      $('[data-out]').textContent = String(n);
+      bar.input.setAttribute('aria-valuetext', `${n} slices`);
+      say(sliceGuess(n, answer));
+      steps.refresh();
+    };
+    const steps = stepThrough(root, (i) => { const m = method(count(), i); $('[data-method]').innerHTML = m.art; return m.caption; });
+    const bar = slider(root, 'circle-count', update);
+    // The method gives the answer, so it waits for a guess.
+    const how = reveal(root);
+    how.enable(false);
+    buttons.forEach((b, i) => b.addEventListener('click', () => {
+      if (answer === i) return;
+      answer = i;
+      press(buttons, b);
+      how.enable(true);
+      if (!panel.hidden) { $<HTMLButtonElement>('[data-reveal]').click(); steps.start(STEPS); }
+      update();
+    }));
+    steps.start(STEPS);
+    update();
+  }
+</script>

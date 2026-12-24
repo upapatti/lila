@@ -1,0 +1,174 @@
+---
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { GRAIN_WORDS, GUESS, ROOM, ROUND, SIZE, choices, goals, grains } from './grain.ts';
+---
+<section class="piece" id="grain" aria-label="Guess how much grain makes a heap, then make up the heaps that lean on walls">
+  <p class="ask" data-goal>{goals.pour}</p>
+  <svg class="scene" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true">
+    <rect width="400" height={SIZE.h} fill="#e9d9a6" /><rect width="400" height="60" fill="#c3d293" />
+    <path d="M0 60q20-5 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#adc27a" stroke-width="3" />
+    <g data-art></g>
+  </svg>
+  <div class="controls">
+    <div class="now">
+      <div data-turn="pour">
+        <Slider id="grain-guess" min={GUESS.min} max={GUESS.max} value={GUESS.start} less="Less grain" more="More grain">Your guess: <output data-out></output></Slider>
+        <button type="button" class="main" data-pour>Pour it out</button>
+      </div>
+      <div data-turn="lean" class="choices" role="group" aria-label="Which would be the largest whole heap?" hidden>
+        {choices.map((c, i) => <button type="button" data-choice={i} aria-pressed="false">{c}</button>)}
+      </div>
+      <div data-turn="change" hidden>
+        <Slider id="grain-round" min={ROUND.min} max={ROUND.max} value={ROUND.start} less="A smaller heap" more="A larger heap">Way round: <output data-round></output></Slider>
+        <div class="kinds" role="group" aria-label="The grain">
+          {grains.map((g) => <button type="button" data-grain={g} aria-pressed="false">{GRAIN_WORDS[g].button}<small>{GRAIN_WORDS[g].part}</small></button>)}
+        </div>
+      </div>
+    </div>
+    <Verdict />
+    <div class="two">
+      <Reveal panel="grain-how" locked="Make a guess first" />
+      <button type="button" data-go disabled>Next: against a wall</button>
+    </div>
+  </div>
+  <div class="how" id="grain-how" hidden>
+    <svg viewBox={`0 0 ${ROOM.w} ${ROOM.h}`} data-method aria-hidden="true"></svg>
+    <StepThrough room="var(--room)" counted />
+  </div>
+</section>
+
+<style is:global>
+  #grain .ask { margin: 0 0 0.5rem; font-weight: 600; min-height: 3rem; }
+  #grain .now { min-height: 8.9rem; }
+  #grain .now > div:not([hidden]) { display: grid; gap: 0.6rem; }
+  #grain .now .choices, #grain .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  #grain .choices button { min-height: 4rem; }
+  #grain .kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+  #grain .kinds button { padding: 0.2rem; line-height: 1.15; }
+  #grain .kinds small { display: block; font-weight: 400; }
+  #grain .now [aria-pressed='true'] { background: var(--good); border-width: 2px; }
+  #grain .two button { padding: 0.3rem 0.5rem; line-height: 1.2; }
+  #grain .verdict { min-height: 4.9rem; }
+  #grain .how { --room: 6.35rem; max-width: 32rem; margin: 1rem auto 0; }
+  @media (max-width: 36rem) { #grain .ask { min-height: 4.5rem; } #grain .verdict { min-height: 8.75rem; } #grain .how { --room: 10.6rem; } }
+</style>
+
+<script>
+  import { reveal, slider, stepThrough, verdict } from './controls/controls.ts';
+  import type { Grain } from '../maths/grain.ts';
+  import { BOOK, LEANS, type Lean, SAME, ROUND, STEPS, amountAt, changed, chosen, filling, goals, leanMethod, leaningHeaps, openHeap, openMethod, poured, pouring, ready, roundAt, waiting } from './grain.ts';
+
+  const root = document.querySelector<HTMLElement>('#grain')!;
+  const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+  const all = <T extends Element>(s: string) => [...root.querySelectorAll<T>(s)];
+  const say = verdict(root), panel = $<HTMLElement>('.how'), show = $<HTMLButtonElement>('[data-reveal]'), go = $<HTMLButtonElement>('[data-go]'), pour = $<HTMLButtonElement>('[data-pour]');
+  const picks = all<HTMLButtonElement>('[data-choice]'), kinds = all<HTMLButtonElement>('[data-grain]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  /** How long a pour lasts, and how long a missing part takes to fill in. */
+  const POUR = 1600, FILL = 1100;
+
+  let stage: 'open' | 'lean' = 'open', grain: Grain = BOOK.grain, frame = 0;
+  // The open heap: what lies on the floor, what was poured last, and whether the guess was right.
+  let lies: number | null = null, last: number | null = null, openDone = false, opened = false;
+  // The leaning heaps: which are made whole, the choice, and whether it was right.
+  let whole: Record<Lean, number> = { wall: 0, inner: 0, outer: 0 }, choice: number | null = null, leanDone = false;
+  const round = () => roundAt(size.input.valueAsNumber);
+
+  function draw() {
+    $('[data-art]').innerHTML = stage === 'open'
+      ? openHeap({ round: round(), grain, lies, known: openDone })
+      : leaningHeaps(whole, leanDone);
+  }
+  /** Everything around the drawing. */
+  function labels() {
+    const turn = stage === 'lean' ? 'lean' : openDone ? 'change' : 'pour';
+    for (const e of all<HTMLElement>('[data-turn]')) e.hidden = e.dataset.turn !== turn;
+    $('[data-goal]').textContent = goals[stage === 'lean' && leanDone ? 'leaned' : turn];
+    const amount = `${amountAt(guess.input.valueAsNumber)} solid cubits`;
+    $('[data-out]').textContent = amount;
+    guess.input.setAttribute('aria-valuetext', amount);
+    $('[data-round]').textContent = `${round()} cubits`;
+    size.input.setAttribute('aria-valuetext', `${round()} cubits`);
+    kinds.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.grain === grain)));
+    picks.forEach((b, i) => { b.setAttribute('aria-pressed', String(i === choice)); b.disabled = leanDone && i !== SAME; });
+    go.textContent = stage === 'open' ? 'Next: against a wall' : 'Back to the open heap';
+    go.disabled = stage === 'open' && !openDone && !opened;
+    how.enable(stage === 'open' ? openDone || last !== null : leanDone || choice !== null);
+    // One filled button at a time: pour, then go on.
+    const next = stage === 'open' && openDone && !leanDone;
+    go.classList.toggle('main', next);
+    show.classList.toggle('main', stage === 'lean' && leanDone);
+  }
+  function words() {
+    if (stage === 'lean') say(choice === null ? { right: false, words: waiting } : chosen(choice, LEANS.filter((p) => whole[p] === 1)));
+    else if (openDone) say(round() === BOOK.round && grain === BOOK.grain ? poured(600) : changed(round(), grain));
+    else say(lies === null ? { right: false, words: ready(last) } : poured(lies));
+  }
+  const update = () => { labels(); draw(); words(); };
+
+  /** What is moving now, ready to go straight to its end. */
+  let finish = () => {};
+  /** Calls `part` with 0 to 1 over a time, then `end`. Without motion it goes straight to the end. */
+  function run(time: number, part: (k: number) => void, end: () => void) {
+    const stop = () => { cancelAnimationFrame(frame); finish = () => {}; };
+    finish = () => { stop(); part(1); end(); };
+    const from = performance.now();
+    const tick = (now: number) => {
+      const k = Math.max(0, now - from) / time;
+      if (still.matches || k >= 1) return finish();
+      part(k);
+      draw();
+      frame = requestAnimationFrame(tick);
+    };
+    tick(from);
+  }
+
+  const guess = slider(root, 'grain-guess', () => { cancelAnimationFrame(frame); finish = () => {}; lies = null; update(); });
+  const size = slider(root, 'grain-round', update);
+  const how = reveal(root);
+  const steps = stepThrough(root, (i) => { const m = (stage === 'open' ? openMethod : leanMethod)(i); $('[data-method]').innerHTML = m.art; return m.caption; });
+  // The method gives the answer, so it opens the way on too.
+  show.addEventListener('click', () => { opened ||= stage === 'open'; labels(); });
+
+  pour.addEventListener('click', () => {
+    const amount = amountAt(guess.input.valueAsNumber), told = poured(amount);
+    cancelAnimationFrame(frame);
+    say({ right: false, words: pouring });
+    run(POUR, (k) => { lies = amount * k; }, () => {
+      const held = document.activeElement === pour;
+      last = amount;
+      openDone = told.right;
+      update();
+      if (openDone && held) go.focus({ preventScroll: true });
+    });
+  });
+  picks.forEach((b, i) => b.addEventListener('click', () => {
+    if (i === choice) return;
+    // A part that is still filling in is finished first. If that was the right choice, it stands.
+    finish();
+    if (leanDone) return;
+    choice = i;
+    const fill = LEANS.filter((p, k) => (i === SAME || i === k) && whole[p] === 0);
+    labels();
+    say({ right: false, words: filling });
+    run(fill.length ? FILL : 1, (k) => { for (const p of fill) whole[p] = k; }, () => { leanDone = i === SAME; update(); });
+  }));
+  kinds.forEach((b) => b.addEventListener('click', () => { if (b.dataset.grain === grain) return; grain = b.dataset.grain as Grain; update(); }));
+  go.addEventListener('click', () => {
+    // Whatever is moving goes to its end first, so that nothing is left half done.
+    finish();
+    stage = stage === 'open' ? 'lean' : 'open';
+    if (!panel.hidden) show.click();
+    steps.start(STEPS);
+    update();
+    const top = $('[data-goal]');
+    if (top.getBoundingClientRect().top < 0) top.scrollIntoView({ block: 'start' });
+  });
+
+  steps.start(STEPS);
+  size.input.valueAsNumber = ROUND.start;
+  update();
+</script>

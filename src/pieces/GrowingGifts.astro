@@ -1,0 +1,195 @@
+---
+import DragPoint from './controls/DragPoint.astro';
+import NumberField from './controls/NumberField.astro';
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import Verdict from './controls/Verdict.astro';
+import { BACK, LIMITS, SIZE, choices, goal, last, opening, questions } from './growing-gifts.ts';
+// The page has two pieces: the stairs to level, and the same stairs read backwards. The script connects both, so both must be on the page.
+interface Props { part: 'level' | 'back' }
+const { part } = Astro.props, c = choices[0]!, own = choices[2]!, q = questions[0]!;
+---
+{part === 'level' ? (
+  <section class="piece growing" id="growing-level" aria-label="Level the stairs of gifts">
+    <p class="ask" data-goal set:html={goal(c)} />
+    <svg class="scene" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true"><g data-art></g><DragPoint name="line" fill="var(--leaf)" /></svg>
+    <div class="controls">
+      <Slider id="growing-line" min={0} max={last(c.days)} value={opening(c.days)} less="Lower the line" more="Raise the line">The line: <output data-out></output></Slider>
+      <button type="button" class="main" data-pour>Level the stairs</button>
+      <Verdict />
+      <Reveal panel="growing-level-how" locked="Level the stairs to see the method" />
+    </div>
+    <div class="how" id="growing-level-how" hidden><ol class="steps" data-steps></ol></div>
+    <div class="other">
+      <p class="ask" id="growing-other">Try other stairs</p>
+      <div class="three" role="group" aria-labelledby="growing-other">{choices.map((x, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}>{x.name}</button>)}</div>
+      <div class="own" data-own hidden>
+        <NumberField name="first" min={LIMITS.first[0]} max={LIMITS.first[1]} value={own.first}>First gift</NumberField>
+        <NumberField name="increase" min={LIMITS.increase[0]} max={LIMITS.increase[1]} value={own.increase}>More a day</NumberField>
+        <NumberField name="days" min={LIMITS.days[0]} max={LIMITS.days[1]} value={own.days}>Days</NumberField>
+      </div>
+    </div>
+  </section>
+) : (
+  <section class="piece growing" id="growing-back" aria-label="Find the missing number of the stairs">
+    <div class="three" role="group" aria-label="What is missing">{questions.map((x, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}>{x.name}</button>)}</div>
+    <p class="ask" data-goal>{q.goal}</p>
+    <svg class="scene" viewBox={`0 0 ${BACK.w} ${BACK.h}`} aria-hidden="true" data-art></svg>
+    <div class="controls">
+      <Slider id="growing-guess" min={q.min} max={q.max} value={q.start} less={q.less} more={q.more}><span data-name></span> <output data-out></output></Slider>
+      <Verdict />
+      <Reveal panel="growing-back-how" nudge />
+    </div>
+    <div class="how" id="growing-back-how" hidden><ol class="steps" data-steps></ol></div>
+  </section>
+)}
+
+<style is:global>
+  .growing .ask { margin: 0 0 0.5rem; font-weight: 600; }
+  .growing [data-goal] { min-height: 3rem; }
+  .piece.growing svg.scene { width: min(calc(100% + 2rem), 32rem); margin: 0.5rem max(-1rem, calc((100% - 32rem) / 2)) 0.5rem; }
+  .growing .controls { margin-top: 0.25rem; }
+  /* A stacked fraction is taller than a whole number. */
+  .growing .guess label { display: flex; align-items: center; gap: 0.25rem; min-height: 2.75rem; }
+  .growing .verdict { min-height: 4.5rem; }
+  .growing .three, .growing .own { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+  .growing .three button { padding: 0.3rem 0.4rem; line-height: 1.25; }
+  .growing [aria-pressed='true'] { background: var(--good); border-width: 2px; }
+  .growing .other { margin-top: 1.25rem; }
+  .growing .own { margin-top: 0.75rem; }
+  .growing .number { flex-direction: column; align-items: stretch; gap: 0.15rem; }
+  .growing .number input { width: 100%; }
+  .growing .how { max-width: 32rem; margin: 1rem auto 0; }
+  #growing-back .three { margin-bottom: 0.9rem; }
+  /* The pieces above the line fall into the gaps, one after another. */
+  #growing-level .poured .move { transform: translate(var(--dx), var(--dy)); transition: transform 0.9s cubic-bezier(0.45, 0, 0.3, 1) calc(var(--n) * 0.12s); }
+  #growing-level .after { opacity: 0; }
+  #growing-level .poured .after { opacity: 1; transition: opacity 0.4s 1.2s; }
+  @media (prefers-reduced-motion: reduce) { #growing-level .poured .move, #growing-level .poured .after { transition: none; } }
+  @media (max-width: 36rem) {
+    .growing [data-goal] { min-height: 4.5rem; }
+    #growing-level .verdict { min-height: 6rem; }
+    #growing-back .verdict { min-height: 7.75rem; }
+    #growing-back .three button { min-height: 3.5rem; }
+  }
+</style>
+
+<script>
+  import { spokenOf } from './show.ts';
+  import { dragPoint, numberFields, reveal, slider, verdict } from './controls/controls.ts';
+  import { type Numbers, backDrawing, backSteps, choices, drawing, goal, guessWords, judge, last, lineWords, notUsable, opening, questions, settingAt, sliderWords, steps, told, waiting } from './growing-gifts.ts';
+
+  /** What the two pieces share: the choice buttons, the greyed ends of the slider, and a method that closes with every new puzzle. */
+  function piece(selector: string) {
+    const root = document.querySelector<HTMLElement>(selector)!;
+    const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const list = (words: string[]) => { $('[data-steps]').innerHTML = words.map((s) => `<li>${s}</li>`).join(''); };
+    const close = () => { if (!$('.how').hidden) $<HTMLButtonElement>('[data-reveal]').click(); };
+    const ends = (input: HTMLInputElement) => { for (const b of root.querySelectorAll<HTMLButtonElement>('[data-step]')) b.disabled = input.value === (b.dataset.step === '1' ? input.max : input.min); };
+    const choose = (pick: (i: number) => void) => {
+      const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-choice]')];
+      buttons.forEach((b, i) => b.addEventListener('click', () => {
+        if (b.getAttribute('aria-pressed') === 'true') return;
+        buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+        pick(i);
+      }));
+    };
+    return { root, $, list, close, ends, choose, say: verdict(root), method: reveal(root) };
+  }
+
+  {
+    const p = piece('#growing-level'), art = p.$<SVGGElement>('[data-art]'), pour = p.$<HTMLButtonElement>('[data-pour]'), show = p.$<HTMLButtonElement>('[data-reveal]');
+    let c: Numbers = choices[0]!, poured = false;
+    const draw = () => {
+      const at = bar.input.valueAsNumber, d = drawing(c, at), words = lineWords(c, at);
+      poured = false;
+      art.classList.remove('poured');
+      art.innerHTML = d.art;
+      point.place(...d.handle);
+      p.$('[data-out]').innerHTML = words;
+      bar.input.setAttribute('aria-valuetext', spokenOf(words));
+      p.ends(bar.input);
+      pour.textContent = 'Level the stairs';
+      pour.classList.add('main');
+      show.classList.remove('main');
+      p.say({ right: false, words: waiting(c, at) });
+    };
+    const bar = slider(p.root, 'growing-line', draw);
+    const point = dragPoint(p.root, 'line', (_, y) => {
+      const at = settingAt(c, y);
+      if (bar.input.disabled || at === bar.input.valueAsNumber) return;
+      bar.input.valueAsNumber = at;
+      draw();
+    });
+    pour.addEventListener('click', () => {
+      if (poured) return draw();
+      const told = judge(c, bar.input.valueAsNumber);
+      // Reading the box makes the browser draw the pieces in their old place first, so that they are seen to move.
+      art.getBoundingClientRect();
+      art.classList.add('poured');
+      poured = true;
+      p.say(told);
+      p.method.enable(true);
+      pour.textContent = 'Put the coins back';
+      pour.classList.remove('main');
+      show.classList.toggle('main', told.right);
+    });
+    /** Other numbers are a new guess: the line starts low, and the method is shut until a guess is made. */
+    const start = (numbers: Numbers) => {
+      c = numbers;
+      bar.input.max = String(last(c.days));
+      bar.input.valueAsNumber = opening(c.days);
+      bar.enable(true);
+      pour.disabled = false;
+      p.close();
+      p.method.enable(false);
+      p.$('[data-goal]').innerHTML = goal(c);
+      p.list(steps(c));
+      draw();
+    };
+    const typed = () => {
+      const own = fields.read();
+      if (own) return start(own);
+      p.close();
+      p.method.enable(false);
+      bar.enable(false);
+      pour.disabled = true;
+      p.say({ right: false, words: notUsable });
+    };
+    const fields = numberFields(p.root, ['first', 'increase', 'days'], typed);
+    p.choose((i) => {
+      p.$('[data-own]').hidden = !choices[i]!.own;
+      if (choices[i]!.own) typed(); else start(choices[i]!);
+    });
+    start(c);
+  }
+
+  {
+    const p = piece('#growing-back');
+    let q = questions[0]!;
+    const draw = () => {
+      const at = bar.input.valueAsNumber, words = guessWords(q, at);
+      p.$('[data-art]').innerHTML = backDrawing(q, at);
+      p.$('[data-out]').innerHTML = words;
+      bar.input.setAttribute('aria-valuetext', spokenOf(words));
+      p.ends(bar.input);
+      p.say(told(q, at));
+    };
+    const bar = slider(p.root, 'growing-guess', draw), [less, more] = p.root.querySelectorAll('[data-step]');
+    const start = (i: number) => {
+      q = questions[i]!;
+      p.close();
+      bar.input.min = String(q.min);
+      bar.input.max = String(q.max);
+      bar.input.valueAsNumber = q.start;
+      less!.setAttribute('aria-label', q.less);
+      more!.setAttribute('aria-label', q.more);
+      p.$('[data-goal]').textContent = q.goal;
+      p.$('[data-name]').textContent = sliderWords[q.kind];
+      p.list(backSteps(q));
+      draw();
+    };
+    p.choose(start);
+    start(0);
+  }
+</script>

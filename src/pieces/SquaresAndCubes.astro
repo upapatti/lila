@@ -1,0 +1,104 @@
+---
+import DragPoint from './controls/DragPoint.astro';
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { BOARD, FIRST, ROOM, SIZE, frames, goal, sizes } from './squares-and-cubes.ts';
+interface Props { part: 'cubes' | 'squares' }
+const { part } = Astro.props, { min, max, start } = frames[FIRST]!;
+---
+{part === 'cubes' ? (
+  <section class="piece cubes" id="cubes" aria-label="Fit the cubes into a square frame">
+    <p class="ask">{goal}</p>
+    <svg class="scene" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true"><rect width={SIZE.w} height={SIZE.h} fill="#fbf0d3" /><g data-art></g><DragPoint name="side" fill="var(--leaf)" /></svg>
+    <div class="controls">
+      <Slider id="cubes-side" min={min} max={max} value={start} less="Make the frame one smaller" more="Make the frame one larger">Side of the frame: <output data-out></output></Slider>
+      <Verdict />
+      <div>
+        <p class="ask" id="cubes-size">Use the cubes from 1 to</p>
+        <div class="sizes" role="group" aria-labelledby="cubes-size">{sizes.map((n) => <button type="button" data-size={n} aria-pressed={n === FIRST ? 'true' : 'false'}>{n}</button>)}</div>
+      </div>
+      <Reveal panel="cubes-how" show="Lay the cubes one by one" hide="Hide the layers" nudge="What changes when you increase the number by one?" />
+    </div>
+    <div class="how" id="cubes-how" hidden>
+      <svg viewBox={`0 0 ${ROOM.w} ${ROOM.h}`} data-method aria-hidden="true"></svg>
+      <StepThrough room="9.4rem" counted />
+    </div>
+  </section>
+) : (
+  <section class="piece cubes" id="squares" aria-label="Three sets of squares in an oblong">
+    <div class="how">
+      <svg viewBox={`0 0 ${BOARD.w} ${BOARD.h}`} data-method aria-hidden="true"></svg>
+      <StepThrough room="8.5rem" counted />
+    </div>
+  </section>
+)}
+
+<style is:global>
+  .piece.cubes .ask { margin: 0 0 0.5rem; font-weight: 600; }
+  @media (min-width: 36.01rem) { .piece.cubes .scene { max-width: 29rem; margin-inline: auto; border-radius: 9px; } }
+  .piece.cubes .verdict { min-height: 5.8rem; }
+  .piece.cubes .sizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; max-width: 20rem; }
+  .piece.cubes .sizes button { padding: 0; }
+  .piece.cubes .sizes [aria-pressed='true'] { background: var(--good); border-width: 2px; }
+  .piece.cubes .how { max-width: 31rem; margin: 1rem auto 0; }
+  .piece.cubes#squares .how { margin-top: 0; }
+  .piece.cubes .how text { stroke: var(--card); }
+  @media (max-width: 36rem) { .piece.cubes .verdict { min-height: 8.7rem; } .piece.cubes .caption { min-height: 12.5rem !important; } #cubes .caption { min-height: 13.9rem !important; } }
+  @keyframes cubes-slide { from { transform: translate(var(--dx), var(--dy)); } }
+  @keyframes cubes-gather { from { opacity: 0; } }
+  .piece.cubes .slide { animation: cubes-slide 1.2s cubic-bezier(0.4, 0, 0.2, 1) backwards; }
+  .piece.cubes .gather { animation: cubes-gather 1.2s ease-out backwards; }
+  @media (prefers-reduced-motion: reduce) { .piece.cubes .slide, .piece.cubes .gather { animation: none; } }
+</style>
+
+<script>
+  import { dragPoint, reveal, slider, stepThrough, verdict } from './controls/controls.ts';
+  import { FIRST, STEPS, caption, drawing, frames, guess, layers, sideAt, squares } from './squares-and-cubes.ts';
+
+  const root = document.querySelector<HTMLElement>('#cubes')!, panel = root.querySelector<HTMLElement>('#cubes-how')!, opener = root.querySelector<HTMLButtonElement>('[data-reveal]')!;
+  const art = root.querySelector('[data-art]')!, out = root.querySelector('[data-out]')!, method = root.querySelector('[data-method]')!;
+  const tell = verdict(root), buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-size]')];
+  let n: number = FIRST, side = 0;
+
+  reveal(root);
+  const steps = stepThrough(root, (i) => { method.innerHTML = layers(i); return caption(n, i); });
+  const bar = slider(root, 'cubes-side', () => set(bar.input.valueAsNumber));
+  const point = dragPoint(root, 'side', (x) => set(sideAt(n, x)));
+
+  function draw(to: number) {
+    side = bar.input.valueAsNumber = to;
+    const d = drawing(n, side);
+    art.innerHTML = d.art;
+    out.textContent = String(side);
+    point.place(...d.handle);
+    tell(guess(n, side));
+    // At an end of the slider, the button that would go further is greyed out.
+    for (const b of root.querySelectorAll<HTMLButtonElement>('[data-step]')) b.disabled = bar.input.value === (b.dataset.step === '1' ? bar.input.max : bar.input.min);
+  }
+  /** Moving the frame shows whether it fits. */
+  function set(to: number) {
+    if (to === side) return;
+    draw(to);
+  }
+  /** Other cubes are a new puzzle: it starts unsolved, with the method closed. */
+  function begin() {
+    const { min, max, start } = frames[n]!;
+    bar.input.min = String(min);
+    bar.input.max = String(max);
+    if (!panel.hidden) opener.click();
+    steps.start(n);
+    draw(start);
+  }
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    if (Number(b.dataset.size) === n) return;
+    n = Number(b.dataset.size);
+    buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    begin();
+  }));
+  begin();
+
+  const second = document.querySelector<HTMLElement>('#squares');
+  if (second) stepThrough(second, (i) => { const s = squares(i); second.querySelector('[data-method]')!.innerHTML = s.art; return s.caption; }).start(STEPS);
+</script>

@@ -1,0 +1,13 @@
+file,entry,kind,metre,where,note,status
+2-2,32,print,śārdūlavikrīḍita,last line next to वेत्सि,"The last line has 17 syllables for 19. A heavy and a light syllable are missing, with no gap on the page",open
+3-1,49,print,śārdūlavikrīḍita,end of the second half,"विलोमक्रियाम is printed without its virama, which adds a syllable (39 for 38)",open
+3-2,85,check,vaṃśastha and upajāti,whole half stanza,"A line of 12 syllables, then one of 11. Each is regular, but the check knows no metre that mixes them",open
+5,115,check,dodhaka,whole verse,"Regular (GLL three times and GG in each line). The check knows this metre since 2026-12-22, and the verse fits",settled
+5,117,check,dodhaka,whole verse,"Regular (GLL three times and GG in each line). The check knows this metre since 2026-12-22, and the verse fits",settled
+5,119,check,dodhaka,whole verse,"Regular (GLL three times and GG in each line). The check knows this metre since 2026-12-22, and the verse fits",settled
+5,122,check,dodhaka,whole half stanza,"Regular (GLL three times and GG in each line). The check knows this metre since 2026-12-22, and the verse fits",settled
+6-1,151,check,bhujaṅgaprayāta,whole verse,"Regular (LGG four times a line). The check knows this metre since 2026-12-22, and the verse fits",settled
+6-1,152,check,bhujaṅgaprayāta,whole verse,"Regular (LGG four times a line). The check knows this metre since 2026-12-22, and the verse fits",settled
+6-1,155,print,śārdūlavikrīḍita,line 2 syllables 7 and 18,"द्रूतं and द्रूमात् are printed with a long ū where the metre needs a short u",open
+6-1,160,print,gīti,first half syllable 9,"करोच्छ्राय is printed with a long ā where the metre needs a short a (31 beats for 30)",open
+6-3,213,print,vasantatilakā,line 2 syllable 2,"पञ्चहतः is printed with a short a where the metre needs a long one",open

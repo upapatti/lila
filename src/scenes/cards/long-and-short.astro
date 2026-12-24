@@ -1,0 +1,9 @@
+---
+// Palm leaves with long and short strokes. No writing is imitated, and nothing is counted.
+const leaf = ['lsllsl', 'sllsls'];
+---
+<rect x="-400" y="-60" width="1040" height="200" fill="#efdcb2" /><path d="M-400 118H640V140H-400Z" fill="#7d4a2e" /><path d="M-400 118H640" stroke="#5d3520" stroke-width="2" />
+{leaf.map((line, r) => <g transform={`translate(${r ? 24 : 16} ${r ? 70 : 20}) rotate(${r ? 1 : -1.5} 100 20)`}>
+  <rect width="200" height="40" rx="6" fill={r ? '#e3c48c' : '#f6e6c0'} stroke="#a98a4e" stroke-width="2" />
+  {[...line].map((s, i) => <rect x={10 + i * 30 + (s === 'l' ? 2 : 9)} y="13" width={s === 'l' ? 26 : 12} height="14" rx="5" fill={s === 'l' ? '#8c3320' : '#2d2216'} />)}
+</g>)}

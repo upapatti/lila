@@ -1,0 +1,73 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Court from '../scenes/Court.astro';
+import Needle from '../pieces/Needle.astro';
+import { FALLING, RISING, left, results, right, rods, table, tip } from '../pieces/needle.ts';
+import { add } from '../maths/fraction.ts';
+import { timesAsLarge } from '../maths/needle.ts';
+import { link } from '../data/link.ts';
+import { html, text } from '../pieces/show.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const polesSum = add(results.poles.left, results.poles.right);
+---
+<Page theme="court" heading="The needle" title="The needle · Līlāvatī" description="Two sides of a figure meet in a point high above it. Make a small copy whose height you know, and find how high the point is.">
+  <Court slot="scene" />
+  <div class="problem">
+    <p>A figure has a base of 300 and sides of 195 and 260. Uprights of 189 and 224 stand under its two top corners. Stretch both sides until they meet in a point, the needle. How high is it?</p>
+  </div>
+
+  <Needle />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entries 193 and 194, retold and shortened from Colebrooke’s 1817 translation. The left side is the 195, as in the book’s figure. He asks for <a href="#crossings">the crossings</a> too.</p>
+
+  <p><strong>The rule</strong> is in entries 198 to 200. The piece of the base between an upright and the corner beside it is called the link. Take one link, multiply it by the other upright, and divide by its own upright. That is the mean. Add the other link, and you have the divisor. The other upright times the base, divided by the divisor, is the needle’s height.</p>
+  <p><strong>Why it works.</strong> The verse says only that all of this is done with the rule of three. The commentator Gaṇeśa fills in the picture. From the top of one side, draw a line parallel to the other side. It cuts off a small needle inside the great one, with the same shape. Its base is the divisor, and its height is an upright that you know already. One proportion does the rest. Sliding the side in is our way to draw his line.</p>
+
+  <h2 id="crossings">Where the lines cross on the way</h2>
+  <p>Bhāskara also gives the top, {rods.top}, and the diagonals, {RISING} and {FALLING}, and asks where the diagonals cross the uprights and each other (entries 193 to 197).</p>
+  <p>Each crossing uses two right triangles of the same shape, just as the needle does. Carry the two diagonals on to upright poles at the ends of the base, and they become <a href={link('/crossing-strings')}>two strings between two poles</a>, which has a rule of its own. The question gives more than it needs: the four sides and one diagonal already fix <a href={link('/two-diagonals')}>the other diagonal and both uprights</a>.</p>
+  <details>
+    <summary>The crossing proportions (entries 195–197)</summary>
+    <p><strong>Links and complements (195).</strong> The left upright stands {text(left.link)} from its corner, leaving a complement of {text(left.complement)} along the base of {rods.base}. The right upright stands {text(right.link)} from its corner, leaving a complement of {text(right.complement)}.</p>
+    <p><strong>Where a diagonal crosses an upright (195).</strong> The diagonal {RISING} rises {text(right.height)} over a run of {text(right.complement)}. At the left upright, {text(left.link)} from that corner, similar right triangles give a height of {text(right.height)} × {text(left.link)} ÷ {text(right.complement)} = <strong>{text(results.byLeft.upright)}</strong>, and {RISING} × {text(left.link)} ÷ {text(right.complement)} = <strong>{text(results.byLeft.diagonal)}</strong> along the diagonal. In the same way, the diagonal {FALLING} crosses the right upright at {text(left.height)} × {text(right.link)} ÷ {text(left.complement)} = <strong>{text(results.byRight.upright)}</strong>, with <strong>{text(results.byRight.diagonal)}</strong> below it on the diagonal.</p>
+    <p><strong>Where the diagonals cross each other (197).</strong> Extend each diagonal to an upright pole at the far end of the base. By the same triangles, the left pole is {text(left.height)} × {rods.base} ÷ {text(left.complement)} = <strong>{text(results.poles.left)}</strong> and the right pole is {text(right.height)} × {rods.base} ÷ {text(right.complement)} = <strong>{text(results.poles.right)}</strong>. Between those two poles (together {text(polesSum)}), the rule of crossing strings (entry 159) gives a crossing height of <strong>{text(results.middle.height)}</strong>, splitting the base into <strong>{text(results.middle.left)}</strong> and <strong>{text(results.middle.right)}</strong>.</p>
+  </details>
+
+  <h2>When there is no needle</h2>
+  <p>If the two sides are parallel, they never meet. The rule shows it too. One side then leans in as much as the other leans out, or both stand straight. Either way the divisor, the mean and the link together, is nothing. Sides that spread apart as they rise have no needle above them either. Bhāskara doesn’t mention this. Chaturveda, writing on Brahmagupta’s book, says that a figure with four equal sides has no needle, and neither has an oblong. The step from there to other figures is ours.</p>
+  <details>
+    <summary>The solution in words</summary>
+    <p>The left upright stands {text(left.link)} from its corner, because 195² − 189² = 48². The right one stands {text(right.link)} from its corner, because 260² − 224² = 132². Those are the links.</p>
+    <p>Multiply {text(right.link)} by 189 and divide by 224. The mean is <span set:html={html(tip.mean)} />. Add {text(left.link)}, and the divisor is <span set:html={html(tip.divisor)} />. Multiply 189 by 300 and divide by that. The needle is <span set:html={html(tip.height)} /> high, or 6048/17.</p>
+    <p>In modern notation, with links <i>s</i> and <i>t</i>, uprights <i>p</i> and <i>q</i> beside them, and base <i>b</i>:</p>
+    <div class="scroll" set:html={tex('h=\\frac{p\\,b}{s+\\dfrac{t\\,p}{q}}=\\frac{189\\cdot 300}{48+\\dfrac{132\\cdot 189}{224}}=\\frac{6048}{17}')} />
+  </details>
+  <details>
+    <summary>All the lengths the question asks for</summary>
+    <p>The numbers are the book’s, with its large fractions written as mixed numbers. The two poles that give the crossing of the diagonals are {text(results.poles.left)} and {text(results.poles.right)}, and together {text(polesSum)}.</p>
+    <div class="scroll">
+      <table class="lengths">
+        <thead><tr><th scope="col">Length</th><th scope="col">Proportion</th><th scope="col">Answer</th></tr></thead>
+        <tbody>{table.map((r) => <tr><th scope="row">{r.name}</th><td set:html={r.sum} /><td set:html={r.answer} /></tr>)}</tbody>
+      </table>
+    </div>
+  </details>
+  <Source entries={[193, 195, 197, 198]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 193 to 200, pages 83 to 86. The question and the rules are Bhāskara’s. The worked numbers follow the verses, and the 1817 edition doesn’t say who wrote them.</p>
+    <p>Gaṇeśa’s reason for the needle is in note 2 on pages 85 and 86, with two figures. The first draws the parallel line from the top of the right side, and the second from the top of the left side, as we do. The book’s working takes the 132 first, and that fits the second. For the crossings below the needle, the 1817 edition has only general remarks that it all goes by proportion, in the verse and in a note signed Súr. on page 86 (the commentator Sūryadāsa). The editor of the 1893 edition gives one from triangles of the same shape, in square brackets (pages 112 and 113). It also retells Gaṇeśa’s proof in letters, with the line we use (pages 114 and 115). The wording of all our steps is ours.</p>
+    <p>In the working of 198 to 200, the 1817 edition prints one part of the needle’s base as 1336/17. That is a wrong digit. Its own figure has 1536/17, and so does the 1893 edition. Only then do the two parts add up to 300.</p>
+    <p>An unsigned note says that the example is Brahmagupta’s with the scale changed, “his numbers being here reduced to fifths”. The 1893 edition says “increased five-fold” instead. In the same volume Brahmagupta’s rule 32 (page 303) says only that the crossings and the needle are found by proportion. The numbers are in Chaturveda’s notes. There the base is 60, the top 25 and the sides 52 and 39. Bhāskara’s are five times as large, as the 1893 edition says. The 1817 words may mean the same: counted in fifths, 60 is 300 (our reading). The older writers’ figure in entries 187 to 189 has the same sides as Chaturveda’s. Chaturveda’s remark about figures with no needle is on page 306.</p>
+    <p>Sliding the right side along the base, the round glass, the three heights to choose from and the picture of a needle that grows are ours. So are the needles on other bases, and the remark that the whole needle is <span set:html={html(timesAsLarge(rods.base, tip))} /> times the small one.</p>
+  </Source>
+</Page>
+
+<style>
+  .lengths { border-collapse: collapse; width: 100%; }
+  .lengths th, .lengths td { text-align: left; font-weight: 400; padding: 0.35rem 0.6rem 0.35rem 0; border-top: 1px solid var(--line); vertical-align: middle; }
+  .lengths thead th { font-weight: 600; border-top: 0; }
+  .lengths td { white-space: nowrap; }
+  .lengths td:last-child { font-weight: 600; padding-right: 0; }
+</style>

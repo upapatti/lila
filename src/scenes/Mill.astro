@@ -1,0 +1,42 @@
+---
+import { type Solved, pulveriser } from '../maths/pulveriser.ts';
+// The stones shrink by the remainders of 100 and 63, from the second example of the pulveriser page. Other pages can leave the numbers out.
+interface Props { numbered?: boolean }
+const { numbered = false } = Astro.props;
+const s = pulveriser(100, 63, 90) as Solved;
+const sizes = [s.dividend, s.divisor, ...s.divisions.map((d) => d.remainder)];
+const tones = ['#c98f66', '#dcb184', '#b98668', '#e6c79a'];
+let x = 1268;
+const stones = sizes.map((n, i) => { const w = Math.max(5, n * 0.62), at = x; x += w + 5; return { n, w, at, tone: tones[i % 4] }; });
+const pots = [120, 330, 560, 760, 1660, 1880, 2110, 2300];
+---
+<svg viewBox="0 0 2400 240" aria-hidden="true">
+  <rect y="196" width="2400" height="44" fill="#c99a6c" />
+  <path d="M0 196H2400" stroke="#a87648" stroke-width="3" />
+  <path d="M0 214H2400" stroke="#b98757" stroke-width="2" stroke-dasharray="90 26" />
+  {pots.map((p, i) => (
+    <g transform={`translate(${p} 198) scale(${i % 2 ? 1 : 1.3})`}>
+      <path d="M-14-58H14L11-50C34-42 38-8 16 0H-16C-38-8-34-42-11-50Z" fill={i % 3 ? '#a8512c' : '#8a3a1c'} />
+      <path d="M-30-30C-10-24 10-24 30-30M-31-22C-10-16 10-16 31-22" fill="none" stroke="#f0d7b2" stroke-width="2" />
+    </g>
+  ))}
+  <g>
+    <path d="M1010 200C1002 160 1012 140 1024 134H1060C1074 142 1082 162 1074 200Z" fill="#ead3a6" stroke="#a87f4c" stroke-width="2" />
+    <path d="M1022 136C1032 122 1052 122 1062 136Z" fill="#d99a35" /><path d="M1020 138H1064" stroke="#8a5a2c" stroke-width="4" stroke-linecap="round" />
+  </g>
+  <g>
+    <path d="M1092 206C1120 188 1240 188 1262 206Z" fill="#fbf1da" />
+    <path d="M1106 178V196C1106 208 1250 208 1250 196V178Z" fill="#8f7a6a" /><ellipse cx="1178" cy="178" rx="72" ry="14" fill="#a8937f" />
+    <path d="M1118 150V172C1118 184 1238 184 1238 172V150Z" fill="#a38c78" /><ellipse cx="1178" cy="150" rx="60" ry="13" fill="#c4b09a" />
+    <path d="M1132 158l10 8M1160 165l4 10M1196 165l-4 10M1224 158l-10 8" stroke="#7d6858" stroke-width="2" />
+    <ellipse cx="1178" cy="149" rx="15" ry="5" fill="#5d4a3d" /><path d="M1164 148C1170 136 1186 136 1192 148Z" fill="#d99a35" />
+    <path d="M1222 150V112" stroke="#6b4326" stroke-width="8" stroke-linecap="round" />
+    {[[1176, 128], [1183, 118], [1171, 114], [1180, 104]].map(([a, b]) => <ellipse cx={a} cy={b} rx="2.6" ry="4" fill="#d99a35" />)}
+  </g>
+  {stones.map((t) => (
+    <g>
+      <rect x={t.at} y={200 - t.w} width={t.w} height={t.w} rx={Math.min(4, t.w / 4)} fill={t.tone} stroke="#7a5a44" stroke-width="1.5" />
+      {numbered && t.w > 15 && <text x={t.at + t.w / 2} y={200 - t.w / 2 + 5} text-anchor="middle" font-size={Math.min(18, t.w / 2)} font-weight="700" fill="#4a2f20">{t.n}</text>}
+    </g>
+  ))}
+</svg>

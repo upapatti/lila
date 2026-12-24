@@ -1,0 +1,93 @@
+---
+import DragPoint from './controls/DragPoint.astro';
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { ROOM, SIZE, Y, goal, inside, name, outside } from './triangle-height.ts';
+// The page has two pieces, one for a pole over the base and one for a pole outside it. Both must be on the page, because the script connects both.
+interface Props { part: 'inside' | 'outside' }
+const { part } = Astro.props;
+const choices = part === 'inside' ? inside : outside, first = choices[0]!, id = part === 'inside' ? 'height-in' : 'height-out';
+---
+<section class="piece" id={id} aria-label={part === 'inside' ? 'Find where the upright line stands' : 'Find where the upright line stands in a second triangle'}>
+  <p class="ask" data-goal>{goal(first)}</p>
+  <svg class="scene" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true">
+    <rect width="400" height={Y} fill="#dbe9f5" />
+    <path d={`M0 ${Y}V92H20V84H40V76H60V84H80V92H120V84H140V76H160V84H180V92H220V84H240V76H260V84H280V92H320V84H340V76H360V84H380V92H400V${Y}Z`} fill="#f2e2c4" />
+    <rect y={Y} width="400" height={SIZE.h - Y} fill="#e3e9f1" /><path d={`M0 ${Y}H400`} stroke="#9fb0c8" stroke-width="2" />
+    <g data-art></g>
+    <path data-hint d="M-15 -6L-22 0 -15 6M15 -6L22 0 15 6" fill="none" stroke="var(--mark)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <DragPoint name="pole" fill="var(--mark)" />
+  </svg>
+  <div class="controls">
+    <Slider id={`${id}-foot`} min={first.low} max={first.high} value={first.start} less="Move the pole left" more="Move the pole right">The pole is <output data-out></output></Slider>
+    <Verdict />
+    <div>
+      <p class="ask" id={`${id}-other`}>{part === 'inside' ? 'Try another triangle' : 'Lean the same rods apart'}</p>
+      <div class="choices" role="group" aria-labelledby={`${id}-other`}>
+        {choices.map((c, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}><span>{name(c)[0]}</span> <span>{name(c)[1]}</span></button>)}
+      </div>
+    </div>
+    <Reveal panel={`${id}-how`} nudge />
+  </div>
+  <div class="how" id={`${id}-how`} hidden>
+    <svg viewBox={`0 0 ${ROOM.w} ${ROOM.h}`} data-method aria-hidden="true"></svg>
+    <StepThrough room="13.5rem" counted />
+  </div>
+</section>
+
+<style is:global>
+  :is(#height-in, #height-out) .ask { margin: 0 0 0.5rem; font-weight: 600; }
+  :is(#height-in, #height-out) .verdict { min-height: 4.2rem; }
+  :is(#height-in, #height-out) .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  :is(#height-in, #height-out) .choices span { white-space: nowrap; }
+  :is(#height-in, #height-out) .choices button { padding: 0.3rem 0.4rem; font-size: 0.95rem; line-height: 1.25; }
+  :is(#height-in, #height-out) .choices [aria-pressed='true'] { background: var(--good); border-width: 2px; }
+  :is(#height-in, #height-out) .how { max-width: 30rem; margin: 1rem auto 0; }
+  @media (max-width: 36rem) { #height-in .verdict { min-height: 5.7rem; } #height-out .verdict { min-height: 8.7rem; } }
+</style>
+
+<script>
+  import { dragPoint, reveal, slider, stepThrough, verdict } from './controls/controls.ts';
+  import { STEPS, drawing, footAt, goal, guess, inside, method, outside, place, type Choice } from './triangle-height.ts';
+
+  function connect(id: string, choices: readonly Choice[]) {
+    const root = document.querySelector<HTMLElement>(`#${id}`)!;
+    const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const say = verdict(root), panel = $<HTMLElement>('.how'), hint = $('[data-hint]');
+    let c = choices[0]!;
+
+    function update() {
+      const foot = bar.input.valueAsNumber, d = drawing(foot, c);
+      $('[data-art]').innerHTML = d.art;
+      hint.setAttribute('transform', `translate(${d.handle})`);
+      point.place(...d.handle);
+      $('[data-out]').textContent = place(foot, c);
+      bar.input.setAttribute('aria-valuetext', place(foot, c));
+      say(guess(foot, c));
+    }
+
+    const bar = slider(root, `${id}-foot`, update);
+    const point = dragPoint(root, 'pole', (x) => { bar.input.valueAsNumber = footAt(x, c); update(); });
+    const steps = stepThrough(root, (i) => { const m = method(c, i); $('[data-method]').innerHTML = m.art; return m.caption; });
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-choice]')];
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      c = choices[Number(b.dataset.choice)]!;
+      buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      bar.input.min = String(c.low);
+      bar.input.max = String(c.high);
+      bar.input.valueAsNumber = c.start;
+      $('[data-goal]').textContent = goal(c);
+      // A new triangle is a new guess, so the method closes again.
+      if (!panel.hidden) $<HTMLButtonElement>('[data-reveal]').click();
+      steps.start(STEPS);
+      update();
+    }));
+    reveal(root);
+    steps.start(STEPS);
+    update();
+  }
+  connect('height-in', inside);
+  connect('height-out', outside);
+</script>

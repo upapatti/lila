@@ -1,0 +1,148 @@
+---
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { BOOK, COLOURS, GUESS, NAMES, ROOM, SIZE, TIMES, goal, startFor } from './cistern.ts';
+import { equal } from '../maths/fraction.ts';
+---
+<section class="piece" id="cistern" aria-label="Open the fountains and guess how long all four take">
+  <p class="ask">{goal}</p>
+  <svg class="scene" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true">
+    <g data-art></g>
+    {NAMES.map((_, i) => <rect data-spout={i} x={i * 100} y="0" width="100" height="96" fill="transparent" />)}
+  </svg>
+  <div class="taps">
+    {NAMES.map((name, i) => <button type="button" data-tap={i} style={`color:${COLOURS[i]};border-color:${COLOURS[i]}`}><span data-word>Open</span><span class="sr"> the {name} fountain, <span data-time></span></span></button>)}
+  </div>
+  <div class="controls">
+    <Slider id="cistern-guess" min={GUESS.min} max={GUESS.max} value={startFor(BOOK)} less="A shorter time" more="A longer time">Your guess: <output data-out></output> <span class="hours" data-hours></span></Slider>
+    <button type="button" class="main" data-try>Try this guess</button>
+    <Verdict />
+    <Reveal panel="cistern-how" locked="Try your guess to see the method" />
+  </div>
+  <div class="how" id="cistern-how" hidden>
+    <svg viewBox={`0 0 ${ROOM.w} ${ROOM.h}`} data-method aria-hidden="true"></svg>
+    <StepThrough room="8rem" counted />
+  </div>
+  <div class="change" role="group" aria-labelledby="cistern-change">
+    <p class="ask" id="cistern-change">Change the times, in parts of a day, and guess again</p>
+    <div class="taps">
+      {NAMES.map((name, i) => <select data-pick={i} aria-label={`Time of the ${name} fountain, in days`} style={`color:${COLOURS[i]};border-color:${COLOURS[i]}`}>
+        {TIMES.map((t, j) => <option value={j} selected={equal(t, BOOK[i]!)}>{t.d === 1n ? '1' : `${t.n}/${t.d}`}</option>)}
+      </select>)}
+    </div>
+    <button type="button" data-book disabled>Back to the book’s times</button>
+  </div>
+</section>
+
+<style is:global>
+  #cistern .ask { margin: 0 0 0.5rem; font-weight: 600; }
+  #cistern [data-spout] { cursor: pointer; }
+  #cistern svg.scene { margin-bottom: 0.5rem; }
+  /* The four columns stand under the four fountains, which reach the edges of the card. */
+  #cistern .taps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 3.8rem), 1fr)); gap: 0.5rem; margin: 0 -0.75rem 0.75rem; }
+  #cistern .taps button { padding: 0; }
+  #cistern select { font: 600 1rem var(--ui); min-height: 2.75rem; min-width: 0; border: 1px solid; border-radius: 9px; background: var(--card); padding: 0 0.2rem; }
+  /* Room for a fraction, so that the buttons don't move. */
+  #cistern .guess label { min-height: 2.75rem; display: flex; flex-wrap: wrap; align-items: center; }
+  #cistern .hours { margin-left: auto; font-weight: 400; color: var(--soft); }
+  #cistern .guess output { margin-left: 0.5rem; }
+  #cistern .verdict { min-height: 6.3rem; }
+  #cistern .sum { white-space: nowrap; }
+  #cistern .how { max-width: 30rem; margin: 1rem auto 0; }
+  #cistern .change { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 0.75rem; }
+  @media (max-width: 36rem) { #cistern .guess label { min-height: 4rem; } #cistern .hours { width: 100%; } #cistern .verdict { min-height: 9.3rem; } #cistern .how .caption { min-height: 9.5rem !important; } }
+  @media (max-width: 19.5em) { #cistern .taps { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-inline: 0; } }
+</style>
+
+<script>
+  import { reveal, slider, stepThrough, verdict } from './controls/controls.ts';
+  import { equal, toNumber } from '../maths/fraction.ts';
+  import { BOOK, DAY, STEPS, TIMES, drawing, guessAt, inDays, inHours, judge, method, plain, said, startFor, timeOf } from './cistern.ts';
+
+  const root = document.querySelector<HTMLElement>('#cistern')!;
+  const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+  const all = <T extends Element>(s: string) => [...root.querySelectorAll<T>(s)];
+  const say = verdict(root), panel = $<HTMLElement>('.how'), show = $<HTMLButtonElement>('[data-reveal]'), attempt = $<HTMLButtonElement>('[data-try]');
+  const taps = all<HTMLButtonElement>('[data-tap]'), picks = all<HTMLSelectElement>('[data-pick]'), book = $<HTMLButtonElement>('[data-book]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let times = [...BOOK], open = [false, false, false, false], solved = false, tried = false, speeds = false, gone: number | null = 0, frame = 0;
+
+  const draw = () => { $('[data-art]').innerHTML = drawing({ times, open, gone, guess: guessAt(bar.input.valueAsNumber), speeds }); };
+  function labels() {
+    taps.forEach((b, i) => {
+      b.querySelector('[data-word]')!.textContent = open[i] ? 'Close' : 'Open';
+      b.querySelector('[data-time]')!.textContent = inDays(times[i]!, plain);
+    });
+    const guess = guessAt(bar.input.valueAsNumber);
+    $('[data-out]').innerHTML = inDays(guess);
+    $('[data-hours]').textContent = `In modern time: ${inHours(guess)}`;
+    bar.input.setAttribute('aria-valuetext', `${inDays(guess, plain)}, in modern time ${inHours(guess)}`);
+    attempt.classList.toggle('main', !solved);
+    show.classList.toggle('main', solved);
+  }
+  /** Lets the water run for a time from an empty cistern, then says how it went. Without motion it goes straight to the end. */
+  function run(till: number, done: () => void) {
+    cancelAnimationFrame(frame);
+    speeds = false;
+    const from = performance.now();
+    const tick = (now: number) => {
+      gone = still.matches ? till : Math.min(till, Math.max(0, now - from) / DAY);
+      draw();
+      if (gone < till) frame = requestAnimationFrame(tick);
+      else done();
+    };
+    tick(from);
+  }
+  /** Shows the open fountains. All four are covered until the guess has been right. */
+  function pour() {
+    cancelAnimationFrame(frame);
+    tried = speeds = false;
+    labels();
+    const time = timeOf(times, open), covered = open.every(Boolean) && !solved;
+    const tell = (running: boolean) => say({ right: false, words: said(times, open, solved, running) });
+    if (!time || covered) { gone = covered ? null : 0; draw(); tell(false); return; }
+    if (!still.matches) tell(true);
+    run(toNumber(time), () => { speeds = open.every(Boolean); draw(); tell(false); });
+  }
+  const tap = (i: number) => { open[i] = !open[i]; pour(); };
+
+  const bar = slider(root, 'cistern-guess', () => {
+    // A new guess covers the cistern again.
+    if (tried) { cancelAnimationFrame(frame); tried = speeds = false; gone = null; say({ right: false, words: said(times, open, false) }); }
+    labels();
+    draw();
+  });
+  const answer = reveal(root);
+  const steps = stepThrough(root, (i) => { const m = method(times, i); $('[data-method]').innerHTML = m.art; return m.caption; });
+
+  taps.forEach((b, i) => b.addEventListener('click', () => tap(i)));
+  all<SVGElement>('[data-spout]').forEach((s, i) => s.addEventListener('click', () => tap(i)));
+  attempt.addEventListener('click', () => {
+    const at = bar.input.valueAsNumber, told = judge(at, times);
+    open = [true, true, true, true];
+    tried = true;
+    labels();
+    if (!still.matches) say({ right: false, words: 'All four are open. The water is rising.' });
+    run(toNumber(guessAt(at)), () => { solved ||= told.right; speeds = told.right; draw(); say(told); labels(); answer.enable(true); });
+  });
+
+  /** New times are a new guess: everything is closed again, the method too. */
+  function restart() {
+    open = [false, false, false, false];
+    solved = false;
+    bar.input.valueAsNumber = startFor(times);
+    if (!panel.hidden) show.click();
+    answer.enable(false);
+    book.disabled = times.every((t, i) => equal(t, BOOK[i]!));
+    steps.start(STEPS);
+    pour();
+  }
+  const choose = () => { times = picks.map((p) => TIMES[Number(p.value)]!); };
+  picks.forEach((p) => p.addEventListener('change', () => { choose(); restart(); }));
+  book.addEventListener('click', () => { picks.forEach((p, i) => { p.value = String(TIMES.findIndex((t) => equal(t, BOOK[i]!))); }); times = [...BOOK]; restart(); picks[0]!.focus(); });
+  // A browser may keep the last choice when the page is loaded again.
+  choose();
+  restart();
+</script>

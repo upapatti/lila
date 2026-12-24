@@ -1,0 +1,60 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Leaves from '../scenes/Leaves.astro';
+import LongAndShort from '../pieces/LongAndShort.astro';
+import { link } from '../data/link.ts';
+import { power } from '../maths/doubling.ts';
+import { run } from '../maths/eight-doors.ts';
+import { byLong, every, stanzas } from '../maths/long-and-short.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const list = (x: readonly unknown[]) => `${x.slice(0, -1).join(', ')} and ${x.at(-1)}`;
+const six = byLong(6)!, eight = stanzas(8)!, gayatri = stanzas(6)!;
+const row = run(6)!;
+const line = row.slice(0, 3).map((s, i) => `${i ? `${row[i - 1]!.ways} \\times ` : ''}\\frac{${s.left}}{${s.chosen}} = ${s.ways}`).join(', \\quad ');
+const notes = power(2, 8).notes, up = [...notes].reverse().map((s) => s.value.n);
+---
+<Page theme="leaf" heading="Long and short" title="Long and short · Līlāvatī" description="Tap six syllables between long and short, guess how many rhythms a line of verse can have, and see why each syllable doubles the number.">
+  <Leaves slot="scene" />
+  <div class="problem">
+    <p>In Sanskrit verse, every syllable is long or short. A line in the gāyatrī metre has six. How many rhythms can it have? How many with one long syllable, with two, and so on?</p>
+  </div>
+  <LongAndShort />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 113, retold from Colebrooke’s 1817 translation. This is the gāyatrī of four lines. In sacred verse it has three, with the same 24 syllables (note 5 to 113).</p>
+
+  <p><strong>The rule.</strong> Bhāskara counts in two ways. To count by long syllables, entry 113 uses the rule of entries 110 to 112, the one that counts the <a href={link('/eight-doors')}>open doors of a palace</a>. Here it chooses which syllables are long. To count all the rhythms at once, the rule in entries 130 and 131 begins by multiplying twos together, one for each syllable. It takes the short way of entry 127, by <a href={link('/doubling')}>squaring and multiplying</a>.</p>
+  <p><strong>Why it works.</strong> The reason for the twos is in a note signed for Gaṇeśa and others: a syllable can be of two sorts, long and short. The note also says that both ways of counting give the same number. For the count by long syllables, the 1893 edition adds that it is the same as choosing some of six things. The pictures of the doubling are ours, and so are the steps that pick one syllable after another.</p>
+  <p>This counts every pattern there could be. It doesn’t count poems, and it doesn’t say which patterns poets use.</p>
+
+  <h2>A stanza of four lines</h2>
+  <p>The anuṣṭubh metre has four lines of eight syllables. How many stanzas have all four lines alike? In how many are only the alternate lines alike, the first with the third and the second with the fourth? And how many are unlike? (Entry 132.)</p>
+
+  <LongAndShort stanza />
+
+  <p><strong>The rule</strong> is in entries 130 and 131. Find the number for one line. Square it, and square the square. From each of the two squares take away its own root. The three results are the stanzas with all lines alike, with alternate lines alike, and unlike.</p>
+  <p><strong>Why it works.</strong> The same note gives this reason too. The grid of small stanzas is ours. Two free lines are like one line of twice as many syllables, and four free lines like one of four times as many. But each larger count includes the smaller kinds, so they are taken out.</p>
+  <p><strong>What “unlike” means.</strong> It is everything that is not in the first two kinds. Another note, unsigned, speaks of four lines that are all dissimilar, but the subtraction leaves more than that. In the top right corner of the grid, for example, lines 1 and 2 are the same. The 1893 edition points out such cases. By our count, {String(eight.different)} of the {String(eight.unlike)} have four different lines. In the other {String(eight.unlike - eight.different)}, at least two lines are alike.</p>
+
+  <details>
+    <summary>The solution in words</summary>
+    <p>For the line of six syllables, write {list(row.map((s) => s.left))}, and under them {list(row.map((s) => s.chosen))}. Divide each by the one below it, and multiply by the result before. The steps in the piece multiply first and then divide. The results are the same.</p>
+    <div class="scroll" set:html={tex(`${line}, \\quad \\ldots`)} />
+    <p>The results are {list(row.map((s) => s.ways))}, for one long syllable up to six. One more line has all its syllables short. Together they make {String(every(6))}.</p>
+    <p>For the whole gāyatrī stanza, the book does the same with all 24 syllables and gets {String(gayatri.all)}. It says that the same way serves every metre, from Uktā to Utkṛti. The translation adds that these have one syllable in a line and twenty-six. A line of twenty-six syllables has {String(every(26))} rhythms, by our count.</p>
+    <p>For the anuṣṭubh, the number of syllables is 8. Halve it three times to reach 1, noting “square” each time, and then note “multiply”. Going back up, the numbers are {list(up)}. So {String(eight.alike)} stanzas have all lines alike.</p>
+    <p>The square of {String(eight.alike)} is {String(eight.pairs)}. Less its root, it is {String(eight.alternate)}. The square of {String(eight.pairs)} is {String(eight.all)}. Less its root, it is {String(eight.unlike)}.</p>
+    <p>In modern notation, for n syllables in a line:</p>
+    <div class="scroll" set:html={tex('\\binom{n}{0} + \\binom{n}{1} + \\dots + \\binom{n}{n} = 2^n')} />
+    <div class="scroll" set:html={tex('2^n, \\qquad 2^{2n} - 2^n, \\qquad 2^{4n} - 2^{2n}')} />
+  </details>
+  <Source entries={[113, 130, 132]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entry 113, pages 49 and 50; entries 130 and 131, one rule, page 56; entry 132, pages 56 and 57. What the translation calls a verse is one line of the stanza. The book doesn’t say who wrote the answers.</p>
+    <p>The two gāyatrīs are in note 5 to entry 113: three lines in sacred verse, and four in other poetry, so that a line has six syllables. The answer uses six.</p>
+    <p>The reason is note 3 to entry 130, signed “Gań. &amp;c.”. The 1893 edition (page 73) prints the note with “similar verses” where the 1817 edition has “alternately similar verse”. The 1817 edition is right: twice as many syllables goes with alternate lines alike. The remark on four dissimilar lines is note 2.</p>
+    <p>For entry 113, the editor of the 1893 edition adds a reason in square brackets (page 63). It counts the orders of six things of two kinds, and finds that this is the same as choosing some of the six. For entry 132 (page 74), the editor explains the three numbers, and says that the last one includes stanzas in which, for example, only the first two lines are alike.</p>
+    <p>The guessing, the strokes for long and short, the opening rhythm, the columns, the grid and the count of stanzas with four different lines are ours.</p>
+  </Source>
+</Page>

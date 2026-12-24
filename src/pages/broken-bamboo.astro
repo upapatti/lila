@@ -1,0 +1,47 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Field from '../scenes/Field.astro';
+import BrokenBamboo from '../pieces/BrokenBamboo.astro';
+import { mul } from '../maths/fraction.ts';
+import { breakOf } from '../maths/broken-bamboo.ts';
+import { link } from '../data/link.ts';
+import { text } from '../pieces/show.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const b = breakOf(32, 16)!;
+---
+<Page theme="field" heading="The broken bamboo" title="The broken bamboo · Līlāvatī" description="The wind snaps a bamboo and its tip touches the ground. Move the break until it lands in the right place.">
+  <Field slot="scene" broken />
+  <div class="problem">
+    <p>A bamboo 32 cubits long stands on level ground. The wind breaks it in one place, and its tip comes down 16 cubits from the root. How many cubits from the root did it break?</p>
+  </div>
+  <BrokenBamboo />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 148, retold from Colebrooke’s 1817 translation.</p>
+
+  <p><strong>The rule</strong> is entry 147. Square the distance from the root to the tip, and divide by the length of the bamboo. Add the result to the length and halve: that is the fallen part. Take it from the length and halve: that is the part still standing.</p>
+
+  <p><strong>Why it works.</strong> The reason is in a note by the commentator Gaṇeśa. The standing part, the ground and the fallen part are the three sides of a <a href={link('/triangle/')}>right triangle</a>, so the square of the ground is the difference of the squares of the two parts. That is the same as their sum times their difference (entry 135). Their sum is the whole bamboo. So dividing by the bamboo leaves their difference, and a sum and a difference give both parts (entry 55).</p>
+  <p>Two other stories use the same trick—splitting the square of one side into the sum and difference of the other two: <a href={link('/peacock-and-snake/')}>The peacock and the snake</a> and <a href={link('/lotus/')}>The lotus in the lake</a>.</p>
+
+  <details>
+    <summary>The solution in words</summary>
+    <p>The square of 16 is {text(b.square)}. Divided by 32, it is {text(b.difference)}. Add that to 32 to get {text(b.sum)}, and halve it: the fallen part is {text(b.fallen)} cubits. Take it from 32 to get {text(b.rest)}, and halve it: the bamboo broke {text(b.standing)} cubits from the root.</p>
+    <p>To check, the squares of {text(b.standing)} and 16 are {text(mul(b.standing, b.standing))} and {text(b.square)}. Together they make {text(mul(b.fallen, b.fallen))}, the square of {text(b.fallen)}.</p>
+    <p>In modern notation, with a bamboo of length L, its tip at distance d and the break at height h:</p>
+    <div class="scroll" set:html={tex('h = \\frac{1}{2}\\left(L - \\frac{d^2}{L}\\right)')} />
+  </details>
+  <details>
+    <summary>When there is no answer</summary>
+    <p>The tip must land nearer than the bamboo is long. If the distance were the full 32 cubits, the rule would put the break at 0, right at the root, and nothing would be left standing. Any farther, and the bamboo can’t reach.</p>
+    <p>The break is also always below the middle. At the middle, the top folds down to the root itself. Above it, the top part is shorter than the part it hangs from, so its tip stays in the air.</p>
+  </details>
+  <Source entries={[147, 148]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 147 and 148, pages 64 and 65. The reason is note 2 to entry 147, signed Gaṇeśa.</p>
+    <p>That note has a slip in 1817. It divides by “the sum of the hypotenuse and side”, but the sum it means is the hypotenuse and the upright, which make up the whole bamboo. The 1893 edition has it right.</p>
+    <p>A note to entry 148 points to a like problem under rule 41 of Brahmagupta’s arithmetic, in the same 1817 volume (page 309). There it is in the notes of the commentator Chaturveda: a bamboo of 18 cubits, its tip 6 from the root, broken 8 cubits up.</p>
+    <p>Gaṇeśa’s note gives its reason in words. The picture of the squares is ours, and so are the other three bamboos, the colours and the field. The bamboo is drawn as two straight pieces, still joined at the break.</p>
+  </Source>
+</Page>

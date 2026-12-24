@@ -1,0 +1,52 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Court from '../scenes/Court.astro';
+import SumOfLegs from '../pieces/SumOfLegs.astro';
+import { mul } from '../maths/fraction.ts';
+import { legs } from '../maths/sum-of-legs.ts';
+import { link } from '../data/link.ts';
+import { text } from '../pieces/show.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const a = legs(17, 23, 'sum'), b = legs(13, 7, 'difference'), x = a.found!, y = b.found!;
+const near = legs(17, 24, 'sum'), over = legs(17, 25, 'sum');
+---
+<Page theme="court" heading="The diagonal and the sum" title="The diagonal and the sum · Līlāvatī" description="You know the diagonal of a right triangle and the total of its two legs. Share out the total until the diagonal fits.">
+  <Court slot="scene" />
+  <div class="problem">
+    <p>The diagonal of a right triangle is 17. The two legs add up to 23. How long is each leg?</p>
+  </div>
+  <p>The diagonal is the longest side of a <a href={link('/triangle')}>right triangle</a>, the one opposite the right angle. The legs are the two sides that meet at the right angle: the side and the upright.</p>
+
+  <SumOfLegs />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 157, retold from Colebrooke’s 1817 translation.</p>
+
+  <p><strong>The rule</strong> is entry 156. Double the square of the diagonal, and take away the square of the total. The square root of what is left is the difference of the legs. Take it from the total and halve, then add it to the total and halve. Those are the two legs.</p>
+  <p><strong>Why it works.</strong> The reason is in a note signed by the commentators Gaṇeśa and Sūryadāsa. The square of the diagonal is the squares of the two legs together. Add twice the product of the legs, and it becomes the square of their sum. Take the same amount away instead, and it becomes the square of their difference. So the two squares, of the sum and of the difference, make twice the square of the diagonal. The note says this in words. The picture of it is ours, put together from two figures in Bhāskara’s algebra book.</p>
+  <p><strong>When the difference is given.</strong> In entry 158 the diagonal is 13 and the legs differ by 7. Gaṇeśa says that the same rule applies. The note he shares with Sūryadāsa adds that the root is then the total. So it is the larger of the two numbers: take the difference from the root, not the root from the difference.</p>
+
+  <details>
+    <summary>The solutions in words</summary>
+    <p>The square of 17 is {text(a.square)}, and twice that is {text(a.twice)}. The square of 23 is {text(a.givenSquare)}. Take it away and {text(a.rest)} is left, whose square root is {text(a.root!)}. Then 23 less {text(a.root!)} is {text(x.less)}, and half is {text(x.shorter)}. And 23 with {text(a.root!)} is {text(x.more)}, and half is {text(x.longer)}. The legs are {text(x.shorter)} and {text(x.longer)}. To check, their squares are {text(mul(x.shorter, x.shorter))} and {text(mul(x.longer, x.longer))}, which make {text(a.square)}.</p>
+    <p>For entry 158, the square of 13 is {text(b.square)}, and twice that is {text(b.twice)}. Take away the square of 7, {text(b.givenSquare)}, and {text(b.rest)} is left, whose square root is {text(b.root!)}. Then {text(b.root!)} less 7 is {text(y.less)}, and half is {text(y.shorter)}. And {text(b.root!)} with 7 is {text(y.more)}, and half is {text(y.longer)}. The legs are {text(y.shorter)} and {text(y.longer)}.</p>
+    <p>In modern notation, with legs a and b and diagonal c:</p>
+    <div class="scroll" set:html={tex('2c^2 = (a+b)^2 + (a-b)^2')} />
+  </details>
+  <details>
+    <summary>When there is no answer</summary>
+    <p>The total must be more than the diagonal, because the way round by the corner is longer than the straight line. It can’t be too large either. The square of the total is at most twice the square of the diagonal, and it is that much only when the legs are equal. So the total is at most √2 times the diagonal, about 1.414 times.</p>
+    <p>For a diagonal of 17, the total must be more than 17 and no more than about 24.04. A total of 25 is too much: its square is {text(over.givenSquare)}, and twice the square of 17 is only {text(over.twice)}.</p>
+    <p>Between the limits there is always a triangle, but its legs may not be exact fractions. A total of 24 leaves {text(near.rest)}, which has no exact square root. The near root of entry 138, on the page about the <a href={link('/triangle')}>right triangle</a>, gets close.</p>
+    <p>When the difference is given, it must be less than the diagonal.</p>
+  </details>
+  <Source entries={[156, 157, 158]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 156 to 158, pages 67 and 68. The reason is note 3 to entry 156. It ends with the rule of entry 55, which finds <a href={link('/sum-and-difference')}>two numbers from their sum and difference</a>.</p>
+    <p>In entry 157 the words and the figure name the legs differently. The words give the side and upright as 8 and 15, in that order. The figure has 8 on the upright and 15 along the base. The question fits either way round. In entry 158 the words and the figure agree.</p>
+    <p>A note to entry 158 says that Sūryadāsa leaves this example out, that Gaṇeśa has it, and that copies of the text vary. The words “Using the difference instead of the sum”, in note 3 to entry 156, are not signed. The editor of the 1893 edition adds that the rule needs a slight change here. The explanation is in square brackets after entry 158, with algebra for both cases (pages 88 to 90).</p>
+    <p>The figures we joined are in the <cite>Vīja-gaṇita</cite>, in the same 1817 volume. One is the square on the diagonal, made of four triangles and a small square (entry 146, page 222; there it stands upright). The other is the square of a sum, with four rectangles at its corners and the square of the difference in the middle (entry 150, pages 224 and 225). Draw a diagonal across each rectangle and you have our picture. Bhāskara states the two halves of the reason there himself, in entries 147 (page 222) and 149 (page 224). Entry 151, on page 225, reaches the triangle of 8, 15 and 17 by another way, from the total of all three sides and the product of the legs.</p>
+    <p>That two sides together must be longer than the third is Bhāskara’s own rule, in entry 161 (page 69). The commentator Kṛṣṇa uses it in a note to entry 151 of the <cite>Vīja-gaṇita</cite>. The upper limit is ours. So are the other numbers to try, the sliding of the legs, the bars beside the triangle, the colours and the courtyard.</p>
+  </Source>
+</Page>

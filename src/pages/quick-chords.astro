@@ -1,0 +1,61 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Court from '../scenes/Court.astro';
+import QuickChords from '../pieces/QuickChords.astro';
+import { frac } from '../maths/fraction.ts';
+import { quickArc, quickChord } from '../maths/quick-chords.ts';
+import { ACROSS, GAP_HIGH, PRINTED, ROUND, gaps } from '../pieces/quick-chords.ts';
+import { text } from '../pieces/show.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const one = quickChord(1, ROUND, ACROSS), seven = quickChord(7, ROUND, ACROSS);
+const back = quickArc(PRINTED[0], ROUND, ACROSS), exact = quickArc(one.chord, ROUND, ACROSS), top = quickArc(frac(479, 2), ROUND, ACROSS);
+---
+<Page theme="court" heading="Quick chords" title="Quick chords · Līlāvatī" description="Three chords of a circle are known without any rule. Bend one curve through them, and see what it gives for the rest.">
+  <Court slot="scene" />
+  <div class="problem">
+    <p>A circle has a radius of 120. Cut the way round into 18 equal parts. An arc is a piece of the way round. How long is the chord, the straight line across an arc, for 1 part, 2 parts, and so on up to 9? Tell me quickly.</p>
+  </div>
+  <QuickChords part="bend" />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 214, retold from Colebrooke’s 1817 translation.</p>
+
+  <p><strong>The rule</strong> is entry 213. Multiply the arc by the rest of the circle, and call this the first product. Square the whole way round, take a quarter of it, and multiply by five. Take the first product away from that. Then multiply the first product by four times the diameter, and divide by what was left.</p>
+
+  <h2>Why it works</h2>
+  <p>The first product is 0 at both ends and greatest halfway, like the chord. So scale it to give the diameter there. At a sixth of the way round it is then too long, so divide by a little more, the farther you are from halfway.</p>
+  <p>The book gives no reason with the rule. Fitting it to known chords is our way to see it. The proportion and the added square are in a note that reports the commentators, but it doesn’t say why the square is added. Our reason: if you added the distance itself, and not its square, the curve would come to a sharp point at the top.</p>
+  <p>So this is a fit, not a proof. The rule is exact at a sixth of the circle, at half, and at five sixths, and only near everywhere else.</p>
+
+  <h2>Try any of the nine arcs</h2>
+  <QuickChords part="arcs" />
+
+  <h2>From the chord back to the arc</h2>
+  <p>Entry 215 runs the rule backwards, and entry 216 tries it on the nine chords. Start from the chord of {PRINTED[0]}. Multiply the square of 18 by a quarter of {PRINTED[0]} and by five: {text(back.product)}. Divide by the chord and four times the diameter together, {text(back.divisor)}, and take the result from 81, a quarter of the square of 18. The square root of what is left is about {(9 - back.about).toFixed(3)}. Take it from 9, half the way round, and the arc is about {back.about.toFixed(3)}. The book says 1.</p>
+  <p>The small miss comes from rounding the chord. Put in the rule’s own {text(one.chord)} and you get exactly {text(exact.arc!)}. But a chord rounded to 240 could belong to any arc from about {top.about.toFixed(1)} up to 9. So from rounded chords, the arcs can be trusted only to the nearest whole number, and that is how the book gives them.</p>
+
+  <details>
+    <summary>How far out the rule is</summary>
+    <svg viewBox={`0 0 400 ${GAP_HIGH}`} style="display: block; width: 100%; max-width: 30rem; margin: 0.75rem auto" aria-hidden="true" set:html={gaps()} />
+    <p>Up to a sixth of the way round, the rule is a little too long. From there to halfway it is a little too short. The gap is never more than about {text(frac(1, 600))} of the diameter. But a tiny chord is small too: the shorter the arc, the nearer the rule comes to being 1.9% too long. These sizes are ours.</p>
+    <p>The book introduces the rule as a short method for rough chords. Just before it, Bhāskara says that other chords can be found as well, and points to the making of sines in his book on the sphere. A sine is half a chord, so a table of sines is also a table of chords.</p>
+  </details>
+  <details>
+    <summary>The solution in words</summary>
+    <p>The way round may be measured in any unit. The book first gives it as nearly 754, then calls it 18 to make the work easy.</p>
+    <p>For an arc of 1, the rest of the circle is {text(one.rest)}, and the first product is {text(one.first)}. A quarter of the square of 18 is {text(one.quarter)}, and five times that is {text(one.five)}. Take away {text(one.first)} and {text(one.remainder)} is left. Four times the diameter is {text(one.fourDiameters)}. Multiply it by {text(one.first)} to get {text(one.taken)}, and divide by {text(one.remainder)}: {text(one.chord)}. The book writes {PRINTED[0]}.</p>
+    <p>The nine chords in the book are {PRINTED.slice(0, -1).join(', ')} and {PRINTED.at(-1)}, all whole numbers. Eight of them are the rule’s results to the nearest whole number. The seventh is not: the rule gives {text(seven.chord)}, which is nearer to 225, and the book prints 226. The true chord is about 225.53, so 226 is the better answer. In fact all nine are the true chords to the nearest whole number.</p>
+    <p>In modern notation, with C for the way round, a for the arc, d for the diameter and c for the chord:</p>
+    <div class="scroll" set:html={tex('c=\\frac{4d\\,a(C-a)}{\\frac{5}{4}C^2-a(C-a)}')} />
+    <div class="scroll" set:html={tex('a=\\frac{C}{2}-\\sqrt{\\frac{C^2}{4}-\\frac{5C^2\\cdot\\frac{c}{4}}{c+4d}}')} />
+    <p>The true chord is d times the sine of the angle that goes with half the arc.</p>
+  </details>
+  <Source entries={[213, 214, 215, 216]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 213 to 216, pages 94 to 96. The line that calls these “gross chords”, and the promise of a fuller method, stand at the end of entry 212 on page 94.</p>
+    <p>Note 2 to entry 213 is unsigned and reports “the commentators”. It says that they treat the circle as a right triangle. The arc is one side, the distance to halfway is the upright, and half the way round is the longest side. That doesn’t hold: with an arc of 1 the squares are 1, 64 and 81, and 1 and 64 don’t make 81. The note also calls the first product the square of the arc, but here it is 17. Its proportion is sound, though. Four times 81 goes with four times the diameter as the first product goes with the chord, once the square of the distance to halfway is added to the first number. That is the rule exactly. The note doesn’t say why that square should be added.</p>
+    <p>The 1893 edition leaves this note out, and calls the commentators’ demonstration “unsatisfactory and almost fanciful”. Its editor compares the rule with the true chord for arcs near half the circle, points out that it is exact at a sixth, and thinks it was found by repeated trials (pages 123 and 124). The editor also notes that some of the nine chords are less than the true ones and others greater (pages 124 and 125), and derives entry 215 from entry 213 by algebra (page 125).</p>
+    <p>The curve to bend, the question about the seven other chords, the sizes of the gaps, the limit for rounded chords and all the drawings are ours. The editor’s “repeated trials” are a guess about how the rule was found, and so is our fitting. Only the circle, its nine arcs and the printed chords are the book’s. Its own figure draws the nine chords level, one above another. The true chords here are worked out with modern sines and rounded, except at arcs 3, 9 and 15, where they are known exactly.</p>
+  </Source>
+</Page>

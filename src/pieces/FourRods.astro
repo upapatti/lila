@@ -1,0 +1,94 @@
+---
+import DragPoint from './controls/DragPoint.astro';
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { ROOM, SIZE, Y, choices, goal } from './four-rods.ts';
+const first = choices[0]!;
+---
+<section class="piece" id="four-rods" aria-label="Push four hinged rods to change the area">
+  <p class="ask" data-goal>{goal(first)}</p>
+  <svg class="scene" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true">
+    <rect width="400" height={Y + 22} fill="#f3e0bd" /><g data-board></g>
+    <rect y={Y + 22} width="400" height={SIZE.h - Y - 22} fill="#e2c496" /><path d={`M0 ${Y + 22}H400`} stroke="#a87648" stroke-width="2" />
+    <g data-art></g>
+    <path data-hint d="M-15 -6L-22 0 -15 6M15 -6L22 0 15 6" fill="none" stroke="var(--leaf)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <DragPoint name="corner" fill="var(--leaf)" />
+  </svg>
+  <div class="controls">
+    <Slider id="rods-lean" min={first.low} max={first.high} value={first.start} less="Push the corner left" more="Push the corner right">The left rod <output data-out></output></Slider>
+    <Verdict />
+    <Reveal panel="rods-how" show="Test the old rule" hide="Hide the old rule" nudge />
+    <div>
+      <p class="ask" id="rods-other">Try other rods</p>
+      <div class="choices" role="group" aria-labelledby="rods-other">
+        {choices.map((c, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}>{c.name}</button>)}
+      </div>
+    </div>
+  </div>
+  <div class="how" id="rods-how" hidden>
+    <svg viewBox={`0 0 ${ROOM.w} ${ROOM.h}`} data-method aria-hidden="true"></svg>
+    <StepThrough room="12rem" counted />
+  </div>
+</section>
+
+<style is:global>
+  #four-rods .ask { margin: 0 0 0.5rem; font-weight: 600; }
+  /* Room for a fraction, so that the buttons don't move. */
+  #four-rods .guess label { min-height: 2.75rem; display: flex; align-items: center; }
+  #four-rods .guess output { margin-left: 0.5rem; }
+  #four-rods .verdict { min-height: 5.7rem; }
+  #four-rods .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  #four-rods .choices button { padding: 0.3rem 0.4rem; font-size: 0.95rem; line-height: 1.25; }
+  #four-rods .choices [aria-pressed='true'] { background: var(--good); border-width: 2px; }
+  #four-rods .how { max-width: 30rem; margin: 1rem auto 0; }
+  @media (max-width: 36rem) { #four-rods .verdict { min-height: 8.7rem; } }
+</style>
+
+<script>
+  import { dragPoint, reveal, slider, stepThrough, verdict } from './controls/controls.ts';
+  import { spokenOf } from './show.ts';
+  import { STEPS, board, choices, drawing, fuller, goal, guess, leanAt, method, place } from './four-rods.ts';
+
+  const root = document.querySelector<HTMLElement>('#four-rods')!;
+  const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+  const say = verdict(root), panel = $<HTMLElement>('.how'), hint = $('[data-hint]');
+  let c = choices[0]!, best = c.start;
+
+  function update() {
+    const at = bar.input.valueAsNumber;
+    best = fuller(best, at, c);
+    const d = drawing(at, best, c), words = place(at);
+    $('[data-art]').innerHTML = d.art;
+    hint.setAttribute('transform', `translate(${d.handle}) rotate(${d.turn})`);
+    point.place(...d.handle);
+    $('[data-out]').innerHTML = words;
+    bar.input.setAttribute('aria-valuetext', spokenOf(words));
+    say(guess(at, best, c));
+  }
+
+  const bar = slider(root, 'rods-lean', update);
+  const point = dragPoint(root, 'corner', (x, y) => { bar.input.valueAsNumber = leanAt(x, y, c); update(); });
+  const steps = stepThrough(root, (i) => { const m = method(c, i); $('[data-method]').innerHTML = m.art; return m.caption; });
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-choice]')];
+  buttons.forEach((b, i) => b.addEventListener('click', () => {
+    if (choices[i] === c) return;
+    c = choices[i]!;
+    best = c.start;
+    buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    bar.input.min = String(c.low);
+    bar.input.max = String(c.high);
+    bar.input.valueAsNumber = c.start;
+    $('[data-goal]').textContent = goal(c);
+    $('[data-board]').innerHTML = board(c);
+    // New rods are a new guess, so the old rule closes again.
+    if (!panel.hidden) $<HTMLButtonElement>('[data-reveal]').click();
+    steps.start(STEPS);
+    update();
+  }));
+  reveal(root);
+  $('[data-board]').innerHTML = board(c);
+  steps.start(STEPS);
+  update();
+</script>

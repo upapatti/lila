@@ -1,0 +1,7 @@
+---
+// The caption of a step, with Back and Next. With `counted`, the walk is the main thing to do: Next stands out and the step is numbered.
+interface Props { /** Height kept free for the longest caption, so the buttons don't move. */ room: string; counted?: boolean; captionId?: string }
+const { room, counted = false, captionId } = Astro.props;
+---
+<p id={captionId} class:list={['caption', { counted }]} aria-live="polite" data-caption style={`min-height:${room}`}></p>
+<div class="row"><button type="button" data-back>Back</button><button type="button" class:list={[{ main: counted }]} data-next>Next</button>{counted && <span data-place class="count"></span>}</div>

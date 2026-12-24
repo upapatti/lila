@@ -1,0 +1,74 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Leaves from '../scenes/Leaves.astro';
+import SquaresAndCubes from '../pieces/SquaresAndCubes.astro';
+import { rule } from '../maths/squares-and-cubes.ts';
+import { link } from '../data/link.ts';
+import { text } from '../pieces/show.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9], r = rule(9)!, five = rule(5)!, all = numbers.map((n) => rule(n)!);
+---
+<Page theme="leaf" heading="Squares and cubes" title="Squares and cubes · Līlāvatī" description="Add up the cubes from 1 to 9 and you land on a square. Fit them into a square frame, then lay them round each other layer by layer to see why.">
+  <Leaves slot="scene" />
+  <div class="problem">
+    <p>Take the numbers from 1 to 9. Tell me quickly: what do their squares add up to? And what do their cubes add up to?</p>
+  </div>
+  <p>The cube of 3 is 3 × 3 × 3, or 27: the small cubes in a cube 3 long, 3 wide and 3 high.</p>
+
+  <SquaresAndCubes part="cubes" />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 118, retold from Colebrooke’s 1817 translation. He asks for the squares first. This page starts with the cubes.</p>
+
+  <h2>Then the squares</h2>
+  <p>The squares don’t land on a square each time. But three sets of them fill an oblong.</p>
+  <SquaresAndCubes part="squares" />
+
+  <p><strong>The rule</strong> is in entry 117. For the squares, double the last number, add 1, divide by 3, and multiply by the sum of the numbers. For the cubes, square the sum of the numbers. Bhāskara doesn’t claim the rule for the cubes as his own: he says it was “pronounced by the ancients”.</p>
+  <p><strong>Why the cubes make a square.</strong> Neither Bhāskara nor the notes printed with the rule give a reason. Laying the cubes in L-shapes is our idea. Say the cubes up to 3 already make a square. Its side is 1 + 2 + 3, and two such sides together are 3 times 4, as <a href={link('/stacked-sums')}>two staircases</a> show. So there is room for exactly 3 layers of cube 4 along the two sides, and the fourth layer fills the corner. The same holds for every cube: the two sides take all its layers but one. When the number is even, they take a whole number and a half each, so one layer has to be cut in half. Bhāskara’s algebra book, the <cite>Vīja-gaṇita</cite>, draws such an L in tiles: a small square, an oblong along each of two sides, and a square in the corner. But he doesn’t use it for cubes there.</p>
+  <p><strong>Why the rule for the squares works.</strong> The book gives no reason for this one either, and the oblong is ours. Its breadth is twice the last number plus 1, and its length is the sum of the numbers. It holds three equal sets of squares, and that is why the rule divides by 3.</p>
+
+  <details>
+    <summary>The solution in words</summary>
+    <p>The sum of 1 to 9 is {String(r.sum)}. Its square, {String(r.sum)} times {String(r.sum)}, is {String(r.cubes)}, the sum of the cubes.</p>
+    <p>Twice 9 plus 1 is {String(r.plusOne)}. Divided by 3 it is {text(r.third)}, and {text(r.third)} times {String(r.sum)} is {String(r.squares)}, the sum of the squares.</p>
+    <div class="scroll">
+      <table class="sums">
+        <tbody>
+          <tr><th scope="row">Last number</th>{numbers.map((n) => <td>{n}</td>)}</tr>
+          <tr><th scope="row">Squares</th>{all.map((a) => <td>{String(a.squares)}</td>)}</tr>
+          <tr><th scope="row">Cubes</th>{all.map((a) => <td>{String(a.cubes)}</td>)}</tr>
+          <tr><th scope="row">Side</th>{all.map((a) => <td>{String(a.sum)}</td>)}</tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The rows for the squares and the cubes are the sums so far, as a note to entry 118 lists them. The last row is ours: the side of the square that the cubes make.</p>
+    <p>In modern notation, with n for the last number:</p>
+    <div class="scroll" set:html={tex('1^3+2^3+\\dots+n^3 = (1+2+\\dots+n)^2')} />
+    <div class="scroll" set:html={tex('\\begin{aligned} &1^2+2^2+\\dots+n^2 \\\\ &\\quad = \\frac{2n+1}{3}\\,(1+2+\\dots+n) \\end{aligned}')} />
+  </details>
+  <details>
+    <summary>Do the rules work for every number?</summary>
+    <p>Yes. For the cubes, let s be the side of the square before cube k. It is the sum of 1 to k − 1, so <span class="line">2s = k(k − 1)</span>. The new square has side s + k, and the L between the two is</p>
+    <div class="scroll" set:html={tex('\\begin{aligned} (s+k)^2 - s^2 &= k\\,(2s+k) \\\\ &= k\\,(k^2-k+k) = k^3 \\end{aligned}')} />
+    <p>So each cube is just its own L, and the square grows from cube to cube without end.</p>
+    <p>For the squares, look at the gap between the two whole sets. Between the two squares of k it is <span class="line">2n + 1 − 2k</span> across, for a length of k. So it needs k strips of that odd number. The squares of 1, 2, 3 and so on up to n have exactly k strips that long, one from each of the k largest. Every strip finds its place.</p>
+  </details>
+  <Source entries={[117, 118]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 117 and 118, page 52. The note to the rule only says what it is for. The note to the example lists the sums so far, and is unsigned.</p>
+    <p>The 1893 edition (page 67) leaves out that list. Its editor adds both rules as formulas in square brackets and points to an algebra textbook of its time, without giving a reason.</p>
+    <p>Both rules are older than Bhāskara. Brahmagupta has them in his chapter on arithmetic, in the same volume of 1817 (rule 20, pages 293–294), and goes on to mention piles of equal balls. In the notes there, his commentator Chaturveda counts two piles in bricks for the last number 5: {String(five.squares)} for the squares, and {String(five.sum)} times {String(five.sum)}, or {String(five.cubes)}, for the cubes. Those pages have no picture and give no reason for the rules.</p>
+    <p>The tiles are in the <cite>Vīja-gaṇita</cite> in the same volume, entry 149, page 224, in the main text. It cuts a square of 8 both ways into 3 and 5, to show that the square of a sum is the two squares and twice the product.</p>
+    <p>Bhāskara’s example goes up to 9. The last number 5 is the one in Chaturveda’s notes, and 6 is our choice. Ours too are the frame, the layers, the use of L-shapes for the cubes, the oblong and all the drawings.</p>
+  </Source>
+</Page>
+
+<style>
+  .line { white-space: nowrap; }
+  .sums { border-collapse: collapse; margin: 0 0 1rem; font: 0.95rem/1.4 var(--ui); font-variant-numeric: tabular-nums; color: var(--ink); }
+  .sums th, .sums td { text-align: right; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--line); }
+  .sums th { text-align: left; padding-left: 0; }
+  @media (max-width: 36rem) { .sums { font-size: 0.8rem; } .sums th, .sums td { padding: 0.35rem 0.25rem; } .sums th { padding-left: 0; } }
+</style>

@@ -1,0 +1,68 @@
+---
+import '../layouts/site.css';
+import '../layouts/themes.css';
+import '../layouts/book.css';
+import icon from '../assets/icon.svg?url';
+import touchIcon from '../assets/icon.png?url&no-inline';
+import share from '../assets/share.png?url&no-inline';
+import { link } from '../data/link.ts';
+import { type Theme, nextPage, pages, positionOf, prevPage } from '../data/pages.ts';
+interface Props { title: string; heading: string; description: string; theme: Theme; home?: boolean; noindex?: boolean }
+const { title, heading, description, theme, home = false, noindex = false } = Astro.props;
+/** Absolute addresses, which a shared link needs. They exist only when the site is built for the web. */
+const here = !noindex && Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined, picture = Astro.site && new URL(share, Astro.site).href;
+const licenses = link('/third-party-licenses.txt').replace(/\/$/, '');
+/** A page to play ends with group position and links to the previous and next pages. */
+const slug = Astro.url.pathname.replace(/\/+$/, '').split('/').pop()!, prev = prevPage(slug), next = nextPage(slug), pos = positionOf(slug), play = pages.some((p) => p.slug === slug);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href={icon} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={touchIcon} />
+    <title>{title}</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Līlāvatī" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {here && <link rel="canonical" href={here} />}
+    {here && <meta property="og:url" content={here} />}
+    {picture && <Fragment>
+      <meta property="og:image" content={picture} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content="A lake at dusk with lotuses, a broken bamboo and a peacock on a pillar" />
+      <meta name="twitter:card" content="summary_large_image" />
+    </Fragment>}
+  </head>
+  <body data-theme={theme}>
+    <a class="sr skip" href="#main">Skip to content</a>
+    <nav class="sitenav" aria-label="Site"><a href={link('/')}>Līlāvatī</a><a href={link('/ideas')}>Ideas</a><a href={link('/book')}>The book</a><a href={link('/about')}>About</a></nav>
+    <header class:list={['hero', { tall: home }]}>
+      <slot name="scene" />
+      <h1>{heading}</h1>
+      <slot name="lead" />
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+      {play && pos && (
+        <nav class="turn turn-play" aria-label="More pages">
+          <p class="pos"><a href={link(`/ideas#group-${pos.part}`)}>{pos.group}</a> · {pos.index} of {pos.total} · <a href={link('/ideas')}>All pages</a></p>
+          <div class="turn-links">
+            <span>{prev && <a href={link(`/${prev.slug}`)}>← Previous: {prev.title}</a>}</span>
+            <span>{next && <a href={link(`/${next.slug}`)}>Next: {next.title} →</a>}</span>
+          </div>
+        </nav>
+      )}
+    </main>
+    <footer class="sitefoot">
+      <a href={link('/about/')}>About</a>
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+      <a href={licenses}>Third-party licenses</a>
+    </footer>
+  </body>
+</html>

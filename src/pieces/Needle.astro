@@ -1,0 +1,129 @@
+---
+import DragPoint from './controls/DragPoint.astro';
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { ROOM, SIZE, goals, heights, question, slide, sliding } from './needle.ts';
+---
+<section class="piece" id="needle" aria-label="Slide one side in to make a small needle, then find the height of the whole one">
+  <p class="goal" aria-live="polite" data-goal>{goals.slide}</p>
+  <svg class="scene" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true">
+    <rect width={SIZE.w} height={SIZE.h} fill="#eef3fa" />
+    <g data-art set:html={sliding(300, 'slide').art} />
+    <path data-hint d="M-15 -6L-22 0 -15 6M15 -6L22 0 15 6" fill="none" stroke="var(--mark)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <DragPoint name="end" fill="var(--mark)" />
+  </svg>
+  <div class="controls">
+    <Slider id="needle-base" min={slide.low} max={slide.high} value={slide.start} less="Slide the side in" more="Slide the side out">Base of the shaded needle: <output data-out>300</output></Slider>
+    <Verdict />
+    <div>
+      <p class="ask" id="needle-ask">{question}</p>
+      <div class="choices" role="group" aria-labelledby="needle-ask">
+        {heights.map((h) => <button type="button" data-height={h} aria-pressed="false" disabled>{h}</button>)}
+      </div>
+    </div>
+    <Reveal panel="needle-how" locked="Slide to fit, then guess the height" />
+  </div>
+  <div class="how" id="needle-how" hidden>
+    <svg viewBox={`0 0 ${ROOM.w} ${ROOM.h}`} data-method aria-hidden="true"></svg>
+    <StepThrough room="var(--room)" counted />
+  </div>
+</section>
+
+<style is:global>
+  #needle { --room: 9.2rem; }
+  #needle .goal { margin: 0 0 0.5rem; font-weight: 600; min-height: 3rem; }
+  #needle svg.scene { width: min(calc(100% + 2rem), 34rem); margin-inline: max(-1rem, calc((100% - 34rem) / 2)); }
+  #needle .controls { margin-top: 0.5rem; }
+  #needle .guess { row-gap: 0.25rem; }
+  #needle .verdict { min-height: 9.2rem; }
+  #needle .ask { margin: 0 0 0.4rem; font-weight: 600; }
+  #needle .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+  #needle .choices button { padding: 0.3rem 0.4rem; line-height: 1.25; }
+  #needle .choices [aria-pressed='true'] { background: var(--well); border-width: 2px; opacity: 1; }
+  #needle .choices [data-found] { background: var(--good); }
+  #needle .how { max-width: 28rem; margin: 1rem auto 0; }
+  @media (min-width: 40rem) { #needle { --room: 6.5rem; } #needle .verdict { min-height: 5.7rem; } }
+  @media (min-width: 48rem) { #needle .goal { min-height: 1.5rem; } }
+</style>
+
+<script>
+  import { dragPoint, reveal, slider, stepThrough, verdict } from './controls/controls.ts';
+  import { FITS, GROWING, RIGHT, type Stage, baseOf, follows, goals, guess, judge, method, slide, sliding, stopAt } from './needle.ts';
+  import { html, spokenOf, text } from './show.ts';
+
+  const GROW = 1800;
+  const root = document.querySelector<HTMLElement>('#needle')!;
+  const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-height]')], show = $<HTMLButtonElement>('[data-reveal]');
+  const say = verdict(root), answer = reveal(root), hint = $('[data-hint]'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  let stage: Stage = 'slide', frame = 0, guessed = false;
+
+  const go = (to: Stage) => { stage = to; $('[data-goal]').textContent = goals[to]; };
+  function sync() {
+    for (const b of buttons) b.disabled = stage === 'slide' ? true : stage === 'small' ? false : !b.hasAttribute('data-found');
+    if (guessed) answer.enable(true);
+    else answer.enable(false, stage === 'small' ? 'Guess the height to see the method' : 'Slide to fit, then guess the height');
+  }
+  function draw(base = baseOf(bar.input.valueAsNumber), rough = false) {
+    const d = sliding(base, stage, rough);
+    $('[data-art]').innerHTML = d.art;
+    hint.setAttribute('transform', `translate(${d.handle})`);
+    end.place(...d.handle);
+    $('[data-out]').textContent = text(base);
+    bar.input.setAttribute('aria-valuetext', `base ${spokenOf(html(base))}`);
+  }
+  function update() {
+    cancelAnimationFrame(frame);
+    const stop = bar.input.valueAsNumber;
+    // Once the height is known, the side slides freely.
+    if (stage !== 'grown') {
+      go(stop === FITS ? 'small' : 'slide');
+      for (const b of buttons) b.setAttribute('aria-pressed', 'false');
+      sync();
+    }
+    draw();
+    say(stage === 'grown' ? follows(stop) : guess(stop));
+  }
+  function moved() { update(); }
+  function set(stop: number) { if (stop !== bar.input.valueAsNumber) { bar.input.valueAsNumber = stop; moved(); } }
+
+  const bar = slider(root, 'needle-base', moved);
+  const end = dragPoint(root, 'end', (x) => set(stopAt(x)));
+
+  /** From the small needle out to the whole one. */
+  function grow() {
+    cancelAnimationFrame(frame);
+    const from = performance.now(), first = FITS * 5, last = slide.high * 5;
+    const tick = (now: number) => {
+      const part = still.matches ? 1 : Math.min(1, Math.max(0, now - from) / GROW), base = Math.round(first + (last - first) * part);
+      bar.input.valueAsNumber = Math.round(base / 5);
+      draw(base, part < 1);
+      if (part < 1) { frame = requestAnimationFrame(tick); return; }
+      say(judge(RIGHT));
+    };
+    if (!still.matches) say({ right: false, words: GROWING });
+    tick(from);
+  }
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const height = Number(b.dataset.height), found = height === RIGHT;
+    for (const o of buttons) o.setAttribute('aria-pressed', String(o === b));
+    cancelAnimationFrame(frame);
+    bar.input.valueAsNumber = FITS;
+    guessed = true;
+    if (!found) { go('small'); sync(); draw(); say(judge(height)); return; }
+    go('grown');
+    b.toggleAttribute('data-found', true);
+    sync();
+    show.classList.add('main');
+    grow();
+  }));
+
+  const steps = stepThrough(root, (i) => { const m = method[i]!; $('[data-method]').innerHTML = m.art; return m.caption; });
+  steps.start(method.length);
+  show.classList.remove('main');
+  // A browser may keep the last place when the page is loaded again.
+  bar.input.valueAsNumber = slide.start;
+  update();
+</script>

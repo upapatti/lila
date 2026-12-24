@@ -1,0 +1,69 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Court from '../scenes/Court.astro';
+import WholeTriangles from '../pieces/WholeTriangles.astro';
+import { byHypotenuse, byQuotient, bySide, bySquare, fromPicks } from '../maths/whole-triangles.ts';
+import { link } from '../data/link.ts';
+import { text } from '../pieces/show.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const a = fromPicks(1, 2), b = fromPicks(2, 3), c = fromPicks(2, 4);
+const s = bySide(12, 2), t = s.found!, r = bySquare(12, 2)!, h = byHypotenuse(85, 2), o = byQuotient(85, 2);
+---
+<Page theme="court" heading="Exact triangles" title="Exact triangles · Līlāvatī" description="Pick any two numbers and get a right triangle with no roots left over. See why it never fails, then fit one to a length you are given.">
+  <Court slot="scene" />
+  <div class="problem">
+    <p>Quickly, friend: name three numbers that are the sides of a right triangle. Nothing is given. All three must be exact, with no square root left over.</p>
+  </div>
+  <p>Most <a href={link('/triangle')}>right triangles</a> don’t come out. With legs of 1 and 2, the longest side is the square root of 5, which is no whole number or fraction. Bhāskara’s way is to pick any two numbers and build the triangle from them. Here the side lies along the ground, the upright stands on it, and the hypotenuse is the long slanting line.</p>
+
+  <WholeTriangles part="picks" />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 146, retold from Colebrooke’s 1817 translation.</p>
+
+  <p><strong>The rule</strong> is entry 145. Pick two numbers. Twice their product is the upright. The difference of their squares is the side. The sum of their squares is the hypotenuse. The order of the picks doesn’t matter, but they must be different: equal picks leave no side.</p>
+  <p><strong>Why it works.</strong> The square of the hypotenuse can be cut up and laid out again as the squares of the two legs. The entry gives no reason. The commentator Gaṇeśa proves the rule by algebra, using methods from Bhāskara’s algebra book, the <cite>Vīja-gaṇita</cite>. Our first picture is Bhāskara’s own from that book: four rectangles round the square of a difference. He uses it for any two quantities. Using it for the squares of the picks, and cutting the rectangles into tiles, is ours.</p>
+
+  <h2>When one length is given</h2>
+  <div class="problem">
+    <p>The side is 12. Find exact uprights and hypotenuses to go with it. Then do the same for a hypotenuse of 85: find exact uprights and sides.</p>
+  </div>
+  <p class="credit">Entries 141 and 143, retold from the same translation. Now you make only one pick. Bhāskara asks for exact numbers, so fractions are allowed. Hunting for whole ones is our game.</p>
+
+  <WholeTriangles part="fit" />
+
+  <p><strong>The rules</strong> are entries 139 and 142. Your pick makes a triangle: twice the pick is the upright, its square less 1 is the side, and its square plus 1 is the hypotenuse. That is the first rule again, with 1 as the second pick. Then every length is multiplied by the same number, until the given one is right.</p>
+  <p><strong>Why it works.</strong> The commentator Sūryadāsa gives this reason for both rules. The two triangles have the same shape, so their sides are in proportion. He also explains the last step. The upright times the pick is the side and the hypotenuse together, so you take away the one you know.</p>
+  <p><strong>Where it fails.</strong> A pick of 1 gives a side of 0. The rule for a given side would then divide by zero, and the rule for a given hypotenuse leaves no side. For a given side, the pick must be more than 1. The book doesn’t mention this.</p>
+
+  <details>
+    <summary>Two more rules</summary>
+    <p>Entry 140 is another way to start from a side. Square the side and divide by your pick. Add the pick and halve for the hypotenuse, or take it away and halve for the upright. With 12 and 2, {text(r.squared)} ÷ 2 is {text(r.sum)}, so the hypotenuse is {text(r.hypotenuse)} and the upright {text(r.upright)}. The pick must be less than the side.</p>
+    <p>Here the pick is how much longer the hypotenuse is than the upright. The square of the side is the difference of their squares, which is their sum times their difference. Divide by the difference and you have the sum, and a <a href={link('/sum-and-difference')}>sum and a difference</a> give both. Gaṇeśa gives this reason. Bhāskara gives it too, in the <cite>Vīja-gaṇita</cite>, with the same 12 and 2.</p>
+    <p>Entry 144 is another way to start from a hypotenuse. Double it and divide by the square of the pick plus 1. Take the result from the hypotenuse for one leg, and multiply it by the pick for the other. With 85 and 2 the result is {text(o.quotient)}, and the legs are {text(o.upright)} and {text(o.side)}. They are the legs of entry 143 with their names changed over. Sūryadāsa explains this rule by proportion too, from the same small triangle. The book says that the difference is “in name only”.</p>
+  </details>
+  <details>
+    <summary>The solutions in words</summary>
+    <p>From 1 and 2, twice the product is {text(a.upright)}. The squares are {text(a.b)} and {text(a.a)}, so their difference is {text(a.side)} and their sum {text(a.hypotenuse)}. From 2 and 3 come {text(b.upright)}, {text(b.side)} and {text(b.hypotenuse)}. From 2 and 4 come {text(c.upright)}, {text(c.side)} and {text(c.hypotenuse)}, which is the first triangle made four times as large.</p>
+    <p>For a side of 12 and a pick of 2, 12 × {text(s.twice)} is {text(s.product)}. The square of 2 less 1 is {text(s.divisor)}, and {text(s.product)} ÷ {text(s.divisor)} is the upright, {text(t.upright)}. Twice that is {text(t.both)}, and less 12 it is the hypotenuse, {text(t.hypotenuse)}.</p>
+    <p>For a hypotenuse of 85 and a pick of 2, double 85 and multiply by 2: {text(h.product)}. The square of 2 plus 1 is {text(h.divisor)}, and {text(h.product)} ÷ {text(h.divisor)} is the upright, {text(h.upright)}. Twice that is {text(h.both)}, and less 85 it is the side, {text(h.side)}.</p>
+    <p>In modern notation, for picks p and q:</p>
+    <div class="scroll" set:html={tex('(p^2+q^2)^2 = (p^2-q^2)^2 + (2pq)^2')} />
+  </details>
+  <details>
+    <summary>Do two whole picks give every whole triangle?</summary>
+    <p>No. The triangle of 9, 12 and 15 has whole sides, but no two whole picks give it, because 15 is not the sum of two squares. It is the triangle of 3, 4 and 5 made three times as large. With enlarging allowed, whole picks reach every right triangle with whole sides. That is a known fact, not one from this book. We have checked it here for hypotenuses up to 200.</p>
+    <p>This is why 85 has more answers than the first game shows. Whole picks give 13, 84, 85 and 36, 77, 85. The book’s own answers are the other two, 51, 68, 85 and 40, 75, 85. Both are enlarged.</p>
+  </details>
+  <Source entries={[139, 140, { entry: 141, first: 1 }, 142, { entry: 143, first: 1 }, 144, 145, 146]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 139 to 146, pages 61 to 64. Sūryadāsa’s reasons are in note 1 to entry 139, note 3 to entry 142 and note 1 to entry 144. Note 1 to 139 also has Gaṇeśa’s reason for entry 140, and says that Sūryadāsa and Raṅganātha give a similar one. Gaṇeśa’s proof of entry 145 is note 3 there. It starts from the fraction ²⁄₃ and reaches the triangle of 5, 12 and 13.</p>
+    <p>Note 1 to entry 139 has a slip. It takes the side of the small triangle as one less than the assumed number. It should be one less than its square, as the rule says and as the same note says further on.</p>
+    <p>The answers in entry 146 name the legs the other way round from the rule in 145. The rule makes twice the product the upright, and the answers list it as the side: 4, 3, 5. Both English editions have this. The Sanskrit working printed in 1893 doesn’t: it says upright, side and hypotenuse, 4, 3, 5, as the rule does. We keep to the rule, so our side for 1 and 2 is 3.</p>
+    <p>The editor of the 1893 edition checks these rules in algebra, in square brackets (pages 79 to 82), and calls Gaṇeśa’s proof of 145 “very obscure”.</p>
+    <p>The figure of four rectangles is in the <cite>Vīja-gaṇita</cite>, in the same 1817 volume, entry 150, pages 224 and 225, with the numbers 3 and 5. Bhāskara’s reason for the rule of entry 140 is in entry 148 there, pages 223 and 224.</p>
+    <p>An unsigned note to entry 139 says that the second rule, entry 140, is in substance Brahmagupta’s. It is his rule 35 (pages 306 and 307 of the same volume), in his own text. His rule 33, on page 306, is close to entry 145, though the notes don’t say so. It makes a triangle with two equal sides out of two of our right triangles, back to back. The commentator Chaturveda works it with 2 and 3, and gets sides of 13, a height of 12 and a base of 10.</p>
+    <p>The picks 1 and 2, 2 and 3, and 2 and 4 are the book’s. So are 2, 3 and 5 for the side of 12, and 2 and 4 for the hypotenuse of 85. The three goals of the first game are ours, though 13, 35 and 85 are all numbers from these entries. That the small triangle of entries 139 and 142 is the rule of 145 with a pick of 1 is our remark. The other picks, the banded ropes, the tiles, the colours and the courtyard are ours too.</p>
+  </Source>
+</Page>

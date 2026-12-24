@@ -1,0 +1,20 @@
+---
+/** A small sign for each idea in src/data/ideas.ts. */
+interface Props { id: string }
+const { id } = Astro.props;
+const dots = Array.from({ length: 9 }, (_, i) => i);
+---
+<svg viewBox="0 0 48 48" aria-hidden="true" fill="var(--good)" stroke="var(--leaf)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  {id === 'guess' && <><rect x="6" y="12" width="16" height="8" /><rect x="6" y="28" width="36" height="8" /><path d="M22 24H40M35 20l5 4-5 4" fill="none" stroke="var(--mark)" /></>}
+  {id === 'copy' && <><path d="M6 40H42V10Z" /><path d="M6 40H22V26.7Z" fill="var(--mark)" /></>}
+  {id === 'cut' && <><path d="M6 36L16 14H42L32 36Z" /><path d="M16 14V36" stroke="var(--mark)" stroke-dasharray="3 4" /></>}
+  {id === 'square' && <><rect x="8" y="8" width="32" height="32" /><path d="M28 8V40M8 28H40" /><rect x="28" y="28" width="12" height="12" fill="var(--mark)" /></>}
+  {id === 'right' && <><path d="M8 40H42L8 12Z" /><path d="M8 33H15V40" fill="none" stroke="var(--mark)" /></>}
+  {id === 'back' && <path d="M8 10V18H16V26H24V38H32V26H40V10" fill="none" />}
+  {id === 'back' && <path d="M36 14l4-5 4 5" fill="none" stroke="var(--mark)" />}
+  {id === 'same' && <><path d="M6 16H42M24 16V38M16 40H32" fill="none" /><rect x="7" y="6" width="10" height="10" /><rect x="31" y="6" width="10" height="10" /></>}
+  {id === 'enough' && <><path d="M8 38L18 10H42L32 38Z" /><path d="M8 38L42 10" stroke="var(--mark)" /></>}
+  {id === 'count' && dots.map((i) => <circle cx={10 + (i % 3) * 14} cy={10 + Math.floor(i / 3) * 14} r="4" fill={i % 4 ? 'var(--good)' : 'var(--mark)'} />)}
+  {id === 'exact' && <><path d="M4 30H44" fill="none" /><path d="M8 24V36M18 24V36M28 24V36M38 24V36" fill="none" /><circle cx="28" cy="14" r="5" fill="var(--mark)" /></>}
+  {id === 'near' && <><circle cx="24" cy="24" r="17" /><path d="M24 7L38.7 15.5V32.5L24 41L9.3 32.5V15.5Z" fill="none" stroke="var(--mark)" /></>}
+</svg>

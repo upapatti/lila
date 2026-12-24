@@ -1,0 +1,83 @@
+[
+  {
+    "entry": 29,
+    "settled": "The last letter of सुधियात्र has the two bars of त्र in तत्रापि on the same page, not the shape of च in चतुर्दशांशः."
+  },
+  {
+    "entry": 31,
+    "settled": "The dot under लवालवघ्नाश्च is far below the line. It is a speck."
+  },
+  {
+    "entry": 32,
+    "settled": "The dot under ड is printed and kept. The reph in कदर्य्येणार्पितास्तेन is worn but there. The mark at the foot of भा is a speck. Between वेत्सि and गणिते there is only an ordinary space, with no trace of a lost word.",
+    "noMetre": "The print is faulty. The metre is śārdūlavikrīḍita, with 19 syllables in a line. The first half has 38 and the third line 19, but the last line has only 17: ब्रूहि त्वं यदि वेत्सि गणिते जातिं प्रभागाभिधाम्. A heavy and a light syllable are missing next to वेत्सि, before or after it. The rest of the line fits.",
+    "open": [
+      "The last line is two syllables short, next to वेत्सि. A short word was probably left out in printing. It is not filled in here."
+    ]
+  },
+  {
+    "entry": 33,
+    "settled": "The small marks above the lead-in and below हरन्निहन्यात् are specks."
+  },
+  {
+    "entry": 34,
+    "settled": "Checked at 700 dpi. साङ्घिद्वयं has nothing below ङ्घ, where व्यङ्घ्रि on the same line and अङ्घ्रिः on page 201 have a clear stroke of र. Kept as printed. त्रयं is worn, but has the two bars of त्र. In बन्धञ्चेत्तथा the joined letter has the flat top of ञ्च, as in पञ्च, not the slanting श of श्च in भागश्च on page 199.",
+    "open": [
+      "The page prints साङ्घिद्वयं without the र that व्यङ्घ्रि has on the same line. This is probably a misprint for साङ्घ्रिद्वयं, and is kept as printed."
+    ]
+  },
+  {
+    "entry": 35,
+    "settled": "Checked at 700 dpi. The first part of त्र्यं is flat and angular in both words, open at the lower left in स्वत्र्यंश and closed by ink in त्र्यंशौ, while व्य in व्यवकलित on the same page is a closed loop. अर्द्ध has no anusvara, and the dot in सखेंऽशा and the virama in स्याद्ब्रूहि are printed."
+  },
+  {
+    "entry": 36,
+    "settled": "The letter after ल्प is not broken. It is the half-size य with its foot at the left, as in प्रकल्प्य on page 197 and लब्ध्या on page 193, followed by the ो sign. The missing space is as printed."
+  },
+  {
+    "entry": 37,
+    "settled": "The reph of वर्जितानां is broken into two pieces and sure. In स्यात्त्रयाणां the joined letter is filled with ink, but has one bar more than the त्र of सार्द्धत्रयाणां on page 203 and a flat top: त्त्र."
+  },
+  {
+    "entry": 38,
+    "settled": "The ब of बधेन has its cross stroke, which the व of लवञ्च lacks. The ह of अंशाहति is filled with ink but has its shape."
+  },
+  {
+    "entry": 39,
+    "settled": "त्रिभागेण is clearly printed with ण."
+  },
+  {
+    "entry": 40,
+    "settled": "वृत्ताद्धम् in the lead-in has no reph, while वृत्तार्द्धम् lower on the page has one. Kept as printed. The dot below भा is a speck."
+  },
+  {
+    "entry": 41,
+    "settled": "The mark between द्वि and त is above the line, thin and ragged. It is a speck."
+  },
+  {
+    "entry": 42,
+    "rulings": [
+      {
+        "a": "पदप्रसिद्ध्यै",
+        "b": "पदप्रसिद्धै",
+        "take": "पदप्रसिद्ध्यै",
+        "why": "Checked at 1200 dpi against the whole द्ध्य of बुद्ध्या on page 295. With the two द्ध laid over each other, the small foot at the lower right falls on the foot of the य. The ै sign ends to the right of द्ध, over the place of the missing upright, while in बुधै and ममै it ends on the upright. A plain द्ध, as in बुद्धि on page 203, has no such foot. The metre allows both."
+      }
+    ],
+    "settled": "Only the upright of the य is lost: see the ruling. कृती has the ी of this print, as in तीक्ष्ण on the same page.",
+    "open": [
+      "The य in the last letter of पदप्रसिद्ध्यै is mostly broken away in our copy. It is read from its foot and from the place of the vowel sign."
+    ]
+  },
+  {
+    "entry": 44,
+    "settled": "Checked at 700 dpi. स्वगुणः has a clear स्व, different from ख in खं and खगुणश्चिन्त्यश्च on the same line. Kept as printed. The first stanza has no number of its own: both are numbered ४४-४५ at the end.",
+    "open": [
+      "The page prints स्वगुणः, \"multiplied by itself\". This is probably a misprint for खगुणः, \"multiplied by zero\", which is what the 1817 translation has. It is kept as printed."
+    ]
+  },
+  {
+    "entry": 46,
+    "settled": "Checked at 700 dpi. The top line of the joined letter in पञ्चयुग्भवति has the gap of भ, as in खभाजितो on the same page, so it is ग्भ. The closing line on page 205 has a single म in कर्मा, as printed."
+  }
+]

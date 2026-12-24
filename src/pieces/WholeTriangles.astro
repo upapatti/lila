@@ -1,0 +1,162 @@
+---
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { FIRST, FIT_HIGH, HIGH, MOST, WHY_HIGH, fitGoal, fits, goalWords, goals } from './whole-triangles.ts';
+// The page has two small pieces. Both must be on the page, because the script connects both.
+interface Props { part: 'picks' | 'fit' }
+const { part } = Astro.props;
+---
+{part === 'picks' ? (
+  <section class="piece whole-triangles" id="whole-picks" aria-label="Make a triangle from two picks">
+    <p class="ask" data-goal>{goalWords(goals[0]!)}</p>
+    <svg class="scene" viewBox={`0 0 400 ${HIGH}`} aria-hidden="true">
+      <rect width="400" height="190" fill="#dcebf7" />
+      <path d="M0 130H400V190H0Z" fill="#f0dcb8" /><path d="M0 124H400V133H0Z" fill="#dfc191" />
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <path d={`M${i * 50 + 5} 124v-7h7v-7h7v-7h12v7h7v7h7v7z`} fill="#dfc191" />)}
+      <path d={`M0 190H400V${HIGH}H0Z`} fill="#faf5e8" /><path d="M0 190H400" stroke="#8a6a44" stroke-width="2" />
+      <g data-art></g>
+    </svg>
+    <div class="controls">
+      <div class="two">
+        <Slider id="whole-one" min={1} max={MOST} value={FIRST[0]} less="Make the first pick one smaller" more="Make the first pick one larger">First pick: <output data-one>{FIRST[0]}</output></Slider>
+        <Slider id="whole-two" min={1} max={MOST} value={FIRST[1]} less="Make the second pick one smaller" more="Make the second pick one larger">Second pick: <output data-two>{FIRST[1]}</output></Slider>
+      </div>
+      <Verdict />
+      <div>
+        <p class="ask" id="whole-wanted">What to look for</p>
+        <div class="choices" role="group" aria-labelledby="whole-wanted">
+          {goals.map((g, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}>{g.name}</button>)}
+        </div>
+      </div>
+      <Reveal panel="whole-why" what="why" nudge />
+    </div>
+    <div class="how" id="whole-why" hidden>
+      <svg viewBox={`0 0 320 ${WHY_HIGH}`} data-figure aria-hidden="true"></svg>
+      <StepThrough room="9.25rem" counted />
+    </div>
+  </section>
+) : (
+  <section class="piece whole-triangles" id="whole-fit" aria-label="Fit a triangle to a given length">
+    <p class="ask" data-goal>{fitGoal(fits[0]!)}</p>
+    <svg class="scene" viewBox={`0 0 400 ${FIT_HIGH}`} aria-hidden="true">
+      <rect width="400" height={FIT_HIGH} fill="#faf0da" />
+      <g data-art></g>
+    </svg>
+    <div class="controls">
+      <Slider id="whole-pick" min={1} max={MOST} value={fits[0]!.start} less="Make the pick one smaller" more="Make the pick one larger">Your pick: <output data-pick>{fits[0]!.start}</output></Slider>
+      <Verdict />
+      <div>
+        <p class="ask" id="whole-given">What is given</p>
+        <div class="choices" role="group" aria-labelledby="whole-given">
+          {fits.map((f, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}>{f.name}</button>)}
+        </div>
+      </div>
+      <Reveal panel="whole-how" nudge />
+    </div>
+    <ol class="steps" id="whole-how" data-steps hidden></ol>
+  </section>
+)}
+
+<style is:global>
+  .whole-triangles .ask { margin: 0 0 0.5rem; font-weight: 600; }
+  .whole-triangles .n { white-space: nowrap; }
+  /* As wide as the card on a phone, and centred on a wide screen so that the verdict stays in view. */
+  .whole-triangles svg.scene { width: min(calc(100% + 2rem), 35rem); margin-inline: max(-1rem, calc((100% - 35rem) / 2)); }
+  .whole-triangles .two { display: grid; gap: 0.5rem 1.5rem; }
+  .whole-triangles .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); gap: 0.5rem; }
+  .whole-triangles .choices button { padding: 0.3rem 0.1rem; font-size: 0.9rem; line-height: 1.25; }
+  .whole-triangles .choices [aria-pressed='true'] { background: var(--good); box-shadow: inset 0 0 0 1px var(--leaf); }
+  .whole-triangles .how { max-width: 30rem; margin: 1rem auto 0; }
+  .whole-triangles .verdict { min-height: 4.7rem; }
+  @media (min-width: 40rem) { .whole-triangles .two { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 36rem) { .whole-triangles .verdict { min-height: 7.2rem; } }
+</style>
+
+<script>
+  import { reveal, slider, stepThrough, verdict } from './controls/controls.ts';
+  import { FIRST, drawing, fitDrawing, fitGoal, fitGuess, fits, goalWords, goals, guess, method, pairName, unbroken, why, whySteps } from './whole-triangles.ts';
+
+  /** At either end of a slider, the button that can do no more is switched off. */
+  function ends(input: HTMLInputElement) {
+    for (const b of input.parentElement!.querySelectorAll<HTMLButtonElement>('[data-step]')) {
+      b.disabled = input.value === (b.dataset.step === '1' ? input.max : input.min);
+    }
+  }
+
+  /** Buttons that choose a puzzle. Pressing the one already chosen does nothing. */
+  function choose(root: HTMLElement, chosen: (i: number) => void) {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-choice]')];
+    buttons.forEach((b, i) => b.addEventListener('click', () => {
+      if (b.getAttribute('aria-pressed') === 'true') return;
+      buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      // A new puzzle is a new guess, so the reason closes again.
+      const open = root.querySelector<HTMLButtonElement>('[data-reveal]')!;
+      if (open.getAttribute('aria-expanded') === 'true') open.click();
+      chosen(i);
+    }));
+  }
+
+  {
+    const root = document.querySelector<HTMLElement>('#whole-picks')!;
+    const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const say = verdict(root), found = new Set<string>();
+    let goal = goals[0]!, steps = 0;
+    const picks = () => [one.input.valueAsNumber, two.input.valueAsNumber] as const;
+    const walk = stepThrough(root, (at) => {
+      const w = why(...picks(), at);
+      $('[data-figure]').innerHTML = w.art;
+      return unbroken(w.caption);
+    });
+    function update() {
+      const [p, q] = picks();
+      ends(one.input);
+      ends(two.input);
+      $('[data-art]').innerHTML = drawing(p, q, goal).art;
+      $('[data-one]').textContent = String(p);
+      $('[data-two]').textContent = String(q);
+      if (guess(p, q, goal, found).right) found.add(pairName(p, q));
+      say(guess(p, q, goal, found));
+      const now = whySteps(p, q);
+      if (now === steps) walk.refresh(); else walk.start(steps = now);
+    }
+    const one = slider(root, 'whole-one', update), two = slider(root, 'whole-two', update);
+    choose(root, (i) => {
+      goal = goals[i]!;
+      found.clear();
+      [one.input.valueAsNumber, two.input.valueAsNumber] = FIRST;
+      $('[data-goal]').textContent = goalWords(goal);
+      steps = 0;
+      update();
+    });
+    reveal(root);
+    update();
+  }
+
+  {
+    const root = document.querySelector<HTMLElement>('#whole-fit')!;
+    const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const say = verdict(root), found = new Set<number>();
+    let fit = fits[0]!;
+    function update() {
+      const pick = bar.input.valueAsNumber;
+      ends(bar.input);
+      $('[data-art]').innerHTML = fitDrawing(pick, fit).art;
+      $('[data-pick]').textContent = String(pick);
+      if (fitGuess(pick, fit, found).right) found.add(pick);
+      say(fitGuess(pick, fit, found));
+      $('[data-steps]').innerHTML = method(pick, fit).map((s) => `<li>${unbroken(s)}</li>`).join('');
+    }
+    const bar = slider(root, 'whole-pick', update);
+    choose(root, (i) => {
+      fit = fits[i]!;
+      found.clear();
+      bar.input.valueAsNumber = fit.start;
+      $('[data-goal]').textContent = fitGoal(fit);
+      update();
+    });
+    reveal(root);
+    update();
+  }
+</script>

@@ -1,0 +1,13 @@
+---
+// Two rulers with different steps, and a marker hopping along each.
+const hops = [0, 1, 2, 3];
+---
+<rect x="-400" y="-60" width="1040" height="200" fill="#f0d7b2" />
+<path d="M-400 122H640V140H-400Z" fill="#c99a6c" />
+<g stroke="#7a5a44" stroke-width="1.5">
+  <rect x="-400" y="50" width="1040" height="24" fill="#e9bd7c" /><rect x="-400" y="80" width="1040" height="24" fill="#c4cf9f" />
+  <path d={Array.from({ length: 87 }, (_, i) => `M${-394 + i * 12} 50v10`).join('')} /><path d={Array.from({ length: 116 }, (_, i) => `M${-394 + i * 9} 104v-10`).join('')} />
+</g>
+{hops.map((i) => <path d={`M${200 - i * 48} 46Q${176 - i * 48} 12 ${152 - i * 48} 46`} fill="none" stroke="#a5341b" stroke-width="3" stroke-linecap="round" stroke-dasharray={i > 1 ? '2 7' : undefined} />)}
+<path d="M104 40V114" stroke="#4d6b1f" stroke-width="5" stroke-linecap="round" />
+<circle cx="104" cy="62" r="10" fill="#8a3a1c" stroke="#fff" stroke-width="2.5" /><circle cx="104" cy="92" r="10" fill="#8a3a1c" stroke="#fff" stroke-width="2.5" />

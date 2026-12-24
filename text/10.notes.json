@@ -1,0 +1,114 @@
+[
+  {
+    "entry": 233,
+    "kind": "rule",
+    "plain": "The height of a mound of grain is a tenth of its circumference for coarse grain, an eleventh for fine grain, and a ninth for bearded corn. Square a sixth of the circumference and multiply by the height. That is the content in solid cubits, which are the kharis of Magadha.",
+    "speaker": "The rule is the author's. \"[height]\" is an addition in square brackets. The notes name who says what: Ganesa, Suryadasa, the Manoranjana and \"Ch. on Brahm.\". They disagree on wheat, which Suryadasa calls fine and the Manoranjana coarse. Note 3 says the rule is taken from Brahmegupta. Note 4 is Ganesa's and calls the rule rough. Note 5 reports Ganesa. Notes 1 and * are unsigned.",
+    "sums": [],
+    "noSums": "States a method. Entry 234 has the numbers.",
+    "editions": [
+      {
+        "colebrooke": "See § 217. Here it is the perpendicular from the top of the mound of corn to the ground.—Gań.",
+        "banerji": "",
+        "verdict": "1893 leaves out Ganesa's part of note 2 and the reference. It keeps Suryadasa's, which means the same."
+      },
+      {
+        "colebrooke": "that a vessel measuring a span every way contains a mańa; that one measured by a cubit every way, taking the natural human cubit, contains eight mańas;",
+        "banerji": "",
+        "verdict": "1893 leaves out these two measures from note 5. It keeps the last one, 25 and three quarters."
+      },
+      {
+        "colebrooke": "gives the chárí of Nandigráma",
+        "banerji": "gives the khárí of Nandigráma",
+        "verdict": "Misprint in 1817 for \"c'hárí\", as the word is printed elsewhere in the same note."
+      }
+    ],
+    "rulings": [],
+    "settled": "Checked at 300 dpi, and note * at 600. \"chárí\" on page 202 has no apostrophe. \"Déögir\" has two dots over the o. No accent can be seen on \"Siva\". The apostrophe in \"Magad'ha\" touches the d. The fractions are 9 1/2 and 10 1/2, as in 1893. Note 1 belongs to the chapter title.",
+    "open": [
+      "Note 5 gives Ganesa's rules as the circumference \"squared and divided by sixteen\", or by sixty, and does not mention the height. 1893 has the same words. An area cannot give a content, so check Ganesa's own text before using these two rules."
+    ]
+  },
+  {
+    "entry": 234,
+    "kind": "example",
+    "plain": "A mound of coarse grain on level ground is 60 cubits around. How many kharis does it hold? And how many if the grain is fine, or bearded corn? Coarse: height 6 and 600 kharis. Fine: height 60/11 and 6000/11. Bearded: height 60/9 and 6000/9.",
+    "speaker": "The question is the example. Worked answer; the page does not name its author.",
+    "sums": [
+      "60 / 10 = 6",
+      "(60 / 6)^2 * 6 = 600",
+      "(60 / 6)^2 * 60/11 = 6000/11",
+      "(60 / 6)^2 * 60/9 = 6000/9"
+    ],
+    "editions": [],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: circle; 60, slanted, outside it at the upper left]",
+        "b": "[Figure: circle, 60 outside it at the upper left]",
+        "take": "[Figure: circle; 60, slanted, outside it at the upper left]",
+        "why": "Same circle and the same label, 60, checked on the page. A adds that it is slanted."
+      }
+    ]
+  },
+  {
+    "entry": 235,
+    "kind": "rule",
+    "plain": "For a mound against a wall, in an inside corner, or around an outside corner, first multiply its circumference by 2, 4, or one and a third. Find the content as before, then divide it by the same multiplier.",
+    "speaker": "The rule is the author's. The note ends \"See Gan. &c.\", so it points to Ganesa and others and is not clearly a quotation.",
+    "sums": [
+      "1 / (1/2) = 2",
+      "1 / (1/4) = 4",
+      "1 / (3/4) = 1 + 1/3"
+    ],
+    "editions": [],
+    "rulings": [],
+    "settled": "The sums come from the note: the mound is a half, a quarter or three quarters of a cone, and the multipliers are one divided by these."
+  },
+  {
+    "entry": 236,
+    "kind": "example",
+    "plain": "One mound rests against a wall and measures 30 cubits around. One in an inner corner measures 15, and one around an outer corner measures 45. How many solid cubits does each hold? Each circumference becomes 60, which gives 600, and the answers are 300, 150 and 450.",
+    "speaker": "The question is the example, two stanzas. Worked answer; the page does not name its author. The note, with the answers for fine grain and bearded corn, is signed \"Gan. &c.\"",
+    "sums": [
+      "9 * 5 = 45",
+      "30 * 2 = 60",
+      "15 * 4 = 60",
+      "45 * (1 + 1/3) = 60",
+      "(60 / 6)^2 * 6 = 600",
+      "600 / 2 = 300",
+      "600 / 4 = 150",
+      "600 / (1 + 1/3) = 450",
+      "6000/11 / 2 = 3000/11",
+      "6000/11 / 4 = 1500/11",
+      "6000/11 / (4/3) = 4500/11",
+      "6000/9 / 2 = 3000/9",
+      "6000/9 / 4 = 1500/9",
+      "6000/9 / (4/3) = 4500/9"
+    ],
+    "editions": [
+      {
+        "colebrooke": "bnt",
+        "banerji": "but",
+        "verdict": "Misprint in 1817 for \"but\", with a turned u."
+      }
+    ],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: rectangle, wider than high; inside it, a half circle hanging from the top side, and a quarter circle in the top right corner; outside it, three quarters of a circle around the bottom left corner, from the left side to the bottom side; 30 inside the half circle, 15, slanted, inside the quarter circle, 45, slanted, inside the three-quarter circle at its lower left]",
+        "b": "[Figure: rectangle, wider than high; a half circle inside it, hanging from the middle of the top side; a quarter circle inside it, in the upper right corner; three quarters of a circle outside it, round the lower left corner, from the left side to the bottom side; 30 inside the half circle, 15 inside the quarter circle, 45 inside the three-quarter circle at its lower left]",
+        "take": "[Figure: rectangle, wider than high; inside it, a half circle hanging from the top side, and a quarter circle in the top right corner; outside it, three quarters of a circle around the bottom left corner, from the left side to the bottom side; 30 inside the half circle, 15, slanted, inside the quarter circle, 45, slanted, inside the three-quarter circle at its lower left]",
+        "why": "Same rectangle, half circle, quarter circle and three-quarter circle, and the same three labels, 30, 15 and 45. All checked on the page."
+      },
+      {
+        "where": "note 203 1",
+        "a": "but",
+        "b": "bnt",
+        "take": "bnt",
+        "why": "At 600 dpi the letter is open at the bottom and closed at the top, so it is an n. The text is kept as printed."
+      }
+    ],
+    "settled": "Checked at 300 dpi. \"Twice\" is indented, so it starts a paragraph."
+  }
+]

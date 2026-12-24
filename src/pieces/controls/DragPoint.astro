@@ -1,0 +1,6 @@
+---
+// A point to drag inside an SVG. The clear circle makes it large enough for a finger.
+interface Props { name: string; fill: string }
+const { name, fill } = Astro.props;
+---
+<g data-drag={name} class="handle"><circle r="24" fill="transparent" /><circle r="9" fill={fill} stroke="#fff" stroke-width="2" /></g>

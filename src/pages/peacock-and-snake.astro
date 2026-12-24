@@ -1,0 +1,44 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Court from '../scenes/Court.astro';
+import PeacockAndSnake from '../pieces/PeacockAndSnake.astro';
+import { link } from '../data/link.ts';
+import { meeting } from '../maths/peacock-and-snake.ts';
+import { text } from '../pieces/show.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const m = meeting(9, 27)!;
+---
+<Page theme="court" heading="The peacock and the snake" title="The peacock and the snake · Līlāvatī" description="A snake glides for its hole and a peacock swoops from the pillar. Find where they meet, and see why Bhāskara’s rule works.">
+  <Court slot="scene" />
+  <div class="problem">
+    <p>A peacock sits on top of a pillar 9 cubits high. At the foot of the pillar is a snake’s hole. The peacock sees the snake 27 cubits away, three times the height of the pillar, gliding home. It swoops straight to the spot where it will catch the snake. They are equally fast, so both go the same distance. How far from the hole do they meet?</p>
+  </div>
+  <PeacockAndSnake />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 150, retold from Colebrooke’s 1817 translation.</p>
+
+  <p>The rule is entry 149. Square the height of the pillar and divide by the snake’s distance from its hole. Take the result from that distance. Half of what is left is how far from the hole they meet.</p>
+
+  <p><strong>Why it works.</strong> The two paths are equal, so the peacock’s slanting path and the ground from the hole to the meeting point add up to the snake’s whole distance. That is the <a href={link('/broken-bamboo/')}>broken bamboo</a> lying down. The rule itself gives no reason. A note to it says the principle is the same as in the rule before, and there the commentator Gaṇeśa explains it: divide the difference of two squares by the sum of their sides, and you get the difference of the sides. Once you know a sum and a difference, you know both lengths. The strips in the figure are our way of drawing this.</p>
+  <p>For the companion problem where the difference of the two lengths is known instead of their sum, see <a href={link('/lotus/')}>The lotus in the lake</a>.</p>
+
+  <details>
+    <summary>The solution in words</summary>
+    <p>The square of 9 is {text(m.square)}. Divided by 27 it is {text(m.quotient)}. Take {text(m.quotient)} from 27 and {text(m.remainder)} is left. Half of that is {text(m.meets)}, so they meet {text(m.meets)} cubits from the hole. The snake has then gone 27 − {text(m.meets)} = {text(m.path)} cubits, and so has the peacock.</p>
+    <p>In modern notation, with <i>x</i> for the distance from the hole:</p>
+    <div class="scroll" set:html={tex('\\begin{gathered}9^2+x^2=(27-x)^2\\\\[4pt]x=\\tfrac12\\left(27-\\tfrac{9^2}{27}\\right)=12\\end{gathered}')} />
+  </details>
+  <details>
+    <summary>When is there no meeting?</summary>
+    <p>The rule is exact, but the snake must start farther from the hole than the pillar is high. If the two are equal, the rule gives 0: they meet at the hole itself. If the snake starts nearer than that, it is home before the peacock can reach it. The book doesn’t mention this limit.</p>
+  </details>
+  <Source entries={[{ entry: 149, first: 1 }, { entry: 150, first: 1 }]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 149 and 150, page 65. Gaṇeśa’s reason is in note 2 to entry 147, page 64. That note has a slip in 1817: it divides by the sum of “the hypotenuse and side”. The 1893 edition rightly has the hypotenuse and upright.</p>
+    <p>In the 1817 edition the question never gives the height of the pillar. It first appears in the worked answer, as 9. The 1893 edition has “nine cubits high” in the question, and so does its Sanskrit verse, so we include it. The book says only that both go an equal distance. That they are equally fast is our way of putting it.</p>
+    <p>An unsigned note in the 1817 edition, probably Colebrooke’s own, says the problem is borrowed from Brahmagupta’s arithmetic, which has a cat and a rat in place of the peacock and the snake. That chapter is in the same 1817 volume (page 310), and there they are in the notes of the commentator Chaturveda. The cat sits on a wall of 4 cubits, the rat is 8 away, and they meet 3 from the wall.</p>
+    <p>Taking 12 from 27 to get 15, and saying that both paths are therefore equal, is from a note by the commentator Sūryadāsa. Checking the peacock’s path with a square root is ours, and so are the other heights and distances, the bars and the drawings.</p>
+  </Source>
+</Page>

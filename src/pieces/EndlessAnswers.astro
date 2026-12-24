@@ -1,0 +1,142 @@
+---
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { SIZE, ask, choices, drawing, key, opening, question } from './endless-answers.ts';
+const q = question(0), now = opening(q);
+---
+<section class="piece" id="endless" aria-label="Take some off one bar, and find what must come off the other">
+  <p class="ask" data-ask aria-live="polite">{ask(q, now)}</p>
+  <svg class="bars" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true" data-art set:html={drawing(q, now)} />
+  <p class="key" data-key>{key(q)}</p>
+  <div class="controls">
+    <div class="moves">
+      <button type="button" class="main" data-take>Take {q.first!.multiplier} off the {q.scaled.multiplier}</button>
+      <div data-asked tabindex="-1" hidden>
+        <p class="ask" id="endless-asked">{q.answers}</p>
+        <div class="answers" role="group" aria-labelledby="endless-asked">{[0, 1, 2, 3].map((i) => <button type="button" data-option={i} aria-pressed="false">{q.options[i]?.name ?? ''}</button>)}</div>
+      </div>
+      <div data-stepping tabindex="-1" hidden>
+        <Slider id="endless-k" min={0} max={q.most} value={q.cuts} less="One step down, both numbers" more="One step up, both numbers">Pair <output data-pair></output></Slider>
+      </div>
+    </div>
+    <Verdict />
+    <Reveal panel="endless-how" />
+  </div>
+  <div class="how" id="endless-how" hidden>
+    <svg class="bars" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} data-method aria-hidden="true"></svg>
+    <StepThrough room="7.5rem" counted />
+  </div>
+  <div class="other">
+    <span id="endless-other">Numbers</span>
+    <div class="row" role="group" aria-labelledby="endless-other">
+      {choices.map((c, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}>{c.dividend} and {c.divisor}</button>)}
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  #endless .ask { margin: 0 0 0.5rem; font-weight: 600; text-wrap: balance; }
+  #endless > .ask { min-height: 3rem; }
+  #endless .bars { max-width: 34rem; margin: 0 auto; background: #fdf6ea; border-radius: 8px; }
+  #endless .key { margin: 0.4rem 0 0.5rem; font-size: 0.875rem; line-height: 1.35; color: var(--soft); min-height: 1.35em; }
+  #endless .line { white-space: nowrap; }
+  #endless .moves { min-height: 5.75rem; display: grid; align-items: center; }
+  #endless .answers { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.5rem; }
+  #endless .answers button { padding: 0.2rem 0.1rem; line-height: 1.2; }
+  #endless [aria-pressed='true'] { background: var(--good); box-shadow: inset 0 0 0 1px var(--leaf); }
+  #endless .guess { row-gap: 0.25rem; }
+  #endless .verdict { min-height: 5.7rem; }
+  #endless .how { max-width: 34rem; margin: 1rem auto 0; }
+  #endless .other { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 1rem; font-weight: 600; }
+  @media (max-width: 36rem) { #endless > .ask { min-height: 4.5rem; } #endless .key { min-height: 2.7em; } #endless .verdict { min-height: 7.3rem; } #endless .caption { min-height: 9.2rem !important; } }
+  @media (max-width: 22rem) { #endless > .ask { min-height: 6rem; } #endless .key { min-height: 4.05em; } #endless .verdict { min-height: 10.2rem; } #endless .caption { min-height: 12rem !important; } }
+</style>
+
+<script>
+  import { reveal, slider, stepThrough, verdict } from './controls/controls.ts';
+  import { type Lengths, type Now, type Step, ask, between, drawing, isRight, key, landed, lengths, method, opening, pairAt, question, spoken, verdict as judge } from './endless-answers.ts';
+
+  const root = document.querySelector<HTMLElement>('#endless')!;
+  const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+  const say = verdict(root), open = reveal(root), panel = $<HTMLElement>('#endless-how');
+  const take = $<HTMLButtonElement>('[data-take]'), asked = $<HTMLElement>('[data-asked]'), stepping = $<HTMLElement>('[data-stepping]');
+  const options = [...root.querySelectorAll<HTMLButtonElement>('[data-option]')], numbers = [...root.querySelectorAll<HTMLButtonElement>('[data-choice]')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let q = question(0), now: Now = opening(q), steps: Step[] = [], at: Lengths = lengths(q, now), frame = 0, quiet = 0;
+
+  /** Moves the bars to where they belong. A new move starts from wherever they are. */
+  function draw(move: boolean) {
+    cancelAnimationFrame(frame);
+    const from = at, to = lengths(q, now), art = $('[data-art]'), began = performance.now();
+    const paint = (l: Lengths) => { at = l; art.innerHTML = drawing(q, now, l); };
+    if (!move || still.matches) return paint(to);
+    const tick = (t: number) => {
+      const part = Math.min(1, Math.max(0, (t - began) / 900));
+      paint(part === 1 ? to : between(from, to, 1 - (1 - part) ** 3));
+      if (part < 1) frame = requestAnimationFrame(tick);
+    };
+    paint(from);
+    frame = requestAnimationFrame(tick);
+  }
+
+  function show(move: boolean) {
+    $('[data-ask]').textContent = ask(q, now);
+    take.hidden = now.stage !== 'start';
+    asked.hidden = now.stage !== 'ask';
+    stepping.hidden = now.stage !== 'step';
+    options.forEach((b, i) => b.setAttribute('aria-pressed', String(i === now.pick)));
+    const pair = spoken(pairAt(q, now.k));
+    k.input.valueAsNumber = now.k;
+    k.input.setAttribute('aria-valuetext', pair);
+    $('[data-pair]').textContent = pair;
+    say(judge(q, now));
+    draw(move);
+  }
+
+  /** The next control takes this one's place. For a moment it ignores a second tap, and the keyboard goes on from there. */
+  function swap(e: MouseEvent, to: HTMLElement) {
+    if (e.detail) quiet = performance.now() + 500;
+    to.focus({ preventScroll: true });
+  }
+  const early = () => performance.now() < quiet;
+
+  /** New numbers are a new guess, so the method closes and is locked again. */
+  function start(which: number) {
+    q = question(which);
+    now = opening(q);
+    if (!panel.hidden) $<HTMLButtonElement>('[data-reveal]').click();
+    open.enable(false);
+    $('[data-key]').textContent = key(q);
+    $('#endless-asked').textContent = q.answers;
+    options.forEach((b, i) => { b.hidden = !q.options[i]; b.textContent = q.options[i]?.name ?? ''; });
+    k.input.max = String(q.most);
+    steps = method(q);
+    walk.start(steps.length);
+    show(false);
+  }
+
+  const k = slider(root, 'endless-k', () => {
+    if (early()) { k.input.valueAsNumber = now.k; return; }
+    if (k.input.valueAsNumber === now.k) return;
+    now = { stage: 'step', pick: -1, k: k.input.valueAsNumber };
+    show(true);
+  });
+  const walk = stepThrough(root, (i) => { $('[data-method]').innerHTML = steps[i]?.art ?? ''; return steps[i]?.caption ?? ''; });
+  take.addEventListener('click', (e) => { now = { ...now, stage: 'ask' }; show(true); swap(e, asked); });
+  options.forEach((b, i) => b.addEventListener('click', (e) => {
+    if (early() || now.stage !== 'ask' || i === now.pick) return;
+    const right = isRight(q, i);
+    now = right ? { stage: 'step', pick: i, k: landed(q, i) } : { ...now, pick: i };
+    open.enable(true);
+    show(true);
+    if (right) swap(e, stepping);
+  }));
+  numbers.forEach((b, i) => b.addEventListener('click', () => {
+    if (b.getAttribute('aria-pressed') === 'true') return;
+    numbers.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    start(i);
+  }));
+  start(0);
+</script>

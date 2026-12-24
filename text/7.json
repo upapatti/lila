@@ -1,0 +1,191 @@
+[
+  {
+    "entry": 217,
+    "through": 218,
+    "pages": [
+      193
+    ],
+    "text": "Rule: a couplet and a half. Taking the breadth in several places, let the sum of the measures be divided by the number of places: the quotient is the mean measure. So likewise with the length and depth. The area of the plane figure, multiplied by the depth, will be the number of solid cubits contained in the excavation.",
+    "footnotes": [
+      {
+        "page": 193,
+        "mark": "1",
+        "text": "C'háta-vyavahára. The author treats first of excavations; secondly of stacks of bricks and the like; thirdly of sawing of timber and cutting of stones; and fourthly of stores of grain; in as many distinct chapters."
+      },
+      {
+        "page": 193,
+        "mark": "2",
+        "text": "For measuring an excavation, the sides of which are trapezia. Gań."
+      },
+      {
+        "page": 193,
+        "mark": "3",
+        "text": "Vistára, breadth.\nDairghya, length.\nBéd'ha, béd'hana, depth.\nC'háta, an excavation, or a cavity (garta), as a pond, well, or fountain, &c.\nSama-c'háta, a cavity having the figure of a regular solid with equal sides: a parallelipipedon, cylinder, &c.\nVishama-c'háta, one, the sides of which are unequal: an irregular solid.\nSúchí-c'háta, an acute one: a pyramid or cone.\nSama-miti, mean measure.\nG'hana-phala, g'hana-hasta-sanc'hyá, c'háta-sanc'hyá, the content of the excavation; or of a solid alike in figure."
+      },
+      {
+        "page": 193,
+        "mark": "4",
+        "text": "The greater the number of the places, the nearer will the mean measure be to to the truth, and the more exact will be the consequent computation. Gań."
+      },
+      {
+        "page": 193,
+        "mark": "5",
+        "text": "The irregular solid is reduced to a regular one, to find its content. Súr."
+      }
+    ],
+    "kind": "rule",
+    "plain": "To measure an excavation, take its breadth in several places, add the measures and divide by the number of places. That is the mean breadth. Do the same for the length and the depth. The area of the plane figure multiplied by the depth is the number of solid cubits.",
+    "speaker": "The rule is the author's, marked \"Rule\". Notes 2 and 4 are Ganesa's and note 5 is Suryadasa's. Notes 1 and 3 are unsigned. Note 3 lists the Sanskrit names for breadth, length, depth and the kinds of excavation.",
+    "sums": [],
+    "noSums": "States a method. Entry 219-220 has the numbers.",
+    "editions": [
+      {
+        "colebrooke": "be to to the truth",
+        "banerji": "",
+        "verdict": "Misprint in 1817: \"to\" is printed twice. 1893 leaves out this note, which says that more places give a mean nearer the truth."
+      },
+      {
+        "colebrooke": "a cavity having the figure of a regular solid with equal sides: a parallelipipedon, cylinder, &c.",
+        "banerji": "a cavity in the form of a rectangular parallelopiped, cylinder, &c.",
+        "verdict": "1893 rewords the meaning of sama-c'háta. It drops \"regular\" and \"equal sides\"."
+      },
+      {
+        "colebrooke": "thirdly of sawing of timber and cutting of stones;",
+        "banerji": "thirdly of sawing of timber,",
+        "verdict": "1893 leaves out the cutting of stones."
+      }
+    ],
+    "settled": "Checked at 300 dpi. \"to to\" is what is printed; the mark before the first \"to\" is a speck. The mark in \"G'hana\" and \"g'hana\" is a turned comma, and the one in \"C'háta\" is an ordinary apostrophe. Both are written as a straight apostrophe. Note 1 belongs to the chapter title.",
+    "smallDifferences": 0
+  },
+  {
+    "entry": 219,
+    "through": 220,
+    "pages": [
+      193,
+      194
+    ],
+    "text": "Example: two stanzas. Where the length of the cavity, owing to the slant of the sides, is measured by ten, eleven and twelve cubits in three several places, its breadth by six, five and seven, and its depth by two, four and three; tell me, friend, how many solid cubits are contained in that excavation?\nStatement: [12 11 10 L. / 7 5 6 B. / 3 4 2 D.] Here finding the mean measure, the breadth is 6 cubits, the length 11, and the depth 3. See [Figure: rectangle with a shaded border, a smaller rectangle inside it, a short line joining each pair of corners, 6 outside on the right, 3 inside at the lower right corner, 11 below]\nAnswer. The number of solid cubits is found 198.",
+    "footnotes": [],
+    "kind": "example",
+    "plain": "The sides of a cavity slant. Measured in three places, its length is 10, 11 and 12 cubits, its breadth 6, 5 and 7, and its depth 2, 4 and 3. How many solid cubits does it hold? The means are 11, 6 and 3, and the answer is 198.",
+    "speaker": "The question is the example, two stanzas. Worked answer; the page does not name its author.",
+    "sums": [
+      "(10 + 11 + 12) / 3 = 11",
+      "(6 + 5 + 7) / 3 = 6",
+      "(2 + 4 + 3) / 3 = 3",
+      "11 * 6 * 3 = 198"
+    ],
+    "editions": [],
+    "settled": "Checked at 300 dpi. The rows are \"12 11 10 L.\", \"7 5 6 B.\" and \"3 4 2 D.\", for length, breadth and depth. The numbers run in the opposite order to the question.",
+    "smallDifferences": 3
+  },
+  {
+    "entry": 221,
+    "pages": [
+      194
+    ],
+    "text": "Rule: a couplet and a half. The aggregate of the areas at the top and at the bottom, and of that resulting from the sum [of the sides of the summit and base], being divided by six, the quotient is the mean area: that, multiplied by the depth, is the neat content. A third part of the content of the regular equal solid is the content of the acute one.",
+    "footnotes": [
+      {
+        "page": 194,
+        "mark": "1",
+        "text": "To find the content of a prism, pyramid, cylinder and cone."
+      },
+      {
+        "page": 194,
+        "mark": "2",
+        "text": "Contrasted with the result of the preceding rule, which gave a gross or approximated measure."
+      },
+      {
+        "page": 194,
+        "mark": "3",
+        "text": "Half the sum of the breadth at the mouth and bottom is the mean breadth; and half the sum of the length at the mouth and bottom is the mean length: their product is the area at the middle of the parallelipipedon. [Four times that is the product of the sums of the length and breadth.] This, added to once the area at the mouth and once the area at the bottom, is six times the mean area. Gań."
+      },
+      {
+        "page": 194,
+        "mark": "4",
+        "text": "As the bottom of the acute excavation is deep, by finding an area for it in the manner before directed, the regular equal solid is produced: wherefore proportion is made; if such be the content, assuming three places, what is the content taking one? Thus the content of the regular equal solid, divided by three, is that of the acute one. Súr."
+      }
+    ],
+    "kind": "rule",
+    "plain": "Add the area at the top, the area at the bottom, and the area made by the sums of the top and bottom sides. Divide by six for the mean area, and multiply by the depth. This gives the \"neat\" content. The content of a solid that comes to a point is a third of that of the regular solid.",
+    "speaker": "The rule is the author's, a couplet and a half. Words in square brackets are additions. Notes 1 and 2 are unsigned. Note 3 is Ganesa's, with one bracketed addition, and note 4 is Suryadasa's.",
+    "sums": [],
+    "noSums": "States a method. Entries 222 and 223 have the numbers.",
+    "editions": [
+      {
+        "colebrooke": "the area at the middle of the parallelipipedon",
+        "banerji": "the area at the middle of the tank",
+        "verdict": "1893 rewords note 3. The sides slope, so the solid is not a parallelepiped."
+      }
+    ],
+    "smallDifferences": 0
+  },
+  {
+    "entry": 222,
+    "pages": [
+      194
+    ],
+    "text": "Example. Tell the quantity of the excavation in a well, of which the length and breadth are equal to twelve and ten cubits at its mouth, and half as much at the bottom, and of which the depth, friend, is seven cubits.\nStatement: Length 12. Breadth 10. Depth 7. [Figure: rectangle with a smaller rectangle inside it, the border between them shaded, and a line from each outer corner to the matching inner corner; 12 above the top side, 7 in the shaded border beside the line at the upper right corner, 6 inside the inner rectangle near its top side, 5 inside the inner rectangle near its right side, 10 to the right of the right side] Sum of the sides 18 and 15.\nArea at the mouth 120; at the bottom 30; reckoned by the sum of the sides 270. Total 420. Mean area 70. Solid content 490.",
+    "footnotes": [],
+    "kind": "example",
+    "plain": "A well is 12 cubits long and 10 broad at the mouth, half as much at the bottom, and 7 deep. How much was dug out? The three areas are 120, 30 and 270, which add up to 420. The mean area is 70 and the content 490.",
+    "speaker": "The question is the example. Worked answer; the page does not name its author.",
+    "sums": [
+      "12 / 2 = 6",
+      "10 / 2 = 5",
+      "12 + 6 = 18",
+      "10 + 5 = 15",
+      "12 * 10 = 120",
+      "6 * 5 = 30",
+      "18 * 15 = 270",
+      "120 + 30 + 270 = 420",
+      "420 / 6 = 70",
+      "70 * 7 = 490"
+    ],
+    "editions": [
+      {
+        "colebrooke": "the excavation in a well",
+        "banerji": "the excavation in a tank",
+        "verdict": "1893 changes the word. The mouth and bottom are rectangles either way."
+      },
+      {
+        "colebrooke": "Sum of the sides 18 and 15.",
+        "banerji": "",
+        "verdict": "1893 leaves out this step. Both numbers are right."
+      }
+    ],
+    "settled": "Checked at 600 dpi. The 7 in the shading is there. It is the depth.",
+    "smallDifferences": 0
+  },
+  {
+    "entry": 223,
+    "pages": [
+      195
+    ],
+    "text": "Example. In a quadrangular excavation equal to twelve cubits, what is the content, if the depth be measured by nine? and in a round one, of which the diameter is ten and depth five? and tell me separately, friend, the content of both acute solids.\nStatement: [Figure: square with a smaller square inside it, the border between them shaded, and a line from each outer corner to the matching inner corner; 12 above the top side, 9 inside the inner square at its upper left corner, 12 to the right of the right side] Product of the side and upright 144; multiplied by the depth, is the exact content 1296. Content of the acute solid 432.\nStatement [Figure: circle with a smaller circle inside it, the ring between them shaded; 10 in the middle of the inner circle] Content nearly exact 3927/10; of the acute solid 1309/10. Or gross content [of the cylinder] 2750/7 [of the cone] 2750/21.",
+    "footnotes": [],
+    "kind": "example",
+    "plain": "A square excavation has sides of 12 cubits and is 9 deep. A round one is 10 across and 5 deep. What does each hold, and what would solids with the same base and depth that come to a point hold? Square: 1296, and 432 for the pointed one. Round, nearly exact: 3927/10 and 1309/10. Round, roughly: 2750/7 and 2750/21.",
+    "speaker": "The question is the example. Worked answer; the page does not name its author. \"[of the cylinder]\" and \"[of the cone]\" are additions in square brackets.",
+    "sums": [
+      "12 * 12 = 144",
+      "144 * 9 = 1296",
+      "1296 / 3 = 432",
+      "10^2 / 4 * 3927/1250 * 5 = 3927/10",
+      "3927/10 / 3 = 1309/10",
+      "10^2 / 4 * 22/7 * 5 = 2750/7",
+      "2750/7 / 3 = 2750/21"
+    ],
+    "editions": [
+      {
+        "colebrooke": "In a quadrangular excavation equal to twelve cubits,",
+        "banerji": "In a quadrangular excavation, the side being equal to twelve cubits,",
+        "verdict": "1893 makes it clear that 12 is the side."
+      }
+    ],
+    "settled": "Checked at 300 dpi. The second \"Statement\" has no colon, and there is no stop after 2750/7. The page does not print the ratios of circumference to diameter used for the round solid. 3927/1250 and 22/7 give its answers exactly, and a note in 1893 names the first and refers to § 201.",
+    "smallDifferences": 0
+  }
+]

@@ -1,0 +1,54 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Dusk from '../scenes/Dusk.astro';
+import Lamp from '../pieces/Lamp.astro';
+import { frac, sub } from '../maths/fraction.ts';
+import { distanceOf, flameOf, shadowOf, toCubits, toFingers } from '../maths/lamp.ts';
+import { link } from '../data/link.ts';
+import { text } from '../pieces/show.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const stick = toCubits(12), shade = toCubits(16), flame = frac(7, 2);
+const a = shadowOf(stick, 3, flame)!, b = flameOf(stick, 3, shade)!, c = distanceOf(stick, shade, b.flame)!;
+---
+<Page theme="dusk" heading="Lamp and shadow" title="Lamp and shadow · Līlāvatī" description="A stick stands near a lamp. Guess where its shadow ends, light the lamp, and see why the rule works.">
+  <Dusk slot="scene" />
+  <div class="problem">
+    <p>A stick 12 fingers long stands 3 cubits from a lamp. The flame is 3½ cubits above the ground. Tell me quickly, friend: how long is the stick’s shadow?</p>
+  </div>
+  <p class="credit">A cubit is 24 fingers (entry 5).</p>
+
+  <Lamp />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 241, retold from Colebrooke’s 1817 translation.</p>
+
+  <p><strong>The rule</strong> is entry 240. Multiply the stick by its distance from the lamp. Divide by the height of the flame less the stick. The result is the shadow.</p>
+
+  <p><strong>Why it works.</strong> The rule itself comes without a reason. The commentator Sūryadāsa gives one. A straight line from the flame passes the top of the stick and meets the tip of the shadow. Lower the light by the height of the stick, and the line drawn in the same way meets the foot of the stick. That makes a large triangle: its upright is the flame’s height less the stick, and its base is the distance. It has the same shape as the small one, made by the stick and its shadow. So as the large upright is to the distance, the stick is to its shadow. That is a <a href={link('/rule-of-three')}>rule of three</a>. Bhāskara himself says in entry 245 that all he has taught so far is pervaded by the rule of three and its variations.</p>
+
+  <p><strong>Backwards.</strong> Read the same figure the other way, and any three of the four lengths give the last one. For the height of the flame (entry 242), multiply the stick by its distance, divide by the shadow, and add the stick. For the distance (entry 244), multiply the shadow by the height of the flame less the stick, and divide by the stick.</p>
+
+  <details>
+    <summary>The solutions in words</summary>
+    <p>In cubits, the stick is {text(stick)}. For the shadow, {text(stick)} × 3 = {text(a.product)}. The flame less the stick is {text(flame)} − {text(stick)} = {text(a.above)}. Divide, and the shadow is {text(a.shadow)} cubit, or {text(toFingers(a.shadow))} fingers. It is as long as the stick only because of these numbers: the flame is {text(a.above)} cubits above the stick’s top, and also 3 cubits away.</p>
+    <p>Entry 243 keeps the stick and the distance, and makes the shadow 16 fingers, which is {text(shade)} of a cubit. How high is the flame? {text(stick)} × 3 = {text(b.product)}, divided by {text(shade)} is {text(b.above)}, and with the stick added it is {text(b.flame)} cubits.</p>
+    <p>The same entry then asks for the distance, as if it were not known. The flame less the stick is {text(b.flame)} − {text(stick)} = {text(c.above)}. Multiply by the shadow, {text(shade)}, to get {text(c.product)}. Divide by {text(stick)}, and the distance is {text(c.distance)} cubits, as it should be.</p>
+    <p>In modern notation, with stick g, distance d, flame h and shadow s:</p>
+    <div class="scroll" set:html={tex('\\frac{s}{g} = \\frac{d}{h-g}')} />
+    <div class="scroll" set:html={tex('s = \\frac{g\\,d}{h-g}, \\qquad h = \\frac{g\\,d}{s} + g')} />
+    <div class="scroll" set:html={tex('d = \\frac{s\\,(h-g)}{g}')} />
+  </details>
+  <details>
+    <summary>When there is no answer</summary>
+    <p>The flame must be higher than the stick. If they are level, the flame less the stick is {text(sub(stick, stick))}, and the rule divides by 0. The light passes over the stick’s top without coming down, so the shadow has no end. With a flame lower still, the light rises as it passes the stick, and the rule gives a number less than nothing. The book’s entries don’t mention these cases. (Our remark.)</p>
+  </details>
+  <Source entries={[240, 241, 242, 243, 244]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 240 to 244, pages 108 and 109. The length of the cubit is in entry 5, page 2. The translation calls the stick a “gnomon” and the lamp a “torch”.</p>
+    <p>The reasons are Sūryadāsa’s, in note 2 to entry 240 and note 4 to entry 242. The 1817 notes give none for entry 244. The 1893 edition (pages 141 and 142) puts letters on his figure for entry 240, and says in square brackets that the rules of 242 and 244 also follow from similar triangles.</p>
+    <p>For entry 241 the 1893 edition swaps two numbers in its statement: 3½ for the distance and 3 for the flame. The question, in the same edition, has them the right way round, as here.</p>
+    <p>The first rule is older. It is the main text of rule 53 in Brahmagupta’s arithmetic, in the same 1817 volume (page 317). A note there by the commentator Chaturveda has a flame 100 fingers up, 110 fingers from a stick of 12, and finds a shadow of 15. His figure draws the large triangle above the level of the stick’s top, as in the second step of our method.</p>
+    <p>The stick is 12 fingers throughout, as in the book. The guessing, the lamp that is put out, the positions other than those of entries 241 and 243, the sliding triangles, the colours and the evening are ours.</p>
+  </Source>
+</Page>

@@ -1,0 +1,26 @@
+---
+const every = (step: number) => Array.from({ length: Math.ceil(2400 / step) }, (_, i) => i * step);
+const u = 25; // one unit: the post is 4 high, its rope is pegged 3 away
+---
+<svg viewBox="0 0 2400 240" aria-hidden="true">
+  <path d="M0 116H2400V206H0Z" fill="#ecd0a3" /><path d="M0 108H2400V120H0Z" fill="#d8b27c" />
+  {every(60).map((x) => <path d={`M${x + 8} 108V101H${x + 16}V94H${x + 24}V86H${x + 36}V94H${x + 44}V101H${x + 52}V108Z`} fill="#d8b27c" />)}
+  {every(120).filter((x) => x !== 1200).map((x) => (
+    <path d={`M${x + 22} 206V136H${x + 98}V206H${x + 90}V160H${x + 82}V152H${x + 74}V145H${x + 46}V152H${x + 38}V160H${x + 30}V206Z`} fill="#b98a5c" />
+    <path d={`M${x + 30} 206V160H${x + 38}V152H${x + 46}V145H${x + 74}V152H${x + 82}V160H${x + 90}V206Z`} fill="#4a6fa5" />
+  ))}
+  <rect y="206" width="2400" height="34" fill="#dfe6ee" />
+  {every(40).map((x, i) => <path d={`M${x} 206h40v17h-40z`} fill={i % 2 ? '#8fb0d6' : '#f7f1e2'} />)}
+  {every(40).map((x, i) => <path d={`M${x} 223h40v17h-40z`} fill={i % 2 ? '#f7f1e2' : '#8fb0d6'} />)}
+  <path d={`M1225 206V${206 - 4 * u}L${1225 + 3 * u} 206Z`} fill="#fff" fill-opacity=".55" />
+  <path d={`M1225 ${206 - 4 * u}L${1225 + 3 * u} 206`} stroke="#b8501a" stroke-width="4" stroke-linecap="round" />
+  <path d={`M1225 206V${206 - 4 * u - 12}`} stroke="#6b4326" stroke-width="8" stroke-linecap="round" />
+  <path d={`M1222 ${206 - 4 * u - 14}L1188 ${206 - 4 * u - 5}L1222 ${206 - 4 * u + 6}Z`} fill="#c23b2a" />
+  <path d={`M${1225 + 3 * u - 3} 198l6 14`} stroke="#6b4326" stroke-width="5" stroke-linecap="round" />
+  {[480, 1010, 1640, 2080].map((x) => (
+    <g transform={`translate(${x} 208)`}>
+      <path d="M-20 0L-15-26H15L20 0Z" fill="#b5532a" /><path d="M-18-26H18V-32H-18Z" fill="#8f3d1c" />
+      <path d="M0-30C-4-58-26-66-34-60-26-48-10-44 0-30C-2-62-4-84 4-92 14-76 8-56 0-30C6-56 28-68 38-60 32-46 14-42 0-30Z" fill="#3b7a55" />
+    </g>
+  ))}
+</svg>

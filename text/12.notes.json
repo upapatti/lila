@@ -1,0 +1,383 @@
+[
+  {
+    "entry": 248,
+    "kind": "rule",
+    "plain": "To find a pulveriser, first divide the dividend, the divisor and the number to be added by a common factor, if they have one. If a number divides the dividend and divisor but not the number to be added, the question has no answer.",
+    "speaker": "The rule is a verse (heading \"248-252. Rule\"). \"[or impossible]\" is Colebrooke's addition. The long note is Ganesa's, reported by Colebrooke.",
+    "sums": [],
+    "noSums": "States a method, with no numbers.",
+    "editions": [],
+    "rulings": [],
+    "settled": "Checked at 300 dpi. \"oo combination\" is what is printed, a misprint for \"or\" or \"on\". The two opening quotes in note 1 have no closing quotes. Note 1 belongs to the chapter title, and note 3 is also used in 249-251."
+  },
+  {
+    "entry": 249,
+    "kind": "rule",
+    "plain": "Divide the dividend and divisor by each other in turn: the last remainder is their common measure, and dividing both by it gives the reduced numbers. Divide the reduced numbers by each other in turn until the remainder is 1. Write the quotients in a column, then the number to be added, then 0. Multiply the number above the last but one by the last but one, and add the last. Drop the last number, and repeat until two are left. Cut the upper one down by the reduced dividend: what is left is the quotient. Cut the lower one down by the reduced divisor: what is left is the multiplier.",
+    "speaker": "The rule continues from 248 (heading \"248-252. Rule\"). \"(or lowermost)\" is in round brackets in 1893. The Víja-gańita in the 1817 volume (§ 56) has the same words in square brackets, which are Colebrooke's. In the notes, Suryadasa and Gangadhara are named for the word \"abraded\". The page does not say who wrote the rest.",
+    "sums": [],
+    "noSums": "States a method, with no numbers. Entry 253 has the numbers.",
+    "editions": [
+      {
+        "colebrooke": "Brahmegupta uses nich'héda and nirapavarta in this sense.—Brahm. 18, § 9.",
+        "banerji": "",
+        "verdict": "1893 drops this sentence, with its reference, from the note on \"reduced\"."
+      }
+    ],
+    "rulings": [],
+    "settled": "Checked at 300 dpi. The mark between \"and\" and \"cipher\" in 1893 is a speck: there is no note for it. The smudged 1893 note reads as given, and no comma shows after \"Tashta\". The mark on the i of \"Drĭd'ha\" is blurred and is read as a breve. The two notes marked 4 are different notes: the one with page 211 is from 1817, the one with page 160 from 1893.",
+    "open": [
+      "Our 1817 scan lacks printed pages 114 and 115 (O4). The text from \"The last remainder\" to \"Divide mutually the\" is from 1817, PDF page 211, with the note \"Drĭd'ha\". Everything from \"reduced dividend and divisor, until unity\" to \"the remainder is the multiplier.\" is from 1893, PDF page 160, with the note \"Tashta\". The format has one source for each entry, so the whole entry is marked 1893 and `pages` leaves out 1817 page 211. The 1893 edition changes small words and drops or shortens notes, so 1817 may differ here in wording, and may have notes that we can't see. The Víja-gańita (§ 55-56, PDF page 253 of the 1817 scan) has the same wording as the 1893 part, except for punctuation and brackets."
+    ]
+  },
+  {
+    "entry": 252,
+    "kind": "rule",
+    "plain": "This works as it stands when the number of quotients is even. If it is odd, subtract the two numbers found from the reduced dividend and divisor. What is left is the true quotient and multiplier.",
+    "speaker": "The last part of the rule that starts at 248 (heading \"248-252. Rule\"). 1893 follows it with a long explanation in square brackets, which is the 1893 editor's and is left out.",
+    "sums": [],
+    "noSums": "States a method. The second working in entry 255 uses it, where 10 and 63 give three quotients.",
+    "editions": [],
+    "rulings": [],
+    "settled": "Read wholly from 1893, PDF pages 160 and 161. The print is clear.",
+    "open": [
+      "Our 1817 scan lacks printed pages 114 and 115 (O4). All of this entry is from 1893. The 1893 edition changes small words and drops or shortens notes, so 1817 may differ here in wording, and may have notes that we can't see. The Víja-gańita (§ 57, PDF page 254 of the 1817 scan) says the same with small differences: \"when the quotients are an even number. But, if they be odd\"."
+    ]
+  },
+  {
+    "entry": 253,
+    "kind": "example",
+    "plain": "By what number must 221 be multiplied, so that adding 65 leaves a number that 195 divides exactly? The common measure is 13, so the numbers become 17, 15 and 5. The column is 1, 7, 5, 0, which gives 40 and 35. Cut down by 17 and 15, they give quotient 6 and multiplier 5. Adding 17 and 15 once gives 23 and 20, and twice gives 40 and 35.",
+    "speaker": "The question is the example. Worked solution; the page does not name its author. The page does not say who wrote the note.",
+    "sums": [
+      "221 = 13 * 17",
+      "195 = 13 * 15",
+      "65 = 13 * 5",
+      "17 = 1 * 15 + 2",
+      "15 = 7 * 2 + 1",
+      "7 * 5 + 0 = 35",
+      "1 * 35 + 5 = 40",
+      "40 - 2 * 17 = 6",
+      "35 - 2 * 15 = 5",
+      "221 * 5 + 65 = 195 * 6",
+      "6 + 17 = 23",
+      "5 + 15 = 20",
+      "221 * 20 + 65 = 195 * 23",
+      "6 + 2 * 17 = 40",
+      "5 + 2 * 15 = 35",
+      "221 * 35 + 65 = 195 * 40"
+    ],
+    "editions": [],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "Additive",
+        "b": "Addit ve",
+        "take": "Additive",
+        "why": "In 1893 the second i did not print and left a gap of its own width. It is a lost letter, not a spelling, so the word is given whole."
+      }
+    ],
+    "settled": "Checked at 300 dpi. In 'Additive 65' on 1893 page 163, the second i failed to print, leaving a gap of its own width ('Addit ve'); it is a print defect rather than a spelling, so the word is given whole. The marks after \"the\" and before \"an assumed\" are specks: there is no note for them. The full stops beside 1 and 40 stand after the first number of each column.",
+    "open": [
+      "Our 1817 scan lacks printed pages 114 and 115 (O4). All of this entry is from 1893, PDF pages 163 and 164, with its note. The 1893 edition changes small words and drops or shortens notes, so 1817 may differ here in wording, and may have notes that we can't see. The Víja-gańita (§ 65, PDF page 258 of the 1817 scan) has the same example in other words, and all its numbers agree."
+    ]
+  },
+  {
+    "entry": 254,
+    "kind": "rule",
+    "plain": "The multiplier can also be found after dividing only the number to be added and the dividend by a common factor, or without doing so. If instead the number to be added and the divisor are divided by a common factor, multiply the multiplier found by that factor to get the true one.",
+    "speaker": "The rule is headed \"Rule\". \"(or used unreduced)\" is from Ganesa, according to the note. The remark after it in 1893, in square brackets, is the 1893 editor's and is left out.",
+    "sums": [],
+    "noSums": "States a method. Entry 255 has the numbers.",
+    "editions": [],
+    "rulings": [],
+    "settled": "Checked at 300 dpi. The note is smudged, but reads \"Gan.\" The Víja-gańita (§ 58) has \"Ganésa on Lílávatí\" at the same place.",
+    "open": [
+      "Our 1817 scan lacks printed pages 114 and 115 (O4). All of this entry is from 1893, PDF page 164, with its note. The 1893 edition changes small words and drops or shortens notes, so 1817 may differ here in wording, and may have notes that we can't see. The Víja-gańita (§ 58, PDF page 256 of the 1817 scan) has the same wording, except for punctuation and brackets, and a second note on the quotient that 1893 does not have here."
+    ]
+  },
+  {
+    "entry": 255,
+    "kind": "example",
+    "plain": "By what number must 100 be multiplied, so that adding 90, or taking 90 away, leaves a number that 63 divides exactly? For adding: 18, with quotient 30. It is worked four ways: with the numbers as they are; with 100 and 90 divided by 10; with 63 and 90 divided by 9; and with both. Adding 100 and 63 gives further answers, 130 and 81, then 230 and 144.",
+    "speaker": "The question is the example. Worked solution; the page does not name its author. The note on \"330 and 201\" is Gangadhara's. The page does not say who wrote the other. \"[multiples of]\" is Colebrooke's addition. A note in 1893 on \"The quotient (3)\" is signed by its editor and left out.",
+    "sums": [
+      "100 * 18 + 90 = 63 * 30",
+      "100 = 10 * 10",
+      "90 = 10 * 9",
+      "10 = 0 * 63 + 10",
+      "63 = 6 * 10 + 3",
+      "10 = 3 * 3 + 1",
+      "3 * 9 + 0 = 27",
+      "6 * 27 + 9 = 171",
+      "0 * 171 + 27 = 27",
+      "171 - 2 * 63 = 45",
+      "63 - 45 = 18",
+      "27 - 2 * 10 = 7",
+      "10 - 7 = 3",
+      "10 * 18 + 9 = 63 * 3",
+      "63 = 9 * 7",
+      "100 = 14 * 7 + 2",
+      "7 = 3 * 2 + 1",
+      "3 * 10 + 0 = 30",
+      "30 - 4 * 7 = 2",
+      "100 * 2 + 10 = 7 * 30",
+      "2 * 9 = 18",
+      "10 = 1 * 7 + 3",
+      "7 = 2 * 3 + 1",
+      "2 * 1 + 0 = 2",
+      "10 * 2 + 1 = 7 * 3",
+      "30 + 100 = 130",
+      "18 + 63 = 81",
+      "30 + 2 * 100 = 230",
+      "18 + 2 * 63 = 144",
+      "30 + 3 * 100 = 330",
+      "18 + 3 * 63 = 207",
+      "100 * 207 + 90 = 63 * 330"
+    ],
+    "editions": [
+      {
+        "colebrooke": "As 330 and 201; &c. Gang.",
+        "banerji": "",
+        "verdict": "Misprint in 1817: the multiplier is 207, because 18 + 3 * 63 = 207. 1893 drops the note."
+      }
+    ],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "multiplier",
+        "b": "mult plier",
+        "take": "multiplier",
+        "why": "In 1893 the first i did not print and left a gap of its own width. It is a lost letter, not a spelling, so the word is given whole."
+      }
+    ],
+    "settled": "Checked at 300 dpi. \"201\" is what is printed. Reader B said it knew of this misprint beforehand, so its reading of that number is not independent. Reader A and the judge read it from the page. 1817 prints no full stop after its two columns. \"The quotient (3)\" fits the quotient that this shortened working gives, 3, which is not the true 30. The 1893 editor's note takes it as the last quotient in the column, which is also 3.",
+    "open": [
+      "Our 1817 scan lacks printed pages 114 and 115 (O4). Everything from \"Example. If thou be expert\" to \"the quotient is found 30.\" is from 1893, PDF pages 164 and 165, with the note \"An example of the subsequent rule in § 256.\" Everything from \"Or, the divisor and additive quantity are reduced\" to the end is from 1817, PDF page 212, with the note \"As 330 and 201\". The format has one source for each entry, so the whole entry is marked 1893 and `pages` leaves out 1817 page 212. The 1893 edition changes small words and drops or shortens notes, so 1817 may differ here in wording, and may have notes that we can't see. The Víja-gańita (§ 66, PDF pages 258 and 259 of the 1817 scan) has the same example in other words, and the numbers agree, but it has no \"(3)\" after \"The quotient\"."
+    ]
+  },
+  {
+    "entry": 256,
+    "kind": "rule",
+    "plain": "Take the quotient and multiplier found for adding a number. Subtract them from the dividend and divisor, and you have the answer for taking that number away. For 100, 90 and 63, the answers 30 and 18 become 70 and 45. Adding 100 and 63 again gives further answers.",
+    "speaker": "The rule is half a verse. The paragraphs after it are the worked solution, whose author the page does not name. In note 2, the first sentence is signed Gań. Súr. (Ganesa and Suryadasa); the rest, on the Vija-ganita (§ 59), is unsigned and reads as Colebrooke's.",
+    "sums": [
+      "100 - 30 = 70",
+      "63 - 18 = 45",
+      "100 * 45 - 90 = 63 * 70",
+      "70 + 100 = 170",
+      "45 + 63 = 108",
+      "70 + 2 * 100 = 270",
+      "45 + 2 * 63 = 171",
+      "100 * 171 - 90 = 63 * 270"
+    ],
+    "editions": [
+      {
+        "colebrooke": "270 and 131",
+        "banerji": "270 and 171",
+        "verdict": "Misprint in 1817. 171 is right."
+      }
+    ],
+    "rulings": [],
+    "settled": "131 is what is printed. See the misprint under editions."
+  },
+  {
+    "entry": 257,
+    "kind": "example",
+    "plain": "By what number must 60 be multiplied, so that adding 16, or taking 16 away, leaves a number that 13 divides exactly? For adding: 11, with quotient 52. For taking away: 2, with quotient 8.",
+    "speaker": "The question is the example. Worked solution; the page does not name its author. The note is Colebrooke's.",
+    "sums": [
+      "60 * 2 - 16 = 13 * 8",
+      "13 - 2 = 11",
+      "60 - 8 = 52",
+      "60 * 11 + 16 = 13 * 52"
+    ],
+    "editions": [],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "\n",
+        "b": "",
+        "take": "",
+        "why": "The line starts at the margin, so it continues the paragraph."
+      }
+    ]
+  },
+  {
+    "entry": 258,
+    "kind": "rule",
+    "plain": "When cutting down the two numbers found, subtract the same number of times from each. Or first cut down the number to be added by the divisor, solve as before, and then add to the quotient the number of times it was cut down. If the number is to be taken away, subtract instead.",
+    "speaker": "The rule is a verse (\"a stanza and a half\"). Square brackets are Colebrooke's. The note is Ganesa's.",
+    "sums": [],
+    "noSums": "States a method. Entry 259 has the numbers.",
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 259,
+    "kind": "example",
+    "plain": "By what number must 5 be multiplied, so that adding 23, or taking 23 away, leaves a number that 3 divides exactly? For adding: 2, with quotient 11. For taking away: 1, with quotient -6, or, to avoid a negative, 7 with quotient 4.",
+    "speaker": "The question is the example. Worked solution; the page does not name its author. The page does not say who wrote the notes.",
+    "sums": [
+      "1 * 23 + 0 = 23",
+      "1 * 23 + 23 = 46",
+      "23 - 7 * 3 = 2",
+      "46 - 9 * 5 = 1",
+      "46 - 7 * 5 = 11",
+      "5 * 2 + 23 = 3 * 11",
+      "3 - 2 = 1",
+      "5 - 11 = -6",
+      "5 * 1 - 23 = 3 * (-6)",
+      "1 + 2 * 3 = 7",
+      "-6 + 2 * 5 = 4",
+      "5 * 7 - 23 = 3 * 4",
+      "5 * 2 + 2 = 3 * 4",
+      "4 + 7 = 11",
+      "1 - 7 = -6"
+    ],
+    "editions": [
+      {
+        "colebrooke": "1 and 6 answering to the subtractive",
+        "banerji": "1 and -6",
+        "verdict": "The value is -6, as Colebrooke's own note 4 says. The minus dot is missing in 1817."
+      }
+    ],
+    "rulings": [],
+    "open": [
+      "A dot over the first \"1 and 6\" is read as a minus sign. No dot shows over the second, so it is copied as 6."
+    ]
+  },
+  {
+    "entry": 260,
+    "kind": "rule",
+    "plain": "If there is nothing to add, or the divisor already divides the number to be added, take 0 as the multiplier. The quotient is then the number to be added, divided by the divisor.",
+    "speaker": "The rule is a verse. Note 7 cites Suryadasa and others.",
+    "sums": [],
+    "noSums": "States a method. Entry 261 has the numbers.",
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 261,
+    "kind": "example",
+    "plain": "By what number must 5 be multiplied, so that adding nothing, or adding 65, leaves a number that 13 divides exactly? Adding nothing: 0, 13 or 26, with quotients 0, 5 and 10. Adding 65: 0, 13 or 26, with quotients 5, 10 and 15. An unnumbered rule follows: cut down the dividend and the number to be added by the divisor, find the multiplier, then work out the quotient from the original numbers.",
+    "speaker": "The question is the example, then a worked solution. The unnumbered rule after it is in only one copy of the text and is explained only by Gangadhara, according to Colebrooke's note.",
+    "sums": [
+      "5 * 0 + 0 = 13 * 0",
+      "5 * 13 = 13 * 5",
+      "5 * 26 = 13 * 10",
+      "5 * 0 + 65 = 13 * 5",
+      "5 * 13 + 65 = 13 * 10",
+      "5 * 26 + 65 = 13 * 15",
+      "17 - 15 = 2",
+      "7 * 5 + 0 = 35",
+      "0 * 35 + 5 = 5",
+      "35 - 2 * 15 = 5",
+      "17 * 5 + 5 = 15 * 6"
+    ],
+    "editions": [],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "\n",
+        "b": "",
+        "take": "",
+        "why": "The line starts at the margin, so it continues the paragraph."
+      },
+      {
+        "where": "text",
+        "a": "\n",
+        "b": "",
+        "take": "",
+        "why": "The line starts at the margin, so it continues the paragraph."
+      }
+    ],
+    "settled": "No doubt about the print. The unnumbered rule stays under this entry."
+  },
+  {
+    "entry": 262,
+    "kind": "rule",
+    "plain": "For more answers, add the divisor to the multiplier, and the dividend to the quotient, the same number of times each.",
+    "speaker": "The rule is half a verse. One sentence of prose follows, whose author the page does not name.",
+    "sums": [],
+    "noSums": "States a method. It is used in entries 253, 255, 256, 259 and 261.",
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 263,
+    "kind": "rule",
+    "plain": "Solve once with 1 to be added, or taken away. For any other number, multiply that multiplier and quotient by it, and cut them down by the divisor and dividend. For 17 and 15, adding 1 gives 7 and 8, so adding 5 gives 5 and 6. Taking away 1 gives 8 and 9, so taking away 5 gives 10 and 11. The method is much used in computing the planets.",
+    "speaker": "The rule is a verse (\"two half stanzas\"). Worked solution; the page does not name its author.",
+    "sums": [
+      "17 * 7 + 1 = 15 * 8",
+      "7 * 5 - 2 * 15 = 5",
+      "8 * 5 - 2 * 17 = 6",
+      "17 * 5 + 5 = 15 * 6",
+      "17 * 8 - 1 = 15 * 9",
+      "8 * 5 - 2 * 15 = 10",
+      "9 * 5 - 2 * 17 = 11",
+      "17 * 10 - 5 = 15 * 11"
+    ],
+    "editions": [
+      {
+        "colebrooke": "two half stanzas",
+        "banerji": "one stanza",
+        "verdict": "The same length, described differently."
+      }
+    ],
+    "rulings": [],
+    "settled": "Checked at 300 dpi. The accent is missing in note 2 on page 216."
+  },
+  {
+    "entry": 264,
+    "kind": "rule",
+    "plain": "Suppose only the last remainder is known from working out a planet's place, the one left after the seconds. The pulveriser recovers everything else. Take that remainder away from a multiple of 60, dividing by the number of days in the age: the quotient is the seconds and the multiplier is the remainder of minutes. Repeat with 60 for the minutes, 30 for the degrees, 12 for the signs, and then the planet's revolutions, to reach the days elapsed. Extra months and dropped days are found the same way.",
+    "speaker": "The rule is a verse (\"a stanza and a half\"). The prose after it does not name its author. Note 4 is Ganesa's. The example in note 5 on page 217 is from Gangadhara, Ganesa and the Manoranjana, in made-up numbers.",
+    "sums": [
+      "10 * 12 / 19 = 6 + 6/19",
+      "6 * 12 / 19 = 3 + 15/19",
+      "15 * 30 / 19 = 23 + 13/19",
+      "13 * 60 / 19 = 41 + 1/19",
+      "1 * 60 / 19 = 3 + 3/19",
+      "60 * 1 - 3 = 19 * 3",
+      "60 * 13 - 1 = 19 * 41",
+      "30 * 15 - 13 = 19 * 23",
+      "12 * 6 - 15 = 19 * 3",
+      "10 * 12 - 6 = 19 * 6",
+      "1602999000000 - 1577916450000 = 25082550000",
+      "1602999000000 / 30 - 1555200000000 / 30 = 1593300000"
+    ],
+    "editions": [],
+    "rulings": [],
+    "settled": "Checked at 300 dpi. 1593300000 has specks on it, but it agrees with the sum of the other printed periods."
+  },
+  {
+    "entry": 265,
+    "kind": "rule",
+    "plain": "If one unknown number is multiplied by several multipliers and divided each time by the same divisor, add up the multipliers for the dividend and add up the remainders for the number to be taken away. Then solve as before.",
+    "speaker": "The rule is a verse. The notes are from Ganesa, Suryadasa and Krishna.",
+    "sums": [],
+    "noSums": "States a method. Entry 266 has the numbers.",
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 266,
+    "kind": "example",
+    "plain": "What number, multiplied by 5 and divided by 63, leaves 7, and multiplied by 10 and divided by 63, leaves 14? The number is 14.",
+    "speaker": "The question is the example. Worked solution; the page does not name its author. The notes are from Ganesa and Krishna.",
+    "sums": [
+      "5 + 10 = 15",
+      "7 + 14 = 21",
+      "15 / 3 = 5",
+      "63 / 3 = 21",
+      "21 / 3 = 7",
+      "5 * 14 - 7 = 21 * 3",
+      "5 * 14 = 63 * 1 + 7",
+      "10 * 14 = 63 * 2 + 14"
+    ],
+    "editions": [],
+    "rulings": []
+  }
+]

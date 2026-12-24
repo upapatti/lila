@@ -1,0 +1,58 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Leaves from '../scenes/Leaves.astro';
+import DigitSum from '../pieces/DigitSum.astro';
+import { link } from '../data/link.ts';
+import { byRule, digitSets, notNumbers, trueCount } from '../maths/digit-sum.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const list = (words: readonly string[]) => `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`;
+const c = byRule(5, 13)!, over = byRule(5, 14)!, far = byRule(5, 45)!, wrong = notNumbers(5, 14).length;
+const row = c.steps.map((s) => s.left);
+const sets = digitSets(5, 13), sizes = [...new Set(sets.map((s) => s.ways))].sort((a, b) => Number(a - b));
+const table = sizes.map((ways) => { const of = sets.filter((s) => s.ways === ways).map((s) => s.digits.join('')); return { ways, of, all: ways * BigInt(of.length) }; });
+---
+<Page theme="leaf" heading="Digits that make 13" title="Digits that make 13 · Līlāvatī" description="Move four dividers in a row of 13 beads to make numbers whose digits add up to 13. Guess how many there are, then count them all without a list.">
+  <Leaves slot="scene" />
+  <div class="problem">
+    <p>A number has five digits, and they add up to 13. None of them is zero. How many such numbers are there?</p>
+  </div>
+  <DigitSum />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 275, retold from Colebrooke’s 1817 translation. The words about zero are ours, for a reason given below.</p>
+
+  <p><strong>The rule</strong> is in entry 274. Take one less than the sum of the digits. Write down that number, then the one below it, and so on, until you have one number fewer than there are places. Divide the first by 1, the second by 2, the third by 3, and so on. Multiply the results together.</p>
+  <p>The entry ends by saying that this is only a summary, because calculation is an ocean without bounds.</p>
+
+  <h2>Why it works</h2>
+  <p>A digit is a group of beads, and a number is a row of groups. The beads never change. Only the dividers do, and each stands in a gap of its own. So to count the numbers is to count the ways to choose gaps. That is the same count as choosing which of <a href={link('/eight-doors')}>eight doors</a> to open, and it has the same rule: multiply by what is left to choose from, and divide so that the order makes no difference.</p>
+  <p>The editor of the 1893 edition has the same idea in algebra, in square brackets after entry 274. Each digit is written there as a row of ones, and the first 1 of each digit is marked. One marked 1 must stand at the very front. The other marked ones and the plain ones can follow in any order, and each order is another number. The notes of the 1817 edition give no reason. The beads, the dividers and the step from doors to gaps are ours.</p>
+
+  <h2>Zeros are left out</h2>
+  <p>The book doesn’t say so, neither in the rule nor in the question. But the count is right only without them. A zero would be an empty group: two dividers in one gap, or a divider after the last bead. A note to entry 275 lists the digits that can be used, and there is no zero among them. If zeros were allowed after the first digit, there would be {trueCount(5, 13, 0)} numbers, more than three times as many.</p>
+
+  <h2>Where the rule stops</h2>
+  <p>Entry 274 has a limit: the sum must be less than the number of places added to nine. For five places that means less than 14, so 13 is the largest sum it allows. With 14, the rule gives {over.count}. But {wrong} of those settings have ten beads in one group, and there are only {trueCount(5, 14)} numbers. The 1893 edition explains the limit: if all the digits but one are 1, what is left must still be a digit.</p>
+  <p>For five places, the error grows with every step from 14 up to 45. Five digits that add up to 45 must all be 9, so there is one number, 99999. The rule would give {far.count}. The examples with 14 and 45 are ours.</p>
+
+  <details>
+    <summary>The solution in words</summary>
+    <p>The sum is 13, and one less is {c.gaps}. There are five places, and one less is {c.dividers}. So take {c.dividers} numbers going down from {c.gaps}: {list(row.map(String))}. Divide them by 1, 2, 3 and 4, and multiply.</p>
+    <div class="scroll" set:html={tex(`${c.steps.map((s) => `\\frac{${s.left}}{${s.chosen}}`).join(' \\times ')} = \\frac{${c.orders}}{${c.alike}} = ${c.count}`)} />
+    <p>A note to entry 275 gets the same total from a list. It has {sets.length} sets of digits, and says how many numbers each set makes when its digits <a href={link('/arrangements')}>change places</a>:</p>
+    <ul>
+      {table.map(({ ways, of, all }) => <li>{list(of)} make {ways} numbers each: {of.length} × {ways} = {all}.</li>)}
+    </ul>
+    <p>Together that is {table.map((t) => t.all).join(' + ')} = {table.reduce((t, x) => t + x.all, 0n)}.</p>
+    <p>In modern notation, for n places and the sum s, as long as s is less than n + 9:</p>
+    <div class="scroll" set:html={tex('\\binom{s-1}{n-1} = \\frac{s-1}{1} \\times \\frac{s-2}{2} \\times \\cdots \\times \\frac{s-n+1}{n-1}')} />
+  </details>
+  <Source entries={[274, 275]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 274 and 275, page 126. The 1893 edition has them on pages 170 to 172, with the same numbers. Its editor’s reason is on pages 171 and 172.</p>
+    <p>The 1817 edition calls the rule “a stanza and a half”, and the 1893 edition “two stanzas”. In the Sanskrit printed in 1893, the limit and the closing words about the ocean are the second of the two.</p>
+    <p>The question is the example. The book doesn’t say who wrote the solution after it. The fraction {String(c.orders)}/{String(c.alike)} is in brackets there, as an addition. The list of digits is note 3 to entry 275, which names no commentator.</p>
+    <p>The guess, the row with 14 beads, the count with zeros and the order of the steps in the method are ours. Bhāskara divides each number first and then multiplies. We show the {String(c.orders)} ways and the {String(c.alike)} orders first, to say what the numbers count.</p>
+  </Source>
+</Page>

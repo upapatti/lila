@@ -1,0 +1,13 @@
+---
+// Bars of gold on a beam that has tipped. No numbers.
+const bars = (x: number, n: number, fill: string) => Array.from({ length: n }, (_, k) => ({ x: x + (k % 2 ? 0 : -20), y: -13 * (Math.floor(k / 2) + 1), fill }));
+const all = [...bars(-78, 4, '#efdb9f'), ...bars(-18, 2, '#edc36b'), ...bars(66, 8, '#e09620')];
+---
+<rect x="-400" y="-60" width="1040" height="200" fill="#f0d7b2" />
+<circle cx="42" cy="28" r="14" fill="#fbf1da" />
+<path d="M-400 122H640V140H-400Z" fill="#c99a6c" /><path d="M-400 122H640" stroke="#a87648" stroke-width="3" />
+<path d="M116 98L138 122H94Z" fill="#5d6b7a" stroke="#33221a" stroke-width="2" stroke-linejoin="round" />
+<g transform="rotate(10 116 98)" stroke-linejoin="round">
+  <rect x="8" y="86" width="222" height="12" rx="3" fill="#7a4a2a" stroke="#33221a" stroke-width="1.5" />
+  <g transform="translate(116 86)">{all.map((b) => <rect x={b.x} y={b.y} width="20" height="13" fill={b.fill} stroke="#7d4f12" stroke-width="1.5" />)}</g>
+</g>

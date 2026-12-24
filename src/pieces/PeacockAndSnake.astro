@@ -1,0 +1,108 @@
+---
+import Peacock from './animals/Peacock.astro';
+import Snake from './animals/Snake.astro';
+import DragPoint from './controls/DragPoint.astro';
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { pillars, snakes } from './peacock-and-snake.ts';
+---
+<section class="piece" id="peacock" aria-label="Guess where they meet">
+  <svg class="scene" viewBox="0 0 400 356" aria-hidden="true">
+    <rect width="400" height="222" fill="#dcebf7" />
+    <path d="M0 150H400V222H0Z" fill="#f3e3c6" /><path d="M0 144H400V153H0Z" fill="#e6cfa6" />
+    {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <path d={`M${i * 50 + 5} 144v-6h7v-6h7v-6h12v6h7v6h7v6z`} fill="#e6cfa6" />)}
+    <rect y="222" width="400" height="54" fill="#f0dcb8" /><path d="M0 222H400" stroke="#8a6a44" stroke-width="2" />
+    <rect y="276" width="400" height="80" fill="#fff" />
+    <g data-behind></g>
+    <path d="M43 222a13 14 0 0 1 26 0Z" fill="#2c1d14" stroke="#7a5230" stroke-width="2" />
+    <g data-snake fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <Snake />
+    </g>
+    <g data-front></g>
+    <g data-peacock>
+      <Peacock />
+    </g>
+    <DragPoint name="meet" fill="var(--leaf)" />
+  </svg>
+  <div class="controls">
+    <Slider id="peacock-at" min={0} max={27} value={18} less="One step nearer the hole" more="One step farther from the hole">Drag the point to where they meet: <output data-at>18 cubits</output> from the hole</Slider>
+    <Verdict />
+    <p class="parts" data-parts hidden></p>
+    <fieldset class="choice">
+      <legend>Pillar, in cubits:</legend>
+      {pillars.map((k) => <label><input type="radio" name="peacock-pillar" value={k} checked={k === 9} />{k}</label>)}
+    </fieldset>
+    <fieldset class="choice">
+      <legend>Snake’s distance, in cubits:</legend>
+      {snakes.map((k) => <label><input type="radio" name="peacock-snake" value={k} checked={k === 27} />{k}</label>)}
+    </fieldset>
+    <Reveal panel="peacock-how" nudge />
+  </div>
+  <div id="peacock-how" hidden>
+    <ol class="steps" data-steps></ol>
+    <h2>Why divide by the distance?</h2>
+    <svg viewBox="0 0 360 284" role="img" aria-labelledby="peacock-caption" data-reason></svg>
+    <StepThrough captionId="peacock-caption" room="10rem" />
+  </div>
+</section>
+
+<style is:global>
+  #peacock .verdict { min-height: 4.2rem; }
+  @media (max-width: 30rem) { #peacock .verdict { min-height: 7.3rem; } }
+  #peacock output { white-space: nowrap; }
+  #peacock .parts { margin: 0; color: var(--soft); font-size: 0.95rem; }
+</style>
+
+<script>
+  import { dragPoint, reveal, slider, stepThrough, verdict } from './controls/controls.ts';
+  import { PICTURES, cubits, drawing, guess, method, placeOf, reason, stepAt, steps } from './peacock-and-snake.ts';
+
+  const root = document.querySelector<HTMLElement>('#peacock')!;
+  const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+  const chosen = (name: string) => Number($<HTMLInputElement>(`input[name=peacock-${name}]:checked`).value);
+  const say = verdict(root);
+  let pillar = chosen('pillar'), snake = chosen('snake'), parts = 1;
+
+  function update() {
+    const at = placeOf(place.input.valueAsNumber, parts), d = drawing(pillar, snake, at);
+    $('[data-behind]').innerHTML = d.behind;
+    $('[data-front]').innerHTML = d.front;
+    $('[data-peacock]').setAttribute('transform', `translate(${d.top})`);
+    $('[data-snake]').setAttribute('transform', `translate(${d.start})`);
+    point.place(...d.point);
+    $('[data-at]').textContent = cubits(at);
+    place.input.setAttribute('aria-valuetext', `${cubits(at)} from the hole`);
+    say(guess(pillar, snake, at));
+  }
+
+  /** A new pair of numbers is a new puzzle: the point goes back to a wrong place and the method closes. */
+  function begin() {
+    pillar = chosen('pillar'); snake = chosen('snake');
+    const s = steps(pillar, snake);
+    parts = s.parts;
+    place.input.max = String(s.max);
+    place.input.valueAsNumber = s.start;
+    const note = $<HTMLElement>('[data-parts]');
+    note.textContent = s.words;
+    note.hidden = !s.words;
+    if (!$<HTMLElement>('#peacock-how').hidden) $<HTMLButtonElement>('[data-reveal]').click();
+    $('[data-steps]').innerHTML = method(pillar, snake).map((x) => `<li>${x}</li>`).join('');
+    pictures.start(PICTURES);
+    update();
+  }
+
+  const place = slider(root, 'peacock-at', update);
+  const point = dragPoint(root, 'meet', (x) => { place.input.valueAsNumber = stepAt(x, parts); update(); });
+  const pictures = stepThrough(root, (at) => {
+    const r = reason(pillar, snake, at);
+    const svg = $('[data-reason]');
+    svg.setAttribute('viewBox', `0 0 360 ${r.height}`);
+    svg.innerHTML = r.art;
+    return r.caption;
+  });
+  root.querySelectorAll('input[type=radio]').forEach((r) => r.addEventListener('change', begin));
+  reveal(root);
+  begin();
+</script>

@@ -1,0 +1,23 @@
+---
+// The button that opens the answer. `panel` is the id of a hidden element in the same piece.
+// `what` gives the words that every page uses. Only a button that does something else to the drawing has words of its own, in `show` and `hide`.
+// `locked` is what the button says while it can't be used: what to do first.
+// `nudge` is a quiet cue above an unlocked button on open exploration sandboxes.
+interface Props { panel: string; what?: keyof typeof words; show?: string; hide?: string; locked?: string; nudge?: string | boolean }
+const words = {
+  method: { show: 'Show the method', hide: 'Hide the method', locked: 'Make a guess to see the method' },
+  why: { show: 'Show why it works', hide: 'Hide the reason', locked: 'Make a guess to see why it works' },
+  working: { show: 'Show the working', hide: 'Hide the working', locked: 'Make a guess to see the working' },
+} as const;
+const { panel, what = 'method', nudge } = Astro.props;
+const { show = words[what].show, hide = words[what].hide, locked = words[what].locked } = Astro.props;
+const cue = nudge === true ? 'Try moving it first.' : nudge || '';
+---
+{cue ? (
+  <div class="reveal-wrap">
+    <p class="reveal-nudge">{cue}</p>
+    <button type="button" class="main" data-reveal data-show={show} data-hide={hide} data-locked={locked} aria-expanded="false" aria-controls={panel}>{show}</button>
+  </div>
+) : (
+  <button type="button" class="main" data-reveal data-show={show} data-hide={hide} data-locked={locked} aria-expanded="false" aria-controls={panel}>{show}</button>
+)}

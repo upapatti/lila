@@ -1,0 +1,117 @@
+---
+import DragPoint from './controls/DragPoint.astro';
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { TALL, X, Y, choices, last, roomFor, setting } from './broken-bamboo.ts';
+const first = choices[0]!;
+const label = { 'font-size': 15, 'font-weight': 700, stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' };
+---
+<section class="piece" id="bamboo" aria-label="Find the break">
+  <p class="ask" data-setting>{setting(first)}</p>
+  <svg class="scene" viewBox="0 0 400 296" aria-hidden="true">
+    <rect width="400" height="296" fill="#dcebe6" />
+    <path d="M0 214Q110 186 220 208T400 196V262H0Z" fill="#c3d6a4" />
+    <path d="M0 238Q130 222 260 236T400 230V262H0Z" fill="#dfc97a" />
+    <path d={`M0 ${Y}H400V296H0Z`} fill="#c2a052" /><path d={`M0 ${Y}H400`} stroke="#8a6d2a" stroke-width="2" />
+    <path d={`M50 ${Y - TALL}h-8V${Y}h8`} fill="none" stroke="var(--soft)" stroke-width="1.5" />
+    <text x="36" y={Y - TALL / 2 + 5} text-anchor="end" fill="var(--ink)" {...label} data-bamboo></text>
+    <path data-swing fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="3 6" />
+    <g data-mark><path d="M-9 17L0 3 9 17Z" fill="var(--mark)" stroke="#fff" stroke-width="1.5" /></g>
+    <path data-ground fill="none" stroke="var(--ink)" stroke-width="1.5" />
+    <text data-ground-label y={Y + 27} text-anchor="middle" fill="var(--ink)" {...label}></text>
+    <line data-standing stroke="#5f7f2c" stroke-width="9" stroke-linecap="round" />
+    <line data-fallen stroke="#86a648" stroke-width="8" stroke-linecap="round" />
+    <path data-joints stroke="#3f5a1c" stroke-width="2" stroke-linecap="round" />
+    <g data-leaves fill="#5f9140"><path d="M0 4Q-15 2-22 16-7 17 0 4Z" /><path d="M0 0Q-13-8-22 0-9 8 0 0Z" /></g>
+    <text data-standing-label text-anchor="end" fill="#3f5a1c" {...label}></text>
+    <text data-fallen-label text-anchor="middle" fill="#3f5a1c" {...label}></text>
+    <text data-air fill="var(--mark-ink)" {...label} font-size="14">in the air</text>
+    <path data-hint d="M-6 -16L0 -23 6 -16M-6 16L0 23 6 16" fill="none" stroke="var(--mark)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <DragPoint name="break" fill="var(--mark)" />
+  </svg>
+  <div class="controls">
+    <Slider id="bamboo-break" min={1} max={last(first)} value={first.start} less="Break it lower" more="Break it higher">Break it here: <output data-out></output> <span data-unit>cubits</span> from the root</Slider>
+    <Verdict />
+    <div>
+      <p class="ask" id="bamboo-other">Try another bamboo</p>
+      <div class="choices" role="group" aria-labelledby="bamboo-other">
+        {choices.map((c, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}>{c.bamboo} long, {c.ground} away</button>)}
+      </div>
+    </div>
+    <Reveal panel="bamboo-how" nudge />
+  </div>
+  <div id="bamboo-how" hidden>
+    <svg viewBox={`0 0 320 ${roomFor(first)}`} data-squares aria-hidden="true"></svg>
+    <StepThrough room="9.5rem" counted />
+  </div>
+</section>
+
+<style is:global>
+  #bamboo .ask { margin: 0 0 0.5rem; font-weight: 600; }
+  @media (max-width: 36rem) { #bamboo .verdict { min-height: 6.3rem; } }
+  #bamboo .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  #bamboo .choices button { padding: 0 0.4rem; font-size: 0.95rem; }
+  #bamboo .choices [aria-pressed='true'] { background: var(--good); border-width: 2px; }
+  #bamboo-how { max-width: 30rem; margin: 1rem auto 0; }
+</style>
+
+<script>
+  import { dragPoint, reveal, slider, stepThrough, verdict } from './controls/controls.ts';
+  import { STEPS, X, Y, breakAt, choices, drawing, guess, last, roomFor, setting, spoken, squares } from './broken-bamboo.ts';
+
+  const root = document.querySelector<HTMLElement>('#bamboo')!;
+  const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+  const at = (sel: string, a: Record<string, number | string>) => { const e = $(sel); for (const k in a) e.setAttribute(k, String(a[k])); };
+  const say = verdict(root), panel = $<HTMLElement>('#bamboo-how');
+  let c = choices[0]!;
+
+  function update() {
+    const t = bar.input.valueAsNumber, d = drawing(t, c);
+    at('[data-standing]', { x1: X, y1: Y, x2: d.top[0], y2: d.top[1] });
+    at('[data-fallen]', { x1: d.top[0], y1: d.top[1], x2: d.tip[0], y2: d.tip[1] });
+    at('[data-joints]', { d: d.joints.map(([a, b]) => `M${a}L${b}`).join('') });
+    at('[data-leaves]', { transform: `translate(${d.tip}) rotate(${d.turn})` });
+    at('[data-swing]', { d: d.swing });
+    at('[data-mark]', { transform: `translate(${d.mark})` });
+    at('[data-ground]', { d: `M${X} ${Y + 5}v8H${d.mark[0] - 8}` });
+    at('[data-ground-label]', { x: (X + d.mark[0]) / 2 });
+    at('[data-standing-label]', { x: d.standingLabel[0], y: d.standingLabel[1] });
+    at('[data-fallen-label]', { x: d.fallenLabel[0], y: d.fallenLabel[1] });
+    at('[data-air]', { x: d.airLabel[0], y: d.airLabel[1], visibility: d.air ? 'visible' : 'hidden' });
+    at('[data-hint]', { transform: `translate(${d.top})` });
+    point.place(...d.top);
+    $('[data-bamboo]').textContent = String(c.bamboo);
+    $('[data-ground-label]').textContent = String(c.ground);
+    $('[data-standing-label]').textContent = $('[data-out]').textContent = d.standing;
+    $('[data-unit]').textContent = d.unit;
+    $('[data-fallen-label]').textContent = d.fallen;
+    bar.input.setAttribute('aria-valuetext', spoken(t, c));
+    say(guess(t, c));
+  }
+
+  const bar = slider(root, 'bamboo-break', update);
+  const point = dragPoint(root, 'break', (_, y) => { bar.input.valueAsNumber = breakAt(y, c); update(); });
+  const steps = stepThrough(root, (i) => {
+    const s = squares(c, i);
+    $('[data-squares]').innerHTML = s.art;
+    return s.caption;
+  });
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-choice]')];
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    c = choices[Number(b.dataset.choice)]!;
+    buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    bar.input.max = String(last(c));
+    bar.input.valueAsNumber = c.start;
+    $('[data-setting]').textContent = setting(c);
+    at('[data-squares]', { viewBox: `0 0 320 ${roomFor(c)}` });
+    // A new bamboo is a new guess, so the method closes again.
+    if (!panel.hidden) $<HTMLButtonElement>('[data-reveal]').click();
+    steps.start(STEPS);
+    update();
+  }));
+  reveal(root);
+  steps.start(STEPS);
+  update();
+</script>

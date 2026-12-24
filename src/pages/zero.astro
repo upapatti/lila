@@ -1,0 +1,81 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Leaves from '../scenes/Leaves.astro';
+import Zero from '../pieces/Zero.astro';
+import { link } from '../data/link.ts';
+import { frac } from '../maths/fraction.ts';
+import { GIVEN, algebra, back, kept, suppose } from '../maths/zero.ts';
+import { decimal } from '../pieces/zero.ts';
+import { text } from '../pieces/show.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const n = text(back(GIVEN).number), withHalf = text(kept(back(GIVEN).number)[2]!.number);
+const tiny = frac(1, 1000), near = (x: number) => decimal(algebra.small(x, tiny)!);
+const rows = [
+  ['5 + 0', '5', '5'],
+  ['The square, cube and roots of 0', '0', '0'],
+  ['5 × 0', '0, but kept as 5\u00a0×\u00a00 if more is to follow', '0'],
+  ['10 ÷ 0', '10/0, a fraction with 0 below', 'no\u00a0value'],
+  ['5 × 0 ÷ 0', '5, unchanged', 'no\u00a0value'],
+] as const;
+---
+<Page theme="leaf" heading="What zero does" title="What zero does · Līlāvatī" description="A number is multiplied by zero, and later divided by zero, and it ends as 63. Find it, and see why Bhāskara's answer nearly makes sense today.">
+  <Leaves slot="scene" />
+  <div class="problem">
+    <p>A number is multiplied by 0. Half of what you have is added. That is multiplied by 3, and divided by 0. The end is 63. What was the number?</p>
+  </div>
+  <Zero part="puzzle" />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. From entry 46, retold from Colebrooke’s 1817 translation.</p>
+
+  <p><strong>The rule</strong> is entries 44 and 45. A number times zero is zero. But if more steps follow, don’t work it out: keep the zero beside the number as a multiplier. If a zero then divides, the number is unchanged. The worked solution adds that astronomers often reckon in this way.</p>
+  <p>Today’s arithmetic doesn’t allow that. A number times 0 is 0, whatever the number was, and <span class="sum">0 ÷ 0</span> has no value. Is there still some sense in the rule?</p>
+
+  <h2>Shrink the zero</h2>
+  <p>Put a small number, z, where the two zeros were, and start the chain from {kept(4)[0]!.number.n}. Below it is a plain division, <span class="sum">10 ÷ z</span>.</p>
+
+  <Zero part="small" />
+
+  <p><strong><span class="sum">10 ÷ 0</span> on its own.</strong> The rule makes it a fraction with zero below, and the solution writes 10/0 and leaves it there. In Bhāskara’s algebra, the <cite>Vīja-gaṇita</cite>, the solution to a like question, <span class="sum">3 ÷ 0</span>, calls such a fraction infinite. So do two commentators on the <cite>Līlāvatī</cite>. Gaṇeśa says that nobody can find out how great it is. Raṅganātha’s reason is what the green bar shows: the smaller the divisor, the greater the quotient, and zero is as small as can be. Today we say that <span class="sum">10 ÷ z</span> grows past every limit, but that <span class="sum">10 ÷ 0</span> itself is no number.</p>
+  <p><strong>Why the rule nearly works.</strong> Multiplying by z and dividing by z undo each other, for every z except 0. So the end is the same however small z is, and Bhāskara’s rule gives that same end. In modern words, his answer is the limit as z goes to 0. The small number and the limit are ours.</p>
+  <p>The <cite>Līlāvatī</cite> gives no reason for striking out the zeros, and nor do its notes in the 1817 edition. The solution to a question in the <cite>Vīja-gaṇita</cite> (entry 136) gives a short one: the multiplier and the divisor are equal, so both vanish. The editor of the 1893 edition says plainly that this part of the rule is not accurate, because <span class="sum">0 ÷ 0</span> is indeterminate: it doesn’t settle on one number.</p>
+
+  <h2>Bhāskara’s zero and ours</h2>
+  <div class="scroll">
+    <table class="zeros">
+      <thead><tr><th scope="col">Question</th><th scope="col">Bhāskara</th><th scope="col">Today</th></tr></thead>
+      <tbody>{rows.map(([q, his, ours]) => <tr><th scope="row">{q}</th><td>{his}</td><td>{ours}</td></tr>)}</tbody>
+    </table>
+  </div>
+  <p>The first four lines follow the questions of entry 46. The last is the rule of entry 45, with a number of ours. The rule also says that taking 0 away changes nothing, as we do.</p>
+
+  <details>
+    <summary>The solution in words</summary>
+    <p>{n} and its half make {withHalf}, and 3 times that is {GIVEN}. In modern notation, with x the number, and z going to 0 but never reaching it:</p>
+    <div class="scroll" set:html={tex(`\\lim_{z\\to 0}\\frac{3\\left(xz+\\frac{xz}{2}\\right)}{z}=\\frac{9x}{2}=${GIVEN},\\qquad x=${n}`)} />
+    <p>The page on <a href={link('/working-backwards')}>working backwards</a> has more on undoing steps.</p>
+  </details>
+  <details>
+    <summary>Where striking out goes wrong</summary>
+    <p>The <cite>Vīja-gaṇita</cite> has a harder question (entry 136). A number and its half are multiplied by 0. The product is squared, and twice the root of that square is added. All of it is divided by 0, and the end is {algebra.given}.</p>
+    <p>After squaring, the book still writes one zero, since 0 × 0 is 0. It strikes that out and finds {algebra.answer}. But a small z squared is z × z, and dividing by z removes only one of them. With z = {decimal(tiny)}, the number {algebra.answer} ends as {near(algebra.answer)}, not near {algebra.given}. It is 5 that ends as {near(5)}. So here the small number gives a different answer from the rule. This check is ours.</p>
+  </details>
+  <Source entries={[44, 46]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 44 to 46, pages 19 and 20. The solution to entry 46 says that 14 is found by inversion or by supposition. It gives the supposed number, 1, but not the steps in between. The {text(suppose(GIVEN).ends)} is ours.</p>
+    <p>What Gaṇeśa and Raṅganātha say about dividing by zero is in note 5 to entry 44. Gaṇeśa adds that the fraction doesn’t change when an ordinary number is added to it or taken away. He is also credited with note 6, which says that the zero is written beside the number.</p>
+    <p>Entry 46 also asks about ten. The 1817 and 1893 translations have “subtracting cipher” in that question, but their solution divides. John Taylor’s translation (Bombay, 1816, page 29) divides in the question too, and so does the Sanskrit printed in the 1893 edition. So we read it as ten divided by zero.</p>
+    <p>Taylor’s pages 29 and 30 also give notes from commentaries. They strike out the two zeros, try 4, which ends as 18, and work backwards from {GIVEN}. A book of examples that he calls the “Udaharna” says that the quotient grows as the divisor shrinks.</p>
+    <p>The 1893 edition (pages 22 and 23) has its editor’s remarks in square brackets. They say that the rule on striking out is not accurate, and that the half must be multiplied by 0 as well, or the question makes no sense. They also say that Bhāskara doesn’t bring in the infinite here, but does in the <cite>Vīja-gaṇita</cite>. That is in the same 1817 volume: entry 15, page 137, in the main text. A note there, signed Kṛṣṇa, has the shrinking divisor too. Entry 136 is on page 214, with its solution in the main text.</p>
+    <p>A note to the title of this section points to zero in Brahmagupta’s algebra (pages 339 and 340 of the 1817 volume, rules 31 to 36). He also makes a fraction with 0 below. But he says that 0 divided by 0 is 0.</p>
+    <p>The palm leaves, the bars, the small number z and the decimals are ours.</p>
+  </Source>
+</Page>
+
+<style>
+  /* In the reading font these signs stand far from their numbers. */
+  .sum { font-family: var(--ui); font-size: 0.95em; line-height: 1; white-space: nowrap; }
+  .zeros { border-collapse: collapse; margin: 0 0 1rem; font: 0.95rem/1.4 var(--ui); }
+  .zeros th, .zeros td { text-align: left; vertical-align: top; padding: 0.4rem 0.9rem 0.4rem 0; border-bottom: 1px solid var(--line); }
+</style>

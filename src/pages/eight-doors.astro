@@ -1,0 +1,49 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Court from '../scenes/Court.astro';
+import EightDoors from '../pieces/EightDoors.astro';
+import { inOrder, run, total, ways } from '../maths/eight-doors.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const doors = run(8)!, tastes = run(6)!;
+const list = (words: readonly string[]) => `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`;
+const line = doors.slice(0, 4).map((s, i) => `${i ? `${doors[i - 1]!.ways} \\times ` : ''}\\frac{${s.left}}{${s.chosen}} = ${s.ways}`);
+---
+<Page theme="court" heading="Eight doors, six tastes" title="Eight doors, six tastes · Līlāvatī" description="Open the doors of Bhāskara’s palace, guess how many ways there are, then count them with one running rule instead of a list.">
+  <Court slot="scene" />
+  <div class="problem">
+    <p>A king’s palace has eight sides and eight doors. In how many ways can one door be open and the rest shut? In how many ways two doors, or three, and so on up to all eight?</p>
+    <p>And there are six tastes: sweet, pungent, astringent, sour, salt and bitter. How many dishes can be made with one of them, with two, with three, and so on?</p>
+  </div>
+  <EightDoors />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 114, retold from Colebrooke’s 1817 translation.</p>
+
+  <p><strong>The rule</strong> is in entries 110 to 112. Write the numbers in a row, from the number of doors down to 1. Under them write the same numbers from 1 upwards. Divide each number by the one below it. Then multiply the second result by the first, the third by what that gives, and so on. After each step you have the number of ways for one door, for two, for three, and so on. For the six tastes, start from 6 instead of 8.</p>
+  <p>Bhāskara divides first and then multiplies. The steps above multiply first. The results are the same, and no fractions come up on the way.</p>
+  <p>He calls it a general rule. He names four uses: the patterns of long and short syllables in verse, the openings of a building, music, and the mixing of tastes in medicine.</p>
+
+  <h2>Why it works</h2>
+  <p>This reason is ours. Open the doors one after another, and each step has one door fewer to choose from. That is the upper row. But each later step also counts the same doors more than once. Say every pair has been counted once. Add a third door to each pair, and every set of three comes up three times, because any of its three doors can be the last. So you divide by 3. That is the lower row. Dividing by 2 and then by 3 takes care of all 6 orders in which the same three doors can be opened.</p>
+  <p>The notes of 1817 give no such reason. One of them reports that, for Gaṇeśa, the rule has no proof beyond acceptance and experience, and that Raṅganātha explained it by adding up progressions. It doesn’t say how. The 1893 edition does give a reason, in modern notation. It counts the orders of six syllables when some are alike.</p>
+
+  <details>
+    <summary>The solution in words</summary>
+    <p>For the doors, the upper row is {list(doors.map((s) => String(s.left)))}, and the lower row is {list(doors.map((s) => String(s.chosen)))}. The results are {list(doors.map((s) => String(s.ways)))}. The row reads the same from both ends, because choosing two doors to open is the same as choosing six to leave shut.</p>
+    <div class="scroll" set:html={tex(`\\begin{gathered}${line.slice(0, 2).join(', \\quad ')}\\\\[4pt]${line.slice(2).join(', \\quad ')}, \\quad \\ldots\\end{gathered}`)} />
+    <p>Together they make {String(total(8))}. That leaves out one state of the palace, the one with every door shut. With it there would be {String(total(8)! + 1n)}.</p>
+    <p>For the tastes, start from 6 instead of 8. The results are {list(tastes.map((s) => String(s.ways)))}. Together they make {String(total(6))}, again without the dish that has no taste at all.</p>
+    <p>In modern notation, the number of ways to choose k things out of n is:</p>
+    <div class="scroll" set:html={tex('\\binom{n}{k} = \\frac{n}{1} \\times \\frac{n-1}{2} \\times \\cdots \\times \\frac{n-k+1}{k}')} />
+    <p>For three doors, that is 8 × 7 × 6 = {String(inOrder(8, 3))} orders, divided by 1 × 2 × 3 = {String(inOrder(3, 3))}: {String(ways(8, 3))}.</p>
+  </details>
+  <Source entries={[110, 114]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 110 to 112 and 114, pages 49 and 50. Entry 113, between them, asks about the syllables of a line of verse and has the same rule.</p>
+    <p>In entry 114 the small figures under the answers say how many doors or tastes are taken at a time. They are not divisors. The book doesn’t say who wrote the answers. The answer itself calls the palace an octagon. An unsigned note, which points to Gaṇeśa, says that its doors face the eight directions. The total for the tastes, {String(total(6))}, is in a note signed Gaṅgādhara.</p>
+    <p>The remark about Gaṇeśa and Raṅganātha is note 2 to entry 110, and is unsigned. The 1893 edition (page 61) keeps the part about Gaṇeśa and adds that it is not correct. It leaves out Raṅganātha. Its editor’s own reason stands in square brackets after entry 113, on page 63. After entry 114, on pages 64 and 65, the editor finds 255 as one less than eight doublings, and says that the palace with all its windows shut is not counted.</p>
+    <p>The rule is one running row. The triangle of numbers that is often used today for such counts is not in these entries, and we don’t use it.</p>
+    <p>The guessing, the picture of the palace, the example doors and the 256 small squares are ours. So is the word “dishes”: the translation speaks of preparations and compositions.</p>
+  </Source>
+</Page>

@@ -1,0 +1,47 @@
+[
+  {
+    "entry": 224,
+    "through": 225,
+    "pages": [
+      196
+    ],
+    "text": "Rule: a stanza and a half. The area of the plane figure [or base] of the stack, multiplied by the height, will be the solid content. The content of the whole pile, being divided by that of one brick, the number of bricks is found. The height of the stack, divided by that of one brick, gives the number of layers. So likewise with piles of stones.",
+    "footnotes": [
+      {
+        "page": 196,
+        "mark": "1",
+        "text": "Chiti-vyavahára."
+      },
+      {
+        "page": 196,
+        "mark": "2",
+        "text": "To find the solid content of a stack or pile of bricks, or of stones or other things of uniform dimensions: also the number of bricks and of strata contained in the stack."
+      },
+      {
+        "page": 196,
+        "mark": "3",
+        "text": "Chiti: a pile or stack: an oblong with quadrangular sides.\nUchch'hraya, Uchch'hrĭti, Auchchya, height.\nStara, layer or stratum."
+      },
+      {
+        "page": 196,
+        "mark": "4",
+        "text": "The principle of the rule is obvious: being the extension of the preceding rule concerning the content of excavations, to a solid pile; and the application of the rule of proportion. Gań."
+      }
+    ],
+    "unclear": [
+      "Note 3: the mark over the first i of 'Uchch'hrĭti' is small and v-shaped or curved; read as a breve."
+    ]
+  },
+  {
+    "entry": 226,
+    "through": 227,
+    "pages": [
+      196
+    ],
+    "text": "Example: two stanzas. The bricks of the pile being eighteen fingers long, twelve broad and three high, and the stack being five cubits broad, eight long, and three high, say what is the solid content of that pile? and what the number of bricks? and how many the layers?\nStatement: [Figure: rectangular box drawn in outline, showing its front, top and right end; 3 to the right of the back upright edge of the right end, 5 beside the sloping bottom edge of the right end, 8 below the bottom edge of the front] Bricks 3/4, 1/2, 1/8.\nAnswer: Solid content of the brick 3/64; of the stack 120. Number of bricks 2560. Number of layers 24.\nSo likewise in the case of a pile of stones.",
+    "footnotes": [],
+    "unclear": [
+      "The lower figures of 3/4, 1/8 and 3/64 are partly filled with ink; the 8 of 1/8 is the most blotted."
+    ]
+  }
+]

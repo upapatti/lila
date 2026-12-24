@@ -1,0 +1,49 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Leaves from '../scenes/Leaves.astro';
+import Arrangements from '../pieces/Arrangements.astro';
+import { addAll, factorial, fillPlaces } from '../maths/arrangements.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const two = addAll([2, 8])!, three = addAll([3, 9, 8])!, eight = addAll([2, 3, 4, 5, 6, 7, 8, 9])!, pairs = addAll([2, 2, 1, 1])!, fives = addAll([4, 8, 5, 5, 5])!;
+const Column = (t: typeof two, places: number) => `${t.numbers} × ${t.digits} ÷ ${places} = ${t.column}`;
+---
+<Page theme="leaf" heading="Every arrangement" title="Every arrangement · Līlāvatī" description="Swap digit tiles to make every number they can, then find the sum of all the numbers without adding them one by one.">
+  <Leaves slot="scene" />
+  <div class="problem">
+    <p>Take the digits 3, 9 and 8. How many numbers can you make by changing their order, using all three each time? And what do all those numbers add up to?</p>
+  </div>
+  <Arrangements />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. The second of three questions in entry 268, retold from Colebrooke’s 1817 translation.</p>
+
+  <p><strong>The rule</strong> is in entry 267. To count the numbers, multiply 1, 2, 3 and so on, up to the number of places. To add them all, divide the count by the number of digits and multiply by the sum of the digits. (The worked solutions multiply first. So do we, because then no step gives a fraction.) Write the result once for each place, each time one place further along, and add.</p>
+  <p>When some digits are alike (entry 270), divide the first count by the number of orders that the like digits have among themselves. The rest of the rule stays the same.</p>
+  <p><strong>Why it works.</strong> Each tile stands in each place equally often. Put the 3 in front, and the 9 and 8 can still follow in 2 orders. The same goes for each tile, in each place. So every column holds the same digits and has the same sum, and only its place makes it worth more or less. The editor of the 1893 edition gives this reason in algebra, in square brackets after entries 267 and 270. The notes of the 1817 edition give none. Counting the tiles left for each place, swapping whole columns and putting dots on like tiles are our ways to show it.</p>
+
+  <h2>Hands instead of places</h2>
+  <p>In entry 269 the places are hands. The god Śambhu, or Śiva, holds ten things in his ten hands: a rope, an elephant hook, a serpent, a drum, a skull, a trident, a khaṭvāṅga (a kind of club), a dagger, an arrow and a bow. If they change hands in every possible way, he has {factorial(10)} forms. Hari, or Viṣṇu, holds a mace, a discus, a lotus and a conch, and so has {factorial(4)}. This is only the first half of the rule, 1 × 2 × 3 and so on. There is nothing to add up.</p>
+
+  <h2>When you may pick the digits</h2>
+  <p>Entry 273 asks how many numbers have six places, with any digits except zero. The rule for it, in entry 272, is for digits that are all different. The question itself doesn’t say so. There are 9 digits for the first place, 8 for the next, and so on down to 4: 9 × 8 × 7 × 6 × 5 × 4 = {fillPlaces(9, 6)}. This way of explaining the rule is ours.</p>
+
+  <details>
+    <summary>The solution in words</summary>
+    <p>For 3, 9 and 8, the count is 1 × 2 × 3 = {three.numbers}. The digits add up to {three.digits}. Then {three.numbers} × {three.digits} = {three.product}, and a third of that is {three.column}. Written in three places, that is {three.column} hundreds, {three.column} tens and {three.column} ones, which make {three.sum}.</p>
+    <p>For 2, 2, 1 and 1, the first count is 1 × 2 × 3 × 4 = {pairs.orders}. The two 2s have 2 orders among themselves, and so do the two 1s. So divide by 2 × 2 = {pairs.alike}, which leaves {pairs.numbers}. Then {Column(pairs, 4)}, and four places give {pairs.sum}.</p>
+    <p>Bhāskara’s other sets go the same way. 2 and 8 make {two.numbers} numbers with the sum {two.sum}. 4, 8, 5, 5 and 5 make {fives.numbers}, with the sum {fives.sum}. The eight digits from 2 to 9 make {eight.numbers}, with the sum {eight.sum}.</p>
+    <p>In modern notation, for n digits with the sum s, the numbers add up to:</p>
+    <div class="scroll" set:html={tex('\\frac{n!}{n}\\times s\\times\\underbrace{11\\ldots1}_{n\\text{ ones}}')} />
+    <p>If some digits are alike, n! is first divided by the factorial of the size of each group of like digits.</p>
+  </details>
+  <Source entries={[267, 268, 269, 270, 271, 272, 273]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 267 to 273, pages 123 to 126. He prints the last sum in entry 268 as 2463999935360. One digit is wrong. The 1893 edition (page 167) has {eight.sum}, and we get the same by adding up all {eight.numbers} numbers with a computer.</p>
+    <p>The 1893 edition has these entries on pages 166 to 170. Its editor calls the count in entry 267 evident. For the count with like digits the editor sends the reader to an algebra book of the time, by Todhunter.</p>
+    <p>In entry 270 the 1817 edition divides by the “combinations” of the like digits. The 1893 edition has “permutations”, which is clearer, because their orders are what is counted.</p>
+    <p>The names Śiva and Viṣṇu in entry 269 come from a note that names no commentator. It says that each of the twenty-four forms of Viṣṇu has a title of its own in the Purāṇas. For the seventh thing in Śambhu’s hands, the translation has a “bedstead”, and the note adds “or a club in form of the foot of one”. The editor of the 1893 edition adds that it may also mean a club with a skull at the top. We kept the Sanskrit name.</p>
+    <p>The solution to entry 273 says that “the last” number in the rule is nine. So does a note to entry 272, from Gaṇeśa and others. A note to entry 273 speaks of “dissimilar digits”, and gives the counts for two to six places.</p>
+    <p>The tiles, the leaves, the guess and the choice of your own digits are ours. We left out zero there, because a number such as 052 would count as a number with three places.</p>
+  </Source>
+</Page>

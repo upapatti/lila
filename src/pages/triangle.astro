@@ -1,0 +1,66 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Court from '../scenes/Court.astro';
+import Triangle from '../pieces/Triangle.astro';
+import { frac, toNumber } from '../maths/fraction.ts';
+import { diagonal, leg, perpendicular } from '../maths/triangle.ts';
+import { text } from '../pieces/show.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const d = diagonal(3, 4), u = leg(5, 3), s = leg(5, 4);
+const p = perpendicular(15, 20)!;
+const q = diagonal(frac(13, 4), frac(13, 4));
+const k = 12, foot = toNumber(p.bySide) * k + 20, high = 175 - toNumber(p.height) * k, end = toNumber(p.hypotenuse) * k + 20;
+---
+<Page theme="court" heading="The right triangle" title="The right triangle · Līlāvatī" description="Find the diagonal of a right triangle, and slide Bhāskara's figure to see why the rule works.">
+  <Court slot="scene" />
+  <div class="problem">
+    <p>The upright is 4 and the side is 3. How long is the diagonal that joins their ends?</p>
+  </div>
+  <Triangle />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 136, retold from Colebrooke’s 1817 translation.</p>
+
+  <p>The rule is in the <cite>Līlāvatī</cite>: the square root of the sum of the squares of the legs is the diagonal. The <strong>reason</strong> is not. Bhāskara gives it in his algebra book, the <cite>Vīja-gaṇita</cite>, using a triangle of 15 and 20. That is where the figure above comes from.</p>
+
+  <details>
+    <summary>The solution in words</summary>
+    <p>The squares of 3 and 4 are {text(d.sideSquared)} and {text(d.uprightSquared)}, together {text(d.sumOfSquares)}. Or double the product of the legs, {text(d.twiceProduct)}, and add the square of their difference, {text(d.differenceSquared)}: again {text(d.sum)}. The square root is {text(d.exact!)}.</p>
+    <p>To go back from the diagonal to the upright, multiply the sum of 5 and 3 by their difference: {text(u.sum)} × {text(u.difference)} = {text(u.product)}, whose square root is {text(u.exact!)}. For the side, the difference of the squares of 5 and 4 is {text(s.product)}, and its square root is {text(s.exact!)}.</p>
+    <p>In modern notation:</p>
+    <div class="scroll" set:html={tex('c^2 = 2ab+(b-a)^2 = a^2+b^2')} />
+  </details>
+  <details>
+    <summary>Bhāskara’s other proof</summary>
+    <p>Before the sliding figure, he gives another argument. Lay the triangle on its diagonal and drop a perpendicular from the top corner.</p>
+    <svg viewBox="0 0 340 200" role="img" aria-label="A triangle with sides 15, 20 and 25, split by a perpendicular of 12 into base lengths of 9 and 16." style="max-width:26rem;display:block">
+      <path d={`M20 175L${foot} ${high}L${end} 175Z`} fill="#f7e2bd" stroke="var(--ink)" stroke-width="1.5" />
+      <path d={`M${foot} ${high}V175`} stroke="var(--mark)" stroke-width="2" />
+      <g font-size="14" fill="var(--ink)" text-anchor="middle">
+        <text x={(20 + foot) / 2 - 16} y={(175 + high) / 2 - 4}>15</text>
+        <text x={(end + foot) / 2 + 14} y={(175 + high) / 2 - 6}>20</text>
+        <text x={foot + 13} y="125">{text(p.height)}</text>
+        <text x={(20 + foot) / 2} y="168">{text(p.bySide)}</text>
+        <text x={(end + foot) / 2} y="168">{text(p.byUpright)}</text>
+        <text x={(20 + end) / 2} y="194">{text(p.hypotenuse)}</text>
+      </g>
+    </svg>
+    <p>Each small triangle has the same shape as the whole. So the piece of the base beside the 15 is 15 × 15 ÷ the diagonal, and the piece beside the 20 is 20 × 20 ÷ the diagonal. Together they make the diagonal. So the diagonal times itself is 15 × 15 + 20 × 20.</p>
+  </details>
+  <details>
+    <summary>When the root doesn’t come out</summary>
+    <p>In entry 137 both legs are 3¼. The squares add up to {text(q.sum)}, or 169/8, which has no exact square root. Entry 138 gives a rule for getting near. Multiply top by bottom: 169 × 8 = {String(q.near.product)}. Multiply by a large square, such as 100 × 100: {String(q.near.enlarged)}. The square root is about {String(q.near.root)}. Divide by 8 × 100: the diagonal is about {text(q.near.value)}.</p>
+    <p>That is very slightly too long, and out by no more than 1/{String(q.near.within.d)}. A larger square gets closer.</p>
+  </details>
+  <details>
+    <summary>Did he just say “Behold!”?</summary>
+    <p>The figure is often said to have come with the single word “Behold!”. In Colebrooke’s 1817 translation the proof is explained, with numbers. The closest wording is beside the second drawing: “Placing the same portions of figure in another form, see”. We have not yet traced where the one-word version comes from.</p>
+  </details>
+  <Source entries={[{ entry: 134, first: 1 }, { entry: 135, first: 1 }, { entry: 136, first: 1 }]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 133 to 138, pages 58–60. The proofs are in the <cite>Vīja-gaṇita</cite> in the same volume, entries 146 and 147, pages 220–223.</p>
+    <p>The commentator Kṛṣṇa adds two remarks we use: the line that splits the second drawing into two squares, and that equal legs leave no small square. The book shows the two drawings separately. The sliding, the tilt, the colours and the courtyard are ours.</p>
+    <p>In entry 138 the 1817 edition prints {String(q.near.enlarged)} as 23520000. The 1893 edition has it right.</p>
+  </Source>
+</Page>

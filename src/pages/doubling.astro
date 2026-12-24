@@ -1,0 +1,54 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Market from '../scenes/Market.astro';
+import Doubling from '../pieces/Doubling.astro';
+import { COINS, coins, daily, power, progression } from '../maths/doubling.ts';
+import { moneyWords } from '../pieces/doubling.ts';
+import { text } from '../pieces/show.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const book = progression(2, 2, 30)!, triple = progression(2, 3, 7)!;
+const climb = [...book.power.notes].reverse(), up = [...triple.power.notes].reverse();
+const money = coins(book.sum.n), gifts = daily(2, 2, 30), same = daily(2, 1, 30).at(-1)!.total;
+---
+<Page theme="market" heading="Doubling every day" title="Doubling every day · Līlāvatī" description="Two shells today, four tomorrow, and double again for thirty days. Guess the total, then get there in a handful of steps by squaring.">
+  <Market slot="scene" />
+  <div class="problem">
+    <p>A man gives a beggar 2 cowry shells, and promises to give twice as much each day as the day before. How much money does he give in a month of 30 days?</p>
+  </div>
+  <Doubling />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 128, retold from Colebrooke’s 1817 translation. Cowry shells are the smallest money in the book.</p>
+
+  <p><strong>The rule</strong> is entry 127. Write down the number of days. If it is odd, take 1 away and note “multiply”. If it is even, halve it and note “square”. Go on until nothing is left. Then follow the notes from the last back to the first. The last is always “multiply”: there, write down the daily multiplier. At each note above it, square, or multiply by the daily multiplier. Take 1 from the result. Divide by the multiplier less 1, and multiply by the first gift.</p>
+  <p><strong>Why squaring works.</strong> A number that is six twos multiplied together, times itself, is twelve twos multiplied together. So a square doubles the count, and a multiplication adds one to it. Going down, halving undoes a square and taking 1 away undoes a multiplication. This reason is in a note signed by the commentator Gaṇeśa. The beads are ours.</p>
+  <p><strong>Why the sum works.</strong> The 1817 edition gives no reason for this part. The 1893 edition writes it as a formula, but doesn’t show why it holds. This reason is ours. When gifts double, each gift is also the step up to the next one. So the first gift and all the steps together reach the gift that would come after the last. Take the first gift away, and what is left is the total. When gifts triple, each step is twice the gift, so what is left is twice the total, and must be halved. That is why the rule divides by the multiplier less 1.</p>
+
+  <details>
+    <summary>The solution in words</summary>
+    <p>The counts going down are {book.power.notes.map((n) => n.count).join(', ')}, and then nothing. The notes are {book.power.notes.map((n) => n.note).join(', ')}.</p>
+    <p>Going back up, the numbers are {climb.map((n) => text(n.value)).join(', ')}. Take 1 away: {text(book.lessened)}. Divide by 2 − 1, which changes nothing. Multiply by the first gift, 2: {text(book.sum)} shells.</p>
+    <p>Thirty twos multiplied together are also the gift of day 30, {text(gifts[29]!.gift)}, because the first gift is itself a two. The gift of day 31 would be twice that, {text(book.next)}. Take off the first gift, and that leaves the total too.</p>
+    <p>20 shells make a kākiṇī, 4 kākiṇīs a paṇa, 16 paṇas a dramma, and 16 drammas a nishka (entry 2). So a nishka is {String(COINS.nishka)} shells. The man gives {moneyWords}. The nishkas alone are {String(money.nishka * COINS.nishka)} shells.</p>
+    <p>In modern notation, with first gift a, multiplier r and n days:</p>
+    <div class="scroll" set:html={tex('a + ar + ar^2 + \\dots + ar^{n-1} = \\frac{r^n-1}{r-1}\\,a')} />
+  </details>
+  <details>
+    <summary>Three times as much each day</summary>
+    <p>In entry 129 the first gift is 2, each gift is three times the one before, and there are 7 days. The counts are {triple.power.notes.map((n) => n.count).join(', ')}. Going back up, the numbers are {up.map((n) => text(n.value)).join(', ')}. Take 1 away and divide by 3 − 1 to get {text(triple.quotient)}. Twice that is {text(triple.sum)}.</p>
+  </details>
+  <details>
+    <summary>Where the rule stops</summary>
+    <p>If every gift is the same, the multiplier is 1. Then the rule says to divide 1 − 1 by 1 − 1, which is nothing by nothing, and it gives no answer. The total is easy without it: 30 gifts of 2 are {text(same)}. The book doesn’t mention this case.</p>
+    <p>With these two buttons, 30 days take 7 presses instead of 29 by multiplying alone. 1000 days would take {power(2, 1000).notes.length - 1} instead of 999. These counts are ours. Other products can be shorter still: with 8 × 4 = 32, five twos, and then ten, fifteen and thirty, 6 multiplications are enough for 30 days.</p>
+  </details>
+  <Source entries={[127, 128, 129]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 127 and 128, page 55, and entry 129, page 56. The money is defined in entry 2, page 1. The 1817 spellings are nishca, pańa and cáciní.</p>
+    <p>Gaṇeśa’s reason is note 3 to entry 127. His note 2 explains why the last note is always “multiply”: the count always comes down to 1, which is odd. Under the examples the 1817 edition prints only the answers. The steps of the climb are worked out here from the rule.</p>
+    <p>Note 1 says that the rule agrees with Pṛthūdaka’s, and that it is borrowed from prosody, the study of verse. Pṛthūdaka was a commentator on Brahmagupta. His rule is in the same 1817 volume, page 291, in a note to rule 17. He calls it “three stanzas of my own”, so it is his and not Brahmagupta’s. He also says that it comes from prosody. He takes a gift of 6 that triples for 10 days, which makes {text(progression(6, 3, 10)!.sum)}.</p>
+    <p>The 1893 edition, page 72, finds the rule hard to follow. For an even number of days, twice m, its editor suggests squaring m times, and says that this is “probably” what the author means. As printed, that works only for 2 and 4 days. For 30 days, 15 squares give far more than 30 twos multiplied together. Gaṇeśa’s note, which that edition also prints, goes to half the number and squares once.</p>
+    <p>The guess, the buttons, the beads, the choice of days and the picture of the sum are ours. The heaps for the first four days are counted exactly. The mound for your guess is not to scale.</p>
+  </Source>
+</Page>

@@ -1,0 +1,22 @@
+---
+// The closed box at the foot of a page: the book's wording for its entries, then the page's own notes on sources (the slot).
+import Wording from './Wording.astro';
+import { chapterOf } from '../data/chapters.ts';
+import { link } from '../data/link.ts';
+import { last, passageOf } from '../text/corpus.ts';
+interface Props { /** An entry number, or with `first` only its opening paragraphs. */ entries: readonly (number | { entry: number; first: number })[] }
+const parts = Astro.props.entries.map((x) => {
+  const { entry, first } = typeof x === 'number' ? { entry: x, first: undefined } : x;
+  const e = passageOf(entry), cut = first !== undefined && first < e.text.split('\n').length;
+  const name = last(e) > e.entry ? `entries ${e.entry} to ${last(e)}` : `entry ${e.entry}`;
+  return { e, first, cut, name: cut ? name : name.replace('e', 'E') };
+});
+---
+<details class="wording">
+  <summary>Colebrooke’s translation (1817) and sources</summary>
+  {parts.map(({ e, first, cut, name }) => <>
+    <p class="from">{cut && 'From '}<a href={link(`/book/${chapterOf(e.entry).n}#entry-${e.entry}`)}>{name}</a>{e.source && ', in the 1893 edition'}</p>
+    <Wording entry={e} first={first} />
+  </>)}
+  <slot />
+</details>

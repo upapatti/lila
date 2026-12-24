@@ -1,0 +1,75 @@
+[
+  {
+    "entry": 228,
+    "pages": [
+      197
+    ],
+    "text": "Rule: two half stanzas. Half the sum of the thickness at both extremities, multiplied by the length in fingers; and the product again multiplied by the number of sections of the timber, and divided by five hundred and seventy-six, will be the measure in cubits.",
+    "footnotes": [
+      {
+        "page": 197,
+        "mark": "1",
+        "text": "Cracacha-vyavahára: determination of the reckoning concerning the saw (cracacha) or iron instrument with a jagged edge for cutting wood. Súr."
+      },
+      {
+        "page": 197,
+        "mark": "2",
+        "text": "The concluding half of one stanza begun in the preceding rule (225), and the first half of another stanza of like metre completed in the following rule (230)."
+      },
+      {
+        "page": 197,
+        "mark": "3",
+        "text": "To reduce superficial fingers to superficial cubits."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 229,
+    "pages": [
+      197
+    ],
+    "text": "Example. Tell me quickly, friend, what will be the reckoning in cubits, for a timber the thickness of which is twenty fingers at the root; and sixteen fingers at the tip, and the length a hundred fingers, and which is cut by four sections.\nStatement: [Figure: rectangular beam in perspective, showing its front, top and right end; four lines along the top from end to end, and four upright lines down the right end meeting them; 20 inside the front at the left edge, 100 inside the front below the middle of its top edge, 16 inside the front at the right edge] Half the sum of the thickness at the two extremities 18, multiplied by the length, makes 1800; and by the sections, 7200; divided by 576, gives the quotient in cubits 25/2.",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 230,
+    "pages": [
+      197
+    ],
+    "text": "Rule: half a stanza. But when the wood is cut across, the superficial measure is found by the multiplication of the thickness and breadth, in the mode above mentioned.",
+    "footnotes": [
+      {
+        "page": 197,
+        "mark": "4",
+        "text": "If the breadth be unequal, the mean breadth must be taken; and so must the mean thickness, as before directed, if that be unequal. Gań. Súr."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 231,
+    "pages": [
+      198
+    ],
+    "text": "Maxim. The price for the stack of bricks or the pile of stones, or for excavation and sawing, is settled by the agreement of the workman, according to the softness or hardness of the materials.",
+    "footnotes": [
+      {
+        "page": 198,
+        "mark": "1",
+        "text": "This is levelled at certain preceding writers, who have given rules for computing specific prices or wages, as Árya-bhat́t́a quoted by Gańéśa, and as Brahmegupta (see Arithm. of Brahm. § 49); particularly in the instance of sawyers' work, by varying the divisors according to the difference of the timber."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 232,
+    "pages": [
+      198
+    ],
+    "text": "Example. Tell me what will be the superficial measure in cubits, for nine cross sections of a timber, of which the breadth is thirty-two fingers, and thickness sixteen.\nStatement: [Figure: rectangle, wider than high, divided into ten upright strips by nine upright lines; 32 above the top side, 16 to the right of the right side] Answer: 8 cubits.",
+    "footnotes": [],
+    "unclear": []
+  }
+]

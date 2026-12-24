@@ -1,0 +1,59 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Court from '../scenes/Court.astro';
+import Polygons from '../pieces/Polygons.astro';
+import { CIRCLE, sideByRule, trueSide } from '../maths/polygons.ts';
+import { ACROSS, name, shapes } from '../pieces/polygons.ts';
+import { html, text } from '../pieces/show.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const rows = shapes.map((n) => {
+  const { number, side } = sideByRule(n, ACROSS)!, exact = trueSide(n, CIRCLE), off = number - exact;
+  return { n, number, side, exact: n === 6 ? String(number) : exact.toFixed(2), out: n === 6 ? 'exact' : `${Math.abs(off).toFixed(2)} ${off < 0 ? 'too small' : 'too large'}` };
+});
+const seven = sideByRule(7, ACROSS)!;
+---
+<Page theme="court" heading="Shapes inside a circle" title="Shapes inside a circle · Līlāvatī" description="Lay equal sticks round a circle until they close, then test Bhāskara’s seven numbers for the sides, from the triangle to the nonagon.">
+  <Court slot="scene" />
+  <div class="problem">
+    <p>A circle is 2000 across. Inside it stand a triangle, a square, a pentagon, a hexagon, a heptagon, an octagon and a nonagon, each with equal sides and with its corners on the circle. How long is a side of each?</p>
+  </div>
+  <Polygons />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 212, retold from Colebrooke’s 1817 translation.</p>
+
+  <p><strong>The rule</strong> is in entries 209 to 211. Each shape has a number: {rows.map((r, i) => `${i === 0 ? '' : i === rows.length - 1 ? ' and ' : ', '}${r.number}`).join('')}, for three sides up to nine. Multiply the width of the circle by the number, and divide by {CIRCLE}.</p>
+  <p><strong>Why it works.</strong> The numbers are the sides in a circle {CIRCLE} across, one exactly and six very nearly. In a wider or narrower circle, every length grows or shrinks in the same proportion. The rule doesn’t say where the numbers come from. For the hexagon, six equal triangles show it, in a drawing of ours. The commentator Gaṇeśa reaches the same side by drawing equal circles through the centre. From the hexagon he finds the triangle, and from two lines that meet square at the centre he finds the square and then the octagon. He says that the other three can’t be shown in this way. For those, the last step above uses the modern sine.</p>
+
+  <h2>How good are the numbers?</h2>
+  <p>Only the number for the hexagon is exact. In the other six shapes, the true side can’t be written as a fraction of the width, so no whole number could be exact. For the triangle, square, pentagon and octagon, Bhāskara’s number is the nearest whole number there is. For the heptagon and the nonagon it is about 11 too small. In a circle 2 metres across, all seven sides together would stop 1.4 millimetres short of closing, and all nine sides 1.8 millimetres.</p>
+  <div class="scroll">
+    <table class="sides">
+      <thead><tr><th scope="col">Sides</th><th scope="col">Bhāskara’s number</th><th scope="col">True number, about</th><th scope="col">The number is</th></tr></thead>
+      <tbody>{rows.map((r) => <tr><th scope="row">{r.n}</th><td>{r.number}</td><td>{r.exact}</td><td>{r.out}</td></tr>)}</tbody>
+    </table>
+  </div>
+  <p>The true numbers and the errors in this table are ours, worked out with the modern sine.</p>
+
+  <details>
+    <summary>The solution in words</summary>
+    <p>For seven sides, 2000 × {seven.number} is {text(seven.product)}. Divided by {CIRCLE}, that is {text(seven.side)}. In the same way, the sides are:</p>
+    <ul>{rows.map((r) => <li>{name(r.n)}: <Fragment set:html={html(r.side)} /></li>)}</ul>
+    <p>In modern notation, with d for the width of the circle, n for the number of sides, N for Bhāskara’s number and s for the side, the rule and the true side are:</p>
+    <div class="scroll" set:html={tex('s = \\frac{d \\times N}{120000}, \\qquad s_{\\text{true}} = d\\,\\sin\\frac{180^\\circ}{n}')} />
+  </details>
+  <Source entries={[209, 212]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 209 to 212, pages 91 to 94. After the answers, Bhāskara adds that other chords can be found, and that he will show how in his book on spheres, where he makes his sines.</p>
+    <p>Note 2 to entry 209 starts with a general way: divide the circle into equal arcs, and find the chord of one. For this Sūryadāsa points to the quick rule in entry 213, and Gaṇeśa to the rule for chords in Bhāskara’s book on astronomy. The reasons for three, four, six and eight sides that follow are signed Gaṇeśa. The long rest of the note is signed Sūryadāsa.</p>
+    <p>Sūryadāsa gives reasons for all seven shapes. Those for five, seven and nine sides don’t hold, so we don’t use them. For five and seven he assumes the length of another chord instead of finding it. For nine, his method gives a height of about 26125, and the note prints 21989. The note also puts the side of the pentagon in words, and read as they stand they give about 74164, not {rows[2]!.number}. We don’t know whether that slip is in his text or in the translation.</p>
+    <p>The 1893 edition (pages 120 to 123) keeps Gaṇeśa’s reasons and leaves out Sūryadāsa’s. It calls the attempt at five, seven and nine a failure. Its editor gives the side for any shape with the modern sine, and compares it with each number. The editor finds the numbers for five, seven and nine a little too small and the one for four a little too large, and puts this down to small errors in Bhāskara’s own way of making sines. We have not checked that.</p>
+    <p>The sticks, the guessing in tens, the round window and the circle 2 metres across are ours. So are the drawings, the six triangles in the hexagon and the picture of slices for five, seven and nine. The book shows seven small circles, each with its shape and the length of the side.</p>
+  </Source>
+</Page>
+
+<style>
+  .sides { border-collapse: collapse; margin: 0 0 1rem; font: 0.95rem/1.4 var(--ui); font-variant-numeric: tabular-nums; }
+  .sides th, .sides td { text-align: left; padding: 0.35rem 1rem 0.35rem 0; border-bottom: 1px solid var(--line); }
+</style>

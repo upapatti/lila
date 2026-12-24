@@ -1,0 +1,71 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Leaves from '../scenes/Leaves.astro';
+import SquarePairs from '../pieces/SquarePairs.astro';
+import { link } from '../data/link.ts';
+import { frac } from '../maths/fraction.ts';
+import { check, recipe, wholePairs } from '../maths/square-pairs.ts';
+import { text } from '../pieces/square-pairs.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const half = frac(1, 2), a = recipe(1, half), one = a.one.map((l) => text(l.value)), two = a.two.map((l) => text(l.value)), c = check(a.larger, a.smaller);
+const second = recipe(2, 2), third = recipe(3, 1), whole = check(third.larger, third.smaller), low = recipe(1, frac(1, 3)), tries = wholePairs(100);
+---
+<Page theme="leaf" heading="Squares, less one" title="Squares, less one · Līlāvatī" description="Add two squares and take away 1, or subtract them and take away 1. Both results must be squares. Bhāskara has three recipes that never fail.">
+  <Leaves slot="scene" />
+  <div class="problem">
+    <p>Find two numbers. Add their squares, then take away 1. Subtract their squares, then take away 1. Both results must be squares.</p>
+  </div>
+  <SquarePairs part="hunt" />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entries 59 to 61, retold from Colebrooke’s 1817 translation. A fraction can be a square too: ⁴⁄₉ is ²⁄₃ × ²⁄₃.</p>
+
+  <h2>Two squares that differ by 2</h2>
+  <p>Did you get the same number twice? It makes the Added box safe. The other box then needs two squares that differ by 2. The border between them has area 2, so start with that.</p>
+
+  <SquarePairs part="bend" />
+
+  <p>Bhāskara’s algebra book, the <cite>Vīja-gaṇita</cite>, draws such a border and its rectangle, for squares of 7 and 5. The difference of two squares is <a href={link('/sum-and-difference')}>the sum of the sides times their difference</a>. Using that on this problem is ours. The same book solves the problem another way.</p>
+
+  <h2>Bhāskara’s three recipes</h2>
+  <p><strong>The rule.</strong> Each recipe turns a number you pick into a pair. Two are in entry 59, the third in entry 61. The second is the rectangle above: your pick is half its long side.</p>
+
+  <SquarePairs part="recipes" />
+
+  <p><strong>Why they work.</strong> The 1817 edition gives no reason for the first two recipes. Ours is the rectangle. For the third, the commentator Raṅganātha has a note. The larger square must be 1 and two more squares. Twice the product of their roots must be the smaller square. The note stops there. The <cite>Vīja-gaṇita</cite> says that two squares, with twice the product of their sides added or taken away, make a square. The pictures are ours.</p>
+  <p><strong>Below zero.</strong> In the first recipe, picks below about 0.354 make the first number negative. From ¹⁄₃ you get {text(low.first)} and {text(low.second)}. The checks still pass, because {text(low.first)} and ¹⁄₆ have the same square. The book doesn’t mention this. Its smallest pick is ¹⁄₂.</p>
+
+  <details>
+    <summary>The solution in words</summary>
+    <p>First recipe, with ¹⁄₂. Its square is {one[1]}. Times 8 is {one[2]}, less 1 is {one[3]}, and half of that is {one[4]}. Divided by ¹⁄₂ it gives {one[5]}, the first number. The square of that is {two[0]}, half is {two[1]}, and with 1 added it is {two[2]}, the second number. To check, the squares are {text(c.a)} and {text(c.b)}. Added, less 1, they make {text(c.added)}, the square of {text(c.addedRoot!)}. Taken away, less 1, they leave {text(c.taken)}, the square of {text(c.takenRoot!)}.</p>
+    <p>Second recipe: divide 1 by twice your pick, and add your pick. The other number is 1. With 2 they are {text(second.first)} and {text(second.second)}.</p>
+    <p>Third recipe: 8 times the fourth power of your pick, plus 1, and 8 times its cube. With 1 they are {text(third.first)} and {text(third.second)}. Those are the one pair of whole numbers up to 100, and the checks give {text(whole.added)} and {text(whole.taken)}, the squares of {text(whole.addedRoot!)} and {text(whole.takenRoot!)}.</p>
+    <p>In modern notation, let x be the larger number and y the smaller. For the second recipe, y is 1. A rectangle of area 2 with sides 2n and 1/n is the difference of two squares:</p>
+    <div class="scroll" set:html={tex('\\begin{gathered} x = n + \\frac{1}{2n} \\\\[4pt] x^2 + 1 - 1 = x^2 \\\\[4pt] x^2 - 1 - 1 = \\left(n - \\frac{1}{2n}\\right)^2 \\end{gathered}')} />
+    <p>For the first recipe, x is half the square of y, plus 1. The rectangle has sides 4n and 1/(2n):</p>
+    <div class="scroll" set:html={tex('\\begin{gathered} y = \\frac{8n^2-1}{2n} = 4n - \\frac{1}{2n} \\\\[4pt] x = \\frac{y^2}{2} + 1 \\\\[4pt] x^2 - y^2 - 1 = \\left(\\frac{y^2}{2}\\right)^2 \\\\[4pt] x^2 + y^2 - 1 = y^2\\left(\\frac{y^2}{4} + 2\\right) = y^2\\left(2n + \\frac{1}{4n}\\right)^2 \\end{gathered}')} />
+    <p>Raṅganātha’s note is about the third recipe, but we checked that all three make their pairs this way. If two numbers p and q can be found with</p>
+    <div class="scroll" set:html={tex('x^2 = 1 + p^2 + q^2, \\qquad y^2 = 2pq,')} />
+    <p>then both checks give squares:</p>
+    <div class="scroll" set:html={tex('\\begin{aligned} x^2 + y^2 - 1 &= (p+q)^2 \\\\ x^2 - y^2 - 1 &= (p-q)^2 \\end{aligned}')} />
+    <p>For a pick n, the three recipes have these:</p>
+    <div class="scroll" set:html={tex('\\begin{array}{lll} \\text{First} & p = 8n^2-1 & q = \\dfrac{8n^2-1}{8n^2} \\\\[1.2em] \\text{Second} & p = n & q = \\dfrac{1}{2n} \\\\[1em] \\text{Third} & p = 8n^4 & q = 4n^2 \\end{array}')} />
+    <p>In the third, x is p + 1, so its square is p² + 2p + 1. It splits into three squares because 2p is 16n⁴, the square of 4n². And 2pq is 64n⁶, the square of 8n³, which is y.</p>
+  </details>
+  <details>
+    <summary>Whole numbers</summary>
+    <p>Pairs of whole numbers are rare. Two different whole numbers up to 100 can be chosen in {tries.tried} ways, and only {tries.found.length === 1 ? 'one' : tries.found.length} of them passes both checks (our count): {tries.found.map(([x, y]) => `${y} and ${x}`).join(', ')}. The <cite>Vīja-gaṇita</cite> gives a second pair, 144 and 161.</p>
+    <p>With whole picks, only the third recipe gives two whole numbers. The commentators Gaṇeśa and Sūryadāsa say that this is what it is for, because the first two give fractions.</p>
+  </details>
+  <Source entries={[59, 61]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 59 to 61, pages 27–28. Raṅganātha’s note is note 1 on page 28. The remark by Gaṇeśa and Sūryadāsa is note 3 on page 27.</p>
+    <p>The two editions number this passage differently. The 1817 edition prints “59–60” on the rule and no number on the question, “Tell me, my friend”. The 1893 edition (H. C. Banerji) gives 59 to the rule and 60 to the question. A note in both says that the question is found only in some copies of the text. The page takes the problem from the rule, which states the same two checks.</p>
+    <p>The 1893 edition also shows in algebra, in square brackets, that the recipes work (pages 31 and 33). For the first recipe its editor works out the sum, by way of the same step as ours: a quarter of the first number’s square, plus 2, is a square. The difference is only said to be similar. The editor checks the recipes there, and doesn’t say where they come from. There is no rectangle, and the two squares of Raṅganātha’s note are not used.</p>
+    <p>The border between the squares of 7 and 5, and the rectangle equal to it, 12 by 2, are drawn in the main text of the <cite>Vīja-gaṇita</cite>, entry 148 (page 223 of the 1817 volume). That the difference of two squares is the sum times the difference is also entry 135 of the <cite>Līlāvatī</cite>.</p>
+    <p>The <cite>Vīja-gaṇita</cite> has our problem in entry 194, as the second of two examples “by an ancient author” (pages 257 to 259 of the 1817 volume). It takes 4 times an unknown square for the smaller square, and 5 times it, plus 1, for the larger. A method for such equations, called the affected square, then gives 8 and 9, or 144 and 161. The main text also says how to find multipliers like 4 and 5. One way is from two squares 8 apart, or 72, by the rule of entry 57. The other adds and takes away twice a product, as in Raṅganātha’s note. It doesn’t mention the recipes of the <cite>Līlāvatī</cite>.</p>
+    <p>The question mentions a “six-fold method of discovery”. The 1893 editor doesn’t know what is meant. Bhāskara’s <cite>Vīja-gaṇita</cite> speaks of a “six-fold rule of surds” (page 146 of the 1817 volume), but we can’t say that it is the same thing.</p>
+    <p>The hunt, the tiles, the use of the rectangle here, the cut and the bend, the count of pairs and the drawings are ours. The two numbers to hunt with come from the book’s answers. The book works the first recipe with ¹⁄₂, 1 and 2, the second with 1, 2 and 3, and the third with ¹⁄₂, 1, 2 and 3. Rectangles 2, 4 and 6 long give its answers for the second. The other picks and lengths are ours. The remark about numbers below zero is ours too.</p>
+  </Source>
+</Page>

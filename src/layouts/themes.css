@@ -1,0 +1,67 @@
+/* One illustrated place per page. The layout is the same everywhere; only these colours and the scene change. */
+[data-theme='garden'] {
+  --paper: #f3f7e9; --ink: #1c2b20; --soft: #4d6050; --line: #cbdabd;
+  --leaf: #23694a; --mark: #c4570f; --mark-ink: #9a430a; --good: #d9efcf; --well: #f3f7e9;
+  --sky: #cbe7e6;
+}
+[data-theme='mill'] {
+  --paper: #faf1e4; --ink: #33221a; --soft: #6b5344; --line: #e2ccb0;
+  --leaf: #8a3a1c; --mark: #c07414; --mark-ink: #85500a; --good: #e6ebcb; --well: #faf1e4;
+  --slab-line: #7a5a44;
+  --sky: #f0d7b2; --field: #96796a;
+}
+[data-theme='court'] {
+  --paper: #eff3f9; --ink: #1a2436; --soft: #4a5870; --line: #c9d5e6;
+  --leaf: #234f8e; --mark: #b8501a; --mark-ink: #983f10; --good: #d6eadb; --well: #eff3f9;
+  --sky: #cfe2f3;
+}
+[data-theme='field'] {
+  --paper: #f8f5e4; --ink: #262a17; --soft: #585b3c; --line: #dcd6b0;
+  --leaf: #4a6a1c; --mark: #b8571a; --mark-ink: #8d3f0f; --good: #e0ebc6; --well: #f4f0d8;
+  --sky: #d3e6e4;
+}
+[data-theme='market'] {
+  --paper: #fdf5e4; --ink: #22261f; --soft: #5b5a48; --line: #e8d6ad;
+  --leaf: #0f625f; --mark: #c0480f; --mark-ink: #963509; --good: #d5ebdf; --well: #f8ecd0;
+  --sky: #fbe3a4;
+}
+[data-theme='dusk'] {
+  --paper: #f4f0f8; --ink: #211a38; --soft: #584e70; --line: #d9cfe6;
+  --leaf: #4c3a8f; --mark: #b8560f; --mark-ink: #8f400a; --good: #dcebd6; --well: #ece6f4;
+  --sky: #cdc0e4;
+}
+/* The scene keeps its shape and shrinks with the banner, so that the piece starts higher up the page. */
+.hero { --high: 11rem; position: relative; min-height: var(--high); padding-bottom: calc(var(--high) * 0.64); overflow: hidden; background: var(--sky); }
+.hero svg { position: absolute; bottom: 0; left: 50%; width: calc(var(--high) * 10); height: var(--high); transform: translateX(-50%); }
+.hero h1 { position: relative; max-width: 44rem; margin: 0 auto; padding: 0.9rem 1rem 0; }
+@media (min-width: 1760px) { .hero { --high: 15rem; } }
+@media (max-width: 44rem) { .hero { --high: 8.5rem; } .hero h1 { padding-top: 0.6rem; } }
+.hero + main { padding-top: 1.25rem; }
+.hero + main > .problem:first-child { margin-top: 0; }
+
+/* Scenes inside a piece run to the edges of its card. */
+.piece { overflow: hidden; box-shadow: 0 2px 0 var(--line); }
+.piece svg.scene { width: calc(100% + 2rem); margin: 0.75rem -1rem 1rem; }
+.piece svg.scene:first-child { margin-top: -1rem; }
+.tag { fill: #fff; fill-opacity: 0.92; }
+
+[data-theme='lake'] {
+  --paper: #fbf3ea; --ink: #2a1f2d; --soft: #64525f; --line: #e6d3c6;
+  --leaf: #8d2f4f; --mark: #c4682a; --mark-ink: #8f4513; --good: #e2ecd0; --well: #f6e9dd;
+  --sky: #f3c9a5;
+}
+[data-theme='leaf'] {
+  --paper: #fbf5e6; --ink: #2d2216; --soft: #665237; --line: #e4d3ac;
+  --leaf: #8c3320; --mark: #b5382a; --mark-ink: #8c3320; --good: #e6ebcb; --well: #f5ebd2;
+  --sky: #efdcb2;
+}
+/* The home page: a taller scene, with the title over the sky and Start here above the desktop fold. */
+.hero.tall { min-height: 17.5rem; padding-bottom: 0; background: linear-gradient(#e9a58c, #f6cfa2 70%); }
+.hero.tall svg { width: 116.67rem; height: 17.5rem; }
+.hero.tall h1 { font-size: clamp(2.6rem, 10vw, 4.1rem); padding-top: 0.9rem; margin-bottom: 0; letter-spacing: -0.01em; }
+.hero .lead { position: relative; max-width: 44rem; margin: 0 auto; padding: 0.2rem 1rem 0; font-size: 1.15rem; }
+/* On a phone, scale and frame the home scene so the kadamba tree, bees, broken bamboo and lotuses stay in view. */
+@media (max-width: 44rem) {
+  .hero.tall { min-height: 19.5rem; }
+  .hero.tall svg { width: 100rem; height: 15rem; transform: translateX(calc(-50% + 12.5rem)); }
+}

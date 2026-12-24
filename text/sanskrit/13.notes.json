@@ -1,0 +1,15 @@
+[
+  { "entry": 272, "settled": "In the lead-in, the र after ङ्कै has lost its lower stroke. What is left is the top of र, and matches no other letter." },
+  { "entry": 273, "settled": "The त after the line break is blotted at the left, but it is a त, as in the same word in verse 275." },
+  { "entry": 274, "settled": "Two stanzas are printed under one number. The first ends with ॥ and no number. The stray mark on त्रं in the lead-in and the stroke at the foot of द in मिदं are not letters. The words from स्युः to योगे are printed without spaces." },
+  { "entry": 275, "settled": "The ै of ङ्कै is thin and broken, but two strokes show. The closing line stands after the worked solution, before verse 276. The speck above the hyphen is dirt." },
+  { "entry": 276, "settled": "The reph of कृतिर्न is broken into two strokes. The प of पाशे is thin, but plain." },
+  {
+    "entry": 277,
+    "settled": "The extra verse in square brackets has no number. It is in after, followed by the closing lines of the book. In it the second ु of बुबुधे is broken and has slipped down, but it is there. चतुरोवेदानधीते is printed without a space, and the visible virama in सद्ब्रह्मैकम् is only a way of printing the joined letters. At 600 dpi on Appendix p. 120 (PDF p. 307), Banerji prints सुखसम्यदुपैति (म्य for म्प) in the verse and सिद्धान्तशिरीमणौ (री for रो) in the colophon; both are printer's slips and are emended here to सुखसम्पदुपैति and सिद्धान्तशिरोमणौ. The specks are dirt.",
+    "open": [
+      "Emendation in the verse: Banerji 1893 (Appendix p. 120) prints सुखसम्यदुपैति; we keep the standard corrected spelling सुखसम्पदुपैति.",
+      "Emendation in the closing line: Banerji 1893 (Appendix p. 120) prints सिद्धान्तशिरीमणौ; we keep the standard corrected spelling सिद्धान्तशिरोमणौ."
+    ]
+  }
+]

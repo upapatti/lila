@@ -1,0 +1,56 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Court from '../scenes/Court.astro';
+import ChordAndArrow from '../pieces/ChordAndArrow.astro';
+import { link } from '../data/link.ts';
+import { arrowOf, chordOf, diameterOf } from '../maths/chord-and-arrow.ts';
+import { text } from '../pieces/show.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const a = arrowOf(10, 6)!, c = chordOf(10, a.arrow!)!, d = diameterOf(c.chord!, a.arrow!), other = chordOf(10, a.rest!)!;
+---
+<Page theme="court" heading="The chord and the arrow" title="The chord and the arrow · Līlāvatī" description="A bow, its string and its arrow, inside a circle. Know any two of string, arrow and circle, and find the third.">
+  <Court slot="scene" />
+  <div class="problem">
+    <p>A circle is 10 across, and a chord in it is 6 long. Tell me, friend, how long is the arrow? Then find the chord from the arrow, and the circle from the chord and the arrow.</p>
+  </div>
+  <p>A line straight across part of a circle cuts off a bow. The line is the bow’s string, and its other name is the <strong>chord</strong>. The <strong>arrow</strong> runs from the middle of the string to the bow. The commentators Gaṇeśa and Sūryadāsa explain the names this way.</p>
+
+  <ChordAndArrow />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 208, retold from Colebrooke’s 1817 translation.</p>
+
+  <p><strong>The rule</strong> (entries 206 and 207) has three parts, one for each length that can be missing.</p>
+  <ul>
+    <li>For the arrow, multiply the sum of the diameter and the chord by their difference. Take the square root away from the diameter, and halve what is left.</li>
+    <li>For the chord, multiply the diameter less the arrow by the arrow. Take the square root and double it.</li>
+    <li>For the diameter, divide the square of half the chord by the arrow, and add the arrow.</li>
+  </ul>
+  <p>The arrow is the shorter piece of the diameter, but the longer piece obeys the same rule. Put either one in for the arrow, and the chord comes out the same.</p>
+  <p><strong>Why it works.</strong> The rule comes without a reason. The commentator Sūryadāsa gives one, with <a href={link('/triangle')}>right triangles</a>. For the chord and the diameter he uses the triangle made of half the chord, the radius less the arrow, and a whole radius. For the arrow he uses a triangle twice that size, with the whole chord and a whole diameter for sides. The method above starts from his triangles. Each time a difference of two squares is needed, and that is the <a href={link('/sum-and-difference')}>sum times the difference</a>. He says so for the arrow. Using it for the other two is ours.</p>
+  <p>You may have met this figure before. When <a href={link('/lotus')}>the lotus</a> leans over, its stalk is a radius, the part that stood above the water is the arrow, and the distance to where it goes under is half the chord. The commentator Chaturveda, writing on Brahmagupta, solves a lotus problem in just this way.</p>
+
+  <details>
+    <summary>The solution in words</summary>
+    <p>10 and 6 add up to {text(a.sum)} and differ by {text(a.difference)}. Their product is {text(a.product)}, and its square root is {text(a.root!)}. Take {text(a.root!)} from 10 to get {text(a.remainder!)}. Half of that is {text(a.arrow!)}, the arrow.</p>
+    <p>Back from the arrow: 10 less {text(a.arrow!)} is {text(c.rest)}, and {text(c.rest)} times {text(a.arrow!)} is {text(c.product)}. Its square root is {text(c.half!)}, and twice that is {text(c.chord!)}, the chord. The longer piece, {text(a.rest!)}, gives the same chord, {text(other.chord!)}.</p>
+    <p>From the chord and the arrow: half of {text(c.chord!)} is {text(d.half)}, and its square is {text(d.squared)}. Divided by {text(a.arrow!)} it is {text(d.rest)}. Add {text(a.arrow!)} to get {text(d.diameter)}, the diameter.</p>
+    <p>In modern notation, with D the diameter, c the chord and a the arrow:</p>
+    <div class="scroll" set:html={tex('\\begin{gathered}a = \\frac{D - \\sqrt{(D+c)(D-c)}}{2}\\\\[4pt]c = 2\\sqrt{(D-a)\\,a}\\end{gathered}')} />
+    <div class="scroll" set:html={tex('D = \\frac{(c/2)^2}{a} + a')} />
+  </details>
+  <details>
+    <summary>When there is no answer</summary>
+    <p>A chord can’t be longer than the diameter. If the two are equal, the string runs through the centre and the arrow is a radius.</p>
+    <p>The square root doesn’t always come out exactly. In a circle 10 across, a chord of 5 needs the square root of {text(arrowOf(10, 5)!.product)}, which is no whole number or fraction. The numbers on this page are chosen so that the roots are exact. The diameter needs no root, so it is always exact.</p>
+  </details>
+  <Source entries={[206, 208]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 206 to 208, pages 89 to 91. The names are explained in note 4 on page 89, signed by Gaṇeśa and Sūryadāsa. Sūryadāsa’s reasons are in note 2 on page 90. He doesn’t say why his larger triangle has a right angle. That it is the small triangle at twice the size is our way to see it.</p>
+    <p>The 1893 edition (pages 119 and 120) puts his reason for the arrow into letters. For the chord and the diameter its editor uses a theorem of Euclid instead (book III, 35).</p>
+    <p>The rule is older than Bhāskara. Brahmagupta has all three parts as his rules 41 and 42, in the same 1817 volume (pages 309 and 310). Chaturveda’s notes add the examples there. One has a circle 10 across with an arrow of 2, and we use it for “Find the string”. The lotus, 8 fingers above the water, is there too. In his reason for the arrow he draws an oblong in the circle, and points out that two equal arrows are left over, one at each end. The last step of our first method shows that.</p>
+    <p>Note 2 ends with a rule for the length of the bow itself, which Gaṇeśa quotes from Āryabhaṭa. It is only close, and we leave it out.</p>
+    <p>The sliding string, the changing circle, the string of 12 with an arrow of 4, and the drawings are ours. The book’s figure for entry 208 also has an upright chord on the right, with a level arrow.</p>
+  </Source>
+</Page>

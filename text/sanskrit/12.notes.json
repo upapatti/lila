@@ -1,0 +1,120 @@
+[
+  {
+    "entry": 248,
+    "settled": "भाज्योहारः is printed as one word. येन ends a line without a hyphen and is a word of its own, so the space is kept."
+  },
+  {
+    "entry": 249,
+    "rulings": [
+      {
+        "a": "दृढ़संज्ञकौस्तः",
+        "b": "दृढसंज्ञकौस्तः",
+        "take": "दृढ़संज्ञकौस्तः",
+        "why": "The dot under ढ is clear at 900 dpi: a round dot at the foot of the letter, joined to it in 249 and 250 and just below it in 251. The solutions on pages 297 and 303 have it too."
+      }
+    ],
+    "settled": "The slanting stroke of ो in शेषस्तयोः is broken off, but its stump stands on top of the upright, where a plain ा has nothing. The reph on the last य of भाजितयोर्ययोर्यः is in two pieces. दृढ़संज्ञकौस्तः is printed as one word."
+  },
+  {
+    "entry": 250,
+    "rulings": [
+      {
+        "a": "दृढ़भाज्यहारौ",
+        "b": "दृढभाज्यहारौ",
+        "take": "दृढ़भाज्यहारौ",
+        "why": "The dot under ढ is clear at 900 dpi: a round dot at the foot of the letter, joined to it in 249 and 250 and just below it in 251. The solutions on pages 297 and 303 have it too."
+      }
+    ],
+    "settled": "Seen at 900 dpi: there is no vowel sign over व in निवश्यः and no trace of one, while the े of the क्षे after it is whole. The solution on the next page prints निवेश्यमिति. Kept as printed. The metre can't tell, because the syllable is heavy either way. मिथोभजेत्तौ and फलान्यधोऽधस्तदधोनिवश्यः are printed as single words. शून्य- is split by a hyphen at the line end, so it is joined.",
+    "open": [
+      "In the word निवश्यः no vowel sign is printed over व. The worked solution after the rule has निवेश्य, so this is probably a misprint."
+    ]
+  },
+  {
+    "entry": 251,
+    "rulings": [
+      {
+        "a": "दृढ़ेन",
+        "b": "दृढेन",
+        "take": "दृढ़ेन",
+        "why": "The dot under ढ is clear at 900 dpi: a round dot at the foot of the letter, joined to it in 249 and 250 and just below it in 251. The solutions on pages 297 and 303 have it too."
+      }
+    ],
+    "settled": "र्द्ध्व in स्वोर्द्ध्वे and उर्द्ध्वो has two loops at the foot. The र्द्ध of वृत्तार्द्धम् on page 299 and सार्द्धवृत्तम् on page 300 has one, so these are read with व. उर्द्ध्वो has a short उ: the solution on page 301 prints ऊर्द्ध्व, and its ऊ has a clear extra stroke that is not here. Kept as printed.",
+    "open": [
+      "The word उर्द्ध्वो is printed with a short उ. The worked solution on a later page has the long ऊ."
+    ]
+  },
+  {
+    "entry": 252,
+    "settled": "The च्छे at the start of the last line is clogged with ink, but its outline is that of च्छ. तौस्तः is printed as one word. The dot below the line under स्व is dirt."
+  },
+  {
+    "entry": 254,
+    "settled": "स and च stand close together in the last line, but as two words."
+  },
+  {
+    "entry": 255,
+    "rulings": [
+      {
+        "a": "त्रिषढ्या",
+        "b": "त्रिषट्या",
+        "take": "त्रिषट्या",
+        "why": "Compared at 900 dpi with sure letters of the same type: it has the shape of the ट्य in कोट्यानयनम् (twice on page 243), whose curl is open and ends in a thick point. The ढ्य of लाभाढ्या (pages 300 and 301) has a closed ring there. It is not the ष्ट्य of स्त्रिषष्ट्या on page 305 either."
+      }
+    ],
+    "settled": "The bowl of the second क in कुट्टकेऽसि is broken, but its shape is plain. For the conjunct in त्रिषट्या, see the ruling.",
+    "open": [
+      "The word is printed त्रिषट्या. Verse 266 has त्रिषष्ट्या for the same number, sixty-three, so a ष् is probably missing here."
+    ]
+  },
+  {
+    "entry": 256,
+    "settled": "Half a stanza, as the lead-in says. The speck before न्त in कुट्टकान्तरे is dirt."
+  },
+  {
+    "entry": 257,
+    "settled": "The conjunct in स्यात्त्रयोदशहृता has a second bar at the top left and an open foot, so it is त्त्र, not त्र or च्च."
+  },
+  {
+    "entry": 258,
+    "settled": "A stanza and a half, as the lead-in says, with a single stop after पूर्ववत्. ढ्या has a closed ring and no dot."
+  },
+  {
+    "entry": 260,
+    "settled": "शुद्धोहरोद्धृतः is printed as one word. क्षेपो ends a line without a hyphen, so a space is kept before हारहृतः. The solution prints the two as one word."
+  },
+  {
+    "entry": 261,
+    "settled": "Seen at 900 dpi: the second letter of येम is a clear म, open at the top left and joined at the foot, unlike the न of येन in verse 259. Kept as printed. The metre can't tell. स्युस्त्रयोदशहृतानिरग्रकास्तं is printed as one word.",
+    "open": [
+      "The first word is printed येम. Verse 259, a question of the same form, begins with येन (by which), so this is probably a misprint."
+    ]
+  },
+  {
+    "entry": 262,
+    "settled": "Half a stanza, as the lead-in says. ब् in गुणलब्ध्योरनेकधा is printed whole with a virama, which is only a way of printing the joined letters. The anusvara of दर्शनार्थं is a small dot inside the reph. The line अस्योदाहरणानि दर्शितानि पूर्वमिति । after the verse is prose in the place of a solution, and is left out."
+  },
+  {
+    "entry": 263,
+    "settled": "क्रमाद् has a visible virama and a space after it. The speck before गुणकारलब्धी is dirt."
+  },
+  {
+    "entry": 264,
+    "settled": "A stanza and a half, in three lines. The य of कल्प्याथ is broken: its upright and the lower end of its bowl are left, followed by a whole ा. Under द in तदृर्द्ध्वञ्च is a thin sign that is open to the right, like the ृ of हरोद्धृतः on page 302, and not a ू. Kept as printed. The metre can't tell. र्द्ध्व has two loops, as in verse 251. The anusvara of तदर्थं is inside the reph. The dot under वा is dirt.",
+    "open": [
+      "In the word तदृर्द्ध्वञ्च the sign under द is printed as ृ. The word for upwards, ऊर्द्ध्व, would need ू, so this is probably a misprint."
+    ]
+  },
+  {
+    "entry": 265,
+    "settled": "The last य of परिकल्प्य is broken: its upright and the lower end of its bowl are left, so it looks like ा. The metre needs a light syllable here, which rules out ा, and the same broken य stands in verse 264. क्रम उक्तवद् यः is printed so. The dot under श्चे is dirt."
+  },
+  {
+    "entry": 266,
+    "settled": "In the first line there is a wide space between विहृत and स्त्रिषष्ट्या, and it is kept. In the second line a hyphen splits the word at the line end, so it is joined. चतुर्दशाग्य्रो is clear at 900 dpi: a joined ग्य with a separate sign for र under the य. Kept as printed. The speck above हृ is dirt. The closing line of the chapter stands after the solution.",
+    "open": [
+      "The word चतुर्दशाग्य्रो is printed with a य in it. Verse 265 has अग्र, without one, for a remainder, so this is probably a misprint."
+    ]
+  }
+]

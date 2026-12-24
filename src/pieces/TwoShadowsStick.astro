@@ -1,0 +1,114 @@
+---
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { FIGURE, GUESSES, NUMBER, SETS, STAND, ask, manyOf, stand, standGoal, standing } from './two-shadows.ts';
+const first = standing(0);
+---
+<section class="piece" id="one-stick" aria-label="Find the pair with a stick of 12">
+  <p class="stick-goal" aria-live="polite" data-goal>{standGoal(first)}</p>
+  <svg data-stand viewBox={`0 0 ${STAND.w} ${STAND.h}`} aria-hidden="true" set:html={stand(first)} />
+  <p class="sr" data-spoken></p>
+  <div class="controls">
+    <div class="stick-turn">
+      <div data-asking>
+        <p id="stick-ask" data-ask>{ask(first)}</p>
+        <div class="stick-guesses" role="group" aria-labelledby="stick-ask">{GUESSES.map((g, i) => <button type="button" data-guess={i}>{g}</button>)}</div>
+      </div>
+      <div data-sliding hidden tabindex="-1" role="group" aria-label="How many of each">
+        <Slider id="stick-number" min={NUMBER[0].min} max={NUMBER[0].max} value={NUMBER[0].start} less="Make the number smaller" more="Make the number larger"><span data-many>{manyOf(first)}</span> <output data-out></output></Slider>
+      </div>
+    </div>
+    <Verdict />
+    <div class="stick-sets" role="group" aria-label="The two differences, in fingers">
+      {SETS.map((x, i) => <button type="button" data-set={i} aria-pressed={i === 0 ? 'true' : 'false'}>{x.shadows} and {x.slants}</button>)}
+    </div>
+    <Reveal panel="stick-how" />
+  </div>
+  <div id="stick-how" hidden>
+    <svg data-figure viewBox={`0 0 ${FIGURE.w} ${FIGURE.h}`} aria-hidden="true"></svg>
+    <StepThrough room="var(--room)" counted />
+  </div>
+  <p class="stick-note">The short triangle is turned over to the other side of the stick, as in Gaṇeśa’s figure. The broken line shows it turned back.</p>
+</section>
+
+<style is:global>
+  #one-stick { --room: 10.6rem; }
+  #one-stick .stick-goal { margin: 0 0 0.5rem; font-weight: 600; min-height: 4.5rem; }
+  #one-stick [data-stand], #one-stick [data-figure] { width: min(100%, 32rem); margin: 0 auto; }
+  #one-stick [data-figure] { margin-top: 0.75rem; }
+  #one-stick .stick-turn { min-height: 6.4rem; display: grid; align-items: end; }
+  #one-stick [data-sliding]:focus { outline: none; }
+  #one-stick #stick-ask { margin: 0 0 0.5rem; font-weight: 600; }
+  #one-stick .stick-guesses { display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 0.5rem; }
+  #one-stick .stick-guesses button { padding: 0 0.2rem; }
+  #one-stick .verdict { min-height: 8.2rem; }
+  #one-stick .stick-sets { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  #one-stick .stick-sets [aria-pressed='true'] { background: var(--good); border-width: 2px; }
+  #one-stick .stick-note { margin: 0.75rem 0 0; font-size: 0.9rem; color: var(--soft); }
+  @media (max-width: 23.4rem) { #one-stick .stick-turn { min-height: 7.9rem; } }
+  @media (max-width: 22.4rem) { #one-stick { --room: 12.2rem; } #one-stick .verdict { min-height: 8.9rem; } }
+  @media (min-width: 40rem) {
+    #one-stick { --room: 6.1rem; }
+    #one-stick .stick-goal { min-height: 3rem; }
+    #one-stick .verdict { min-height: 4.7rem; }
+  }
+</style>
+
+<script>
+  import { reveal, slider, stepThrough, verdict } from './controls/controls.ts';
+  import { NUMBER, STEPS, type Stand, ask, manyOf, method, numberOf, spokenStand, stand, standGoal, standVerdict, standing } from './two-shadows.ts';
+
+  const root = document.querySelector<HTMLElement>('#one-stick')!;
+  const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+  const say = verdict(root), how = reveal(root), panel = $<HTMLElement>('#stick-how');
+  const sets = [...root.querySelectorAll<HTMLButtonElement>('[data-set]')], guesses = [...root.querySelectorAll<HTMLButtonElement>('[data-guess]')];
+  let s: Stand = standing(0);
+
+  const number = slider(root, 'stick-number', () => {
+    const at = number.input.valueAsNumber;
+    if (at === s.at) return;
+    s = { ...s, at, slid: true };
+    update();
+  });
+  const steps = stepThrough(root, (at) => {
+    const m = method(s.set, at);
+    $('[data-figure]').innerHTML = m.art;
+    return m.caption;
+  });
+
+  function update() {
+    const asking = s.guess === null;
+    $('[data-goal]').textContent = standGoal(s);
+    $('[data-stand]').innerHTML = stand(s);
+    $('[data-spoken]').textContent = spokenStand(s);
+    $<HTMLElement>('[data-asking]').hidden = !asking;
+    $<HTMLElement>('[data-sliding]').hidden = asking;
+    $('[data-ask]').textContent = ask(s);
+    $('[data-many]').textContent = manyOf(s);
+    $('[data-out]').textContent = numberOf(s);
+    number.input.setAttribute('aria-valuetext', numberOf(s));
+    say(standVerdict(s));
+    how.enable(!asking);
+  }
+  function start(set: number) {
+    // After a first guess, the message is about the new stick and not about that guess.
+    s = { ...standing(set, s.guess), slid: s.guess !== null };
+    const { min, max, start: at } = NUMBER[set]!;
+    [number.input.min, number.input.max] = [String(min), String(max)];
+    number.input.valueAsNumber = at;
+    for (const b of sets) b.setAttribute('aria-pressed', String(Number(b.dataset.set) === set));
+    if (!panel.hidden) $<HTMLButtonElement>('[data-reveal]').click();
+    steps.start(STEPS);
+    update();
+  }
+  guesses.forEach((b, i) => b.addEventListener('click', () => {
+    s = { ...s, guess: i };
+    update();
+    // The three buttons are gone, so the keyboard goes on from the slider's place.
+    $<HTMLElement>('[data-sliding]').focus({ preventScroll: true });
+  }));
+  for (const b of sets) b.addEventListener('click', () => { if (Number(b.dataset.set) !== s.set) start(Number(b.dataset.set)); });
+  start(0);
+</script>

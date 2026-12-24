@@ -1,0 +1,235 @@
+[
+  {
+    "entry": 238,
+    "kind": "rule",
+    "plain": "Given the difference of two shadows of a gnomon, and the difference of their hypotenuses, to find the shadows. Take the difference of the squares of those two differences, and divide 576 by it. Add one, take the square root, and multiply by the difference of the hypotenuses. Add the difference of the shadows to this product, and also subtract it from the product. Half of each result is a shadow.",
+    "speaker": "The rule is the author's, marked \"Rule\". The first part of note 2 is Suryadasa's; its second paragraph, on the order of the rules, is unsigned, as are notes 1 and 3. Note 4 opens in an unsigned voice that says the solution is in Ganesa's commentary, and it is signed Ganesa at the end.",
+    "sums": [
+      "12^2 * 4 = 576",
+      "11/2 + 11/2 = 11",
+      "2 * 1/2 * 11/2 = 22/4",
+      "(11/2)^2 + 12^2 = 697/4",
+      "1 * 11 = 11",
+      "11/7 / 2 = 11/14",
+      "7 / 2 = 49/14",
+      "(11/14)^2 = 121/196",
+      "2 * 11/14 * 49/14 = 1078/196",
+      "(49/14)^2 = 2401/196",
+      "196 / 4 = 49",
+      "196 * 22/4 = 1078",
+      "196 * 697/4 = 34153",
+      "2401 / 49 = 7^2",
+      "34153 / 49 = 11^2 + 576",
+      "11^2 - 7^2 = 121 - 49",
+      "(34153 - 2401) / 49 = 11^2 - 7^2 + 576",
+      "(34153 - 2401) / (121 - 49) = 7^2 * (1 + 576 / (11^2 - 7^2))",
+      "7 * sqrt(1 + 576 / (11^2 - 7^2)) = 21",
+      "(21 + 11) / 2 = 16",
+      "(21 - 11) / 2 = 5",
+      "sqrt(16^2 + 12^2) - sqrt(5^2 + 12^2) = 7"
+    ],
+    "editions": [
+      {
+        "colebrooke": "Note 4: Ganesa's solution, with the differences 11 and 7",
+        "banerji": "",
+        "verdict": "1893 leaves out this note, calling it long and not clear, and gives a modern proof instead. All the numbers in the 1817 note are right."
+      },
+      {
+        "colebrooke": "the product being added to, and subtracted from, the difference of the shadows",
+        "banerji": "the difference of the shadows being added to and subtracted from the product",
+        "verdict": "The 1817 wording is the wrong way round. Taylor's translation (1816, page 104) subtracts the difference of the shadows from the product, as 1893 does, and the answer in 239 needs that."
+      }
+    ],
+    "rulings": [
+      {
+        "where": "note 204 4",
+        "a": "[Figure: triangle with its base level and its top nearer the left end, a perpendicular from the top to the base, 12 to the right of the perpendicular]",
+        "b": "[Figure: triangle on a horizontal base, the apex nearer the left end, with a perpendicular drawn from the apex to the base; 12 to the right of the perpendicular]",
+        "take": "[Figure: triangle on a horizontal base, the apex nearer the left end, with a perpendicular drawn from the apex to the base; 12 to the right of the perpendicular]",
+        "why": "Checked at 300 dpi. Both describe the same drawing. 12 stands just right of the perpendicular."
+      }
+    ],
+    "settled": "Checked at 300 dpi. Note 1 belongs to the chapter title. The mark on \"nrĭ\" is a breve, as in other words with this vowel. In note 4 a clear dot stands over the second 11/2, so it is a minus sign; the first has none. The marks after 1078/196 and before the second 1078 are specks. The two equal sides are printed one under the other, with the full stop and \"Now, when equal sub-\" on the upper row, after 34153. They are kept together here as rows, with the stop after them. The note does not work its example to the end: the sum 21 and the shadows 16 and 5 in the sums are ours.",
+    "open": []
+  },
+  {
+    "entry": 239,
+    "kind": "example",
+    "plain": "Two shadows differ by 19, and their hypotenuses by 13. Whoever can tell the shadows knows algebra as well as arithmetic. With a gnomon of 12, the shadows are 45/2 and 7/2, and the hypotenuses 51/2 and 25/2.",
+    "speaker": "The question is the example, in the author's voice (\"I take to be\"). Worked answer; the page does not name its author. \"[Gnomon 12.]\" is an addition in square brackets.",
+    "sums": [
+      "19^2 - 13^2 = 192",
+      "576 / 192 = 3",
+      "3 + 1 = 4",
+      "sqrt(4) = 2",
+      "13 * 2 = 26",
+      "(26 + 19) / 2 = 45/2",
+      "(26 - 19) / 2 = 7/2",
+      "45/2 - 7/2 = 19",
+      "sqrt((45/2)^2 + 12^2) = 51/2",
+      "sqrt((7/2)^2 + 12^2) = 25/2",
+      "51/2 - 25/2 = 13"
+    ],
+    "editions": [
+      {
+        "colebrooke": "Add it to, and subtract it from, the difference of the shadows 19",
+        "banerji": "",
+        "verdict": "The wrong way round: 19 less 26. Taylor (1816, page 105) subtracts the 19 from the product, 26, which gives the printed answer 7/2. The 1893 edition also calls the translation incorrect here."
+      }
+    ],
+    "rulings": [],
+    "settled": "Checked at 300 dpi. The first shadow is 45/2; the 4 is blotted, but the sum confirms it, and 1893 has 45/2.",
+    "open": []
+  },
+  {
+    "entry": 240,
+    "kind": "rule",
+    "plain": "To find the shadow of a gnomon lit by a torch: multiply the gnomon by the distance between its foot and the foot of the light, and divide by the height of the flame less the gnomon.",
+    "speaker": "The rule is half a verse (\"half a stanza\"). Note 1 is Ganesa's. Note 2, with the figure and the proof by proportion, is Suryadasa's.",
+    "sums": [],
+    "noSums": "States a method. Entry 241 has the numbers.",
+    "editions": [],
+    "rulings": [
+      {
+        "where": "note 206 2",
+        "a": "[Figure: right triangle, upright on the left, a short upright line near the right end from the base to the slanting side, a line parallel to the slanting side from a point a little below the top of the upright to the foot of the short upright line, no numbers or letters]",
+        "b": "[Figure: right triangle, the upright on the left; a short upright near the right end of the base, reaching up to the sloping side; and a line parallel to the sloping side, from a point on the tall upright a little below its top down to the foot of the short upright; no numbers or letters]",
+        "take": "[Figure: right triangle, the upright on the left; a short upright near the right end of the base, reaching up to the sloping side; and a line parallel to the sloping side, from a point on the tall upright a little below its top down to the foot of the short upright; no numbers or letters]",
+        "why": "Checked at 300 dpi. Both describe the same drawing. It has no numbers or letters."
+      }
+    ],
+    "settled": "Checked at 300 dpi. The figure stands to the right of five lines of note 2. It is placed after the first sentence that ends beside it, which is the one it illustrates."
+  },
+  {
+    "entry": 241,
+    "kind": "example",
+    "plain": "A gnomon of twelve fingers stands three cubits from a torch, and the light is three and a half cubits high. How long is the shadow? It is 12 fingers.",
+    "speaker": "The question is the example, addressed to a \"friend\". Statement and answer; the page does not name their author.",
+    "sums": [
+      "12 / 24 = 1/2",
+      "3 + 1/2 = 7/2",
+      "1/2 * 3 / (7/2 - 1/2) = 1/2",
+      "1/2 * 24 = 12"
+    ],
+    "editions": [
+      {
+        "colebrooke": "Figure: 7/2 beside the upright, 3 under the base",
+        "banerji": "distance between gnomon and torch, 7/2; elevation of the light, 3",
+        "verdict": "1893 swaps the two numbers. 1817 is right: it agrees with the question, and gives the printed answer."
+      }
+    ],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: right triangle, upright on the left, a short upright line near the right end from the base to the slanting side, 7/2 to the left of the upright, 1/2 to the left of the short upright line, 3 under the base to the left of the short upright line, 1/2 under the base to the right of it]",
+        "b": "[Figure: right triangle, the upright on the left, with a short upright near the right end of the base, reaching up to the sloping side; 7/2 to the left of the tall upright, 1/2 to the left of the short upright, 3 under the base between the two uprights, 1/2 under the base to the right of the short upright]",
+        "take": "[Figure: right triangle, the upright on the left, with a short upright near the right end of the base, reaching up to the sloping side; 7/2 to the left of the tall upright, 1/2 to the left of the short upright, 3 under the base between the two uprights, 1/2 under the base to the right of the short upright]",
+        "why": "Checked at 300 dpi. Both describe the same drawing. The labels are 7/2, 1/2, 3 and 1/2 in both."
+      }
+    ]
+  },
+  {
+    "entry": 242,
+    "kind": "rule",
+    "plain": "To find the height of the torch: multiply the gnomon by its distance from the light, divide by the shadow, and add the gnomon.",
+    "speaker": "The rule is half a verse (\"half a stanza\"). Both notes are Suryadasa's.",
+    "sums": [],
+    "noSums": "States a method. Entry 243 has the numbers.",
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 243,
+    "kind": "example",
+    "plain": "The torch and gnomon are three cubits apart, and the shadow is sixteen fingers. How high is the torch? It is 11/4 cubits. The question also asks for the distance when the height is given, which entry 244 answers.",
+    "speaker": "The question is the example. Statement and answer; the page does not name their author. \"[if the elevation be given]\" is an addition in square brackets.",
+    "sums": [
+      "16 / 24 = 2/3",
+      "1/2 * 3 / (2/3) + 1/2 = 11/4"
+    ],
+    "editions": [],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: right triangle, upright on the left, a short upright line near the right end from the base to the slanting side, 1/2 to the left of the short upright line, 3 under the base to the left of the short upright line, 2/3 under the base to the right of it]",
+        "b": "[Figure: right triangle, the upright on the left, with a short upright near the right end of the base, reaching up to the sloping side; 1/2 to the left of the short upright, 3 under the base between the two uprights, 2/3 under the base to the right of the short upright]",
+        "take": "[Figure: right triangle, the upright on the left, with a short upright near the right end of the base, reaching up to the sloping side; 1/2 to the left of the short upright, 3 under the base between the two uprights, 2/3 under the base to the right of the short upright]",
+        "why": "Checked at 300 dpi. Both describe the same drawing. The labels are 1/2, 3 and 2/3 in both. The height has no label, because it is what is asked."
+      }
+    ],
+    "settled": "Checked at 300 dpi. The top of 2/3 is blotted. It is a 2: sixteen fingers are 2/3 of a cubit, the figure in entry 244 has a clear 2/3, and 1893 has 2/3."
+  },
+  {
+    "entry": 244,
+    "kind": "rule",
+    "plain": "To find the distance between the gnomon and the light: multiply the shadow by the height of the light less the gnomon, and divide by the gnomon. For the example in entry 243, with the light 11/4 high, the distance is 3 cubits.",
+    "speaker": "The rule is half a verse (\"half a stanza\"). The example under it is the second question of entry 243; the page does not name the author of its answer. The note is from Suryadasa and Ganesa.",
+    "sums": [
+      "2/3 * (11/4 - 1/2) / (1/2) = 3"
+    ],
+    "editions": [],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: right triangle, upright on the left, a short upright line near the right end from the base to the slanting side, 11/4 to the left of the upright, 1/2 to the left of the short upright line, 2/3 under the base to the right of the short upright line]",
+        "b": "[Figure: right triangle, the upright on the left, with a short upright near the right end of the base, reaching up to the sloping side; 11/4 to the left of the tall upright, 1/2 to the left of the short upright, 2/3 under the base to the right of the short upright]",
+        "take": "[Figure: right triangle, the upright on the left, with a short upright near the right end of the base, reaching up to the sloping side; 11/4 to the left of the tall upright, 1/2 to the left of the short upright, 2/3 under the base to the right of the short upright]",
+        "why": "Checked at 300 dpi. Both describe the same drawing. The labels are 11/4, 1/2 and 2/3 in both. The distance has no label, because it is what is asked."
+      }
+    ]
+  },
+  {
+    "entry": 245,
+    "kind": "rule",
+    "plain": "The gnomon is set up in two places. Multiply the length of a shadow by the distance between the tips of the two shadows, and divide by the difference of the shadows. This gives the base. Multiply the base by the gnomon and divide by that shadow, which gives the height of the flame. All that has been taught so far is pervaded by the rule of three and its variations, as the universe is by the Deity.",
+    "speaker": "The rule is a verse and a half (\"a stanza and a half\"). Note 2 is from Suryadasa and Ganesa. Note 3, which says the rule is borrowed from Brahmegupta, is unsigned. Both parts of note 4 are Ganesa's.",
+    "sums": [],
+    "noSums": "States a method. Entry 246 has the numbers.",
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 246,
+    "kind": "example",
+    "plain": "A gnomon of twelve fingers has a shadow of eight. Moved two cubits further in the same direction, its shadow is twelve fingers. How far is the shadow from the torch, and how high is the light? The tips of the shadows are 52 fingers apart, and lie 104 and 156 fingers from the foot of the torch. The light is 6 1/2 cubits high. The passage then explains both steps by the rule of three, and says that rules with five or more terms are the rule of three used twice, and so on. As the being who made the universe pervades all of it, so the rule of three pervades all these instructions. Why then have so many writers set it out in so many ways? Entry 247 answers.",
+    "speaker": "The question is the example, addressed to an \"intelligent mathematician\". The worked answer and the prose after it have no named author on the page. The prose starts by quoting \"In like manner\" from entry 245, as note 2 on page 208 says. Square brackets mark additions. The first two notes on each page are unsigned. Note 3 on page 209 is from the Manoranjana and Gangadhara.",
+    "sums": [
+      "2 * 24 = 48",
+      "48 - 8 + 12 = 52",
+      "12 - 8 = 4",
+      "8 * 52 / 4 = 104",
+      "12 * 52 / 4 = 156",
+      "156 - 104 = 52",
+      "104 * 12 / 8 = 156",
+      "156 * 12 / 12 = 156",
+      "156 / 24 = 6 + 1/2"
+    ],
+    "editions": [
+      {
+        "colebrooke": "In like manner.]",
+        "banerji": "\"In like manner, &c.\"",
+        "verdict": "1817 prints a closing bracket with no opening one. 1893 marks the words as a quotation, which fits note 2."
+      }
+    ],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: right triangle, upright on the left, a second slanting line from the top of the upright to a point on the base near the right end, a short upright line from the base to each slanting line, just left of where that line meets the base, 12 to the left of the first short upright line, 12 to the left of the second, and under the base from left to right 8 under the part from the first short upright line to the foot of the inner slanting line, 48 under the part from there to the second short upright line, 12 under the part from there to the right end]",
+        "b": "[Figure: right triangle, the upright on the left; a second sloping line from the top of the upright to a point on the base short of its right end; and two short uprights on the base, the left one reaching up to the second sloping line, the right one to the outer sloping side; 12 to the left of the left short upright, 12 to the left of the right short upright; under the base, left to right: 8 between the left short upright and the foot of the second sloping line, 48 between that foot and the right short upright, 12 to the right of the right short upright]",
+        "take": "[Figure: right triangle, the upright on the left; a second sloping line from the top of the upright to a point on the base short of its right end; and two short uprights on the base, the left one reaching up to the second sloping line, the right one to the outer sloping side; 12 to the left of the left short upright, 12 to the left of the right short upright; under the base, left to right: 8 between the left short upright and the foot of the second sloping line, 48 between that foot and the right short upright, 12 to the right of the right short upright]",
+        "why": "Checked at 300 dpi. Both describe the same drawing. The labels are 12 and 12 beside the short uprights, and 8, 48 and 12 under the base, in both. The small mark before the last 12 is a speck."
+      }
+    ],
+    "settled": "Checked at 300 dpi. The closing bracket after \"manner.\" has no opening one, and \"The answer is\" has no stop, because it leads into entry 247. The marks near the first a of \"Naga\" are specks, and there is no acute as on other names. In the figure 48 is printed between the tip of the first shadow and the second gnomon, but it measures from gnomon to gnomon: two cubits are 48 fingers, and 1893 says so in words."
+  },
+  {
+    "entry": 247,
+    "kind": "note",
+    "plain": "Whatever is worked out with a multiplier and a divisor, in algebra or in arithmetic, the wise can see as the rule of three. Yet wise teachers have set it out in many rules, with easy variations, to sharpen dull minds like ours.",
+    "speaker": "The answer to the question that ends entry 246. The page does not name the speaker. \"[arithmetic]\" is an addition in square brackets.",
+    "sums": [],
+    "noSums": "A closing remark, with no numbers.",
+    "editions": [],
+    "rulings": []
+  }
+]

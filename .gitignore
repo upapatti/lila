@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.astro/
+tmp_files/
+*.pdf
+.DS_Store

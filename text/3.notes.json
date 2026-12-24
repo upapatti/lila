@@ -1,0 +1,721 @@
+[
+  {
+    "entry": 47,
+    "kind": "rule",
+    "plain": "Inversion, or working backwards from a known result. To undo each step: a divisor becomes a multiplier and a multiplier a divisor; a square becomes a root and a root a square; minus becomes plus and plus becomes minus. If a quantity was increased or diminished by a fraction of itself, keep the numerator, but add it to the denominator (for an increase) or take it from the denominator (for a decrease). Then undo that step like the others.",
+    "speaker": "The rule, in two stanzas, is the author's text. The words in square brackets are printed as additions, and note 5 credits both to Gangadhara. Note 4 is signed Gan., for Ganesa. Notes 1, 2 and 3 are unsigned.",
+    "sums": [],
+    "noSums": "A rule in words, with no numbers. Entry 49 works it.",
+    "editions": [
+      {
+        "colebrooke": "note 1 goes on: some examples do correspond (§ 51-54), and § 54 is to be compared with § 52 of the Gan. sar.",
+        "banerji": "",
+        "verdict": "1893 stops after the first sentence of the note, so these section numbers could not be checked there."
+      }
+    ],
+    "rulings": [],
+    "settled": "The sign on the last note looks like a 3, but it follows note 4, and both signs in the text are 5. This scan stores one picture for shapes that look alike, so a wrong-looking sign may come from the scan and not from the book."
+  },
+  {
+    "entry": 49,
+    "kind": "example",
+    "plain": "A number is multiplied by 3. Three quarters of what results is added. The total is divided by 7, and a third of the quotient is taken away. The result is squared, 52 is subtracted, the square root is taken, 8 is added, and the sum is divided by 10. That gives 2. What was the number? Working backwards, it is 28.",
+    "speaker": "The verse is the author's text. The page does not say who wrote the statement and working below it. The note that works it step by step is signed Mano., for the Manoranjana.",
+    "sums": [
+      "2 * 10 = 20",
+      "20 - 8 = 12",
+      "12^2 = 144",
+      "144 + 52 = 196",
+      "sqrt(196) = 14",
+      "14 / 2 = 7",
+      "14 + 7 = 21",
+      "21 * 7 = 147",
+      "147 / 7 * 3 = 63",
+      "147 - 63 = 84",
+      "84 / 3 = 28",
+      "28 * 3 = 84",
+      "84 + 3/4 * 84 = 147",
+      "147 / 7 - 1/3 * (147 / 7) = 14",
+      "(sqrt(14^2 - 52) + 8) / 10 = 2"
+    ],
+    "editions": [
+      {
+        "colebrooke": "added to three quarters of the quotient",
+        "banerji": "added to three-quarters of the product",
+        "verdict": "1893 is right. At that point the number has only been multiplied by 3, so there is no quotient yet, and the worked note takes three quarters of 84, the product."
+      }
+    ],
+    "rulings": []
+  },
+  {
+    "entry": 50,
+    "kind": "rule",
+    "plain": "Supposition. Pick any number you like and do to it everything the question says: multiply, divide, and add or subtract fractions. Then multiply the given number by your pick and divide by what your pick turned into. That is the number sought.",
+    "speaker": "The rule, in one stanza, is the author's text. The words in square brackets are printed as an addition. Note 2 is signed Gan., for Ganesa. Note 1 is unsigned.",
+    "sums": [],
+    "noSums": "A rule in words, with no numbers. Entries 51 to 54 work it.",
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 51,
+    "kind": "example",
+    "plain": "A number is multiplied by 5. A third of the product is taken away, and the rest is divided by 10. Then a third, a half and a quarter of the original number are added. The result is 68. What was the number? Trying 3 gives 17/4, and 68 times 3 divided by 17/4 is 48. Any other trial number gives the same answer.",
+    "speaker": "The verse is the author's text. The page does not say who wrote the statement and working below it. In note 3, the first paragraph is signed Sur., for Suryadasa, and the second Gang., for Gangadhara.",
+    "sums": [
+      "3 * 5 = 15",
+      "15 - 15/3 = 10",
+      "10 / 10 = 1",
+      "1 + 3/3 + 3/2 + 3/4 = 17/4",
+      "68 * 3 / (17/4) = 48",
+      "(5 * 48 - 5 * 48 / 3) / 10 + 48/3 + 48/2 + 48/4 = 68",
+      "70 - 2 = 68",
+      "68 * 1 / ((5 - 5/3) / 10 + 1/3 + 1/2 + 1/4) = 48"
+    ],
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 52,
+    "kind": "example",
+    "plain": "From a heap of lotus flowers, a third went to Siva, a fifth to Vishnu, a sixth to the Sun and a quarter to Bhavani. The last six went to the teacher. How many flowers were there? 120.",
+    "speaker": "The verse is the author's text. The page does not say who wrote the statement and working below it. The note is unsigned.",
+    "sums": [
+      "1 - (1/3 + 1/5 + 1/6 + 1/4) = 1/20",
+      "6 * 1 / (1/20) = 120",
+      "120/3 + 120/5 + 120/6 + 120/4 + 6 = 120"
+    ],
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 53,
+    "kind": "example",
+    "plain": "A traveller gives half his money at Prayaga, two ninths of what is left at Casi, a quarter of the rest in road taxes, and six tenths of what then remains at Gaya. He goes home with 63 nishcas. How much did he start with? 540. Starting from 1, the part left is 7/60, and 63 divided by 7/60 is 540. The working says it can also be done by the rule for fractional decrease (entry 33) or by inversion (entry 47).",
+    "speaker": "The verse is the author's text. The page does not say who wrote the statement and working below it. The section numbers in square brackets are printed as additions. The note is unsigned.",
+    "sums": [
+      "(1 - 1/2) * (1 - 2/9) * (1 - 1/4) * (1 - 6/10) = 7/60",
+      "63 * 1 / (7/60) = 540",
+      "540 / 2 = 270",
+      "270 - 2/9 * 270 = 210",
+      "210 - 210/4 = 315/2",
+      "315/2 - 6/10 * 315/2 = 63"
+    ],
+    "editions": [
+      {
+        "colebrooke": "the second statement marks 1/2, 2/9, 1/4 and 6/10 with a dot, for minus",
+        "banerji": "the same fractions, separated by dots on the line",
+        "verdict": "1893 loses the minus signs: its dots stand between the fractions, not over the numerators."
+      }
+    ],
+    "rulings": [],
+    "settled": "In the second statement the five fractions are printed on their sides. The last four each have a clear dot at the numerator, which is the sign for minus. The mark after \"homogeneous form\" is a damaged comma."
+  },
+  {
+    "entry": 54,
+    "kind": "example",
+    "plain": "From a swarm of bees, a fifth settle on a Cadamba blossom and a third on a Silindhri flower. Three times the difference of those two numbers fly to a Cutaja. One bee is left, drawn both ways by the scent of jasmin and pandanus. How many bees are there? 15. Trying 30 leaves 2, and 1 times 30 divided by 2 is 15. Trying 1 also gives 15.",
+    "speaker": "The verse is the author's text. The page does not say who wrote the statement and working below it. Note 2 cites Crishn., for Crishna, on the Vija-ganita. Note 5 quotes an extra example, the pearl necklace, from the Manoranjana. The other notes are unsigned.",
+    "sums": [
+      "1/3 - 1/5 = 2/15",
+      "30 / 5 = 6",
+      "30 / 3 = 10",
+      "10 - 6 = 4",
+      "4 * 3 = 12",
+      "30 - (6 + 10 + 12) = 2",
+      "1 * 30 / 2 = 15",
+      "1 / (1 - (1/5 + 1/3 + 3 * 2/15)) = 15",
+      "15/5 + 15/3 + 3 * (15/3 - 15/5) + 1 = 15",
+      "30/3 + 30/5 + 30/6 + 30/10 + 6 = 30"
+    ],
+    "editions": [
+      {
+        "colebrooke": "note 4: See the same example in Vija-ganita, § 108",
+        "banerji": "",
+        "verdict": "1893 leaves this note out. In note 5 it also drops the comparison with § 50 of Sridhara's Ganita-sara."
+      }
+    ],
+    "rulings": [],
+    "settled": "In note 5, \"her lover\" looks like \"ber lover\". The scan uses exactly the same picture for this letter as for the b of \"by\" on the same line, so the shape is no proof of a misprint. \"her\" is kept, as both readers have it and as 1893 prints. The marks near the S of \"Silind'hri\" in note 2 are specks. The accent of \"Vija-gan.\" is blurred but there.",
+    "open": [
+      "\"Gánita-sára\", note 5: the first accent stands between the a and the n. It is kept on the a, as in both readings, but it could belong to the n."
+    ]
+  },
+  {
+    "entry": 55,
+    "kind": "rule",
+    "plain": "Concurrence. Given the sum and the difference of two numbers, add the difference to the sum and halve it, then take it away and halve that. These are the two numbers.",
+    "speaker": "The rule, in half a stanza, is the author's text. In note 2, the first definition is signed Gang., for Gangadhara, the second Gan., for Ganesa, and the third Sur., for Suryadasa. Note 1 and the last lines of note 2 are unsigned.",
+    "sums": [],
+    "noSums": "A rule in words, with no numbers. Entry 56 works it.",
+    "editions": [
+      {
+        "colebrooke": "note 1, on where Brahmegupta treats these rules (§ 25 and § 66), and the end of note 2 (§ 12)",
+        "banerji": "",
+        "verdict": "1893 leaves these out, so the section numbers could not be checked there."
+      }
+    ],
+    "rulings": [],
+    "settled": "\"Gan.\" in note 2 has no accent, though notes 3 and 4 on the page have one. Kept as printed."
+  },
+  {
+    "entry": 56,
+    "kind": "example",
+    "plain": "Two numbers add up to 101 and differ by 25. What are they? 38 and 63.",
+    "speaker": "The verse is the author's text. The page does not say who wrote the statement and answer below it.",
+    "sums": [
+      "(101 + 25) / 2 = 63",
+      "(101 - 25) / 2 = 38",
+      "38 + 63 = 101",
+      "63 - 38 = 25"
+    ],
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 57,
+    "kind": "rule",
+    "plain": "Dissimilar operation. Given the difference of two numbers and the difference of their squares, divide the second by the first. That is their sum, and entry 55 then gives the numbers.",
+    "speaker": "The rule, in half a stanza, is the author's text. Note 3 is signed Gan., for Ganesa, and then Gang., for Gangadhara; its cross-references are unsigned. Note 4 is signed Gan.",
+    "sums": [],
+    "noSums": "A rule in words, with no numbers. Entry 58 works it.",
+    "editions": [
+      {
+        "colebrooke": "See below Lilavati, § 135. Vija-gan. § 148.",
+        "banerji": "See below, §135.",
+        "verdict": "1893 leaves out the reference to the Vija-ganita."
+      }
+    ],
+    "rulings": []
+  },
+  {
+    "entry": 58,
+    "kind": "example",
+    "plain": "Two numbers differ by 8, and their squares differ by 400. What are they? 21 and 29. The last sentence opens the next section: it says that a problem about squares comes next.",
+    "speaker": "The verse is the author's text. The page does not say who wrote the statement and answer below it. The page does not say who wrote the last sentence.",
+    "sums": [
+      "400 / 8 = 50",
+      "(50 + 8) / 2 = 29",
+      "(50 - 8) / 2 = 21",
+      "29 - 21 = 8",
+      "29^2 - 21^2 = 400"
+    ],
+    "editions": [],
+    "rulings": [],
+    "settled": "The sentence \"A certain problem relative to squares ...\" is printed without a number, under the title of Section IV on page 123 and just above entry 59. It is kept here because an unnumbered passage goes with the entry before it, but in sense it introduces 59-60."
+  },
+  {
+    "entry": 59,
+    "kind": "rule",
+    "plain": "Find two numbers so that both the sum and the difference of their squares, less 1, are squares. First way: pick any number, square it, multiply by 8, take away 1, halve, and divide by the number you picked. That is one number; half its square, plus 1, is the other. Second way: 1 divided by twice your number, plus your number, is the first, and 1 is the other. The question is then put to a friend, and worked for picks of 1/2, 1 and 2 by the first way and 1, 2 and 3 by the second.",
+    "speaker": "The rule is the author's text. Note 2 says the question \"Tell me, my friend\" is found only in some copies of the text, is explained by Gangadhara and the Manoranjana, and is not noticed by other commentators, so it may not be the author's. The page does not say who wrote the working. Both notes are unsigned.",
+    "sums": [
+      "(8 * (1/2)^2 - 1) / 2 / (1/2) = 1",
+      "1^2 / 2 + 1 = 3/2",
+      "(8 * 1^2 - 1) / 2 / 1 = 7/2",
+      "(7/2)^2 / 2 + 1 = 57/8",
+      "(8 * 2^2 - 1) / 2 / 2 = 31/4",
+      "(31/4)^2 / 2 + 1 = 993/32",
+      "1 / (2 * 1) + 1 = 3/2",
+      "1 / (2 * 2) + 2 = 9/4",
+      "1 / (2 * 3) + 3 = 19/6",
+      "(3/2)^2 + 1^2 - 1 = (3/2)^2",
+      "(3/2)^2 - 1^2 - 1 = (1/2)^2",
+      "(57/8)^2 + (7/2)^2 - 1 = (63/8)^2",
+      "(57/8)^2 - (7/2)^2 - 1 = (49/8)^2",
+      "(993/32)^2 + (31/4)^2 - 1 = (1023/32)^2",
+      "(993/32)^2 - (31/4)^2 - 1 = (961/32)^2",
+      "(9/4)^2 + 1^2 - 1 = (9/4)^2",
+      "(9/4)^2 - 1^2 - 1 = (7/4)^2",
+      "(19/6)^2 + 1^2 - 1 = (19/6)^2",
+      "(19/6)^2 - 1^2 - 1 = (17/6)^2"
+    ],
+    "editions": [
+      {
+        "colebrooke": "59-60 on the rule, and no number on the question \"Tell me, my friend\"",
+        "banerji": "59 on the rule, and 60 on the question",
+        "verdict": "1893 splits the range. The words are the same."
+      }
+    ],
+    "rulings": []
+  },
+  {
+    "entry": 61,
+    "kind": "rule",
+    "plain": "Another way to the same kind of pair. Pick any number. Eight times its fourth power, plus 1, is the first number; eight times its cube is the second. Picks of 1/2, 1, 2 and 3 give 3/2 and 1, 9 and 8, 129 and 64, and 649 and 216. A closing saying: algebra looks obscure but is not so to the intelligent, and its ways are not six but many.",
+    "speaker": "The rule is the author's text. The page does not say who wrote the working. The last paragraph is in quotation marks, and the page does not say whom it quotes. Note 3 is signed Gan. and Sur., for Ganesa and Suryadasa, and note 1 on page 124 is signed Rang., for Ranganatha.",
+    "sums": [
+      "(1/2)^4 = 1/16",
+      "8 * 1/16 = 1/2",
+      "1/2 + 1 = 3/2",
+      "(1/2)^3 = 1/8",
+      "8 * 1/8 = 1",
+      "8 * 1^4 + 1 = 9",
+      "8 * 1^3 = 8",
+      "8 * 2^4 + 1 = 129",
+      "8 * 2^3 = 64",
+      "8 * 3^4 + 1 = 649",
+      "8 * 3^3 = 216",
+      "9^2 + 8^2 - 1 = 12^2",
+      "9^2 - 8^2 - 1 = 4^2",
+      "129^2 + 64^2 - 1 = 144^2",
+      "129^2 - 64^2 - 1 = 112^2",
+      "649^2 + 216^2 - 1 = 684^2",
+      "649^2 - 216^2 - 1 = 612^2"
+    ],
+    "editions": [
+      {
+        "colebrooke": "the closing paragraph is in quotation marks",
+        "banerji": "It is said that algebraic solution ...",
+        "verdict": "1893 drops the marks and adds \"It is said that\". Both present it as a saying, and neither says whose."
+      }
+    ],
+    "rulings": []
+  },
+  {
+    "entry": 62,
+    "kind": "rule",
+    "plain": "A number plus or minus some multiple of its square root is given. Halve the multiplier and square it, add that to the given number, and take the square root. Add half the multiplier if the root was subtracted, or subtract it if the root was added. The square of the result is the number sought. If a fraction of the number was also added or subtracted, first divide both the given number and the multiplier by 1 plus or minus that fraction, then go on as before.",
+    "speaker": "The rule, in two stanzas, is the author's text. The words in square brackets are printed as an addition. The next paragraph repeats the first half of the rule in plainer words, and the page does not say who wrote it. Note 3, which explains why the rule works, is signed Rang., for Ranganatha. Notes 1 and 2 are unsigned.",
+    "sums": [],
+    "noSums": "A rule in words, with no numbers. Entries 64 to 69 work it.",
+    "editions": [
+      {
+        "colebrooke": "by unity increased or lessened by the numerator",
+        "banerji": "by unity increased or lessened by the fraction",
+        "verdict": "1893 is clearer, and the fraction is what is meant: in entry 66 the page works out 1 less 1/8 as 7/8, not 1 less 1."
+      }
+    ],
+    "rulings": [],
+    "settled": "In note 2, the accent on the n of the first \"Guna\" is worn almost to a dot, but it is there."
+  },
+  {
+    "entry": 64,
+    "kind": "example",
+    "plain": "From a flock of geese, 7/2 times the square root of their number walk to the shore, and one pair stays playing in the water. How many geese are there? 16.",
+    "speaker": "The verse is the author's text. The page does not say who wrote the statement and working below it.",
+    "sums": [
+      "(7/2) / 2 = 7/4",
+      "(7/4)^2 = 49/16",
+      "49/16 + 2 = 81/16",
+      "sqrt(81/16) = 9/4",
+      "9/4 + 7/4 = 16/4",
+      "16/4 = 4",
+      "4^2 = 16",
+      "16 - 7/2 * sqrt(16) = 2"
+    ],
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 65,
+    "kind": "example",
+    "plain": "A number plus nine times its square root is 1240. What is the number? 961.",
+    "speaker": "The verse is the author's text. The page does not say who wrote the statement and answer below it.",
+    "sums": [
+      "(9/2)^2 + 1240 = 5041/4",
+      "sqrt(5041/4) = 71/2",
+      "71/2 - 9/2 = 31",
+      "31^2 = 961",
+      "961 + 9 * sqrt(961) = 1240"
+    ],
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 66,
+    "kind": "example",
+    "plain": "From a flock of geese, ten times the square root of their number leave for Lake Manasa as a cloud comes near, an eighth go to a forest of Sthalapadminis, and three pairs stay playing in the water. How many are there? 144.",
+    "speaker": "The verse is the author's text. The page does not say who wrote the statement and working below it. The words in square brackets are printed as additions. Both notes are unsigned.",
+    "sums": [
+      "3 * 2 = 6",
+      "1 - 1/8 = 7/8",
+      "10 / (7/8) = 80/7",
+      "6 / (7/8) = 48/7",
+      "(80/7) / 2 = 40/7",
+      "sqrt((40/7)^2 + 48/7) = 44/7",
+      "(44/7 + 40/7)^2 = 144",
+      "144 - 10 * sqrt(144) - 144/8 = 6"
+    ],
+    "editions": [
+      {
+        "colebrooke": "unity, less the numerator of the fraction, is 7/8",
+        "banerji": "unity, less the fraction, is 7/8",
+        "verdict": "1893 is right: 1 less the numerator would be 0."
+      }
+    ],
+    "rulings": [],
+    "settled": "The mark inside \"Brahma\" in note 1 is a small speck, lighter than the print."
+  },
+  {
+    "entry": 67,
+    "kind": "example",
+    "plain": "Arjuna shoots a quiver of arrows to kill Carna. Half of them stop his enemy's arrows, four times the square root of them kill the horses, six kill Salya, three bring down the umbrella, standard and bow, and one cuts off the enemy's head. How many arrows were there? 100.",
+    "speaker": "The verse is the author's text. The page does not say who wrote the statement and working below it. The notes are unsigned.",
+    "sums": [
+      "6 + 3 + 1 = 10",
+      "1 - 1/2 = 1/2",
+      "10 / (1/2) = 20",
+      "4 / (1/2) = 8",
+      "(sqrt((8/2)^2 + 20) + 8/2)^2 = 100",
+      "100/2 + 4 * sqrt(100) + 6 + 3 + 1 = 100"
+    ],
+    "editions": [
+      {
+        "colebrooke": "proceeding by the rule (§ 63)",
+        "banerji": "proceeding by the rule (§62)",
+        "verdict": "Both references can be defended. The division by 1 less the fraction is the rule of 63, and what is left to do after it is the rule of 62."
+      },
+      {
+        "colebrooke": "note 3: This example is likewise inserted in the Vija-ganita, § 133",
+        "banerji": "",
+        "verdict": "1893 leaves this note out."
+      }
+    ],
+    "rulings": [],
+    "settled": "In note 4, the mark over the i of \"Prit'ha\" is a small breve. The same name in the text has no mark, and no accent on the last a."
+  },
+  {
+    "entry": 68,
+    "kind": "example",
+    "plain": "From a swarm of bees, the square root of half their number go to a jasmin, and so do eight ninths of the whole swarm. One female buzzes to one male shut inside a lotus. How many bees are there? 72. The working looks for half the swarm: the root is already the root of a half, so the multiplier 1 and the given number 2 are both halved, while the fraction 8/9 stays as it is. Half the swarm is 36.",
+    "speaker": "The verse is the author's text. The page does not say who wrote the statement and working below it. The words in square brackets are printed as additions. Note 4 is signed Gan., for Ganesa, and note 5 Mano. and Sur., for the Manoranjana and Suryadasa. Notes 2 and 3 are unsigned.",
+    "sums": [
+      "2 / 2 = 1",
+      "1 - 8/9 = 1/9",
+      "(1/2) / (1/9) = 9/2",
+      "1 / (1/9) = 9",
+      "(sqrt((9/4)^2 + 9) + 9/4)^2 = 36",
+      "2 * 36 = 72",
+      "sqrt(72/2) + 8/9 * 72 + 2 = 72"
+    ],
+    "editions": [
+      {
+        "colebrooke": "the fraction 8/9 and the coefficient 1/2 have a dot at the upper left, for minus",
+        "banerji": "the dots are on the line, in front of the fractions",
+        "verdict": "The same signs in both editions, but in 1893 they are easy to miss."
+      },
+      {
+        "colebrooke": "note 2: Inserted also in the Vija-ganita. § 132.",
+        "banerji": "",
+        "verdict": "1893 leaves this note out."
+      }
+    ],
+    "rulings": [],
+    "settled": "The dots at the upper left of 8/9 and 1/2 are clear. They are the sign for minus, and the text just above calls both quantities negative. In note 2, the accent on the n of \"ganita\" is short but there."
+  },
+  {
+    "entry": 69,
+    "kind": "example",
+    "plain": "A number, plus a third of itself, plus eighteen times its square root, is 1200. What is the number? 576.",
+    "speaker": "The verse is the author's text. The page does not say who wrote the statement and working below it. The section number in square brackets is printed as an addition.",
+    "sums": [
+      "1 + 1/3 = 4/3",
+      "18 / (4/3) = 27/2",
+      "1200 / (4/3) = 900",
+      "(sqrt((27/4)^2 + 900) - 27/4)^2 = 576",
+      "576 + 576/3 + 18 * sqrt(576) = 1200"
+    ],
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 70,
+    "kind": "rule",
+    "plain": "The rule of three. Three terms are set in a row: the argument, its fruit, and the requisition. The first and last are of the same kind, and the fruit between them is of another. Multiply the fruit by the requisition and divide by the argument. That gives the fruit of the requisition. In the inverse rule it is done the other way round.",
+    "speaker": "The rule is the author's text. In note 2, the first sentence is signed Gang., for Gangadhara, and the second paragraph Gan., for Ganesa. Notes 1, 3 and 4 are unsigned.",
+    "sums": [],
+    "noSums": "A rule in words, with no numbers. Entries 71 to 73 work it.",
+    "editions": [
+      {
+        "colebrooke": "note 1, on where Brahmegupta (§ 10-13) and Sridhara (§ 58-90) treat proportion",
+        "banerji": "",
+        "verdict": "1893 replaces this note with one of its own, so the section numbers could not be checked there."
+      }
+    ],
+    "rulings": []
+  },
+  {
+    "entry": 71,
+    "kind": "example",
+    "plain": "If 2 1/2 palas of saffron cost 3/7 of a nishca, how much can be had for 9 nishcas? 52 palas and 2 carshas.",
+    "speaker": "The verse is the author's text. The page does not say who wrote the statement and answer below it.",
+    "sums": [
+      "2 + 1/2 = 5/2",
+      "5/2 * 9 / (3/7) = 52 + 1/2",
+      "1/2 * 4 = 2"
+    ],
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 72,
+    "kind": "example",
+    "plain": "If 63 palas of the best camphor fetch 104 nishcas, what do 12 1/4 palas fetch? 20 nishcas, 3 drammas, 8 panas, 3 cacinis and 11 1/9 cowry shells.",
+    "speaker": "The verse is the author's text. The page does not say who wrote the statement and answer below it.",
+    "sums": [
+      "12 + 1/4 = 49/4",
+      "104 * (49/4) / 63 = 20 + 2/9",
+      "2/9 * 16 = 3 + 5/9",
+      "5/9 * 16 = 8 + 8/9",
+      "8/9 * 4 = 3 + 5/9",
+      "5/9 * 20 = 11 + 1/9"
+    ],
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 73,
+    "kind": "example",
+    "plain": "If 1 1/8 c'haris of rice cost 2 drammas, how much can be had for 70 panas? 2 c'haris, 7 dronas, 1 adhaca and 2 prasthas. The 2 drammas are first turned into 32 panas, so that the first and last terms match.",
+    "speaker": "The verse is the author's text. The page does not say who wrote the statement and answer below it.",
+    "sums": [
+      "2 * 16 = 32",
+      "1 + 1/8 = 9/8",
+      "9/8 * 70 / 32 = 2 + 59/128",
+      "59/128 * 16 = 7 + 3/8",
+      "3/8 * 4 = 1 + 1/2",
+      "1/2 * 4 = 2"
+    ],
+    "editions": [],
+    "rulings": [],
+    "settled": "In 9/8 the 9 is broken in the middle but its shape is clear, and 9/8 is the c'hari and one eighth of the question. The mark after the c of \"c'haris\" is an apostrophe. \"ad'haca\" has an acute on the a and a grave printed between the a and the d. The grave is kept on the d, as both readings have it."
+  },
+  {
+    "entry": 74,
+    "kind": "rule",
+    "plain": "The inverse rule of three. If the fruit gets smaller as the requisition grows, or larger as it shrinks, the rule of three is turned round.",
+    "speaker": "The rule is the author's text. The next paragraph says the same thing again, and the page does not say who wrote it. The word in square brackets is printed as an addition. In note 2, the first paragraph is signed Sur., for Suryadasa, and the second Gan., for Ganesa. Note 1 is unsigned.",
+    "sums": [],
+    "noSums": "A rule in words, with no numbers. Entries 76 to 78 work it.",
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 75,
+    "kind": "note",
+    "plain": "When to use the inverse rule: for the price of living beings by age, for gold when weight and touch are compared, and when heaps are measured out again.",
+    "speaker": "The text is the author's. The word in square brackets is printed as an addition. Note 3 is signed Gang. and Sur., and note 5 Gang and Sur., for Gangadhara and Suryadasa. Note 4 is unsigned.",
+    "sums": [],
+    "noSums": "A list of cases, with no numbers. Entries 76 to 78 work one of each.",
+    "editions": [],
+    "rulings": [],
+    "settled": "There is no full point after \"Gang\" in note 5. Kept as printed."
+  },
+  {
+    "entry": 76,
+    "kind": "example",
+    "plain": "Two questions on price by age. An enslaved girl or woman of sixteen is priced at 32 nishcas; what is the price at twenty? 25 3/5 nishcas. An ox worked for two years sells for 4 nishcas; what does one worked for six years cost? 1 1/3 nishcas.",
+    "speaker": "The verse is the author's text. The word in square brackets is printed as an addition. The page does not say who wrote the statement and answer below it.",
+    "sums": [
+      "16 * 32 / 20 = 25 + 3/5",
+      "2 * 4 / 6 = 1 + 1/3"
+    ],
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 77,
+    "kind": "example",
+    "plain": "If a gadyanaca of gold of touch ten costs one nishca of silver, what weight of gold of touch fifteen can be bought for the same price? 2/3 of a gadyanaca.",
+    "speaker": "The verse is the author's text. The words in square brackets are printed as an addition. The page does not say who wrote the statement and answer below it.",
+    "sums": [
+      "10 * 1 / 15 = 2/3"
+    ],
+    "editions": [],
+    "rulings": [],
+    "settled": "The 2 of 2/3 is blotted, but its foot and outline are those of a 2, and the sum gives 2/3."
+  },
+  {
+    "entry": 78,
+    "kind": "example",
+    "plain": "A heap of grain makes 100 measures of seven adhacas each. How many measures of five adhacas does it make? 140.",
+    "speaker": "The verse is the author's text. The page does not say who wrote the statement and answer below it.",
+    "sums": [
+      "7 * 100 / 5 = 140"
+    ],
+    "editions": [],
+    "rulings": [],
+    "settled": "\"ad'hacas\" is printed both times as in entry 73, with a grave between the a and the d. It is kept on the d."
+  },
+  {
+    "entry": 79,
+    "kind": "rule",
+    "plain": "The rule for five, seven, nine or more terms. The terms are in two sets. Move the fruit and the divisors across to the other set, multiply the terms of each set together, and divide the product of the larger set by the product of the smaller. That is the result.",
+    "speaker": "The rule is the author's text. The word in square brackets is printed as an addition. Note 1 reports Ganesa and Suryadasa. Note 2 gives the Manoranjana's reading, then Suryadasa's. Note 3 sets out two views of the word \"divisors\": Ganesa and the commentator of the Vasana, and Gangadhara in the quoted words, take it to mean denominators; the Manoranjana and Suryadasa explain it otherwise, and Suryadasa cites a commentary called Ganita-caumudi. Note 3 itself is unsigned, and it judges the first view to be right in practice. Note 4 is by Gangadhara and Ganesa in part.",
+    "sums": [],
+    "noSums": "A rule in words, with no sums. Entries 80 to 84 work it.",
+    "editions": [
+      {
+        "colebrooke": "Meaning eleven.-Mano. Eleven or more.-Sur.",
+        "banerji": "Meaning eleven. Mano. and Sur.",
+        "verdict": "Not the same: in 1817 only the Manoranjana stops at eleven, while Suryadasa allows more. 1893 gives both the first view, and leaves out the rest of the note."
+      }
+    ],
+    "rulings": [],
+    "settled": "Note 2, \"seven known terms, an eighth\": there is a small dot over the comma, fainter than the dots of the real semicolons in the same line. It is taken as a speck. The stroke above \"Sur.\" is a stray mark."
+  },
+  {
+    "entry": 80,
+    "kind": "example",
+    "plain": "The interest on 100 for one month is 5. What is the interest on 16 for a year? 9 3/5. Then the same question turned round: from the interest and the principal, find the time (12 months); from the interest and the time, find the principal (16).",
+    "speaker": "The verse is the author's text. The page does not say who wrote the statement and answer below it. The notes with the worked columns are unsigned.",
+    "sums": [
+      "12 * 16 * 5 = 960",
+      "1 * 100 = 100",
+      "960 / 100 = 48/5",
+      "48/5 = 9 + 3/5",
+      "16 * 5 * 5 = 400",
+      "1 * 100 * 48 = 4800",
+      "4800 / 400 = 12",
+      "12 * 5 * 5 = 300",
+      "4800 / 300 = 16"
+    ],
+    "editions": [],
+    "rulings": [],
+    "settled": "Each column is written from top to bottom, and an empty place is not shown. The empty places mark the missing term, or are left by a number that was moved. First statement: beside the 5 (the interest). To find the time: beside the 1. To find the principal: beside the 100. Note 1: beside the 5. Note 2: beside the 1, and beside the last 5 of the second pair. Note 3: beside the 100, and beside the last 5 of the second pair."
+  },
+  {
+    "entry": 81,
+    "kind": "example",
+    "plain": "The interest on 100 for 1 1/3 months is 5 1/5. What is the interest on 62 1/2 for 3 1/5 months? 7 4/5.",
+    "speaker": "The verse is the author's text. The page does not say who wrote the statement and answer below it. Note 4, with the worked columns, is unsigned. The * note says the Manoranjana teaches the shortening of terms.",
+    "sums": [
+      "1 + 1/3 = 4/3",
+      "5 + 1/5 = 26/5",
+      "62 + 1/2 = 125/2",
+      "3 + 1/5 = 16/5",
+      "(16 * 3 * 125 * 1 * 26) / (4 * 5 * 100 * 2 * 5) = 39/5",
+      "(4 * 3 * 5 * 1 * 26) / (1 * 5 * 4 * 2 * 5) = 39/5",
+      "(1 * 3 * 1 * 1 * 13) / (1 * 1 * 1 * 1 * 5) = 39/5",
+      "39/5 = 7 + 4/5"
+    ],
+    "editions": [
+      {
+        "colebrooke": "Answer 39/5 or 7 2/5 (note 4)",
+        "banerji": "Quotient, 7 4/5",
+        "verdict": "A misprint in 1817. 39/5 is 7 4/5, as the main text has it."
+      }
+    ],
+    "rulings": [
+      {
+        "where": "note 132 4",
+        "a": "2/5",
+        "b": "4/5",
+        "take": "2/5",
+        "why": "Looked at 900 dpi. The upper figure is round at the top with a hole in it, like the 2 of 6 2/3 on the next page. The 4s in the same note have a pointed top."
+      }
+    ],
+    "settled": "The fraction of the answer in the main text is 7 4/5: small and blotted, but the 4 has its pointed top. Empty places: in the statement, beside 26/5; in the first pair of note 4, beside 26/5. The comma after the third pair of note 4 is printed on its top line, after the 4.",
+    "open": [
+      "Note 4, \"7 2/5\": the figure read as 2 is blotted. A clearer copy of the 1817 page would show whether the misprint is in the book. The sum gives 7 4/5 either way."
+    ]
+  },
+  {
+    "entry": 82,
+    "kind": "example",
+    "plain": "Eight silk scarfs, each 3 cubits wide and 8 long, cost 100 nishcas. What does one scarf of the same kind cost that is 3 1/2 cubits long and half a cubit wide? 0 nishcas, 14 drammas, 9 panas, 1 cacini and 6 2/3 cowry shells.",
+    "speaker": "The verse is the author's text. The word in square brackets is printed as an addition. The page does not say who wrote the statement and answer below it. Note 1 is unsigned.",
+    "sums": [
+      "3 + 1/2 = 7/2",
+      "1 * 7 * 1 * 100 = 700",
+      "3 * 2 * 8 * 2 * 8 = 768",
+      "700 / 768 * 16 = 14 + 7/12",
+      "7/12 * 16 = 9 + 1/3",
+      "1/3 * 4 = 1 + 1/3",
+      "1/3 * 20 = 6 + 2/3"
+    ],
+    "editions": [],
+    "rulings": [],
+    "settled": "Empty places: in the statement, beside the 100; in note 1, beside each 2 and beside the 100. In 6 2/3 of note 1 the 3 is blotted, but the main text has it clearly and the sum gives it. The dot over the comma after \"denominators\" is small and faint, and is taken as a speck."
+  },
+  {
+    "entry": 83,
+    "kind": "example",
+    "plain": "Thirty benches, 12 fingers thick, 16 wide (\"square of four\") and 14 cubits long, cost 100 nishcas. What do fourteen benches cost that are four less in every dimension? 16 2/3 nishcas.",
+    "speaker": "The verse is the author's text. The word in square brackets is printed as an addition. The page does not say who wrote the statement and answer below it. Note 2 is unsigned.",
+    "sums": [
+      "4^2 = 16",
+      "12 - 4 = 8",
+      "16 - 4 = 12",
+      "14 - 4 = 10",
+      "(8 * 12 * 10 * 14 * 100) / (12 * 16 * 14 * 30) = 16 + 2/3",
+      "1 * 2 * 1 * 3 = 6",
+      "100 / 6 = 16 + 2/3"
+    ],
+    "editions": [],
+    "rulings": [],
+    "settled": "Empty places: beside the 100 in the statement and in both pairs of note 2. The fraction of 16 2/3 is blotted in the answer and broken in the note. The 2 can be made out, and 3 is taken from the sum and from 1893. The o of \"Quotient\" and of \"of less set\" is broken and looks like an n; it is a worn or badly scanned letter, not a misprint."
+  },
+  {
+    "entry": 84,
+    "kind": "example",
+    "plain": "Carting the first benches of entry 83 one league costs 8 drammas. What does it cost to cart the second, smaller benches six leagues? 8 drammas.",
+    "speaker": "The verse is the author's text. The page does not say who wrote the statement and answer below it. The notes are unsigned. Note 3 cites As. Res. 5. 105.",
+    "sums": [
+      "(8 * 12 * 10 * 14 * 6 * 8) / (12 * 16 * 14 * 30 * 1) = 8",
+      "(1 * 1 * 1 * 1 * 6 * 8) / (1 * 2 * 1 * 3 * 1) = 8",
+      "2 * 4 = 8",
+      "8 / 1 = 8",
+      "2 * (1 + 9/10) = 3 + 8/10",
+      "4 * 1760 < 8000",
+      "8000 < 5 * 1760"
+    ],
+    "editions": [
+      {
+        "colebrooke": "about 8000 yards; and is about 3, 8 B. miles: the crosa being 1, 9 B. m.",
+        "banerji": "it contains rather more than 8000 yards, and is more than 4 1/2 English miles",
+        "verdict": "The 1817 note does not agree with itself: 8000 yards is about 4 1/2 miles, not 3.8. The miles are the figure to doubt, since 1893 changes them and keeps the yards. The answer to the problem does not depend on it."
+      }
+    ],
+    "rulings": [],
+    "settled": "Empty places: beside the 8 in the statement, and beside the last number in each pair of note 1. The statement starts at the margin at the top of page 134, so it continues the paragraph. In note 1 the dot after the 4 is a speck. In \"dandas\" the acute is on the n and the grave stands between the n and the d; it is kept on the d."
+  },
+  {
+    "entry": 85,
+    "kind": "rule",
+    "plain": "Barter is worked the same way, moving both prices across as well as the divisors.",
+    "speaker": "The rule, in half a stanza, is the author's text. The word in square brackets is printed as an addition. Note 2 cites Gangadhara for one term. Note 3 says that the commentators read this line in two ways, and Ganesa and Ranganatha do not have the words \"and the divisors\". Its quoted part is signed Sur., for Suryadasa.",
+    "sums": [
+      "30 * 16 / 1 = 480",
+      "480 * 10 / 300 = 16"
+    ],
+    "editions": [],
+    "rulings": [
+      {
+        "where": "note 134 3",
+        "a": "haránś-cha",
+        "b": "karánś-cha",
+        "take": "haránś-cha",
+        "why": "The first letter is blotted and could be h or k. The same words are printed with a clear h two lines below, where the note gives them again as \"and the divisors\"."
+      }
+    ],
+    "settled": "In \"Bhanda\" and \"bhandaca\" the acute is on the n and the grave stands between the n and the d; it is kept on the d. The second \"Suryadasa\" in note 3 does have an accent on the s, and the first does not. Kept as printed. The mark above the full stop after \"maulye\" is a speck.",
+    "open": [
+      "Note 3, first \"haránś-cha\": the first letter is blotted and may be printed as k."
+    ]
+  },
+  {
+    "entry": 86,
+    "kind": "example",
+    "plain": "In a market, 300 mangoes cost one dramma and 30 pomegranates one pana. How many pomegranates should be given for 10 mangoes? 16.",
+    "speaker": "The verse is the author's text. The page does not say who wrote the statement and answer below it. Note 4, with the worked columns, is unsigned.",
+    "sums": [
+      "1 * 16 = 16",
+      "16 * 30 * 10 = 4800",
+      "1 * 300 = 300",
+      "4800 / 300 = 16",
+      "(16 * 1 * 10) / (1 * 10) = 16",
+      "(16 * 1 * 1) / (1 * 1) = 16"
+    ],
+    "editions": [
+      {
+        "colebrooke": "note 4 goes on to shorten the columns: by correspondent reduction, and further",
+        "banerji": "",
+        "verdict": "1893 stops at the quotient 16. The dropped columns give 16 as well."
+      }
+    ],
+    "rulings": [],
+    "settled": "Empty places: beside the 10 in the statement, and beside the 10 or the last 1 in each pair of note 4. The last number of the last pair is blotted but is a 1, and the products 16 and 1 need it."
+  }
+]

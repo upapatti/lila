@@ -1,0 +1,87 @@
+---
+import DragPoint from './controls/DragPoint.astro';
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { LEAST, MOST, SIZE, WATER, depthWords, lakes } from './lotus.ts';
+import { text } from './show.ts';
+---
+<section class="piece" id="lotus" aria-label="Guess the depth of the lake">
+  <svg class="scene" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true">
+    <rect width={SIZE.w} height={WATER} fill="#f9dfc0" />
+    <path d={`M0 78Q70 52 150 74T300 66 400 76V${WATER}H0Z`} fill="#c9a0a0" opacity=".45" />
+    <path d="M8 26h40q9 0 9-7t-7-7M16 36h52" fill="none" stroke="#b98a78" stroke-width="2.5" stroke-linecap="round" />
+    <rect y={WATER} width={SIZE.w} height={SIZE.h - WATER} fill="#b5dce2" />
+    <path d={`M0 ${WATER}H${SIZE.w}`} stroke="#3f8ca0" stroke-width="2.5" />
+    <g transform={`translate(352 ${WATER})`}>
+      <path d="M-20-10Q-24-2-10 1H10Q20-2 18-9 8-6 2-12-8-18-20-10Z" fill="#c9702c" /><path d="M-12-9Q-2-14 7-6-3 0-12-9Z" fill="#8d4417" />
+      <path d="M11-6Q12-18 15-20" stroke="#dc9a55" stroke-width="6" stroke-linecap="round" fill="none" /><circle cx="16" cy="-21" r="5.5" fill="#e7b277" /><path d="M20-22l9 2-9 2Z" fill="#33251a" /><circle cx="17.5" cy="-22.5" r="1.2" fill="#33251a" />
+    </g>
+    <g data-lake></g>
+    <DragPoint name="bed" fill="var(--leaf)" />
+  </svg>
+  <div class="controls">
+    <Slider id="lotus-depth" min={LEAST} max={MOST} value={lakes[0]!.first} less="A quarter of a cubit shallower" more="A quarter of a cubit deeper">Make the lotus go under at the flag. Depth: <output data-depth>{depthWords(lakes[0]!.first)}</output></Slider>
+    <Verdict />
+    <p class="lotus-ask" id="lotus-ask">Try another lotus, in cubits:</p>
+    <div class="lotus-lakes" role="group" aria-labelledby="lotus-ask">
+      {lakes.map((l, i) => <button type="button" data-choose={i} aria-pressed={i === 0 ? 'true' : 'false'}>{text(l.above)} above, {text(l.side)} away</button>)}
+    </div>
+    <Reveal panel="lotus-how" nudge />
+  </div>
+  <div id="lotus-how" hidden>
+    <svg data-figure aria-hidden="true"></svg>
+    <StepThrough room="11rem" counted />
+  </div>
+</section>
+
+<style is:global>
+  #lotus .verdict { min-height: 5.8rem; }
+  #lotus .lotus-ask { margin: 0; }
+  #lotus .lotus-lakes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  #lotus .lotus-lakes button { padding: 0 0.25rem; font-size: 0.9rem; }
+  #lotus .lotus-lakes button[aria-pressed='true'] { background: var(--well); box-shadow: inset 0 0 0 1px var(--leaf); }
+  #lotus [data-figure] { max-width: 30rem; margin: 1.25rem auto 0; }
+</style>
+
+<script>
+  import { dragPoint, reveal, slider, stepThrough, verdict } from './controls/controls.ts';
+  import { depthWords, drawing, guess, lakes, method, quartersAt } from './lotus.ts';
+
+  const root = document.querySelector<HTMLElement>('#lotus')!;
+  const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+  const say = verdict(root), choices = [...root.querySelectorAll<HTMLButtonElement>('[data-choose]')];
+  let lake = lakes[0]!, how = method(lake);
+
+  function update() {
+    const q = depth.input.valueAsNumber, d = drawing(q, lake);
+    $('[data-lake]').innerHTML = d.art;
+    bed.place(...d.handle);
+    $('[data-depth]').textContent = depthWords(q);
+    depth.input.setAttribute('aria-valuetext', depthWords(q));
+    say(guess(q, lake));
+  }
+
+  const depth = slider(root, 'lotus-depth', update);
+  const bed = dragPoint(root, 'bed', (_, y) => { depth.input.valueAsNumber = quartersAt(y); update(); });
+  const steps = stepThrough(root, (at) => {
+    $('[data-figure]').setAttribute('viewBox', how.view);
+    $('[data-figure]').innerHTML = how.steps[at]!.art;
+    return how.steps[at]!.caption;
+  });
+  reveal(root);
+
+  function choose(i: number) {
+    lake = lakes[i]!;
+    how = method(lake);
+    depth.input.valueAsNumber = lake.first;
+    choices.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+    // A new lake is a new guess, so the method closes.
+    if (!$<HTMLElement>('#lotus-how').hidden) $<HTMLButtonElement>('[data-reveal]').click();
+    steps.start(how.steps.length);
+    update();
+  }
+  choices.forEach((b, i) => b.addEventListener('click', () => choose(i)));
+  choose(0);
+</script>

@@ -1,0 +1,25 @@
+[
+  { "entry": 9, "settled": "The dot stands left of the first letter, clear of it and above the line. An anusvara in this print stands over the letter. It is a speck." },
+  { "entry": 10, "settled": "ब्ज is heavily inked but whole, with the stroke of ब inside the loop. क्ष is worn at the left and clear." },
+  { "entry": 13, "settled": "The specks after सहितान् are far smaller than type. The avagraha in शताऽष्टादश is clearly printed and kept." },
+  {
+    "entry": 14,
+    "settled": "The broken letter was compared with the whole ङ्कं of the same word in the solution on page 193: the start of ङ, its dot, and the foot of क are in the same places. The anusvara stands a little further right. The dots between येन and तेन and under गुण्य are specks. च is blotted but has its shape. तुल्यस्तैः is as printed.",
+    "open": ["The last letter of गुण्यान्त्यमङ्कं is mostly broken away in our copy. It is read from the traces, which match the same word lower on the page."]
+  },
+  {
+    "entry": 16,
+    "settled": "Checked at 1200 dpi. कु: the pieces left match the loop, the hook and the right limb of कु in कुशला on page 192. लो: both readers first wrote ला, and both changed it at a second look. Laid over the sure ले of बाले in the same line, the marks above ल fall on the lower edge and the top of its e-stroke. त्र्ये has the extra stroke of र. ङ्ग is whole below the line. The ा of प्रो is loose type.",
+    "open": ["In बालकुरङ्गलोलनयने two letters are damaged in our copy: कु is mostly broken away, and only traces are left of the upper stroke of लो. Both are read from the traces."]
+  },
+  { "entry": 17, "settled": "The doubled त in अपवर्त्त्य is clear. Kept as printed." },
+  {
+    "entry": 18,
+    "rulings": [{ "a": "स्थादिष्टस्य", "b": "स्यादिष्टस्य", "take": "स्थादिष्टस्य", "why": "The second letter has the small closed loop of थ, as in स्थाप्यो on the same page. The open य of स्या on page 194, and of स्य at the end of this same word, is different." }],
+    "settled": "च्च is blotted, but has no left part of ञ as in नवानाञ्च on the same page. The marks after वर्गे are specks.",
+    "open": ["The page prints स्थादिष्टस्य. This is probably a misprint for स्यादिष्टस्य, and is kept as printed."]
+  },
+  { "entry": 21, "settled": "न्य in समेऽन्यविषमात् is clear, unlike the न्त्य of the first line. The visible viramas are only a way of printing the joined letters." },
+  { "entry": 23, "settled": "प्रकल्प्य ends in the half-size य with its foot at the left, as in लब्ध्या on page 193 and त्रिघ्न्या on page 198, and no ा follows. स्त्र्य has the extra stroke of र, which त्यजे on page 198 lacks. The space after प्रसिद्धा is printed. The other marks are specks." },
+  { "entry": 27, "settled": "The page prints ॥ १९ ॥ after the first stanza, although the two are numbered २७-२८ at the end. It is a misprint in the numbering and is left out. The space in भवेदेव मतः is printed." }
+]

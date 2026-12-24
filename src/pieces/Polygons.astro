@@ -1,0 +1,82 @@
+---
+import DragPoint from './controls/DragPoint.astro';
+import Reveal from './controls/Reveal.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import Slider from './controls/Slider.astro';
+import { FIRST, HIGH, LOW, ROOM, SIZE, START, STEP, goal, name, shapes } from './polygons.ts';
+// The slider counts in steps of ten, so its buttons move the stick by ten too.
+---
+<section class="piece" id="polygons" aria-label="Lay equal sticks round a circle until they close">
+  <p class="ask" data-goal>{goal(FIRST)}</p>
+  <svg class="scene" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true">
+    <rect width="400" height={SIZE.h} fill="#e3ecf6" />
+    {[[0, 0], [400, 0], [400, SIZE.h], [0, SIZE.h]].map(([x, y]) => <path d={`M${x} ${y! - 62}L${x! + 62} ${y}L${x} ${y! + 62}L${x! - 62} ${y}Z`} fill="#c7d8ec" />)}
+    <g data-art></g>
+    <DragPoint name="stick" fill="var(--mark)" />
+  </svg>
+  <div class="controls">
+    <Slider id="polygons-length" min={LOW / STEP} max={HIGH / STEP} value={START / STEP} less="Make each stick shorter" more="Make each stick longer">Each stick is <output data-out></output> long</Slider>
+    <Verdict />
+    <div>
+      <p class="ask" id="polygons-other">How many sticks?</p>
+      <div class="choices" role="group" aria-labelledby="polygons-other">
+        {shapes.map((n) => <button type="button" data-choice={n} aria-pressed={n === FIRST ? 'true' : 'false'}>{n}<span class="sr">, {name(n)}</span></button>)}
+      </div>
+    </div>
+    <Reveal panel="polygons-how" nudge />
+  </div>
+  <div class="how" id="polygons-how" hidden>
+    <svg viewBox={`0 0 ${ROOM.w} ${ROOM.h}`} data-method aria-hidden="true"></svg>
+    <StepThrough room="12rem" counted />
+  </div>
+</section>
+
+<style is:global>
+  #polygons .ask { margin: 0 0 0.5rem; font-weight: 600; }
+  @media (min-width: 36.01rem) { #polygons .scene { max-width: 31rem; margin-inline: auto; border-radius: 9px; } }
+  #polygons .verdict { min-height: 5.8rem; }
+  #polygons .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(2.75rem, 1fr)); gap: 0.3rem; }
+  #polygons .choices button { padding: 0; }
+  #polygons .choices [aria-pressed='true'] { background: var(--good); border-width: 2px; }
+  #polygons .how { max-width: 30rem; margin: 1rem auto 0; }
+  @media (max-width: 36rem) { #polygons .verdict { min-height: 8.7rem; } #polygons [data-goal] { min-height: 7.5rem; } }
+</style>
+
+<script>
+  import { dragPoint, reveal, slider, stepThrough, verdict } from './controls/controls.ts';
+  import { FIRST, START, STEP, STEPS, drawing, goal, guess, lengthAt, method } from './polygons.ts';
+
+  const root = document.querySelector<HTMLElement>('#polygons')!;
+  const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+  const say = verdict(root), panel = $<HTMLElement>('.how');
+  let n: number = FIRST;
+
+  function update() {
+    const length = bar.input.valueAsNumber * STEP, d = drawing(n, length);
+    $('[data-art]').innerHTML = d.art;
+    point.place(...d.handle);
+    $('[data-out]').textContent = String(length);
+    bar.input.setAttribute('aria-valuetext', `${length} long`);
+    say(guess(n, length));
+  }
+
+  const bar = slider(root, 'polygons-length', update);
+  const point = dragPoint(root, 'stick', (x, y) => { bar.input.valueAsNumber = lengthAt(x, y) / STEP; update(); });
+  const steps = stepThrough(root, (i) => { const m = method(n, i); $('[data-method]').innerHTML = m.art; return m.caption; });
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-choice]')];
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    if (Number(b.dataset.choice) === n) return;
+    n = Number(b.dataset.choice);
+    buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    bar.input.valueAsNumber = START / STEP;
+    $('[data-goal]').textContent = goal(n);
+    // A new shape is a new guess, so the method closes again.
+    if (!panel.hidden) $<HTMLButtonElement>('[data-reveal]').click();
+    steps.start(STEPS);
+    update();
+  }));
+  reveal(root);
+  steps.start(STEPS);
+  update();
+</script>

@@ -1,0 +1,92 @@
+[
+  {
+    "entry": 190,
+    "settled": "The lead-in is a prose sentence in the same paragraph as the end of the solution. The sentence before it, एवं चतुरस्रे तेष्वेव … भवतः ।, ends the solution and is left out. The dot after the ० of १९० and the marks under the second line are specks."
+  },
+  {
+    "entry": 191,
+    "settled": "The dot high above अस्य stands apart from the letter, higher than an anusvara on this page, and is a speck. कर्णहताभुजा is printed as one word. ब is clear in बाह्वोर्बधः, कोटिबधेन and बधैक्यम्. The digits of १९२ are worn, but what is left and the order give १९२."
+  },
+  {
+    "entry": 193,
+    "settled": "The hyphens before (१२५), (१९५), (३१५) and (१८९) are printed, and there is none before (२२४). वत has व, with one clear opening. तत्खण्डे has a visible virama and no space. स्तथाजिनयमै is one word. The । after प्रमाणे च के is printed. The dot inside the hook of सर्वं is an anusvara."
+  },
+  {
+    "entry": 195,
+    "settled": "The म् of लम्बश्रुत्यो has lost its upper left part. At 1800 dpi the foot and the joining stroke that are left have the place and shape of those in लम्बस्य, two lines above. In the heading, the second न of नयनाय is a smaller letter but a clear न, and the mark above र in करण is a speck. सूत्रं आर्य्या is printed with an anusvara."
+  },
+  {
+    "entry": 198,
+    "settled": "In the heading, the first ज of भुजज्ञानार्थं is a smaller letter but a clear ज. The य of रैक्यं is broken at the right, and its left part is whole. The mark before सूच्याः is a speck. भवेद्भूघ्नः and त्रैराशिकाज्ज्ञेयः have a visible virama."
+  },
+  {
+    "entry": 201,
+    "settled": "The joined letter in स्याद्व्यवहार has the closed ring of व at the lower left and य at the right, the same type as in यद्व्यास (204). The dots near स्थूलो and under the last visarga are specks. No hyphen is printed after भनन्दाग्नि."
+  },
+  {
+    "entry": 202,
+    "settled": "The क्ष्व of प्रचक्ष्व is another type than in 193. Its bar, ring and slanting tail match the क्षे of the closing line on page 281, and it is unlike the त्त्व of 193. The joined letter in तद्व्यास has a closed ring, like द्वि in यद्विषम (191). The द्य of ब्रह्मगुप्ताद्यै (page 265) is open there. ङ्ख्या is partly filled with ink, but its parts show."
+  },
+  {
+    "entry": 203,
+    "settled": "गोलगब्र्भे is printed so: ब with a visible virama, then र्भे. षड्भि has a visible virama. The mark above क्षेत्रे is a speck."
+  },
+  {
+    "entry": 204,
+    "settled": "The joined letter in यद्व्यास is the same type as in 201, with the closed ring of व."
+  },
+  {
+    "entry": 205,
+    "rulings": [
+      {
+        "a": "तद्व्यवहारयोग्यम्",
+        "b": "तद्व्यत्रहारयोग्यम्",
+        "take": "तद्व्यवहारयोग्यम्",
+        "why": "The letter is small and worn. Two curved strokes are left, open at the left, and could be त्र or a व that has lost its left edge. At 1800 dpi both lie on the bowl of a whole small व (page 281), and only its left edge is missing. The metre needs a short syllable before it, which त्र would make long, and the English has 'adapted to common practice'. So it is व."
+      }
+    ],
+    "settled": "The printed number is २०५-२०६, and the next rule is printed २०६-२०७. Filed as 205 alone, as in text/6.json. The letter after द्व्य is ruled on above. In the heading, the hook of र् in सार्द्ध is broken in two. The dot after स्थूलं is a speck.",
+    "open": [
+      "One letter in तद्व्यवहारयोग्यम् is worn. What is left could be त्र or व. We read व, because the metre and the meaning both need it."
+    ]
+  },
+  {
+    "entry": 206,
+    "settled": "The printed number is २०६-२०७. The rule before it is printed २०५-२०६, so २०६ is printed twice. The ण of प्रमाणं is broken at the right foot, but the rest is clear."
+  },
+  {
+    "entry": 208,
+    "settled": "The य of ज्ज्यां has a gap in the middle. Its left foot and its upright are there. The ० of २०८ is broken."
+  },
+  {
+    "entry": 209,
+    "settled": "A dot as large as an anusvara stands above the ब of नखबाणैश्च, before the ा. No anusvara stands before an ा elsewhere, and the same words in the solution (page 278, बाणेषुनखबाणैः) have none, so it is left out. The mark above ङ्का is a smudge. The त्र्य in त्र्यस्र has a separate stroke inside the curve, which the त्य of सत्यपि (191) lacks. The hyphen before (१०३९२३) is printed.",
+    "open": [
+      "The book has a dot above the ब of नखबाणैश्च. We take it as a slip of the printer and leave it out, because the same words in the worked solution don't have it."
+    ]
+  },
+  {
+    "entry": 212,
+    "settled": "त्र्य has the separate stroke inside the curve, as in त्र्यस्रं on page 264 and त्र्यस्रे in the solution on page 276. The त्य of सत्यपि (191) lacks it."
+  },
+  {
+    "entry": 213,
+    "settled": "The prose remark before the lead-in, एवमिष्टव्यासादेभ्योऽन्या … वक्ष्ये ।, ends the solution of 212 and is left out. हतः and भजेच्च are thick with ink, but their shapes are clear. पञ्च ends a line, and its hyphen follows at once, with no ा and no trace of one.",
+    "noMetre": "The print is faulty. All four lines have 14 syllables and fit vasantatilakā except at one place: the second syllable of the second line, ञ्च in पञ्चहतः, is short where the metre needs a long one.",
+    "open": [
+      "The metre needs a long vowel in पञ्चहतः, as in पञ्चाहतः, but the book prints a short one. This looks like a printer's slip. We keep what is printed."
+    ]
+  },
+  {
+    "entry": 214,
+    "settled": "The marks before वृतेः are specks. The verse runs on to page 280."
+  },
+  {
+    "entry": 215,
+    "settled": "जीवाङ्घ्रि is thick with ink, and the र stroke is printed apart, below it. A space is printed between पञ्च and गुणितः. The ु of युत is broken but there. The dot in the hook of मौर्विकया is a speck."
+  },
+  {
+    "entry": 216,
+    "settled": "The closing line stands after the solution, at the foot of page 281, in smaller type. Its क्षे is whole."
+  }
+]

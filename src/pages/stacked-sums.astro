@@ -1,0 +1,68 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Leaves from '../scenes/Leaves.astro';
+import StackedSums from '../pieces/StackedSums.astro';
+import { middle, rule, runningSums } from '../maths/stacked-sums.ts';
+import { text } from '../pieces/show.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9], sums = runningSums(numbers), summed = runningSums(sums);
+const r = rule(9)!, five = rule(5)!, mid = middle(9), even = middle(6);
+---
+<Page theme="leaf" heading="Sums of sums" title="Sums of sums · Līlāvatī" description="Push two staircases into an oblong to add up 1 to 9. Then stack the staircases, and fill a block with six piles to add up the sums.">
+  <Leaves slot="scene" />
+  <div class="problem">
+    <p>Add up the numbers from 1 to 9. Do the same for each shorter list: 1, then 1 and 2, then 1 to 3, and so on. Then add up all those sums.</p>
+  </div>
+  <StackedSums part="stairs" />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 116, retold from Colebrooke’s 1817 translation.</p>
+
+  <h2>The sums make a pile</h2>
+  <p>Lay the staircase for 9 flat. Lay the one for 8 on it, then the one for 7, and so on up to a single brick. Line them up at the low end, where each staircase has one brick. Then the pile has as many bricks as all the sums together.</p>
+  <StackedSums part="pile" />
+
+  <p><strong>The rule</strong> is in entry 115. For the sum, halve the last number and multiply by the last number plus 1. For the sum of the sums, multiply that by the last number plus 2, and divide by 3.</p>
+  <p><strong>Why the first part works.</strong> Bhāskara gives no reason here. The notes printed with the rule give two. One is Kamalākara’s, quoted by the commentator Raṅganātha: write the numbers a second time in reverse order under the first, and every pair adds up to the same. The two staircases are our picture of it. The commentator Gaṇeśa takes the middle number instead. The numbers before it fall short by as much as the numbers after it go over, so the middle times how many there are is the sum.</p>
+  <p><strong>Why the second part works.</strong> For this, Gaṇeśa says that the only proof is acceptance. The block is our reason. Six piles of the same size fill it, so one pile is a sixth. Half the block is the first sum times the last number plus 2, and a third of that half is one pile.</p>
+
+  <details>
+    <summary>The solution in words</summary>
+    <p>Half of 9 is {text(r.half)}, and 9 plus 1 is {String(r.next)}. Multiplied, they give {String(r.sum)}, the sum of 1 to 9. Times 9 plus 2, that is {String(r.product)}. Divided by 3, it gives {String(r.summed)}, the sum of the sums.</p>
+    <div class="scroll">
+      <table class="sums">
+        <tbody>
+          <tr><th scope="row">Numbers</th>{numbers.map((n) => <td>{n}</td>)}</tr>
+          <tr><th scope="row">Sums</th>{sums.map((n) => <td>{String(n)}</td>)}</tr>
+          <tr><th scope="row">Their sums</th>{summed.map((n) => <td>{String(n)}</td>)}</tr>
+        </tbody>
+      </table>
+    </div>
+    <p>In the two lower rows, each number is the one to its left plus the one above it.</p>
+    <p>With Gaṇeśa’s middle number, 1 plus 9 is 10, and half of that is {text(mid.figure)}. Then {text(mid.figure)} times 9 is {String(mid.sum)}. For 1 to 6 no number stands in the middle. 1 plus 6 is 7, and half of that is {text(even.figure)}. Times 6, that still gives {String(even.sum)}. The two staircases work for any last number.</p>
+    <p>In modern notation, with n for the last number:</p>
+    <div class="scroll" set:html={tex('\\begin{gathered}1+2+\\dots+n = \\frac{n}{2}(n+1)\\\\[4pt]1+3+6+\\dots+\\frac{n(n+1)}{2}\\\\[4pt]{}= \\frac{n(n+1)}{2}\\cdot\\frac{n+2}{3}\\end{gathered}')} />
+  </details>
+  <details>
+    <summary>Does the rule work for every number?</summary>
+    <p>We checked the six piles brick by brick for every last number from 1 to 40. A short proof, not from the book, covers all numbers. The sum of 1 to k is a sixth of the difference between the block for k and the block for k − 1:</p>
+    <div class="scroll" set:html={tex('\\begin{gathered}\\frac{k(k+1)}{2}\\\\[4pt]{}= \\frac{k(k+1)(k+2) - (k-1)k(k+1)}{6}\\end{gathered}')} />
+    <p>Add these up for k from 1 to n. Each block but the last is added once and then taken away once. The very first one taken away, for 0, is empty. What is left is a sixth of the block for n.</p>
+    <p>Three of the six piles in our block are the same pile, turned. The other three are its mirror image. Could all six be the same pile, only turned? Not for last numbers from 2 to 6. We tried every way of setting six whole piles squarely into the block, and each way needed both kinds.</p>
+  </details>
+  <Source entries={[115, 116]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 115 and 116, pages 51–52. The reasons are in note 5 on page 51. The one by the middle number and the remark on acceptance are signed Gaṇeśa. Sūryadāsa only quotes the rule for the first sum as a maxim. The reversed order is Kamalākara’s, as quoted by Raṅganātha.</p>
+    <p>The editor of the 1893 edition (pages 66–67) says that Gaṇeśa’s middle number doesn’t serve when the last number is even, and pairs the numbers from both ends instead. For the second rule the edition points to a modern textbook and calls the reason obvious.</p>
+    <p>The rule for the sums of sums is older than Bhāskara. Brahmagupta gives it in his chapter on arithmetic, in the same volume of 1817 (rule 19, pages 292–293). He goes on to mention piles of equal balls (rule 20, page 294). In a note on page 293, his commentator Chaturveda works out a “pile of sums” in bricks for the last number 5. He gets {String(five.sum)}, then {String(five.product)}, then {String(five.summed)} bricks. Those pages have no picture, and no block made of six piles.</p>
+    <p>Bhāskara’s example goes up to 9. The last numbers 5 and 6 are our choice. So are the staircases, the shape of the pile, the block and all the drawings.</p>
+  </Source>
+</Page>
+
+<style>
+  .sums { border-collapse: collapse; margin: 0 0 1rem; font: 0.95rem/1.4 var(--ui); font-variant-numeric: tabular-nums; color: var(--ink); }
+  .sums th, .sums td { text-align: right; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--line); }
+  .sums th { text-align: left; padding-left: 0; }
+  @media (max-width: 36rem) { .sums { font-size: 0.8rem; } .sums th, .sums td { padding: 0.35rem 0.25rem; } .sums th { padding-left: 0; } }
+</style>

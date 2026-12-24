@@ -1,0 +1,8 @@
+---
+// A whole number to type. The label goes in the slot.
+interface Props { name: string; min: number; max: number; value: number }
+const { name, min, max, value } = Astro.props;
+// The digits-only keypad on phones has no minus sign.
+const keypad = min >= 0 ? 'numeric' : undefined;
+---
+<label class="number"><slot /> <input type="number" data-field={name} min={min} max={max} step="1" value={value} inputmode={keypad} /></label>

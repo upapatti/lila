@@ -1,0 +1,93 @@
+---
+import DragPoint from './controls/DragPoint.astro';
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { FAR, FIRST, MOST, OVER, ROOM, SCENE, SIZE, START, blockGoal, goal, sizes } from './stacked-sums.ts';
+interface Props { part: 'stairs' | 'pile' }
+const { part } = Astro.props, id = `stacked-${part}`;
+---
+<section class="piece stacked" id={id} aria-label={part === 'stairs' ? 'Push two staircases together into an oblong' : 'Fill a block with piles of staircases'}>
+  <p class="ask">{part === 'stairs' ? goal : blockGoal}</p>
+  {part === 'stairs'
+    ? <svg class="scene" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true"><rect width="400" height={SIZE.h} fill="#fbf0d3" /><g data-art></g><DragPoint name="stairs" fill="var(--leaf)" /></svg>
+    : <svg class="scene" viewBox={`0 0 ${SCENE.w} ${SCENE.h}`} aria-hidden="true"><rect width="400" height={SCENE.h} fill="#fbf0d3" /><g data-art></g></svg>}
+  <div class="controls">
+    {part === 'stairs'
+      /* The slider runs from left to right with the staircase, so its number is the gap turned round. */
+      ? <Slider id="stacked-push" min={-FAR} max={-OVER} value={-START} less="Move the turned staircase one column left" more="Move the turned staircase one column right">The staircases are <output data-out></output></Slider>
+      : <Slider id="stacked-count" min={1} max={MOST} value={1} less="Take a pile out" more="Put another pile in">Piles used: <output data-out></output></Slider>}
+    <Verdict />
+    <div>
+      <p class="ask" id={`${id}-size`}>{part === 'stairs' ? 'Add up the numbers from 1 to' : 'The longest staircase goes up to'}</p>
+      <div class="sizes" role="group" aria-labelledby={`${id}-size`}>{sizes.map((n) => <button type="button" data-size={n} aria-pressed={n === FIRST ? 'true' : 'false'}>{n}</button>)}</div>
+    </div>
+    <Reveal panel={`${id}-how`} nudge />
+  </div>
+  <div class="how" id={`${id}-how`} hidden>
+    {part === 'stairs' ? <ol class="steps" data-steps></ol> : <><svg viewBox={`0 0 ${ROOM.w} ${ROOM.h}`} data-method aria-hidden="true"></svg><StepThrough room="10.5rem" counted /></>}
+  </div>
+</section>
+
+<style is:global>
+  .piece.stacked .ask { margin: 0 0 0.5rem; font-weight: 600; }
+  @media (min-width: 36.01rem) { .piece.stacked .scene { max-width: 31rem; margin-inline: auto; border-radius: 9px; } }
+  .piece.stacked .verdict { min-height: 5.8rem; }
+  .piece.stacked .sizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; max-width: 20rem; }
+  .piece.stacked .sizes button { padding: 0; }
+  .piece.stacked .sizes [aria-pressed='true'] { background: var(--good); border-width: 2px; }
+  .piece.stacked .how { max-width: 31rem; margin: 1rem auto 0; }
+  @media (max-width: 36rem) { .piece.stacked .verdict { min-height: 8.7rem; } }
+</style>
+
+<script>
+  import { dragPoint, reveal, slider, stepThrough, verdict } from './controls/controls.ts';
+  import { FIRST, START, STEPS, blockDrawing, blockGuess, drawing, gapAt, guess, method, piles, said, sumSteps } from './stacked-sums.ts';
+
+  function connect(root: HTMLElement, id: string, first: number, draw: (n: number, value: number) => void, restart: (n: number) => void) {
+    let n: number = FIRST;
+    const bar = slider(root, id, () => draw(n, bar.input.valueAsNumber)), panel = root.querySelector<HTMLElement>('.how')!;
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-size]')];
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      if (Number(b.dataset.size) === n) return;
+      n = Number(b.dataset.size);
+      buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      // Other numbers are a new puzzle: it starts unsolved, with the steps closed.
+      bar.input.valueAsNumber = first;
+      if (!panel.hidden) root.querySelector<HTMLButtonElement>('[data-reveal]')!.click();
+      restart(n);
+      draw(n, first);
+    }));
+    reveal(root);
+    restart(n);
+    draw(n, first);
+    return { drag: (x: number) => { bar.input.valueAsNumber = -gapAt(n, x); draw(n, bar.input.valueAsNumber); } };
+  }
+
+  const stairs = document.querySelector<HTMLElement>('#stacked-stairs')!, block = document.querySelector<HTMLElement>('#stacked-pile')!;
+  const show = (root: HTMLElement, id: string, art: string, output: string, words = output) => {
+    root.querySelector('[data-art]')!.innerHTML = art;
+    root.querySelector('[data-out]')!.textContent = output;
+    const bar = root.querySelector<HTMLInputElement>(`#${id}`)!;
+    bar.setAttribute('aria-valuetext', words);
+    // At an end of the slider, the button that would go further is greyed out.
+    for (const b of root.querySelectorAll<HTMLButtonElement>('[data-step]')) b.disabled = bar.value === (b.dataset.step === '1' ? bar.max : bar.min);
+  };
+
+  const tellStairs = verdict(stairs), point = dragPoint(stairs, 'stairs', (x) => pushed.drag(x));
+  const pushed = connect(stairs, 'stacked-push', -START, (n, value) => {
+    const d = drawing(n, -value);
+    show(stairs, 'stacked-push', d.art, said(-value));
+    point.place(...d.handle);
+    tellStairs(guess(n, -value));
+  }, (n) => { stairs.querySelector('[data-steps]')!.innerHTML = sumSteps(n).map((s) => `<li>${s}</li>`).join(''); });
+
+  const tellBlock = verdict(block);
+  let size: number = FIRST;
+  const steps = stepThrough(block, (i) => { const m = method(size, i); block.querySelector('[data-method]')!.innerHTML = m.art; return m.caption; });
+  connect(block, 'stacked-count', 1, (n, count) => {
+    show(block, 'stacked-count', blockDrawing(n, count), String(count), piles(count));
+    tellBlock(blockGuess(n, count));
+  }, (n) => { size = n; steps.start(STEPS); });
+</script>

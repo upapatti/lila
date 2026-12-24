@@ -1,0 +1,145 @@
+---
+import DragPoint from './controls/DragPoint.astro';
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { FIRST, HIGH, HOW_HIGH, LAST, MOST, ROUND_HIGH, bending, guesses } from './quick-chords.ts';
+// The page has two pieces: bending the curve, and the nine arcs on the circle. Both must be on the page, because the script connects both.
+interface Props { part: 'bend' | 'arcs' }
+const { part } = Astro.props;
+const tiles = Array.from({ length: 60 }, (_, i) => i - 20);
+---
+{part === 'bend' ? (
+  <section class="piece chords" id="chords" aria-label="Bend a curve through the three chords we know">
+    <p class="ask">Each post is a chord stood upright. Bend the curve until it touches all three tops.</p>
+    <svg class="scene" viewBox={`0 0 400 ${HIGH}`} aria-hidden="true">
+      <rect x="-400" width="1200" height={HIGH} fill="#f3e3c6" />
+      <g data-art set:html={bending(0, null)} />
+    </svg>
+    <div class="controls">
+      <Slider id="chords-bend" min={0} max={MOST} value={0} less="Bend the curve less" more="Bend the curve more">Bend the curve: <output data-out></output></Slider>
+      <p class="known">Arc 9 is half the way round: its chord is the diameter, 240. Arc 3 is a sixth: its chord is the radius, 120, because six chords that long go exactly round the inside. Arc 15 is the rest of the circle beyond arc 3, so it has the same chord.</p>
+      <Verdict />
+      <p class="ask" id="chords-ask">Once it touches all three: will the seven hidden chords fit it too?</p>
+      <div class="choices" role="group" aria-labelledby="chords-ask">
+        {guesses.map((g) => <button type="button" data-guess={g.key} aria-pressed="false" disabled>{g.name}</button>)}
+      </div>
+      <Reveal panel="chords-how" nudge />
+    </div>
+    <div class="how" id="chords-how" hidden>
+      <svg viewBox={`0 0 400 ${HOW_HIGH}`} data-figure aria-hidden="true"></svg>
+      <StepThrough room="var(--room)" counted />
+    </div>
+  </section>
+) : (
+  <section class="piece chords" id="chords-arcs" aria-label="The rule, the truth and the book, for nine arcs">
+    <p class="ask">Drag the orange handle round.</p>
+    <svg class="scene" viewBox={`0 0 400 ${ROUND_HIGH}`} aria-hidden="true">
+      <rect x="-400" width="1200" height={ROUND_HIGH} fill="#f3e3c6" />
+      {tiles.map((i) => <rect x={i * 20} y={ROUND_HIGH - 12} width="20" height="12" fill={i % 2 !== 0 ? '#8fb0d6' : '#f7f1e2'} />)}
+      <g data-art></g>
+      <DragPoint name="arc" fill="var(--mark)" />
+    </svg>
+    <div class="controls">
+      <Slider id="chords-arc" min={1} max={LAST} value={FIRST} less="Make the arc shorter" more="Make the arc longer">The arc is <output data-out></output></Slider>
+      <p class="said" aria-live="polite" data-said></p>
+      <Reveal panel="chords-sum" what="working" nudge />
+    </div>
+    <div class="how" id="chords-sum" hidden><ol class="steps" data-steps></ol></div>
+  </section>
+)}
+
+<style is:global>
+  #chords { --room: 6.4rem; }
+  .chords .ask { margin: 0 0 0.5rem; font-weight: 600; }
+  /* Without this the drawing pushes the slider off a desktop screen. */
+  .chords svg.scene { max-height: 16.5rem; }
+  #chords .verdict { min-height: 5.8rem; }
+  .chords .controls .ask { margin: 0; }
+  .chords .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .chords .choices button { padding: 0.3rem 0.4rem; line-height: 1.25; }
+  .chords .choices [aria-pressed='true'] { background: var(--good); box-shadow: inset 0 0 0 1px var(--leaf); opacity: 1; }
+  .chords .guess output { white-space: nowrap; }
+  #chords .guess output { font-size: 1.05rem; margin: 0; }
+  .chords .known { margin: 0; font-size: 0.95rem; }
+  .chords .said { margin: 0; min-height: 3.4rem; }
+  .chords .how { max-width: 30rem; margin: 1rem auto 0; }
+  @media (max-width: 36rem) {
+    .chords .said { min-height: 6.6rem; }
+    #chords { --room: 9rem; }
+    #chords .verdict { min-height: 9rem; }
+  }
+</style>
+
+<script>
+  import { dragPoint, reveal, slider, stepThrough, verdict } from './controls/controls.ts';
+  import { FIRST, FITS, GROWING, type Guess, HOW, arcAt, bending, circle, how, judge, method, missed, said, spoken } from './quick-chords.ts';
+
+  {
+    const GROW = 1200;
+    const root = document.querySelector<HTMLElement>('#chords')!;
+    const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const say = verdict(root), show = $<HTMLButtonElement>('[data-reveal]'), still = matchMedia('(prefers-reduced-motion: reduce)');
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-guess]')];
+    let told: Guess | null = null, grown: number | null = null, frame = 0;
+    const draw = () => { $('[data-art]').innerHTML = bending(bar.input.valueAsNumber, grown); };
+    const update = () => {
+      cancelAnimationFrame(frame);
+      if (told) grown = 1;
+      const at = bar.input.valueAsNumber;
+      $('[data-out]').textContent = missed(at);
+      bar.input.setAttribute('aria-valuetext', missed(at));
+      buttons.forEach((b) => { b.disabled = told !== null || at !== FITS; });
+      say(judge(at, told));
+      draw();
+    };
+    const bar = slider(root, 'chords-bend', update);
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      told = b.dataset.guess as Guess;
+      b.setAttribute('aria-pressed', 'true');
+      buttons.forEach((o) => { o.disabled = true; });
+      // The guess is made once, so the keyboard goes on to the reason.
+      show.classList.add('main');
+      show.focus({ preventScroll: true });
+      if (still.matches) return update();
+      say({ right: false, words: GROWING });
+      const from = performance.now();
+      const tick = (now: number) => {
+        grown = Math.min(1, Math.max(0, now - from) / GROW);
+        if (grown === 1) return update();
+        draw();
+        frame = requestAnimationFrame(tick);
+      };
+      tick(from);
+    }));
+    reveal(root);
+    show.classList.remove('main');
+    stepThrough(root, (i) => { const s = how(i); $('[data-figure]').innerHTML = s.art; return s.caption; }).start(HOW);
+    // A browser may keep the last setting when the page is loaded again.
+    bar.input.valueAsNumber = 0;
+    update();
+  }
+
+  {
+    const root = document.querySelector<HTMLElement>('#chords-arcs')!;
+    const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const update = () => {
+      const arc = bar.input.valueAsNumber, d = circle(arc);
+      $('[data-art]').innerHTML = d.art;
+      $('[data-out]').textContent = spoken(arc);
+      $('[data-said]').innerHTML = said(arc);
+      $('[data-steps]').innerHTML = method(arc).map((s) => `<li>${s}</li>`).join('');
+      point.place(...d.handle);
+      bar.input.setAttribute('aria-valuetext', spoken(arc));
+    };
+    const bar = slider(root, 'chords-arc', update);
+    const point = dragPoint(root, 'arc', (x, y) => {
+      const arc = arcAt(x, y);
+      if (arc !== bar.input.valueAsNumber) { bar.input.valueAsNumber = arc; update(); }
+    });
+    reveal(root);
+    bar.input.valueAsNumber = FIRST;
+    update();
+  }
+</script>

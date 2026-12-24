@@ -1,0 +1,213 @@
+---
+import BeeSymbol from './BeeSymbol.astro';
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import {
+  CONTRAST_FIGURE, CONTRAST_NOTCHES, CONTRAST_SIZE, MOST,
+  contrastDrawing, contrastGoal, contrastOdd, contrastProblems, contrastSpoken, contrastTrialWords, guess,
+} from './swarm.ts';
+import { swarm54 } from '../maths/supposition.ts';
+import { toNumber } from '../maths/fraction.ts';
+
+interface Props { part?: 'bees' | 'contrast' }
+const { part = 'bees' } = Astro.props;
+const petals = (n: number) => Array.from({ length: n }, (_, i) => (360 / n) * i);
+const unit = swarm54(1);
+const bar = [
+  { share: unit.fifth, name: 'Kadamba', fill: 'var(--kadamba)' },
+  { share: unit.third, name: 'Silindhri', fill: 'var(--silindhri)' },
+  { share: unit.triple, name: 'Kutaja', fill: 'var(--kutaja)' },
+  { share: unit.left, name: 'left', fill: 'var(--left)' },
+];
+const cells = bar.flatMap((b) => Array.from({ length: Math.round(toNumber(b.share) * 15) }, () => b.fill));
+const initialSwarm = guess(30, 1);
+const { first, notch, wants } = contrastProblems.lotuses;
+---
+{part === 'bees' ? (
+<section class="piece" id="swarm" aria-label="Guess the swarm">
+  <div class="controls">
+    <Slider id="swarm-n" min={1} max={MOST} value={30} less="One bee fewer" more="One bee more">Guess the swarm: <output data-n>30</output> bees</Slider>
+  </div>
+  <svg id="swarm-svg" class="scene" viewBox="0 0 400 290" aria-hidden="true">
+    <defs><BeeSymbol /></defs>
+    <rect width="400" height="290" fill="#d9eeea" />
+    <path d="M0 128C90 112 150 138 230 126S350 116 400 130V290H0Z" fill="#d3e8c0" />
+    <path d="M0 262C120 252 260 270 400 256V290H0Z" fill="#a9d09b" />
+    <path d="M95 62C98 92 88 110 94 150M95 88C70 84 62 74 54 78 62 92 80 96 95 92M96 98C118 92 130 86 138 90 128 104 110 106 96 102" fill="#6fae78" stroke="#4f8f5e" stroke-width="3" stroke-linecap="round" />
+    <path d="M300 62C296 92 304 112 299 150M299 96C284 92 276 80 268 84 276 98 288 104 299 100" fill="#6fae78" stroke="#4f8f5e" stroke-width="3" stroke-linecap="round" />
+    <path d="M95 200C98 226 92 250 95 290M95 236C112 230 120 220 130 224 122 240 108 244 95 240" fill="#6fae78" stroke="#4f8f5e" stroke-width="3" stroke-linecap="round" />
+    <rect class="tag" x="22" y="112" width="146" height="21" rx="10" /><rect class="tag" x="227" y="112" width="146" height="21" rx="10" />
+    <rect class="tag" x="32" y="249" width="126" height="38" rx="12" /><rect class="tag" x="227" y="249" width="146" height="21" rx="10" />
+    <g transform="translate(95 62)">
+      {petals(28).map((a) => <line y1="-9" y2="-19" stroke="#e98a3c" stroke-width="2" stroke-linecap="round" transform={`rotate(${a})`} />)}
+      <circle r="12" fill="#d96f1c" />
+    </g>
+    <g transform="translate(300 62)">
+      {petals(6).map((a) => <ellipse cy="-11" rx="5" ry="10" fill="#b57dca" transform={`rotate(${a})`} />)}
+      <circle r="4.5" fill="#f4dc7a" />
+    </g>
+    <g transform="translate(95 200)">
+      {petals(5).map((a) => <ellipse cy="-11" rx="5.5" ry="10" fill="#fff" stroke="#6fa7b7" transform={`rotate(${a})`} />)}
+      <circle r="4" fill="#f0c33a" />
+    </g>
+    <circle cx="300" cy="200" r="30" fill="none" stroke="#8a6400" stroke-dasharray="3 5" />
+    <g class="labels" text-anchor="middle" font-size="13">
+      <text x="95" y="126" fill="var(--kadamba)">Kadamba, a fifth: <tspan data-count="fifth" font-weight="700">{initialSwarm.counts.fifth}</tspan></text>
+      <text x="300" y="126" fill="var(--silindhri)">Silindhri, a third: <tspan data-count="third" font-weight="700">{initialSwarm.counts.third}</tspan></text>
+      <text x="95" y="264" fill="var(--kutaja)">Kutaja: <tspan data-count="triple" font-weight="700">{initialSwarm.counts.triple}</tspan></text>
+      <text x="95" y="281" fill="var(--kutaja)" font-size="11.5">3 × (third − fifth)</text>
+      <text x="300" y="264" fill="var(--left)">Still in the air: <tspan data-count="left" font-weight="700">{initialSwarm.counts.left}</tspan></text>
+    </g>
+    <g class="bees"></g>
+  </svg>
+  <div class="controls">
+    <Verdict />
+    <fieldset class="choice">
+      <legend>Bees that should be left:</legend>
+      {[1, 2, 3, 4].map((k) => <label><input type="radio" name="swarm-left" value={k} checked={k === 1} />{k}</label>)}
+    </fieldset>
+    <Reveal panel="swarm-how" nudge />
+  </div>
+  <div id="swarm-how" hidden>
+    <ol class="steps" data-steps></ol>
+    <p style="margin-top:1rem">Move the slider. Your guess changes, but the answer stays put. Here is why: cut any swarm into 15 equal shares, and they always go like this.</p>
+    <svg viewBox="0 0 300 40" role="img" aria-label="Fifteen equal shares: 3 to the Kadamba, 5 to the Silindhri, 6 to the Kutaja, 1 left.">
+      {cells.map((fill, i) => <rect x={i * 20 + 1} y="1" width="18" height="18" rx="3" fill={fill} />)}
+      <g font-size="10" text-anchor="middle">
+        <text x="30" y="34" fill="var(--kadamba)">3</text><text x="110" y="34" fill="var(--silindhri)">5</text>
+        <text x="220" y="34" fill="var(--kutaja)">6</text><text x="290" y="34" fill="var(--left)">1</text>
+      </g>
+    </svg>
+    <p style="margin:0.5rem 0 0">So what is left always grows in step with the swarm. If your guess leaves twice as many as it should, it is twice the true swarm.</p>
+  </div>
+</section>
+) : (
+<section class="piece" id="suppose" aria-label="Of the whole, or of the rest">
+  <div class="suppose-row suppose-which" role="group" aria-label="Choose a problem">
+    <button type="button" data-problem="lotuses" aria-pressed="true">The lotuses (of the whole)</button>
+    <button type="button" data-problem="purse" aria-pressed="false">The purse (of the rest)</button>
+  </div>
+  <svg class="scene" viewBox={`0 0 ${CONTRAST_SIZE.w} ${CONTRAST_SIZE.h}`} aria-hidden="true">
+    <defs>
+      <g id="suppose-lotus">
+        <path d="M0 3.6C-4.5 3.4-6-0.2-5.6-2-3-1.6-1 0.6 0 3.6ZM0 3.6C4.5 3.4 6-0.2 5.6-2 3-1.6 1 0.6 0 3.6Z" fill="#d9648c" />
+        <path d="M0 3.6C-3.4 0.6-2.4-2.6 0-4.2 2.4-2.6 3.4 0.6 0 3.6Z" fill="#f7b3c8" stroke="#b8446d" stroke-width=".6" />
+      </g>
+    </defs>
+    <g data-drawing set:html={contrastDrawing('lotuses', first * notch, wants[0]!)}></g>
+  </svg>
+  <p class="sr" data-spoken>{contrastSpoken('lotuses', first * notch)}</p>
+  <div class="controls">
+    <Slider id="suppose-trial" min={1} max={CONTRAST_NOTCHES} value={first} less="A smaller trial" more="A larger trial"><span data-goal>{contrastGoal('lotuses', wants[0]!)}</span> <output data-trial>{contrastTrialWords('lotuses', first * notch)}</output></Slider>
+    <Verdict />
+    <div class="suppose-row">
+      <span id="suppose-odd">Or try a silly number:</span>
+      <div class="suppose-odd" role="group" aria-labelledby="suppose-odd">
+        {contrastOdd.map((n) => <button type="button" data-odd={n} aria-pressed="false">{n}{n === 1 && ', as the book does'}</button>)}
+      </div>
+    </div>
+    <fieldset class="choice">
+      <legend data-legend>Flowers for the teacher:</legend>
+      {wants.map((w, i) => <label><input type="radio" name="suppose-want" value={i} checked={i === 0} /><span data-want={i}>{w}</span></label>)}
+    </fieldset>
+    <Reveal panel="suppose-how" nudge />
+  </div>
+  <div id="suppose-how" hidden>
+    <svg data-figure viewBox={`0 0 ${CONTRAST_FIGURE.w} ${CONTRAST_FIGURE.h}`} aria-hidden="true"></svg>
+    <StepThrough room="8.25rem" counted />
+  </div>
+</section>
+)}
+
+<style is:global>
+  /* As wide as the card on a phone, and centred on a wide screen so that the verdict stays in view. */
+  #suppose svg.scene { width: min(calc(100% + 2rem), 32rem); margin-inline: max(-1rem, calc((100% - 32rem) / 2)); }
+  #suppose .verdict { min-height: 6rem; }
+  #suppose .suppose-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  #suppose .suppose-which button { flex: 1; padding: 0.3rem 0.5rem; }
+  #suppose .suppose-odd { display: flex; gap: 0.5rem; }
+  #suppose button[aria-pressed='true'] { background: var(--good); box-shadow: inset 0 0 0 1px var(--leaf); }
+  #suppose [data-figure] { max-width: 30rem; margin: 1.25rem auto 0; }
+</style>
+
+<script>
+  import { reveal, slider, stepThrough, verdict } from './controls/controls.ts';
+  import { beeScene } from './scene.ts';
+  import {
+    type ContrastWhich, MOST, SIZE, contrastDrawing, contrastGoal, contrastGuess,
+    contrastMethod, contrastProblems, contrastSpoken, contrastTrialWords, guess, places,
+  } from './swarm.ts';
+
+  const swarmRoot = document.querySelector<HTMLElement>('#swarm');
+  if (swarmRoot) {
+    const $ = <T extends Element>(s: string) => swarmRoot.querySelector<T>(s)!;
+    const draw = beeScene($('#swarm-svg'), places, MOST, SIZE), say = verdict(swarmRoot);
+    const update = () => {
+      const n = size.input.valueAsNumber;
+      const g = guess(n, Number($<HTMLInputElement>('input[type=radio]:checked').value));
+      $('[data-n]').textContent = String(n);
+      for (const key in g.counts) $(`[data-count=${key}]`).textContent = g.counts[key]!;
+      draw(g.bees);
+      say(g.verdict);
+      $('[data-steps]').innerHTML = g.steps.map((t) => `<li>${t}</li>`).join('');
+    };
+    const size = slider(swarmRoot, 'swarm-n', update);
+    swarmRoot.querySelectorAll('input[type=radio]').forEach((r) => r.addEventListener('change', update));
+    reveal(swarmRoot);
+    update();
+  }
+
+  const supposeRoot = document.querySelector<HTMLElement>('#suppose');
+  if (supposeRoot) {
+    const $ = <T extends Element>(s: string) => supposeRoot.querySelector<T>(s)!;
+    const all = <T extends Element>(s: string) => [...supposeRoot.querySelectorAll<T>(s)];
+    const say = verdict(supposeRoot), which$ = all<HTMLButtonElement>('[data-problem]'), odd$ = all<HTMLButtonElement>('[data-odd]'), want$ = all<HTMLInputElement>('input[type=radio]');
+    let which: ContrastWhich = 'lotuses', silly: number | null = null;
+
+    const want = () => contrastProblems[which].wants[want$.findIndex((r) => r.checked)]!;
+    const trial = () => silly ?? size.input.valueAsNumber * contrastProblems[which].notch;
+
+    const update = () => {
+      const n = trial(), w = want();
+      $('[data-drawing]').innerHTML = contrastDrawing(which, n, w);
+      $('[data-spoken]').textContent = contrastSpoken(which, n);
+      $('[data-goal]').textContent = contrastGoal(which, w);
+      $('[data-trial]').textContent = contrastTrialWords(which, n);
+      size.input.setAttribute('aria-valuetext', contrastTrialWords(which, n));
+      odd$.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.odd) === silly)));
+      say(contrastGuess(which, n, w));
+      steps.refresh();
+    };
+
+    const size = slider(supposeRoot, 'suppose-trial', () => { silly = null; update(); });
+    const steps = stepThrough(supposeRoot, (at) => {
+      const step = contrastMethod(which, trial(), want())[at]!;
+      $('[data-figure]').innerHTML = step.art;
+      return step.caption;
+    });
+    reveal(supposeRoot);
+
+    const open = () => {
+      silly = null;
+      size.input.valueAsNumber = contrastProblems[which].first;
+      if (!$<HTMLElement>('#suppose-how').hidden) $<HTMLButtonElement>('[data-reveal]').click();
+      steps.start(4);
+      update();
+    };
+    const choose = (next: ContrastWhich) => {
+      which = next;
+      which$.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.problem === which)));
+      want$[0]!.checked = true;
+      $('[data-legend]').textContent = which === 'lotuses' ? 'Flowers for the teacher:' : 'Nishkas brought home:';
+      all('[data-want]').forEach((e, i) => { e.textContent = String(contrastProblems[which].wants[i]); });
+      open();
+    };
+    which$.forEach((b) => b.addEventListener('click', () => choose(b.dataset.problem as ContrastWhich)));
+    // Pressed again, a silly trial goes back to the slider's.
+    odd$.forEach((b) => b.addEventListener('click', () => { const n = Number(b.dataset.odd); silly = silly === n ? null : n; update(); }));
+    want$.forEach((r) => r.addEventListener('change', open));
+    choose('lotuses');
+  }
+</script>

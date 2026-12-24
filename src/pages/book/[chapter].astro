@@ -1,0 +1,43 @@
+---
+import Page from '../../layouts/Page.astro';
+import EntryCard from '../../layouts/EntryCard.astro';
+import Leaves from '../../scenes/Leaves.astro';
+import { type Chapter, chapters } from '../../data/chapters.ts';
+import { link } from '../../data/link.ts';
+import { done, groups, last, sanskritOf } from '../../text/corpus.ts';
+
+export function getStaticPaths() {
+  return chapters.map((c) => ({ params: { chapter: String(c.n) }, props: { c } }));
+}
+interface Props { c: Chapter }
+const { c } = Astro.props;
+const parts = groups(c.n), have = done(c.n), size = c.last - c.first + 1;
+const hasVerse = parts.some((g) => g.entries.some((e) => sanskritOf(e).length > 0));
+const before = chapters.find((x) => x.n === c.n - 1), after = chapters.find((x) => x.n === c.n + 1);
+const upper = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const reach = parts.length ? last(parts.at(-1)!.entries.at(-1)!) : 0;
+---
+<Page theme="leaf" heading={c.title} title={`${c.title} · Līlāvatī, chapter ${c.n}`} description={`Chapter ${c.n} of Bhāskara's Līlāvatī in plain words, with the 1817 translation.`}>
+  <Leaves slot="scene" />
+  <p class="credit">Chapter {c.n} of 13, entries {c.first} to {c.last}. Each entry starts in our own plain words. Under it you can open H. T. Colebrooke’s English translation from the Sanskrit, first printed in 1817. The titles are ours too.</p>
+  {hasVerse && <p class="notice">The Devanāgarī is an AI transcription from H. C. Banerji’s 1893 edition, checked against metre where possible, and has not yet been proofread by a human Sanskrit reader.</p>}
+  {have === 0 && <p>This chapter hasn’t been transcribed yet.</p>}
+  {have > 0 && have < size && <p>Entries {c.first} to {reach} are here. The rest of the chapter is still being transcribed.</p>}
+  {parts.length > 1 && <nav class="jump" aria-label="In this chapter"><b>In this chapter</b><ul>{parts.map((g) => <li><a href={`#entry-${g.entries[0]!.entry}`}>{upper(g.topic)}</a></li>)}</ul></nav>}
+  {have > 0 && <p class="tools"><button type="button" data-all aria-pressed="false">Show Colebrooke’s translation everywhere</button></p>}
+  {parts.map((g) => <section><h2>{upper(g.topic)}</h2>{g.entries.map((e) => <EntryCard entry={e} />)}</section>)}
+  <nav class="turn" aria-label="Chapters">
+    <span>{before && <a href={link(`/book/${before.n}`)}>← {before.n}. {before.title}</a>}</span>
+    <span><a href={link('/book')}>All chapters</a></span>
+    <span>{after && <a href={link(`/book/${after.n}`)}>{after.n}. {after.title} →</a>}</span>
+  </nav>
+</Page>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-all]');
+  button?.addEventListener('click', () => {
+    const open = button.getAttribute('aria-pressed') !== 'true';
+    document.querySelectorAll<HTMLDetailsElement>('.wording').forEach((d) => { d.open = open; });
+    button.setAttribute('aria-pressed', String(open));
+    button.textContent = open ? 'Hide Colebrooke’s translation' : 'Show Colebrooke’s translation everywhere';
+  });
+</script>

@@ -1,0 +1,19 @@
+[
+  {
+    "entry": 1,
+    "rulings": [{ "a": "[प्रथमोऽध्यायः ।]", "b": "[ प्रथमोंऽध्यायः । ]", "take": "[प्रथमोऽध्यायः ।]", "why": "A dot is printed above मो. An anusvara makes no sense there, so it is read as a stray mark or wrong type. The spaces inside the brackets are only type spacing." }],
+    "settled": "The speck under तु is dirt. Seen on the page.",
+    "open": ["In the title [प्रथमोऽध्यायः ।], our copy prints a dot above मो; it is left out here as a stray mark or wrong piece of type."]
+  },
+  { "entry": 2, "settled": "The dot under ड is clear in both places. Kept as printed." },
+  {
+    "entry": 3,
+    "settled": "त्र matches the same letter in क्षेत्रं and ऽत्र on page 191. The first letter of धटकः is ध, and Colebrooke's spelling d'hátaca (entry 3) agrees. The bracketed 14 is a numeral added to the verse, not part of it; the page prints narrow spaces around [१४], closed here because it sits inside the compound word मिन्द्रतुल्यैर्वल्लै. The visible virama in तद्द्वय is only a way of printing the joined letters.",
+    "open": ["The word तथैको is damaged in our copy: its last vowel and the स before it are read from the traces, the sense and the metre."]
+  },
+  { "entry": 4, "settled": "The dot under ड is clear. श्च is worn, but it is the same word as in verses 5 and 6." },
+  { "entry": 5, "settled": "Seen on the page at 600 dpi: the first र of यवोदरैरङ्गुल is lost in a white gap, leaving only its headline and part of the ै sign (the second stroke is broken off).", "open": ["The first र of यवोदरैरङ्गुल is lost in a gap in our copy, leaving only part of its ै vowel sign; the missing letter is read from the sense and the metre."] },
+  { "entry": 6, "settled": "निवद्धम् is printed with व. Kept as printed; the usual spelling has ब." },
+  { "entry": 7, "settled": "The visible virama is only a way of printing the joined letters." },
+  { "entry": 8, "settled": "The dots under ड and ढ are clear and kept. The vowel under य has slipped down in the print. शेषा is worn, but the sense is plain." }
+]

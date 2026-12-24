@@ -1,0 +1,9 @@
+---
+// Rings on a palm leaf, each smaller than the one before, down to a dot.
+const rings = [[52, 36, 11], [125, 21, 9], [171, 12, 6], [200, 6, 4], [218, 2.5, 2]] as const;
+---
+<rect x="-400" y="-60" width="1040" height="200" fill="#efdcb2" />
+<rect x="-400" y="118" width="1040" height="22" fill="#7d4a2e" /><path d="M-400 118H640V123H-400Z" fill="#9a6240" />
+<rect x="-400" y="14" width="1040" height="104" fill="#e3c48c" /><path d="M-400 14H640M-400 118H640" stroke="#b98f52" stroke-width="2" />
+{[-300, -180, -60, 300, 420, 540].map((x) => <circle cx={x} cy="66" r="7" fill="#7d4a2e" />)}
+{rings.map(([x, r, w]) => <circle cx={x} cy="66" r={r} fill="none" stroke="#8c3320" stroke-width={w} />)}

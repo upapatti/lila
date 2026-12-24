@@ -1,0 +1,60 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Field from '../scenes/Field.astro';
+import Grain from '../pieces/Grain.astro';
+import { link } from '../data/link.ts';
+import { RATIO } from '../maths/circle-and-ball.ts';
+import { type Frac, toNumber } from '../maths/fraction.ts';
+import { closer, heap, leaning, reason } from '../maths/grain.ts';
+import { html, text } from '../pieces/show.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const coarse = heap(60, 'coarse'), fine = heap(60, 'fine'), bearded = heap(60, 'bearded'), why = reason(60, 'coarse');
+const wall = leaning(30, 'wall', 'coarse'), inner = leaning(15, 'inner', 'coarse'), outer = leaning(45, 'outer', 'coarse');
+const near = Math.round(toNumber(closer(60, 'coarse')));
+const lean = (grain: 'fine' | 'bearded') => [leaning(30, 'wall', grain), leaning(15, 'inner', grain), leaning(45, 'outer', grain)].map((l) => l.content) as [Frac, Frac, Frac];
+const barley = heap(30, 'coarse'), rice = heap(36, 'bearded'), riceWall = leaning(18, 'wall', 'bearded');
+---
+<Page theme="field" heading="The heap of grain" title="The heap of grain · Līlāvatī" description="Walk round a heap of grain and you know how much is in it, even when it leans on a wall or in a corner.">
+  <Field slot="scene" />
+  <div class="problem">
+    <p>A heap of coarse grain stands on level ground, 60 cubits round. Tell me quickly, mathematician: how much grain is in it?</p>
+  </div>
+  <Grain />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entries 234, 236 and 237, retold from Colebrooke’s 1817 translation.</p>
+
+  <p><strong>The rule</strong> (entry 233). The height of a heap of coarse grain is a tenth of the way round. Take a sixth of the way round, square it, and multiply by the height. That gives the solid cubits. For a heap that leans (entry 235), first multiply the measured edge: by 2 against a wall, by 4 in an inner corner, by one and a third round an outer corner. Then use the same rule, and divide by the same number.</p>
+  <p><strong>Why it works.</strong> Bhāskara gives no reason. The notes to his text treat the heap as a cone. A cone holds a third of the straight stack on the same floor (entry 221, on the page about <a href={link('/digging')}>digging</a>). The area of the floor is a quarter of the way across times the way round (entry 203, on the page about <a href={link('/circle-and-ball')}>circles and balls</a>). If the way round is three times the way across, a third of the stack comes to a sixth of the way round, squared, times the height. The 1893 edition shows this in algebra. The picture with three squares is ours.</p>
+  <p>An unsigned note to entry 235 gives the reason for the walls. Against a wall the heap is half a cone, in an inner corner a quarter, and round an outer corner three quarters. The measured edge is the same part of a circle. So the rule finds the whole cone first, and then takes the part.</p>
+
+  <details>
+    <summary>The solution in words</summary>
+    <p>A tenth of 60 is {text(coarse.height)}, the height. A sixth of 60 is {text(coarse.sixth)}, and its square is {text(coarse.square)}. Times {text(coarse.height)}, that is {text(coarse.content)} solid cubits.</p>
+    <p>The edge of 30 against the wall, doubled, is {text(wall.whole.round)}. Four times 15 is {text(inner.whole.round)}, and 45 times <span set:html={html(outer.multiplier)} /> is {text(outer.whole.round)}. Each time the whole heap holds {text(wall.whole.content)} solid cubits. Divided by 2, 4 and <span set:html={html(outer.multiplier)} />, that leaves {text(wall.content)}, {text(inner.content)} and {text(outer.content)}.</p>
+    <p>In modern notation, with C for the way round and h for the height:</p>
+    <div class="scroll" set:html={tex('\\text{content} = \\left(\\frac{C}{6}\\right)^2 h,\\qquad h=\\frac{C}{10}')} />
+  </details>
+  <details>
+    <summary>Other grains</summary>
+    <p>Bhāskara gives three heights: a tenth of the way round for coarse grain, an eleventh for fine grain and a ninth for bearded grain. The notes give chickpeas as a coarse grain, mustard seed as a fine one and rice as a bearded one. With 60 cubits round, the fine heap is <span set:html={html(fine.height)} /> cubits high and holds <span set:html={html(fine.content)} /> solid cubits. The bearded one is <span set:html={html(bearded.height)} /> cubits high and holds <span set:html={html(bearded.content)} />. The book leaves these as 60/11, 6000/11, 60/9 and 6000/9.</p>
+    <p>A note signed by Gaṇeśa and others works out the leaning heaps too. Of fine grain, the one against the wall holds <span set:html={html(lean('fine')[0])} /> solid cubits, the one in the inner corner <span set:html={html(lean('fine')[1])} />, and the one round the outer corner <span set:html={html(lean('fine')[2])} />. Of bearded grain they hold <span set:html={html(lean('bearded')[0])} />, <span set:html={html(lean('bearded')[1])} /> and <span set:html={html(lean('bearded')[2])} />.</p>
+    <p>The three heights are rules of thumb. The commentators Gaṇeśa and Sūryadāsa say that they come from trial and experience, and that other grains may need other numbers, such as 9½, 10½ or 12. The commentators also disagree about which grain is which. Wheat is a fine grain for Sūryadāsa, and a coarse one in the <cite>Manorañjana</cite>.</p>
+    <p>A height that is always the same part of the way round means the same slope for every size of heap. That way of putting it is ours.</p>
+  </details>
+  <details>
+    <summary>How rough is the rule?</summary>
+    <p>Gaṇeśa calls it a rough calculation, because it takes the way across as a third of the way round. He says that a better proportion gives a better answer. Bhāskara has one himself: <a href={link('/circle-and-ball')}>{text(RATIO.close.n)} to {text(RATIO.close.d)}</a> (entry 201). With that, a cone 60 cubits round and 6 high holds about {near} solid cubits, not {text(coarse.content)}.</p>
+    <p>So the rule gives too much, by about 4.7%. It is the same for every size and every grain, as long as the heap really is a cone with the height that the rule gives. The size of this error is our own working.</p>
+  </details>
+  <Source entries={[233, 234, 235, 236]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 233 to 237, pages 103 to 105. Entries 236 and 237 are one example in two verses. A solid cubit of grain is also a measure called a khārī of Magadha, by entry 7 (pages 2 and 3), so the answers can be read either way.</p>
+    <p>Gaṇeśa’s remark about the rough circle is note 4 to entry 233. The heights and the kinds of grain are in note 3. Note 1 to entry 235, on the parts of a cone, is unsigned and ends by pointing to Gaṇeśa and others. The answers for fine and bearded grain against the walls are in the note on page 105.</p>
+    <p>Note 5 to entry 233 has two short rules by Gaṇeśa for local measures. As printed, they leave out the height, so we don’t use them.</p>
+    <p>The 1893 edition (pages 136 to 138) shows in square brackets how the sixth comes from a cone, with 3 for the way round a circle one across. It calls the rule “very rough”.</p>
+    <p>Note 3 says that the rule comes from Brahmagupta. His arithmetic has the same three heights and the same content in § 50, and the same three multipliers in § 51. Both are in his own text (page 316 of the same 1817 volume). The examples there are in a commentator’s note. One is a heap of rice, 36 cubits round: it is {text(rice.height)} high and holds {text(rice.content)} solid cubits. One of barley, 30 round, holds {text(barley.content)}. Against a wall, a heap of rice 18 round holds {text(riceWall.content)}.</p>
+    <p>The book draws the three leaning heaps as parts of circles around one oblong, seen from above. Pouring the grain, the rope, the question about the largest whole heap, the comparison of 30 round in the open with 30 against a wall, the other sizes and our drawings are not in the book. The heaps on the screen follow the rule: each has the way round that the rule gives for the grain you pour.</p>
+  </Source>
+</Page>

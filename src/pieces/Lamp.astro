@@ -1,0 +1,159 @@
+---
+import DragPoint from './controls/DragPoint.astro';
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { DISTANCE, FIGURE, HALVES, LIGHT, MARK, VIEW as V, goal, opening, scene } from './lamp.ts';
+const first = opening('shadow');
+const stars = [[120, 22], [178, 48], [236, 18], [292, 62], [342, 30], [382, 84], [210, 92], [22, 26]] as const;
+---
+<section class="piece" id="lamp" aria-label="Find the shadow in lamplight">
+  <div class="lamp-asks" role="group" aria-label="Which question">
+    <button type="button" data-ask="shadow" aria-pressed="true">How long is the shadow?</button>
+    <button type="button" data-ask="flame" aria-pressed="false">How high is the flame?</button>
+  </div>
+  <p class="lamp-goal" aria-live="polite" data-goal>{goal(first)}</p>
+  <svg class="scene" viewBox={`0 0 ${V.w} ${V.h}`} aria-hidden="true">
+    <rect width={V.w} height={V.h} fill="#3b3163" />
+    {stars.map(([x, y]) => <circle cx={x} cy={y} r="1.4" fill="#fff6dc" opacity=".7" />)}
+    <path d={`M0 178Q90 150 190 170T400 158V${V.y}H0Z`} fill="#332a57" /><path d={`M0 206Q120 186 240 202T400 192V${V.y}H0Z`} fill="#2c2450" />
+    <rect y={V.y} width={V.w} height={V.h - V.y} fill="#463660" /><rect y={V.y} width={V.w} height="5" fill="#6d5a86" />
+    <g data-scene set:html={scene(first)} />
+    <g data-mark-hint fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-15-5L-20 0-15 5M15-5L20 0 15 5" /></g>
+    <g data-flame-hint fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15-7L20-12 25-7M15 7L20 12 25 7" /></g>
+    <DragPoint name="mark" fill="#c4570f" />
+    <DragPoint name="flame" fill="#c4570f" />
+  </svg>
+  <p class="lamp-note">Drawn to scale. A cubit is 24 fingers.</p>
+  <p class="sr" data-spoken></p>
+  <div class="controls">
+    <div class="lamp-sliders">
+      <div data-slot="mark"><Slider id="lamp-mark" min={1} max={MARK.max} value={MARK.start} less="Nearer to the stick" more="Farther from the stick">Your mark: <output data-out="mark"></output></Slider></div>
+      <div data-slot="distance" hidden><Slider id="lamp-distance" min={DISTANCE.min} max={DISTANCE.max} value={first.distance} less="Move the stick nearer to the lamp" more="Move the stick farther from the lamp">Stick to lamp: <output data-out="distance"></output></Slider></div>
+      <div data-slot="flame"><Slider id="lamp-flame" min={HALVES.min} max={HALVES.max} value={HALVES.start} less="Lower the flame" more="Raise the flame">Flame: <output data-out="flame"></output></Slider></div>
+    </div>
+    <button type="button" class="main" data-light data-choose>{LIGHT}</button>
+    <Verdict />
+    <Reveal panel="lamp-how" locked="Light the lamp to see the method" />
+  </div>
+  <div id="lamp-how" hidden>
+    <svg data-figure viewBox={`0 0 ${FIGURE.w} ${FIGURE.h}`} aria-hidden="true"></svg>
+    <StepThrough room="var(--room)" counted />
+  </div>
+</section>
+
+<style is:global>
+  #lamp { --room: 8.8rem; }
+  #lamp .lamp-goal { margin: 0; font-weight: 600; min-height: 4.5rem; }
+  #lamp svg { width: min(calc(100% + 2rem), 34rem); margin: 0.6rem max(-1rem, calc((100% - 34rem) / 2)) 0.4rem; }
+  #lamp .lamp-note { margin: 0 0 0.6rem; font-size: 0.9rem; color: var(--soft); text-align: center; }
+  #lamp .lamp-sliders { display: grid; gap: 0.5rem 1.5rem; }
+  #lamp .guess label output { white-space: nowrap; }
+  #lamp [data-slot]:has(input:disabled) { opacity: 0.55; }
+  /* The whole slider is dimmed above, so its buttons are not dimmed a second time. */
+  #lamp [data-slot] button:disabled { opacity: 1; }
+  #lamp .verdict { min-height: 9.1rem; }
+  #lamp .lamp-asks { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.75rem; }
+  #lamp .lamp-asks button { padding: 0.3rem 0.4rem; font-size: 0.95rem; }
+  #lamp .lamp-asks [aria-pressed='true'] { background: var(--good); border-width: 2px; }
+  @media (min-width: 40rem) {
+    #lamp { --room: 4.8rem; }
+    #lamp .lamp-goal { min-height: 3rem; }
+    #lamp .lamp-sliders { grid-template-columns: 1fr 1fr; }
+    #lamp .verdict { min-height: 6.1rem; }
+    #lamp svg.scene { border-radius: 10px; }
+  }
+  #lamp .falls { stroke-dasharray: 1; animation: lamp-ray 1.1s ease-in; }
+  #lamp .lights { animation: lamp-light 1.5s ease-in; }
+  #lamp .slides { animation: lamp-slide 1.2s cubic-bezier(0.3, 0.7, 0.3, 1); }
+  @keyframes lamp-ray { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes lamp-light { 0%, 65% { opacity: 0; } }
+  @keyframes lamp-slide { from { transform: translateY(var(--from)); } }
+  @media (prefers-reduced-motion: reduce) { #lamp .falls, #lamp .lights, #lamp .slides { animation: none; } }
+</style>
+
+<script>
+  import { dragPoint, reveal, slider, stepThrough, verdict as verdictBox } from './controls/controls.ts';
+  import { AGAIN, type Ask, HALVES, LIGHT, MARK, QUARTERS, STEPS, type State, VIEW as V, cubits, fingers, flameAt, goal, markAt, method, opening, scene, spoken, spokenCubits, verdict } from './lamp.ts';
+  import { frac, toNumber } from '../maths/fraction.ts';
+
+  const root = document.querySelector<HTMLElement>('#lamp')!;
+  const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+  const say = verdictBox(root), how = reveal(root), panel = $<HTMLElement>('#lamp-how'), light = $<HTMLButtonElement>('[data-light]');
+  const asks = [...root.querySelectorAll<HTMLButtonElement>('[data-ask]')];
+  let s: State = opening('shadow'), tried = false, shown = 0;
+
+  const mark = slider(root, 'lamp-mark', () => { s = { ...s, mark: mark.input.valueAsNumber * MARK.step }; update(); });
+  const distance = slider(root, 'lamp-distance', () => { s = { ...s, distance: distance.input.valueAsNumber, mark: null }; update(); });
+  // In the second question the flame is the guess, so moving it puts the lamp out.
+  const stepsOf = (ask: Ask) => (ask === 'shadow' ? HALVES : QUARTERS);
+  const flame = slider(root, 'lamp-flame', () => {
+    s = { ...s, flame: frac(flame.input.valueAsNumber, stepsOf(s.ask).parts), ...(s.ask === 'shadow' ? { mark: null } : { lit: false }) };
+    update();
+  });
+  const pins = {
+    mark: dragPoint(root, 'mark', (x) => { mark.input.valueAsNumber = markAt(x, s.distance); mark.input.dispatchEvent(new Event('input')); }),
+    flame: dragPoint(root, 'flame', (_, y) => { flame.input.valueAsNumber = flameAt(y - 22); flame.input.dispatchEvent(new Event('input')); }),
+  };
+  const steps = stepThrough(root, (at) => {
+    // The triangle slides when people come to a step, not each time the numbers change.
+    const m = method(s, at, at === shown);
+    shown = at;
+    $('[data-figure]').innerHTML = m?.art ?? '';
+    return m?.caption ?? '';
+  });
+  const close = () => { if (!panel.hidden) $<HTMLButtonElement>('[data-reveal]').click(); };
+
+  function update(fresh = false) {
+    const shadow = s.ask === 'shadow', guessing = shadow && !s.lit;
+    $('[data-goal]').textContent = goal(s);
+    $('[data-scene]').innerHTML = scene(s, fresh);
+    $('[data-spoken]').textContent = spoken(s);
+    say(verdict(s));
+    const open = { mark: guessing, distance: shadow && s.lit };
+    for (const [name, on] of Object.entries(open)) $<HTMLElement>(`[data-slot=${name}]`).hidden = !on;
+    flame.enable(s.lit || !shadow);
+    $('[data-out=mark]').textContent = fingers(mark.input.valueAsNumber * MARK.step);
+    $('[data-out=distance]').textContent = cubits(s.distance);
+    $('[data-out=flame]').textContent = `${cubits(s.flame)} up`;
+    mark.input.setAttribute('aria-valuetext', fingers(mark.input.valueAsNumber * MARK.step));
+    distance.input.setAttribute('aria-valuetext', cubits(s.distance));
+    flame.input.setAttribute('aria-valuetext', spokenCubits(flame.input.valueAsNumber, stepsOf(s.ask).parts));
+    const markX = V.x + (s.distance + (s.mark ?? 0) / 24) * V.unit, flameY = V.y - toNumber(s.flame) * V.unit + 22;
+    pins.mark.place(markX, V.y + 19); pins.flame.place(V.x, flameY);
+    $('[data-mark-hint]').setAttribute('transform', `translate(${markX},${V.y + 19})`); $('[data-flame-hint]').setAttribute('transform', `translate(${V.x},${flameY})`);
+    for (const [name, on] of [['[data-drag=mark]', guessing], ['[data-mark-hint]', guessing], ['[data-drag=flame]', !shadow], ['[data-flame-hint]', !shadow && !s.lit]] as const) $<SVGElement>(name).style.display = on ? '' : 'none';
+    light.textContent = s.lit ? AGAIN : LIGHT;
+    light.classList.toggle('main', !s.lit);
+    const answer = tried && method(s, 0) !== null;
+    if (!answer) close();
+    how.enable(answer);
+    $('[data-reveal]').classList.toggle('main', s.lit);
+    if (answer) steps.refresh();
+  }
+  /** A new question, or the same one from the start: a new guess, with the lamp out and the method closed. */
+  function start(ask: Ask) {
+    s = opening(ask);
+    tried = false;
+    mark.input.valueAsNumber = MARK.start; distance.input.valueAsNumber = s.distance; 
+    const { min, max, start: at } = stepsOf(ask);
+    flame.input.min = String(min); flame.input.max = String(max); flame.input.valueAsNumber = at;
+    for (const b of asks) b.setAttribute('aria-pressed', String(b.dataset.ask === ask));
+    steps.start(STEPS);
+    update();
+  }
+  // The same button lights the lamp and starts again. The second click of a double click, or a quick second tap, does nothing.
+  let pressed = -Infinity;
+  light.addEventListener('click', (e) => {
+    const again = e.detail > 1 || performance.now() - pressed < 700;
+    pressed = performance.now();
+    if (again) return;
+    if (s.lit) return start(s.ask);
+    s = { ...s, lit: true };
+    tried = true;
+    update(true);
+  });
+  for (const b of asks) b.addEventListener('click', () => { if (b.dataset.ask !== s.ask) start(b.dataset.ask as Ask); });
+  start('shadow');
+</script>

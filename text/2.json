@@ -1,0 +1,1056 @@
+[
+  {
+    "entry": 9,
+    "pages": [
+      100
+    ],
+    "text": "Salutation to Gańéśa, resplendent as a blue and spotless lotus; and delighting in the tremulous motion of the dark serpent, which is perpetually twining within his throat.",
+    "footnotes": [
+      {
+        "page": 100,
+        "mark": "1",
+        "text": "A reason of this second introductory stanza is, that the foregoing definitions of terms are not properly a part of the treatise itself; none such having been premised by Árya-bhat́t́a and other ancient authors to their treatises of arithmetic. Gań. and Manó."
+      }
+    ],
+    "kind": "note",
+    "plain": "The author bows to Ganesa, who shines like a blue, spotless lotus and delights in the dark snake that is always coiling round his throat.",
+    "speaker": "The salutation is the author's text. Note 1 is signed Gan. and Mano., for Ganesa and the Manoranjana. It explains that this second opening verse is here because the definitions of terms are not properly part of the treatise.",
+    "sums": [],
+    "noSums": "A salutation, with no numbers.",
+    "editions": [],
+    "smallDifferences": 0
+  },
+  {
+    "entry": 10,
+    "through": 11,
+    "pages": [
+      100
+    ],
+    "text": "Names of the places of figures have been assigned for practical use by ancient writers, increasing regularly in decuple proportion: namely, unit, ten, hundred, thousand, myriad, hundred thousands, million, ten millions, hundred millions, thousand millions, ten thousand millions, hundred thousand millions, billion, ten billions, hundred billions, thousand billions, ten thousand billions, hundred thousand billions.",
+    "footnotes": [
+      {
+        "page": 100,
+        "mark": "2",
+        "text": "According to the Hindus, numeration is of divine origin; 'the invention of nine figures (anca), with the device of places to make them suffice for all numbers, being ascribed to the beneficent Creator of the universe,' in Bháscara's Vásaná and its gloss; and in Crĭshna's commentary on the Víja-gańita. Here nine figures are specified; the place, when none belongs to it, being shown by a blank (śúnya); which, to obviate mistake, is denoted by a dot or small circle."
+      },
+      {
+        "page": 100,
+        "mark": "3",
+        "text": "From the right, where the first and lowest number is placed, towards the left hand. Gań. &c."
+      },
+      {
+        "page": 100,
+        "mark": "4",
+        "text": "Sans. éca, duśa, śata, sahasra, ayuta, lacsha, prayuta, cót́i, arbuda, abja or padma, c'harva, nic'harva, mahápadma, śancu, jalad'hi or samudra, antya, mad'hya, parárd'ha.\nA passage of the Véda, which is cited by Súrya-dása, contains the places of figures. 'Be these the milch kine before me, one, ten, a hundred, a thousand, ten thousand, a hundred thousand, a million, . . . . . . Be these milch kine my guides in this world.'\nGańéśa observes, that numeration has been carried to a greater number of places by Śríd'hara and others; but adds, that the names are omitted on account of the numerous contradictions and the little utility of those designations. The text of the Gańita-sára or abridgment of Śríd'hara does not correspond with this reference: for it exhibits the same eighteen places, and no more. Gań-sár. § 2—3.)"
+      }
+    ],
+    "kind": "note",
+    "plain": "The names of the places of figures, set by earlier writers for practical use. Each place is ten times the one before: unit, ten, hundred, and so on up to a hundred thousand billions. Note 4 counts 18 places. A billion here is a million millions.",
+    "speaker": "The list is the author's text. Note 2 is unsigned. It reports the origin of numeration from the Vasana and its gloss, and from Crishna's commentary on the Vija-ganita. Note 3 is signed Gan. &c. In note 4 the Veda passage is cited by Suryadasa, and the remark on longer lists is Ganesa's. The comparison with the Ganita-sara that follows is unsigned, so it is probably Colebrooke's.",
+    "sums": [
+      "10^12 = 1000000 * 1000000",
+      "10^17 = 100000 * 10^12"
+    ],
+    "editions": [
+      {
+        "colebrooke": "duśa, in note 4",
+        "banerji": "dasa",
+        "verdict": "A misprint in 1817, u for a. The word is the Sanskrit for ten."
+      },
+      {
+        "colebrooke": "note 4, last paragraph: others carry numeration to more places, but the Ganita-sara has the same eighteen",
+        "banerji": "",
+        "verdict": "The 1893 edition leaves the paragraph out, so the count of eighteen places is not stated there."
+      }
+    ],
+    "settled": "Checked at 1200 dpi. The accent on \"Gań-sár.\" is short, but the same abbreviation has an acute elsewhere. The closing bracket at the end of note 4 is printed, and nothing opens it.",
+    "open": [
+      "Note 2, \"the invention of nine figures\": the first letter of \"of\" has a gap on its right side. It could be a broken o or a c set by mistake. Both readings have \"of\", which is kept."
+    ],
+    "smallDifferences": 0
+  },
+  {
+    "entry": 12,
+    "pages": [
+      101
+    ],
+    "text": "Rule of addition and subtraction: half a stanza.\nThe sum of the figures according to their places is to be taken in the direct or inverse order: or [in the case of subtraction] their difference.",
+    "footnotes": [
+      {
+        "page": 101,
+        "mark": "1",
+        "text": "Paricarmásht́aca, eight operations, or modes of process: logistics or algorism."
+      },
+      {
+        "page": 101,
+        "mark": "2",
+        "text": "Sancalana, sancalita, miśrana, yuti, yóga, &c. summation, addition. Vyavacalana, vyavacalita, sód'hana, patana, &c. subtraction. Antara, difference, remainder."
+      },
+      {
+        "page": 101,
+        "mark": "3",
+        "text": "From the first on the right, towards the left; or from the last on the left, towards the right. Gang."
+      }
+    ],
+    "kind": "rule",
+    "plain": "To add, add the figures place by place, working in either direction. To subtract, take their difference place by place in the same way.",
+    "speaker": "The rule is the author's verse, half a stanza. The words in square brackets are printed as an addition. Note 3, on the two directions, is signed Gang., for Gangadhara. Notes 1 and 2 are unsigned lists of Sanskrit terms.",
+    "sums": [],
+    "noSums": "The rule is in words only. Its numbers are in entry 13.",
+    "editions": [],
+    "smallDifferences": 0
+  },
+  {
+    "entry": 13,
+    "pages": [
+      101
+    ],
+    "text": "Example. Dear intelligent Lílávatí, if thou be skilled in addition and subtraction, tell me the sum of two, five, thirty-two, a hundred and ninety-three, eighteen, ten, and a hundred, added together; and the remainder, when their sum is subtracted from ten thousand.\nStatement, 2, 5, 32, 193, 18, 10, 100.\n[Answer.] Result of the addition, 360.\nStatement for subtraction, 10000, 360.\n[Answer.] Result of the subtraction, 9640.",
+    "footnotes": [
+      {
+        "page": 101,
+        "mark": "4",
+        "text": "Seemingly the name of a female to whom instruction is addressed. But the term is interpreted in some of the commentaries, consistently with its etymology, \"Charming.\"—See § 1. and 277."
+      },
+      {
+        "page": 101,
+        "mark": "5",
+        "text": "Mode of working addition as shown in the Manóranjana:\nSum of the units, 2, 5, 2, 3, 8, 0, 0, 20\nSum of the tens, 3, 9, 1, 1, 0, 14\nSum of the hundreds, 1, 0, 0, 1, 2\nSum of the sums 360"
+      }
+    ],
+    "kind": "example",
+    "plain": "Add 2, 5, 32, 193, 18, 10 and 100, then take the total from 10000. The sum is 360 and the remainder 9640.",
+    "speaker": "The question is the author's verse, addressed to Lilavati. The statement and results follow it as prose, and the page does not say whose they are; \"[Answer.]\" is printed as an addition. Note 5, the working by columns, is from the Manoranjana. Note 4, on the name Lilavati, is unsigned.",
+    "sums": [
+      "2 + 5 + 32 + 193 + 18 + 10 + 100 = 360",
+      "10000 - 360 = 9640",
+      "2 + 5 + 2 + 3 + 8 + 0 + 0 = 20",
+      "3 + 9 + 1 + 1 + 0 = 14",
+      "1 + 0 + 0 + 1 = 2",
+      "20 + 10 * 14 + 100 * 2 = 360"
+    ],
+    "editions": [],
+    "settled": "Note 5 is a table. In the last column 14 is set one place, and 2 two places, to the left of the units of 20, so the columns add up to 360. The text cannot show this.",
+    "smallDifferences": 0
+  },
+  {
+    "entry": 14,
+    "through": 15,
+    "pages": [
+      101,
+      102
+    ],
+    "text": "Rule of multiplication: two and a half stanzas.\nMultiply the last figure of the multiplicand by the multiplicator, and next the penult, and then the rest, by the same repeated. Or let the multiplicand be repeated under the several parts of the multiplicator, and be multiplied by those parts: and the products be added together. Or the multiplier being divided by any number which is an aliquot part of it, let the multiplicand be multiplied by that number and then by the quotient, the result is the product. These are two methods of subdivision by form. Or multiply separately by the places of figures, and add the products together. Or multiply by the multiplicator diminished or increased by a quantity arbitrarily assumed; adding, or subtracting, the product of the multiplicand taken into the assumed quantity.",
+    "footnotes": [
+      {
+        "page": 101,
+        "mark": "6",
+        "text": "Guńana, abhyása; also hańana and any term implying a tendency to destroy. It is denominated pratyutpanna by Brahmegupta, § 3; and by Śríd'hara, § 15—17.\nGuńya multiplicand. Guńaca multiplicator. Gháta product."
+      },
+      {
+        "page": 101,
+        "mark": "7",
+        "text": "The digit standing last towards the left. The work may begin either from the first or the last digit, according to Śríd'hara. Gańita-sára, § 15."
+      },
+      {
+        "page": 102,
+        "mark": "1",
+        "text": "The author teaches six methods, according to the exposition of Súryadása, &c.; but seven, as interpreted by Gangád'hara: and those, combined with the four of Scandaséna and Śríd'hara, (one of which at the least is unnoticed by Bháscara,) make eight distinct ways. The mode of multiplication by parts (c'haǹda-pracára) is distinguished into rúpa-vibhága and st́'háńa-vibhága, or subdivision of the form and severance of the digits: the first is again divided into multiplication by integrant or by aliquot parts: the second in like manner furnishes two ways, according as the digits of the multiplier or of the multiplicand are severed. These then are four methods, deduced from two of Scandaséna and Śríd'hara; to which two others are added by Bháscara, consisting in the increase or decrease of the multiplier by an arbitrary quantity, and taking the sum or difference of the products. To those six must be joined the Tatst'ha of the older authors, and their Capát́asand'hi; if indeed this be not (conformably with Gangád'hara's opinion,) intended by Bháscara's first method. It is wrought by repeating or moving the multiplier over (according to Gangád'hara, or under, as directed by the Manóranjana,) every digit of the multiplicand; and, according to the explanation of Gańéśa, it proceeds obliquely, joining products along compartments. The tatst'ha, so named because the multiplier is stationary, appears from Gańéśa's gloss to be cross multiplication. 'After setting the multiplier under the multiplicand,' he directs to 'multiply unit by unit, and note the result underneath. Then, as in cross multiplication, multiply unit by ten, and ten by unit, add together, and set down the sum in a line with the foregoing result. Next multiply unit by hundred, and hundred by unit, and ten by ten; add together, and set down the result as before: and so on, with the rest of the digits. This being done, the line of results is the product of the multiplication.' The commentator considers this method as 'difficult, and not to be learnt by dull scholars without oral instruction.' He adds, that 'other modes may be devised by the intelligent.' See Arithm. of Brahm. § 55, Gań.-sár. § 15—17."
+      },
+      {
+        "page": 102,
+        "mark": "*",
+        "text": "Vajrábhyása. See Víja-gańita, § 77."
+      }
+    ],
+    "kind": "rule",
+    "plain": "Ways to multiply. Multiply each figure of the multiplicand by the multiplier, starting from the last. Or split the multiplier into parts, multiply by each, and add. Or divide the multiplier by one of its factors, then multiply by that factor and by the quotient. Or multiply by each digit separately and add according to place. Or multiply by the multiplier made smaller or larger by any number you like, then add or subtract the multiplicand times that number.",
+    "speaker": "The rule is the author's verse, two and a half stanzas. Note 1 on page 102 is unsigned. It compares how Suryadasa, Gangadhara, Ganesa and the Manoranjana count and explain the methods, and quotes Ganesa on cross multiplication. Note 7 cites Sridhara. Note 6 and the note marked * are unsigned.",
+    "sums": [],
+    "noSums": "The rule is in words only. Each method is worked with numbers in entry 16.",
+    "editions": [
+      {
+        "colebrooke": "note 1 on page 102: six methods according to Suryadasa, seven according to Gangadhara, eight with those of Scandasena and Sridhara",
+        "banerji": "",
+        "verdict": "The 1893 edition replaces the note with its editor's own remarks. They speak only of six methods."
+      }
+    ],
+    "settled": "Checked at 1200 dpi. The mark over the S of the first \"Scandaséna\" is upright and touches the letter, unlike the slanting accents, and the second \"Scandaséna\" has none, so it is a speck. In \"c'haǹda\" the grave is halfway between n and d, and is kept on the n. In \"st́'háńa\" both accents are there, though faint. The second n of \"Capát́asand'hi\" is smudged, with no accent to be seen. The speck over \"Śríd'hara\" in note 7 is not an accent.",
+    "smallDifferences": 1
+  },
+  {
+    "entry": 16,
+    "pages": [
+      102,
+      103
+    ],
+    "text": "Example. Beautiful and dear Lílávatí, whose eyes are like a fawn's! tell me what are the numbers resulting from one hundred and thirty-five, taken into twelve? if thou be skilled in multiplication by whole or by parts, whether by subdivision of form or separation of digits. Tell me, auspicious woman, what is the quotient of the product divided by the same multiplier?\nStatement, Multiplicand 135. Multiplicator 12.\nProduct (multiplying the digits of the multiplicand successively by the multiplicator) 1620.\nOr, subdividing the multiplicator into parts, as 8 and 4; and severally multiplying the multiplicand by them; adding the products together: the result is the same, 1620.\nOr, the multiplicator 12 being divided by three, the quotient is 4; by which, and by 3, successively multiplying the multiplicand, the last product is the same, 1620.\nOr, taking the digits as parts, viz. 1 and 2; the multiplicand being multiplied by them severally, and the products added together, according to the places of figures, the result is the same, 1620.\nOr, the multiplicand being multiplied by the multiplicator less two, viz. 10, and added to twice the multiplicand, the result is the same, 1620.\nOr, the multiplicand being multiplied by the multiplicator increased by eight, viz. 20, and eight times the multiplier being subtracted, the result is the same, 1620.",
+    "footnotes": [
+      {
+        "page": 103,
+        "mark": "1",
+        "text": "The following scheme of the process of multiplication is exhibited in Gańéśa's commentary. [Figure: grid of two rows and three columns, 1 3 5 above the columns, 1 and 2 at the left of the rows, 1 6 2 0 below. Every cell but the first is cut by a diagonal from lower left to upper right. Top row: 1, 3, 5, each at the lower right of its cell. Bottom row: 2, 6, each at the lower right, and 1 above the diagonal with 0 below it in the last cell]\nOr the process may be thus ordered, according to Gangád'hara, [12 12 12 / 1 3 5 / 12 60 / 36 / 1620] Or, in this manner, [135 135 / 1 2 / 270 / 135 / 1620]\nOr in the subjoined modes taken from Chaturvéda, &c. [135 1 135 / 135 2 270 / 1620] [135 8 1080 / 135 4 540 / 1620] [135 20 2700 / 135 8 1080 / 1620]"
+      }
+    ],
+    "kind": "example",
+    "plain": "Multiply 135 by 12, by the whole and by parts, then divide the product by 12 again. The product is 1620. It is found in one go, with 12 split as 8 + 4, with 12 as 3 times 4, by the digits 1 and 2, with 12 as 10 + 2, and with 12 as 20 - 8.",
+    "speaker": "The question is the author's verse, addressed to Lilavati. The worked solution follows it as prose, and the page does not say whose it is. In note 1 the grid is from Ganesa's commentary, the next two layouts from Gangadhara, and the last three from \"Chaturveda, &c.\"",
+    "sums": [
+      "135 * 12 = 1620",
+      "8 + 4 = 12",
+      "135 * 8 + 135 * 4 = 1080 + 540 = 1620",
+      "12 / 3 = 4",
+      "135 * 4 * 3 = 1620",
+      "10 * 135 * 1 + 135 * 2 = 1350 + 270 = 1620",
+      "12 - 2 = 10",
+      "135 * 10 + 2 * 135 = 1620",
+      "12 + 8 = 20",
+      "135 * 20 - 8 * 135 = 2700 - 1080 = 1620",
+      "100 * 12 + 10 * 36 + 60 = 1620"
+    ],
+    "editions": [
+      {
+        "colebrooke": "eight times the multiplier being subtracted",
+        "banerji": "eight times the multiplicand being subtracted",
+        "verdict": "A misprint or slip in 1817. Eight times the multiplier is 96, which would leave 2604. Eight times the multiplicand is 1080, which leaves 1620."
+      },
+      {
+        "colebrooke": "the first two layouts in note 1 are \"according to Gangád'hara\"",
+        "banerji": "\"According to the tatstha method\"",
+        "verdict": "The numbers agree, but the 1893 edition names the method and not the commentator."
+      },
+      {
+        "colebrooke": "three layouts from Chaturveda, &c., in note 1",
+        "banerji": "",
+        "verdict": "The 1893 edition leaves them out. In the third, 1080 is to be subtracted from 2700, though no sign shows it."
+      }
+    ],
+    "settled": "Checked at 300 dpi. The numbers in the sums of note 1 are clear. Written row by row they lose their positions: in the first, 12, 36 and 60 stand under their own columns, so they are worth 1200, 360 and 60; in the second, and in the first of the last three, 135 stands one place left of 270.",
+    "smallDifferences": 0
+  },
+  {
+    "entry": 17,
+    "pages": [
+      104
+    ],
+    "text": "Rule of division. One stanza.\nThat number, by which the divisor being multiplied balances the last digit of the dividend [and so on], is the quotient in division: or, if practicable, first abridge both the divisor and dividend by an equal number, and proceed to division.\n[Example.] Statement of the number produced by multiplication in the foregoing example, and of its multiplicator for a divisor: Dividend 1620. [Divisor 12.]\nQuotient 135; the same with the original multiplicand.\nOr both the dividend and the divisor, being reduced to least terms by the common measure three, are 540 and 4; or by the common measure four, they become 405 and 3. Dividing by the respective reduced divisors, the quotient is the same, 135.",
+    "footnotes": [
+      {
+        "page": 104,
+        "mark": "1",
+        "text": "Bhága-hára, bhájana, harańa, ch'hédana: division. Bhájya, dividend. Bhájaca, hara, divisor. Labd'hi, quotient."
+      },
+      {
+        "page": 104,
+        "mark": "2",
+        "text": "Repeating the divisor for every digit, like the multiplier in multiplication. Gang."
+      },
+      {
+        "page": 104,
+        "mark": "3",
+        "text": "Apavartya, abridging. See note on § 249."
+      },
+      {
+        "page": 104,
+        "mark": "4",
+        "text": "The process of long division is exhibited in the Manóranjana thus: The highest places of the proposed dividend, 16, being divided by 12, the quotient is 1; and 4 over. Then 42 becomes the highest remaining number, which divided by 12 gives the quotient 3, to be placed in a line with the preceding quotient (1): thus 13. Remains 60, which, divided by 12, gives 5: and this being carried to the same line as before, the entire quotient is exhibited: viz. 135. Manór."
+      }
+    ],
+    "kind": "rule",
+    "plain": "To divide, find the number that, times the divisor, matches the last digits of the dividend, and go on in the same way. If you can, first divide both numbers by a common factor. Example: 1620 divided by 12 is 135. So is 540 by 4, and 405 by 3.",
+    "speaker": "The rule is the author's verse, one stanza. The example is prose, and the page does not say whose it is; the words in square brackets are printed as additions. Note 2 is signed Gang., for Gangadhara. Note 4, the long division, is signed Manor., for the Manoranjana. Notes 1 and 3 are unsigned.",
+    "sums": [
+      "1620 / 12 = 135",
+      "1620 / 3 = 540",
+      "12 / 3 = 4",
+      "1620 / 4 = 405",
+      "12 / 4 = 3",
+      "540 / 4 = 135",
+      "405 / 3 = 135",
+      "16 = 12 * 1 + 4",
+      "42 = 12 * 3 + 6",
+      "60 = 12 * 5"
+    ],
+    "editions": [],
+    "smallDifferences": 0
+  },
+  {
+    "entry": 18,
+    "through": 19,
+    "pages": [
+      104,
+      105
+    ],
+    "text": "Rule for the square of a quantity: two stanzas.\nThe multiplication of two like numbers together is the square. The square of the last digit is to be placed over it; and the rest of the digits, doubled and multiplied by that last, to be placed above them respectively; then repeating the number, except the last digit, again [perform the like operation]. Or twice the product of two parts, added to the sum of the squares of the parts, is the square [of the whole number]. Or the product of the sum and difference of the number and an assumed quantity, added to the square of the assumed quantity, is the square.",
+    "footnotes": [
+      {
+        "page": 104,
+        "mark": "5",
+        "text": "Varga, crĭti, a square number."
+      },
+      {
+        "page": 104,
+        "mark": "6",
+        "text": "The process may begin with the first digit: as intimated by the author, § 24."
+      },
+      {
+        "page": 104,
+        "mark": "7",
+        "text": "Let the portions, or quantities comprising the first and last figures, be represented by the first letters of the alphabet, says the commentator on the Vásaná: Then, proceeding by the rule of multiplication, there results a v 1, a. á g 1, a. á g 1, á v 1; and, adding together like terms, a v 1, a. á g 2, á v 1. Rang.\nThe proposed quantity may be divided into three parts instead of two; and the products of the first and second, first and third, and second and third, being added together and doubled, and added to the sum of the squares of the parts, the total is the square sought. Gań."
+      },
+      {
+        "page": 105,
+        "mark": "1",
+        "text": "Another method is hinted in the author's note on this passage; consisting in adding together the product of the proposed quantity by any assumed one, and its product by the proposed less the assumed one. Rang."
+      }
+    ],
+    "kind": "rule",
+    "plain": "The square is a number times itself. To find it by digits, write the square of the last digit over it, and twice the last digit times each other digit over those digits. Then drop the last digit and repeat. Or split the number in two, and add twice the product of the parts to the squares of the parts. Or take any number, multiply the sum and the difference of the two numbers, and add the square of the number you took.",
+    "speaker": "The rule is the author's verse, two stanzas. The words in square brackets are printed as additions. The first part of note 7 is signed Rang., for Ranganatha, and works from the commentator on the Vasana. Its second part is signed Gan., for Ganesa. Note 1 on page 105 is signed Rang. and reports a method hinted at in \"the author's note\". Notes 5 and 6 are unsigned.",
+    "sums": [],
+    "noSums": "The rule is in words only. Its numbers are in entry 20.",
+    "editions": [
+      {
+        "colebrooke": "note 7, first paragraph: the square of two parts worked with letters, a v 1, a. á g 2, á v 1",
+        "banerji": "",
+        "verdict": "The 1893 edition leaves it out. In modern letters it says that the square of a + b is a squared, twice ab, and b squared."
+      }
+    ],
+    "settled": "Checked at 300 dpi. The letters and numbers in note 7 are clear. Only the spaces between them are uneven.",
+    "smallDifferences": 0
+  },
+  {
+    "entry": 20,
+    "pages": [
+      105
+    ],
+    "text": "Example. Tell me, dear woman, the squares of nine, of fourteen, of three hundred less three, and of ten thousand and five, if thou know the method of computing the square.\nStatement, 9, 14, 297, 10005.\n[Answer.] Proceeding as directed, the squares are found: 81, 196, 88209, 100,100,025.\nOr, put 4 and 5, parts of nine. Their product doubled 40, added to the sum of their squares 41, makes 81.\nSo, taking 10 and 4, parts of fourteen. Their product 40, being doubled, is 80; which, added to 116, the sum of the squares 100 and 16, makes the entire square, 196.\nOr, putting 6 and 8. Their product 48, doubled, is 96; which, added to the sum of the squares 36 and 64, viz. 100, makes the same, 196.\nAgain, 297, diminished by three, is 294; and, in another place, increased by the same, is 300. The product of these is 88200; to which adding the square of three 9, the sum is as before the square, 88209.",
+    "footnotes": [],
+    "kind": "example",
+    "plain": "Find the squares of 9, 14, 297 and 10005. They are 81, 196, 88209 and 100100025. The same squares are then found from parts: 9 as 4 + 5, 14 as 10 + 4 and as 6 + 8, and 297 from 294 times 300, plus 9.",
+    "speaker": "The question is the author's verse, addressed to a \"dear woman\". The worked solution follows it as prose, and the page does not say whose it is; \"[Answer.]\" is printed as an addition.",
+    "sums": [
+      "9^2 = 81",
+      "14^2 = 196",
+      "300 - 3 = 297",
+      "297^2 = 88209",
+      "10005^2 = 100100025",
+      "2 * 4 * 5 = 40",
+      "4^2 + 5^2 = 41",
+      "40 + 41 = 81",
+      "10 * 4 = 40",
+      "2 * 40 = 80",
+      "10^2 + 4^2 = 100 + 16 = 116",
+      "80 + 116 = 196",
+      "6 * 8 = 48",
+      "2 * 48 = 96",
+      "6^2 + 8^2 = 36 + 64 = 100",
+      "96 + 100 = 196",
+      "297 - 3 = 294",
+      "297 + 3 = 300",
+      "294 * 300 = 88200",
+      "88200 + 3^2 = 88209"
+    ],
+    "editions": [],
+    "smallDifferences": 0
+  },
+  {
+    "entry": 21,
+    "pages": [
+      105,
+      106
+    ],
+    "text": "Rule for the square-root: one stanza.\nHaving deducted from the last of the odd digits the square number, double its root; and by that dividing the subsequent even digit, and subtracting the square of the quotient from the next uneven place, note in a line [with the preceding double number] the double of the quotient. Divide by the [number as noted in a] line the next even place, and deduct the square of the quotient from the following uneven one, and note the double of the quotient in the line. Repeat the process [until the digits be exhausted.] Half the [number noted in the] line is the root.",
+    "footnotes": [
+      {
+        "page": 105,
+        "mark": "2",
+        "text": "Varga-múla root of the square: Múla, pada, and other synonyma of root."
+      },
+      {
+        "page": 105,
+        "mark": "3",
+        "text": "Every uneven place is to be marked by a vertical line, and the intermediate even digits by a horizontal one. But, if the last place be even, it is joined with the contiguous odd digit. Ex. 88209.\nFrom the last uneven place 8, deduct the square 4, remains 48209. Double the root 2, and divide by that (4) the subsequent even digit 48: quotient nine [a higher one cannot be taken for the root of the foregoing digit would become greater than 2:] the remainder is 12209. From the uneven place [with the residue] 122, subtract the square of the quotient 9, viz. 81, the remainder is 4109. The double of the quotient 18 is to be placed in a line with the former double number 4; thus, 58. By this divide the even place 410; the quotient is 7; and remainder 49; to which uneven digit the square of the quotient 49 answers without residue. The double of the quotient 14 is put in a line with the preceding double number 58, making 594. The half of which is the root sought, 297. Manó. and Gang."
+      }
+    ],
+    "kind": "rule",
+    "plain": "To find a square root, take a square from the last odd place and double its root. Divide the next even place by that double, take the square of the quotient from the next odd place, and write twice the quotient in line after the double. Divide the next even place by the number in the line, and go on in the same way until the digits run out. Half the number in the line is the root.",
+    "speaker": "The rule is the author's verse, one stanza. The words in square brackets are printed as additions. Note 3, which works the root of 88209, is signed Mano. and Gang., for the Manoranjana and Gangadhara. Note 2 is unsigned.",
+    "sums": [
+      "8 - 2^2 = 4",
+      "2 * 2 = 4",
+      "48 - 4 * 9 = 12",
+      "9^2 = 81",
+      "122 - 81 = 41",
+      "2 * 9 = 18",
+      "10 * 4 + 18 = 58",
+      "410 - 58 * 7 = 4",
+      "49 - 7^2 = 0",
+      "2 * 7 = 14",
+      "10 * 58 + 14 = 594",
+      "594 / 2 = 297",
+      "297^2 = 88209"
+    ],
+    "editions": [
+      {
+        "colebrooke": "a level stroke over the 9 of the remainder 49, in note 3",
+        "banerji": "",
+        "verdict": "A misprint in 1817. The 9 is in an odd place, so by the note's own rule its stroke should be upright, as it is over the 9 of 4109. The 1893 edition sets out the same work without this remainder's strokes."
+      }
+    ],
+    "settled": "Checked at 300 and 600 dpi. On page 106, 'the quotient is 7;' has a semicolon, not a comma. Note 3 prints small strokes over digits, upright (|) for an odd place and level (-) for an even one; the plain transcription omits these strokes. Digit by digit, with o for no stroke, they are: 88209 | - | - |; 48209 o - | - |; 48 o -; 12209 o o | - |; 122 o o |; 4109 o o - |; 410 o o -; 49 o -. The spaces between the digits are only there to fit the strokes.",
+    "smallDifferences": 0
+  },
+  {
+    "entry": 22,
+    "pages": [
+      106
+    ],
+    "text": "Example. Tell me, dear woman, the root of four, and of nine, and those of the squares before found, if thy knowledge extend to this calculation.\nStatement, 4, 9, 81, 196, 88209, 100100025.\nAnswer. The roots are 2, 3, 9, 14, 297, 10005.",
+    "footnotes": [],
+    "kind": "example",
+    "plain": "Find the square roots of 4 and 9, and of the squares found before: 81, 196, 88209 and 100100025. The roots are 2, 3, 9, 14, 297 and 10005.",
+    "speaker": "The question is the author's verse, addressed to a \"dear woman\". The statement and answer follow it as prose, and the page does not say whose they are.",
+    "sums": [
+      "sqrt(4) = 2",
+      "sqrt(9) = 3",
+      "sqrt(81) = 9",
+      "sqrt(196) = 14",
+      "sqrt(88209) = 297",
+      "sqrt(100100025) = 10005"
+    ],
+    "editions": [],
+    "smallDifferences": 0
+  },
+  {
+    "entry": 23,
+    "through": 25,
+    "pages": [
+      106
+    ],
+    "text": "Rule for the cube: three stanzas.\nThe continued multiplication of three like quantities is a cube. The cube of the last [digit] is to be set down; and next the square of the last multiplied by three times the first; and then the square of the first taken into the last and tripled; and lastly the cube of the first: all these, added together according to their places, make the cube. The proposed quantity [consisting of more than two digits] is distributed into two portions, one of which is then taken for the last [and the other for the first]; and in like manner repeatedly [if there be occasion.] Or the same process may be begun from the first place of figures, either for finding the cube, or the square. Or three times the proposed number, multiplied by its two parts, added to the sum of the cubes of those parts, give the cube. Or the square root of the proposed number being cubed, that, multiplied by itself, is the cube of the proposed square.",
+    "footnotes": [
+      {
+        "page": 106,
+        "mark": "1",
+        "text": "G'hana, a cube. (Lit. solid.)"
+      },
+      {
+        "page": 106,
+        "mark": "2",
+        "text": "The subdivision is continued until it comes to single digits.\nGańéśa confines it to the places of figures (st'hána-vibhága,) not allowing the portioning of the number (rúpa-vibhága;) because the addition is to be made according to the places."
+      },
+      {
+        "page": 106,
+        "mark": "3",
+        "text": "This carries an allusion to the raising of quantities to higher powers than the cube. Gańéśa specifies some of them. The product of four like numbers multiplied together is the square of a square, varga-varga. Continued multiplication up to six is the cube of a square, or square of a cube, varga-g'hana or g'hana-varga. Continued to eight, it is the square of a square's square, varga-varga-varga. Continued to nine, it is the cube of a cube, g'hana-g'hana. Intermediately are, the fifth power, varga-g'hana-gháta; and the seventh, varga-varga-g'hana-gháta."
+      }
+    ],
+    "kind": "rule",
+    "plain": "The cube is a number multiplied by itself twice. To find it by digits, take the cube of the last digit, three times its square times the first, three times the square of the first times the last, and the cube of the first, and add them according to place. A longer number is split in two, again and again if needed. You can also start from the first digit, for squares as well. Or add three times the number times its two parts to the cubes of the parts. For a number that is a square, cube its root and square the result.",
+    "speaker": "The rule is the author's verse, three stanzas. The words in square brackets are printed as additions. In note 2 the view that the number may only be split by places is Ganesa's. In note 3 the names of the higher powers are Ganesa's. Note 1 is unsigned.",
+    "sums": [],
+    "noSums": "The rule is in words only. Its numbers are in entry 26.",
+    "editions": [],
+    "smallDifferences": 0
+  },
+  {
+    "entry": 26,
+    "pages": [
+      107
+    ],
+    "text": "Example. Tell me, dear woman, the cube of nine, and the cube of the cube of three, and the cube of the cube of five, and the cube-roots of these cubes, if thy knowledge be great in computation of cubes.\nStatement, 9, 27, 125.\nAnswer: The cubes in the same order, are 729, 19683, 1953125.\nThe proposed number being nine and its parts 4 and 5. Then 9 multiplied by them and by three is 540; which, added to the sum of the cubes 64 and 125, viz. 189, makes the cube of nine 729.\nThe entire number being 27, its parts are 20 and 7: by which, the number being successively multiplied, and then tripled, is 11340; and this, added to the sum of the cubes of the parts 8343, makes the cube 19683.\nThe proposed number being a square, as 4. Its root 2 cubed is 8. This, taken into itself, gives 64 the cube of four. So nine being proposed, its square root 3, cubed, is 27; the square of which 729 is the cube of 9. In short the square of the cube is the same with the cube of the square.",
+    "footnotes": [
+      {
+        "page": 107,
+        "mark": "1",
+        "text": "The number proposed being 125, distributed into two parts 12 and 5; and the first of these again into two portions, 1 and 2:\nThen 1, cubed, is 1\n1, square of 1, tripled and multiplied by 2, 6\n4, square of 2, tripled and multiplied by 1, 12\n2, cubed, 8\n1728\nNow 12, cubed as above, is 1728\n144, square of 12, tripled and multiplied by 5, 2160\n25, square of 5, tripled and multiplied by 12, 900\n5, cubed, 125\n1953125 Manó."
+      }
+    ],
+    "kind": "example",
+    "plain": "Find the cubes of 9, 27 and 125, and then the cube roots of the results. The cubes are 729, 19683 and 1953125. Then 9 is worked from the parts 4 and 5, and 27 from 20 and 7. The cubes of 4 and 9 are found by cubing their square roots, 2 and 3, and squaring the results.",
+    "speaker": "The question is the author's verse, addressed to a \"dear woman\". The worked solution follows it as prose, and the page does not say whose it is. Note 1, the cube of 125, is signed Mano., for the Manoranjana.",
+    "sums": [
+      "3^3 = 27",
+      "5^3 = 125",
+      "9^3 = 729",
+      "27^3 = 19683",
+      "125^3 = 1953125",
+      "9 * 4 * 5 * 3 = 540",
+      "4^3 + 5^3 = 64 + 125 = 189",
+      "540 + 189 = 729",
+      "27 * 20 * 7 * 3 = 11340",
+      "20^3 + 7^3 = 8343",
+      "11340 + 8343 = 19683",
+      "2^3 = 8",
+      "8 * 8 = 64",
+      "4^3 = 64",
+      "27^2 = 729",
+      "1^2 * 3 * 2 = 6",
+      "2^2 * 3 * 1 = 12",
+      "1000 * 1 + 100 * 6 + 10 * 12 + 8 = 1728",
+      "12^3 = 1728",
+      "12^2 = 144",
+      "144 * 3 * 5 = 2160",
+      "25 * 3 * 12 = 900",
+      "1000 * 1728 + 100 * 2160 + 10 * 900 + 125 = 1953125"
+    ],
+    "editions": [],
+    "settled": "Checked on the page. Note 1 is a sum in rows. Each right-hand number stands one place further right than the one above, so 1, 6, 12 and 8 add up to 1728, and 1728, 2160, 900 and 125 to 1953125. The text cannot show this. The dots that lead to the numbers are left out.",
+    "smallDifferences": 0
+  },
+  {
+    "entry": 27,
+    "through": 28,
+    "pages": [
+      108
+    ],
+    "text": "Rule for the cube-root: two stanzas.\nThe first [digit] is a cube's place; and the two next uncubic; and again, the rest in like manner. From the last cubic place take the [nearest] cube, and set down its root apart. By thrice the square of that root divide the next [or uncubic] place of figures, and note the quotient in a line [with the quantity before found.] Deduct its square taken into thrice the last [term,] from the next [digit;] and its cube from the succeeding one. Thus the line [in which the result is reserved] is the root of the cube. The operation is repeated [as necessary.]\nExample. Statement of the foregoing cubes for extraction of the root: 729, 19683, 1953125.\nAnswer. The cube-roots respectively are 9, 27, 125.",
+    "footnotes": [
+      {
+        "page": 108,
+        "mark": "1",
+        "text": "G'hana-múla; root of the cube."
+      },
+      {
+        "page": 108,
+        "mark": "2",
+        "text": "The same rule is taught by Brahmegupta, § 7, and Śríd'hara, § 29—31."
+      },
+      {
+        "page": 108,
+        "mark": "3",
+        "text": "The mode of conducting the work is shown in the Manóranjana, viz. 1953125. Here the last cubic digit is 1. Subtracting 1 the cube of the number 1, the remainder is 953125; and the root obtained is 1, which is to be set down in two places. Dividing the next digit by three times the square of that, the quotient taken is 2 [for 3 would soon appear to be too great;] and the residue is 353125; and the quotient 2, put in a line with 1, makes 12. Subtract the square of this 2, tripled and multiplied by the last term, viz. 12, from the next digit, the remainder is 233125; and the cube of the quotient 2, viz. 8, being taken from the succeeding digit, the residue is 225125. Again, the reserved root 12, being squared and tripled, gives 432. The next place of figures, divided by this, yields the quotient 5 and remainder 9125; and the quotient is set down in the line, which becomes 125. The square of that 5, viz. 25, multiplied by the last term 12, is 300, and tripled 900; which subtract from the next place, and the residue is 125. Take the cube of the quotient 5, viz. 125, from the succeeding digit, and the remainder is 0. Thus the root is found 125."
+      }
+    ],
+    "kind": "rule",
+    "plain": "To find a cube root, mark the first digit as a cube's place, the next two as not, and so on. Take the nearest cube from the last cube's place and write down its root. Divide the next place by three times the square of the root, and write the quotient in line after the root. Take three times the last term times the square of the quotient from the next digit, and the cube of the quotient from the one after. Repeat as needed. The number in the line is the root. Example: the cube roots of 729, 19683 and 1953125 are 9, 27 and 125.",
+    "speaker": "The rule is the author's verse, two stanzas. The words in square brackets are printed as additions. The example follows as prose, and the page does not say whose it is. Note 3, which works the root of 1953125, is from the Manoranjana. Note 2 is unsigned.",
+    "sums": [
+      "9^3 = 729",
+      "27^3 = 19683",
+      "125^3 = 1953125",
+      "1953125 - 1000000 * 1^3 = 953125",
+      "3 * 1^2 = 3",
+      "953125 - 100000 * 3 * 2 = 353125",
+      "2^2 * 3 * 1 = 12",
+      "353125 - 10000 * 12 = 233125",
+      "2^3 = 8",
+      "233125 - 1000 * 8 = 225125",
+      "3 * 12^2 = 432",
+      "225125 - 100 * 432 * 5 = 9125",
+      "5^2 * 12 = 300",
+      "3 * 300 = 900",
+      "9125 - 10 * 900 = 125",
+      "125 - 5^3 = 0"
+    ],
+    "editions": [],
+    "settled": "Checked at 300 dpi. Note 3 prints small strokes over digits, upright (|) for a cube's place and level (-) for the others. Digit by digit, with o for no stroke, they are: 1953125 | - - | - - |; 953125 - - | - - |; 353125 o - | - - |; 233125 o o | - - |; 225125 o o o - - |; 9125 o o - |; 125, the residue, o o |. In \"the last term, viz. 12\" the 12 is the whole product. The last term itself is 1.",
+    "smallDifferences": 0
+  },
+  {
+    "entry": 29,
+    "pages": [
+      109
+    ],
+    "text": "Rule. The numerator and denominator being multiplied reciprocally by the denominators of the two quantities, they are thus reduced to the same denomination. Or both numerator and denominator may be multiplied by the intelligent calculator into the reciprocal denominators abridged by a common measure.",
+    "footnotes": [
+      {
+        "page": 109,
+        "mark": "1",
+        "text": "Bhinna a fraction; lit. a divided quantity, or one obtained by division.—Gań. An incomplete quantity or non-integer (apurńa).—Gang. A proper or improper fraction, including a quantity, to which a part, as a moiety, a quarter, &c. is added; or from which such a part is deducted.—Gań."
+      },
+      {
+        "page": 109,
+        "mark": "2",
+        "text": "Bhága-játi-chatusht́aya, Játí-chatusht́aya, or four modes of assimilation or process for reducing, to a common denomination, fractions having dissimilar denominators: preliminary to addition and subtraction, and other arithmetical operations upon fractions. Brahmegupta's commentator Chaturvéda carries to six the number of rules termed játi, assimilation, or reduction to uniformity; and Śríd'hara has no less than eight; including rules answering to Bháscara's for the arithmetic of fractions (Líl. § 36—43), and for the solution of certain problems (Líl. § 52—54, and § 94—95.) See Brahmegupta's Arithmetic, § 1, note, (and § 2—5. § 8—9.) and Gań. sár. § 32—57."
+      },
+      {
+        "page": 109,
+        "mark": "3",
+        "text": "Bhága-játi or Anśa-savarńa, assimilation of fractions; or rendering fractions homogeneous: reduction of them to uniformity."
+      },
+      {
+        "page": 109,
+        "mark": "4",
+        "text": "Bhága, anśa, vibhága, lava, &c. a part or fraction: the numerator of a fraction.\nHara, hára, ch'héda, &c. the divisor; the denominator of a fraction. That, which is to be divided, is the part (anśa); and that, by which it is to be divided, is (hara) the divisor. Gań. and Súr."
+      },
+      {
+        "page": 109,
+        "mark": "5",
+        "text": "Ráśi a quantity, § 36. It here intends one consisting of two terms; a part and a divisor, or numerator and denominator. Gang."
+      }
+    ],
+    "kind": "rule",
+    "plain": "To give two fractions the same denominator, multiply the top and bottom of each by the denominator of the other. Or first divide both denominators by a common factor, and multiply by the reduced ones.",
+    "speaker": "The rule is the author's verse. In note 1 the first and last definitions are signed Gan., for Ganesa, and the second Gang., for Gangadhara. Note 4 is signed Gan. and Sur., for Ganesa and Suryadasa, and note 5 Gang. Note 2, which compares Chaturveda, Sridhara and Bhascara, and note 3 are unsigned.",
+    "sums": [],
+    "noSums": "The rule is in words only. Its numbers are in entry 30.",
+    "editions": [
+      {
+        "colebrooke": "note 2: Chaturveda has six rules of reduction, and Sridhara no less than eight",
+        "banerji": "",
+        "verdict": "The 1893 edition cuts the note after its first sentence, so the counts of six and eight are not there."
+      }
+    ],
+    "settled": "Checked at 600 dpi. The second i of \"Játí-chatusht́aya\" has a clear accent, and the i of \"Bhága-játi\" has only a dot. The mark on the first i of \"Śríd'hara\" in note 2 is short, almost a dot. It is kept as an accent, as in the same name elsewhere.",
+    "smallDifferences": 1
+  },
+  {
+    "entry": 30,
+    "pages": [
+      109,
+      110
+    ],
+    "text": "Example. Tell me the fractions reduced to a common denominator which answer to three and a fifth, and one-third, proposed for addition; and those which correspond to a sixty-third and a fourteenth offered for subtraction.\nŚtatement: 3/1 1/5 1/3.\nAnswer. Reduced to a common denominator 45/15 3/15 5/15. Sum 53/15.\nStatement of the 2d example: 1/63 1/14.\nAnswer. The denominators being abridged, or reduced to least terms, by the common measure seven, the fractions become 1/9 1/2.\nNumerator and denominator, multiplied by the abridged denominators, give respectively 2/126 and 9/126.\nSubtraction being made, the difference is 7/126.",
+    "footnotes": [
+      {
+        "page": 110,
+        "mark": "*",
+        "text": "Among astronomers and other arithmeticians, oral instruction has taught to place the numerator above and denominator beneath. Gań.\nNo line is interposed in the original: but in the version it is introduced to conform to the practice of European arithmetic. Bháscara subsequently directs (§ 36) an integer to be written as a fraction by placing under it unity for its denominator. The same is done by him in this place in the text. It corresponds with the directions of Śríd'hara and of Brahmegupta's commentator. Gań. sár. § 32; Brahm. § 5."
+      }
+    ],
+    "kind": "example",
+    "plain": "Bring 3, 1/5 and 1/3 to a common denominator and add them: 45/15, 3/15 and 5/15 make 53/15. Bring 1/63 and 1/14 to a common denominator and subtract: with the denominators divided by 7, the fractions become 2/126 and 9/126, and the difference is 7/126.",
+    "speaker": "The question is the author's verse. The worked solution follows it as prose, and the page does not say whose it is. The first sentence of the note marked * is signed Gan., for Ganesa. The rest is unsigned, and is probably Colebrooke's, since it speaks of what was changed \"in the version\": the line in the fractions is his.",
+    "sums": [
+      "3 / 1 = 45 / 15",
+      "1 / 5 = 3 / 15",
+      "1 / 3 = 5 / 15",
+      "45 / 15 + 3 / 15 + 5 / 15 = 53 / 15",
+      "63 / 7 = 9",
+      "14 / 7 = 2",
+      "1 / 63 = 2 / 126",
+      "1 / 14 = 9 / 126",
+      "9 / 126 - 2 / 126 = 7 / 126"
+    ],
+    "editions": [
+      {
+        "colebrooke": "the difference is 7/126",
+        "banerji": "the difference is 7/126. This abridged by 7 is 1/18",
+        "verdict": "The 1893 edition adds the last step. It is right, but it is not in 1817."
+      }
+    ],
+    "settled": "Checked at 900 dpi. The fractions are clear. The accented S in the first \"Śtatement\" is a printer's slip.",
+    "smallDifferences": 1
+  },
+  {
+    "entry": 31,
+    "pages": [
+      110
+    ],
+    "text": "Rule: half a stanza.\nThe numerators being multiplied by the numerators, and the denominators by the denominators, the result is a reduction to homogeneous form in subdivision of fractions.",
+    "footnotes": [
+      {
+        "page": 110,
+        "mark": "2",
+        "text": "Prabhága-játi assimilation of sub-fractions, or making uniform the fraction of a fraction: it is a sort of division of fractions. Gań.\nPrabhága a divided fraction, or fraction of a fraction: as a part of a moiety, and so forth. Gang.\nChaturvéda terms this operation Pratyutpanna-játi; assimilation consisting in multiplication, or reduction to homogeneousness by multiplication. Brahm. § 8."
+      }
+    ],
+    "kind": "rule",
+    "plain": "To reduce a fraction of a fraction to a single fraction, multiply the numerators together and the denominators together.",
+    "speaker": "The rule is the author's verse, half a stanza. In note 2 the first paragraph is signed Gan., for Ganesa, and the second Gang., for Gangadhara. The third reports Chaturveda's name for the operation and is unsigned.",
+    "sums": [],
+    "noSums": "The rule is in words only. Its numbers are in entry 32.",
+    "editions": [],
+    "settled": "Checked at 600 dpi. The note is marked 2, but no sign for it is printed on the page. It explains \"Reduction of subdivided Fractions\", the title above this entry, so it belongs here. The second e of \"homogeneousness\" is worn and looks like a c. The mark after \"making\" is a speck.",
+    "smallDifferences": 0
+  },
+  {
+    "entry": 32,
+    "pages": [
+      110,
+      111
+    ],
+    "text": "Example. The quarter of a sixteenth of the fifth of three-quarters of two-thirds of a moiety of a dramma was given to a beggar by a person, from whom he asked alms: tell me how many cowry shells the miser gave, if thou be conversant, in arithmetic, with the reduction termed subdivision of fractions.\nStatement: 1/1 1/2 2/3 3/4 1/5 1/16 1/4.\nReduced to homogeneousness 6/7680, or in least terms 1/1280.\nAnswer. A single cowry shell was given.",
+    "footnotes": [
+      {
+        "page": 111,
+        "mark": "1",
+        "text": "For a cowry shell is in the tale of money the 1280th part of a dramma, § 2."
+      }
+    ],
+    "kind": "example",
+    "plain": "Someone gave a beggar 1/4 of 1/16 of 1/5 of 3/4 of 2/3 of 1/2 of a dramma. How many cowry shells did the miser give? The product is 6/7680, or 1/1280 of a dramma, which is one cowry shell.",
+    "speaker": "The question is the author's verse. The worked solution follows it as prose, and the page does not say whose it is. Note 1 is unsigned.",
+    "sums": [
+      "(1 / 1) * (1 / 2) * (2 / 3) * (3 / 4) * (1 / 5) * (1 / 16) * (1 / 4) = 6 / 7680",
+      "6 / 7680 = 1 / 1280",
+      "1280 * (1 / 1280) = 1"
+    ],
+    "editions": [],
+    "smallDifferences": 0
+  },
+  {
+    "entry": 33,
+    "pages": [
+      111
+    ],
+    "text": "Rule: A stanza and a half.\nThe integer being multiplied by the denominator, the numerator is made positive or negative, provided parts of an unit be added or be subtractive. But, if indeed the quantity be increased or diminished by a part of itself, then, in the addition and subtraction of fractions, multiply the denominator by the denominator standing underneath, and the numerator by the same augmented or lessened by its own numerator.",
+    "footnotes": [
+      {
+        "page": 111,
+        "mark": "2",
+        "text": "Bhágánuband'ha-játi; assimilation of fractional increase; reduction to uniformity of an increase by a fraction, or the addition of a part: from anuband'ha junction—Gań., union—Súr., addition—Gang.\nBhágápaváha-játi; assimilation of fractional decrease, reduction to uniformity of a decrease by a fraction, or the subtraction of a part: derived from apaváha deduction, lessening, or subtraction.\nThese, as remarked by Gańéśa, are sorts of addition and subtraction.\nThe fractions may be parts of an integer, or proportionate parts of the proposed quantity itself. Hence two sorts of each, named by the commentators (Gang. and Súr.) Rúpa-bhágánuband'ha, addition of the fraction of an unit; Rúpa-bhágápaváha, subtraction of the fraction of an unit; Ráśi-bhágánuband'ha, addition of a fraction of the quantity; Ráśi-bhágápaváha, subtraction of a fraction of the quantity."
+      },
+      {
+        "page": 111,
+        "mark": "3",
+        "text": "And added or subtracted accordingly. See explanation of positive and negative quantity (d'hana and rĭna) in Víja-gańita, § 3."
+      },
+      {
+        "page": 111,
+        "mark": "4",
+        "text": "Indian arithmeticians write fractions under the quantities to which they are additive, or from which they are subtractive. Accordingly, 'the numerators and denominators are put in their order, one under the other. Then multiply the denominator which stands above, by that which stands below; and the upper numerator, by a multiplier consisting of the same denominator with its own numerator added or deducted. Repeat the operation till the up and down line contain but two quantities.'—Súr.\nIt must have originally contained three terms or numbers, at the least, in examples of the first rule; and four, in those of the last.—Gano."
+      }
+    ],
+    "kind": "rule",
+    "plain": "To add a fraction to a whole number, or take one away, multiply the whole number by the denominator and add or subtract the numerator. If a quantity grows or shrinks by a fraction of itself, multiply its denominator by the denominator of that fraction, written below it. Multiply its numerator by that same denominator with its own numerator added or taken away.",
+    "speaker": "The rule is the author's verse, a stanza and a half. Note 2 gives readings from Ganesa, Suryadasa and Gangadhara (Gan., Sur., Gang.), and says who named each term. In note 4 the quotation is signed Sur., and the last sentence \"Gano.\", which must be Gang., for Gangadhara. Note 3 is unsigned.",
+    "sums": [],
+    "noSums": "The rule is in words only. Its numbers are in entries 34 and 35.",
+    "editions": [
+      {
+        "colebrooke": "Gano., at the end of note 4",
+        "banerji": "",
+        "verdict": "A misprint for Gang. in 1817. The 1893 edition cuts the note before this point."
+      }
+    ],
+    "settled": "Checked at 600 dpi. The last letter of \"Gano.\" is a round small capital O. The marks after \"subtractive.\" and \"order,\" in note 4 are specks, since the quotation runs on to \"quantities.'\" The mark on the i of \"rĭna\" is a breve.",
+    "smallDifferences": 0
+  },
+  {
+    "entry": 34,
+    "pages": [
+      112
+    ],
+    "text": "Example. Say, how much two and a quarter, and three less a quarter, are, when reduced to uniformity, if thou be acquainted with fractional increase and decrease.\nStatement: [2 / 1/4] [3 / -1/4]\nAnswer: Reduced to homogeneousness, they become 9/4 and 11/4.",
+    "footnotes": [],
+    "kind": "example",
+    "plain": "Write 2 and a quarter, and 3 less a quarter, as single fractions. They are 9/4 and 11/4.",
+    "speaker": "The question is the author's verse. The worked solution follows it as prose, and the page does not say whose it is.",
+    "sums": [
+      "2 + 1 / 4 = 9 / 4",
+      "3 - 1 / 4 = 11 / 4"
+    ],
+    "editions": [],
+    "settled": "Checked at 300 dpi. A dot printed in front of a fraction is a minus sign. It is clear here, in front of the second 1/4. The denominators of 9/4 and 11/4 are both 4.",
+    "smallDifferences": 0
+  },
+  {
+    "entry": 35,
+    "pages": [
+      112
+    ],
+    "text": "Example. How much is a quarter added to its third part, with a quarter of the sum? and how much are two-thirds, lessened by one-eighth of them, and then diminished by three-sevenths of the residue? Tell me, likewise, how much is half less its eighth part, added to nine-sevenths of the residue, if thou be skilled, dear woman, in fractional increase and decrease?\nStatement: [1/4 / 1/3 / 1/2] [2/3 / -1/8 / -3/7] [1/2 / -1/8 / 9/7]\nAnswer: Reduced to uniformity, the results are 1/2 1/3 1/1.",
+    "footnotes": [
+      {
+        "page": 112,
+        "mark": "*",
+        "text": "Multiply the upper denominator 4, by the one beneath, 3; the product is 12. Then, by the same denominator 3 added to its numerator 1, making 4, multiply the upper numerator; the product is 4. Again multiply the denominator as above found by the lower denominator 2, the product is 24; and by the same added to its numerator, making 3, multiply the numerator before found, viz. 4, the product is 12. The result, therefore, is 12/24; which, abridged by the common divisor six, gives 1/2 or a moiety.—Manó."
+      }
+    ],
+    "kind": "example",
+    "plain": "Three questions. Take 1/4, add a third of it, then add half of the sum (the verse says a quarter in 1817, but the statement and the answer use a half): 1/2. Take 2/3, less an eighth of it, then less 3/7 of what is left: 1/3. Take 1/2, less an eighth of it, then add 9/7 of what is left: 1.",
+    "speaker": "The question is the author's verse, addressed to a \"dear woman\". The worked solution follows it as prose, and the page does not say whose it is. The note marked *, which works the first question, is signed Mano., for the Manoranjana.",
+    "sums": [
+      "(1 / 4) * (1 + 1 / 3) * (1 + 1 / 2) = 1 / 2",
+      "(2 / 3) * (1 - 1 / 8) * (1 - 3 / 7) = 1 / 3",
+      "(1 / 2) * (1 - 1 / 8) * (1 + 9 / 7) = 1",
+      "4 * 3 = 12",
+      "3 + 1 = 4",
+      "1 * 4 = 4",
+      "12 * 2 = 24",
+      "2 + 1 = 3",
+      "4 * 3 = 12",
+      "12 / 24 = 1 / 2",
+      "12 / 12 = 1",
+      "24 / 12 = 2"
+    ],
+    "editions": [
+      {
+        "colebrooke": "a quarter added to its third part, with a quarter of the sum",
+        "banerji": "a quarter added to its third part, with a half of the sum",
+        "verdict": "A slip in 1817. Its own statement has 1/2 in that place, and its note works with 1/2 to reach the printed answer, 1/2. A quarter of the sum would give 5/12."
+      },
+      {
+        "colebrooke": "12/24, abridged by the common divisor six, gives 1/2",
+        "banerji": "12/24 = 1/2",
+        "verdict": "A slip in 1817. Dividing by six gives 2/4. The common divisor that gives 1/2 is twelve. The 1893 edition replaces the note with its editor's formula."
+      }
+    ],
+    "settled": "Checked at 300 dpi. A dot printed in front of a fraction is a minus sign. The three dots are clear, and there is none before 9/7. The first fraction is 1/4, with the 4 blotted.",
+    "smallDifferences": 0
+  },
+  {
+    "entry": 36,
+    "pages": [
+      112,
+      113
+    ],
+    "text": "Rule for addition and subtraction of fractions: half a stanza.\nThe sum or [in the case of subtraction] the difference of fractions having a common denominator, is [taken]. Unity is put denominator of a quantity which has no divisor.",
+    "footnotes": [
+      {
+        "page": 112,
+        "mark": "1",
+        "text": "Bhinna-paricarmásht́aca; the eight modes of process, as applicable to fractions: the preceding section being relative to those arithmetical processes as applicable to whole terms (abhinna-paricarmásht́aca)."
+      },
+      {
+        "page": 112,
+        "mark": "2",
+        "text": "Bhinna-sancalita, addition of fractions. Bhinna-vyavacalita, subtraction of fractions."
+      },
+      {
+        "page": 113,
+        "mark": "1",
+        "text": "Rúpa, the species or form; any thing having bounds.—Gang. Discrete quantity. In the singular, the arithmetical unit; in the plural, integer number. See Víja-gańita, § 4."
+      },
+      {
+        "page": 113,
+        "mark": "2",
+        "text": "Ráśi, a congeries; a heap of things, of which one is the scale of numeration; a quantity or number. See Víja-gań. ib."
+      },
+      {
+        "page": 113,
+        "mark": "3",
+        "text": "That is, it is put denominator of an integer."
+      }
+    ],
+    "kind": "rule",
+    "plain": "Fractions can be added or subtracted once they have a common denominator. A number with no denominator is given the denominator 1.",
+    "speaker": "The rule is the author's verse, half a stanza. The words in square brackets are printed as additions. In note 1 on page 113 the first definition is signed Gang., for Gangadhara. The other notes are unsigned.",
+    "sums": [],
+    "noSums": "The rule is in words only. Its numbers are in entry 37.",
+    "editions": [],
+    "settled": "Note 1 on page 112 belongs to the title above the entry, \"The Eight Rules of Arithmetic applied to Fractions\".",
+    "smallDifferences": 0
+  },
+  {
+    "entry": 37,
+    "pages": [
+      113
+    ],
+    "text": "Example. Tell me, dear woman, quickly, how much a fifth, a quarter, a third, a half, and a sixth, make, when added together. Say instantly what is the residue of three, subtracting those fractions?\nStatement: 1/5 1/4 1/3 1/2 1/6.\nAnswer: Added together the sum is 29/20.\n[Statement 3/1 1/5 1/4 1/3 1/2 1/6.]\nSubtracting those fractions from three, the remainder is 31/20.",
+    "footnotes": [],
+    "kind": "example",
+    "plain": "Add 1/5, 1/4, 1/3, 1/2 and 1/6, then take them all from 3. The sum is 29/20 and the remainder 31/20.",
+    "speaker": "The question is the author's verse, addressed to a \"dear woman\". The worked solution follows it as prose, and the page does not say whose it is. The second statement, in square brackets, is printed as an addition.",
+    "sums": [
+      "1 / 5 + 1 / 4 + 1 / 3 + 1 / 2 + 1 / 6 = 29 / 20",
+      "3 - 1 / 5 - 1 / 4 - 1 / 3 - 1 / 2 - 1 / 6 = 31 / 20"
+    ],
+    "editions": [],
+    "smallDifferences": 0
+  },
+  {
+    "entry": 38,
+    "pages": [
+      113
+    ],
+    "text": "Rule for multiplication of fractions: half a stanza.\nThe product of the numerators, divided by the product of denominators, [gives a quotient, which] is the result of multiplication of fractions.",
+    "footnotes": [
+      {
+        "page": 113,
+        "mark": "4",
+        "text": "Bhinna-guńana, multiplication of fractions."
+      }
+    ],
+    "kind": "rule",
+    "plain": "To multiply fractions, divide the product of the numerators by the product of the denominators.",
+    "speaker": "The rule is the author's verse, half a stanza. The words in square brackets are printed as an addition. Note 4 is unsigned.",
+    "sums": [],
+    "noSums": "The rule is in words only. Its numbers are in entry 39.",
+    "editions": [],
+    "settled": "Checked at 600 dpi. The mark after \"denominators\" is a comma with a speck above it.",
+    "smallDifferences": 1
+  },
+  {
+    "entry": 39,
+    "pages": [
+      113
+    ],
+    "text": "Example. What is the product of two and a seventh, multiplied by two and a third? and of a moiety multiplied by a third? tell, if thou be skilled in the method of multiplication of fractions.\nStatement: [2 / 1/3] . [2 / 1/7] (or reduced 7/3 . 15/7) 1/2 . 1/3.\nAnswer: the products are 5/1 and 1/6.",
+    "footnotes": [],
+    "kind": "example",
+    "plain": "Multiply 2 and a seventh by 2 and a third, and a half by a third. As single fractions the first two are 15/7 and 7/3. The products are 5 and 1/6.",
+    "speaker": "The question is the author's verse. The worked solution follows it as prose, and the page does not say whose it is.",
+    "sums": [
+      "2 + 1 / 3 = 7 / 3",
+      "2 + 1 / 7 = 15 / 7",
+      "(7 / 3) * (15 / 7) = 5 / 1",
+      "(1 / 2) * (1 / 3) = 1 / 6"
+    ],
+    "editions": [],
+    "settled": "Checked at 300 dpi. The denominators under the first 2 and in the last fraction are filled with ink. Both are read as 3, and the reduced 7/3 and the product 1/6 on the same page agree. The points between the numbers are printed on the line.",
+    "smallDifferences": 0
+  },
+  {
+    "entry": 40,
+    "pages": [
+      113
+    ],
+    "text": "Rule for division of fractions: half a stanza.\nAfter reversing the numerator and denominator of the divisor, the remaining process for division of fractions is that of multiplication.",
+    "footnotes": [
+      {
+        "page": 113,
+        "mark": "5",
+        "text": "Bhinna-bhága-hara; division of fractions."
+      }
+    ],
+    "kind": "rule",
+    "plain": "To divide by a fraction, turn it upside down and multiply.",
+    "speaker": "The rule is the author's verse, half a stanza. Note 5 is unsigned.",
+    "sums": [],
+    "noSums": "The rule is in words only. Its numbers are in entry 41.",
+    "editions": [],
+    "smallDifferences": 0
+  },
+  {
+    "entry": 41,
+    "pages": [
+      113,
+      114
+    ],
+    "text": "Example. Tell me the result of dividing five by two and a third; and a sixth by a third; if thy understanding, sharpened into confidence, be competent to the division of fractions.\nStatement: [2 / 1/3] (7/3) 5/1 1/3 1/6.\nAnswer: Proceeding as directed, the quotients are 15/7 and 1/2.",
+    "footnotes": [
+      {
+        "page": 114,
+        "mark": "1",
+        "text": "Gańéśa omits the latter half of the stanza. Gangád'hara gives it entire."
+      }
+    ],
+    "kind": "example",
+    "plain": "Divide 5 by 2 and a third, and a sixth by a third. The quotients are 15/7 and 1/2.",
+    "speaker": "The question is the author's verse. The worked solution follows it as prose, and the page does not say whose it is. Note 1 is unsigned. It says that Ganesa leaves out the second half of the stanza and Gangadhara gives it whole.",
+    "sums": [
+      "2 + 1 / 3 = 7 / 3",
+      "(5 / 1) / (7 / 3) = 15 / 7",
+      "(1 / 6) / (1 / 3) = 1 / 2"
+    ],
+    "editions": [],
+    "settled": "Checked at 900 dpi. The mark at the left of the second 1/3 is pale grey and square, unlike the round black minus dots on page 112, so it is a speck. The answer is positive too.",
+    "smallDifferences": 0
+  },
+  {
+    "entry": 42,
+    "pages": [
+      114
+    ],
+    "text": "Rule for involution and evolution of fractions: half a stanza.\nIf the square be sought, find both squares; if the cube be required, both cubes: or, to discover the root [of cube or square,] extract the roots of both [numerator and denominator].",
+    "footnotes": [
+      {
+        "page": 114,
+        "mark": "2",
+        "text": "Bhinna-varga, square of a fraction; Bhinna-g'hana, cube of a fraction, &c."
+      }
+    ],
+    "kind": "rule",
+    "plain": "To square or cube a fraction, square or cube its numerator and its denominator. To find a square or cube root, take the root of both.",
+    "speaker": "The rule is the author's verse, half a stanza. The words in square brackets are printed as additions. Note 2 is unsigned.",
+    "sums": [],
+    "noSums": "The rule is in words only. Its numbers are in entry 43.",
+    "editions": [],
+    "smallDifferences": 0
+  },
+  {
+    "entry": 43,
+    "pages": [
+      114
+    ],
+    "text": "Example. Tell me quickly what is the square of three and a half; and the square root of the square; and the cube of the same; and the cube root of that cube: if thou be conversant with fractional squares and roots?\nStatement: [3 / 1/2] or reduced 7/2.\nAnswer. Its square is 49/4; of which the square root is 7/2. The cube of it is 343/8; of which again the cube root is 7/2.",
+    "footnotes": [],
+    "kind": "example",
+    "plain": "Find the square of 3 and a half and its square root, then the cube and its cube root. The square of 7/2 is 49/4 and the cube 343/8. Each root brings back 7/2.",
+    "speaker": "The question is the author's verse. The worked solution follows it as prose, and the page does not say whose it is.",
+    "sums": [
+      "3 + 1 / 2 = 7 / 2",
+      "(7 / 2)^2 = 49 / 4",
+      "sqrt(49 / 4) = 7 / 2",
+      "(7 / 2)^3 = 343 / 8"
+    ],
+    "editions": [],
+    "smallDifferences": 0
+  },
+  {
+    "entry": 44,
+    "through": 45,
+    "pages": [
+      115
+    ],
+    "text": "Rule for arithmetical process relative to cipher: two couplets.\nIn addition, cipher makes the sum equal to the additive. In involution and [evolution] the result is cipher. A definite quantity, divided by cipher, is the submultiple of nought. The product of cipher is nought: but it must be retained as a multiple of cipher, if any further operation impend. Cipher having become a multiplier, should nought afterwards become a divisor, the definite quantity must be understood to be unchanged. So likewise any quantity, to which cipher is added, or from which it is subtracted, [is unaltered.]",
+    "footnotes": [
+      {
+        "page": 115,
+        "mark": "1",
+        "text": "Śúnya, c'ha, and other synonyma of vacuum or etherial space: nought or cipher; a blank or the privation of specific quantity.—Crĭshń. on Víja-gańita.\nThe arithmetic of cipher is briefly treated by Brahmegupta in his chapter on Algebra, § 19—24. See Ch. on Arithm. of Brahm. § 13, note."
+      },
+      {
+        "page": 115,
+        "mark": "2",
+        "text": "Cshépa; that which is cast or thrown in (cshipyaté): additive. Gang."
+      },
+      {
+        "page": 115,
+        "mark": "3",
+        "text": "Involution, &c. That is, square and square-root; cube and cube-root. Gang."
+      },
+      {
+        "page": 115,
+        "mark": "4",
+        "text": "Ráśi. See § 36."
+      },
+      {
+        "page": 115,
+        "mark": "5",
+        "text": "C'ha-hara, a fraction with cipher for its denominator. According to the remark of Gańéśa, an indefinite, unlimited, or infinite quantity: since it cannot be determined how great it is. Unaltered by addition or subtraction of finite quantities: since, in the preliminary operation of reducing both fractional expressions to a common denominator, preparatory to taking their sum or difference, both numerator and denominator of the finite quantity vanish. Ranganát'ha affirms, that it is infinite, because the smaller the divisor is, the greater is the quotient: now cipher, being in the utmost degree small, gives a quotient infinitely great. See Víja-gańita, § 14."
+      },
+      {
+        "page": 115,
+        "mark": "6",
+        "text": "C'hagúńa, a quantity which has cipher for its multiplier. Cipher is set down by the side of the multiplicand, to denote it. Gań."
+      }
+    ],
+    "kind": "rule",
+    "plain": "Rules for zero. Adding a number to zero gives that number. The powers and roots of zero are zero. A number divided by zero is a fraction with zero below it. A number times zero is zero, but if more steps follow, keep it written as a multiple of zero. If it is then divided by zero, the number is taken to be unchanged. Adding or subtracting zero changes nothing.",
+    "speaker": "The rule is the author's verse, two couplets. The words in square brackets are printed as additions. Note 1 is signed at its first sentence Crishn., for Crishna on the Vija-ganita, and its second paragraph is unsigned. Notes 2 and 3 are signed Gang., for Gangadhara, and note 6 Gan., for Ganesa. Note 5 reports Ganesa and Ranganatha, who both call a number divided by zero infinite.",
+    "sums": [],
+    "noSums": "The rule is in words only. Its numbers are in entry 46.",
+    "editions": [],
+    "settled": "Checked at 600 dpi. The mark after \"A definite quantity\" is a comma with a small speck above it. In note 2 the word is \"cast\", with a c that is nearly closed. The mark in \"Crĭshń.\" is a breve. Note 1 belongs to the section title, \"Cipher\".",
+    "smallDifferences": 0
+  },
+  {
+    "entry": 46,
+    "pages": [
+      115,
+      116
+    ],
+    "text": "Example. Tell me how much is cipher added to five? and the square of cipher? and its square root? its cube? and cube-root? and five multiplied by cipher? and how much is ten, subtracting cipher? and what number is it, which multiplied by cipher, and added to half itself, and multiplied by three, and divided by cipher, amounts to the given number sixty-three?\nStatement: 0. Cipher added to five makes 5. Square of cipher, 0. Square-root, 0. Cube of cipher, 0. Cube-root, 0.\nStatement: 5. This, multiplied by cipher makes 0.\nStatement: 10. This, divided by cipher, gives 10/0.\nStatement: An unknown quantity; its multiplier, 0; additive, 1/2; multiplicator, 3; divisor, 0; given number, 63; assumption, 1. Then, either by inversion or position, as subsequently explained (§ 47 and 50), the number is found, 14. This mode of computation is of frequent use in astronomical calculation.",
+    "footnotes": [],
+    "kind": "example",
+    "plain": "Questions on zero: 5 added to it, its square, square root, cube and cube root, 5 times zero, and 10 divided by zero. Then: which number, multiplied by 0, added to its own half, multiplied by 3 and divided by 0, gives 63? The answers are 5, 0, 0, 0, 0, 0, 10/0 and 14.",
+    "speaker": "The question is the author's verse. The worked solution follows it as prose, and the page does not say whose it is. It adds that this way of computing is often used in astronomy.",
+    "sums": [
+      "0 + 5 = 5",
+      "0^2 = 0",
+      "sqrt(0) = 0",
+      "0^3 = 0",
+      "5 * 0 = 0",
+      "(1 + 1 / 2) * 3 = 9 / 2",
+      "63 / (9 / 2) = 14",
+      "(14 + 14 / 2) * 3 = 63"
+    ],
+    "editions": [
+      {
+        "colebrooke": "how much is ten, subtracting cipher? ... Statement: 10. This, divided by cipher, gives 10/0",
+        "banerji": "how much ten is subtracting cipher ... Statement: 10. This divided by cipher gives 10/0",
+        "verdict": "The question should divide, as the solution does. Both English editions have \"subtracting\" in the question. Taylor's translation (1816, page 29) asks for the quotient if 10 is divided by zero, and the Sanskrit verse in the 1893 edition also divides."
+      }
+    ],
+    "settled": "Checked on the page. \"Sixty-three\" is split at the end of a line, and is written with a hyphen as a usual compound.",
+    "open": [
+      "The answer 14 only works if the multiplying and the dividing by zero are taken to cancel, as entries 44 and 45 say. In modern arithmetic, dividing by zero has no value, so the sums here leave the zeros out."
+    ],
+    "smallDifferences": 0
+  }
+]

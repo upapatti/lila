@@ -1,0 +1,53 @@
+---
+// One passage of the book: our plain version first, then Colebrooke's translation, then what we know about it.
+import type { Entry } from '../text/build.ts';
+import { last, noSanskrit, sanskritOf } from '../text/corpus.ts';
+import { line, paragraphs, verseLines } from '../text/format.ts';
+import { pageFor } from '../data/pages.ts';
+import { link } from '../data/link.ts';
+import Wording from './Wording.astro';
+interface Props { entry: Entry }
+const { entry: e } = Astro.props;
+const numbers = Array.from({ length: last(e) - e.entry + 1 }, (_, i) => e.entry + i);
+const page = numbers.map(pageFor).find(Boolean);
+const kind = { rule: 'Rule', example: 'Example', note: 'Note' }[e.kind];
+const edition = e.source ? '1893 edition' : '1817';
+const verses = sanskritOf(e);
+const gap = noSanskrit(e);
+const metres = [...new Set(verses.map((v) => v.metre).filter(Boolean))].join(', ');
+const unsure = verses.flatMap((v) => v.open ?? []);
+const more = e.editions.length > 0 || (e.open?.length ?? 0) > 0;
+---
+<article class="entry" id={`entry-${e.entry}`}>
+  {numbers.slice(1).map((n) => <span id={`entry-${n}`} />)}
+  <h3>{numbers.length > 1 ? `${e.entry}–${last(e)}` : e.entry} <small>{kind}</small></h3>
+  <p class="ours">In our words</p>
+  <Fragment set:html={paragraphs(e.plain)} />
+  {page && <a class="try" href={link(`/${page.slug}`)}>Try it: {page.title}</a>}
+  {gap && <p class="credit">{gap.why === 'with' ? <>The Sanskrit is printed with <a href={`#entry-${gap.entry}`}>entry {gap.entry}</a>.</> : 'No Sanskrit here: its printed page is missing from our scan of the 1893 edition.'}</p>}
+  <details class="wording">
+    <summary>Colebrooke’s translation ({edition})</summary>
+    <Wording entry={e} />
+  </details>
+  {verses.length > 0 && <details class="sanskrit">
+    <summary>Sanskrit (1893, AI transcription)</summary>
+    <div class="verse">
+      {metres && <p class="ours">In the metre <i>{metres}</i></p>}
+      {verses.map((v) => <>
+        {v.heading && <p lang="sa" class="heading">{v.heading}</p>}
+        <p lang="sa" set:html={verseLines(v.text)} />
+        {v.after && <><p class="ours">Printed after the verse in 1893</p><p lang="sa" class="extra" set:html={verseLines(v.after)} /></>}
+      </>)}
+      {unsure.map((o) => <p class="credit">{o}</p>)}
+    </div>
+  </details>}
+  <details>
+    <summary>{more ? 'Who is speaking, and what is uncertain' : 'Who is speaking'}</summary>
+    <p set:html={line(e.speaker)} />
+    {(e.open?.length ?? 0) > 0 && <><h4>Still uncertain</h4><ul class="plain-list">{e.open!.map((o) => <li set:html={line(o)} />)}</ul></>}
+    {e.editions.length > 0 && <>
+      <h4>Slips and differences between the 1817 and 1893 editions</h4>
+      <ul class="plain-list">{e.editions.map((d) => <li><Fragment set:html={`1817: ${d.colebrooke ? `“${line(d.colebrooke)}”` : 'nothing'}. 1893: ${d.banerji ? `“${line(d.banerji)}”` : 'nothing'}.`} /><br /><Fragment set:html={line(d.verdict)} /></li>)}</ul>
+    </>}
+  </details>
+</article>

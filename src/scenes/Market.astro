@@ -1,0 +1,41 @@
+---
+// A bazaar: grain, saffron and gems for sale (71, 73, 100), a balance, and coins in piles that double (127).
+const every = (step: number) => Array.from({ length: Math.ceil(2400 / step) }, (_, i) => i * step);
+const stalls = [[90, '#c4452f'], [400, '#1d7a78'], [800, '#c4452f'], [1330, '#1d7a78'], [1640, '#c98a12'], [1980, '#c4452f']] as const;
+const goods = ['#e0921a', '#f6ecd2', '#b8432c', '#8a9a3c'];
+const wide = 220, strip = wide / 10;
+const piles = [1, 2, 4, 8];
+const gems = [[1282, '#c22f3e'], [1296, '#2f5fae'], [1310, '#fffaf0'], [1289, '#d6f0f2'], [1303, '#c22f3e']] as const;
+---
+<svg viewBox="0 0 2400 240" aria-hidden="true">
+  <path d="M0 200V150H140V128H230V150H520V136H600V150H980V140H1050V122Q1080 96 1110 122V140H1250V150H1560V130H1640V150H1900V118Q1932 90 1964 118V150H2230V136H2310V150H2400V200Z" fill="#eec987" />
+  {every(80).map((x) => <path d={`M${x + 30} 200V176Q${x + 40} 160 ${x + 50} 176V200Z`} fill="#dcae66" />)}
+  <rect y="198" width="2400" height="42" fill="#d9a866" />
+  <path d="M0 218H2400" stroke="#c49150" stroke-width="2" stroke-dasharray="70 34" />
+  {stalls.map(([x, colour], k) => (
+    <g transform={`translate(${x} 0)`}>
+      <rect x="10" y="126" width={wide - 20} height="74" fill="#8a5a34" opacity=".35" />
+      <path d={`M10 206V120M${wide - 10} 206V120`} stroke="#6b4326" stroke-width="7" stroke-linecap="round" />
+      {Array.from({ length: 10 }, (_, i) => <path d={`M${12 + i * (strip - 2.4)} 104H${12 + (i + 1) * (strip - 2.4)}L${(i + 1) * strip} 134a${strip / 2} 9 0 0 1 ${-strip} 0Z`} fill={i % 2 ? '#fff6e0' : colour} />)}
+      {[0, 1, 2].map((i) => <path d={`M${20 + i * 62} 180Q${36 + i * 62} 172 ${48 + i * 62} 154 ${60 + i * 62} 172 ${76 + i * 62} 180Z`} fill={goods[(i + k) % 4]} />)}
+      <rect x="4" y="180" width={wide - 8} height="28" rx="3" fill="#a56a3a" /><path d={`M4 189H${wide - 4}`} stroke="#87532b" stroke-width="2" />
+    </g>
+  ))}
+  {[720, 1590, 2280, 350].map((x, i) => (
+    <g transform={`translate(${x} 212)`}>
+      <path d="M-24 0C-32-24-22-40-14-44H14C22-40 32-24 24 0Z" fill="#ead3a6" stroke="#b48a55" stroke-width="2" /><path d="M-16-43C-8-56 8-56 16-43Z" fill={goods[i]} />
+    </g>
+  ))}
+  <g>
+    <path d="M1180 214H1220M1200 214V112" stroke="#6b4326" stroke-width="7" stroke-linecap="round" />
+    <path d="M1144 122Q1200 108 1256 122" fill="none" stroke="#8a5a12" stroke-width="5" stroke-linecap="round" /><circle cx="1200" cy="112" r="6" fill="#c98a12" />
+    {[1144, 1256].map((x) => <path d={`M${x} 122L${x - 24} 170M${x} 122L${x + 24} 170`} stroke="#8a5a12" stroke-width="1.8" />)}
+    <path d="M1126 170Q1134 160 1144 146 1154 160 1162 170Z" fill="#e0921a" />
+    <path d="M1240 170V154H1254V170ZM1258 170V160H1268V170Z" fill="#5f6b70" />
+    {[1144, 1256].map((x) => <path d={`M${x - 27} 170H${x + 27}Q${x + 18} 184 ${x} 184T${x - 27} 170Z`} fill="#c98a12" />)}
+  </g>
+  {piles.map((n, i) => Array.from({ length: n }, (_, j) => <rect x={1028 + i * 23} y={217 - j * 5} width="19" height="5" rx="2.5" fill="#f0bd3c" stroke="#a8730c" stroke-width="1" />))}
+  <path d="M1268 222L1276 206H1318L1326 222Z" fill="#7a2f55" />
+  {gems.map(([x, colour], i) => <path d={`M${x - 5} ${i < 3 ? 208 : 215}l5-6 5 6-5 5Z`} fill={colour} stroke="#fff" stroke-width=".7" />)}
+  <path d="M0 231Q600 225 1300 230T2400 227V240H0Z" fill="#bd8a49" />
+</svg>

@@ -1,0 +1,146 @@
+---
+// Two figures: the line of six syllables, and with `stanza` the short walk through the stanza of four lines.
+import NumberField from './controls/NumberField.astro';
+import Reveal from './controls/Reveal.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { FIRST, HIGHEST, SIZE, STANZA, START, SYLLABLES, choice, goal, opening, questions, stanza, status, syllable, tally } from './long-and-short.ts';
+interface Props { stanza?: boolean }
+---
+{Astro.props.stanza ? (
+  <section class="piece" id="stanza" aria-label="Count the stanzas of four lines">
+    <p class="ask">Start small: four lines of one syllable each. Here are all 16 stanzas.</p>
+    <svg viewBox={`0 0 ${STANZA.w} ${STANZA.h}`} data-art aria-hidden="true" set:html={stanza(0).art} />
+    <StepThrough room="var(--room)" counted />
+  </section>
+) : (
+  <section class="piece" id="rhythms" aria-label="Tap out rhythms of six syllables and count them">
+    <p class="ask" data-goal>{goal(FIRST)}</p>
+    <div class="line" role="group" aria-label="The six syllables of the line">
+      {Array.from({ length: SYLLABLES }, (_, i) => syllable(opening.now, i)).map((word, i) => <button type="button" data-syllable={i} class:list={[{ long: word === 'long' }]} aria-label={`Syllable ${i + 1}: ${word}`}><span class="mark" /><span data-word>{word}</span></button>)}
+    </div>
+    <svg viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} data-art aria-hidden="true" set:html={tally(FIRST, opening)} />
+    <p class="now" role="status" data-status set:html={status(FIRST, opening)} />
+    <div class="controls">
+      <div class="row guessing">
+        <NumberField name="guess" min={1} max={HIGHEST} value={START}>Your guess</NumberField>
+        <button type="button" class="main" data-check>Check</button>
+      </div>
+      <Verdict />
+      <div class="choices" role="group" aria-label="Which rhythms to count">
+        {questions.map((q) => <button type="button" data-choice={q} aria-pressed={q === FIRST ? 'true' : 'false'} disabled={q !== FIRST} data-first={q !== FIRST || undefined}>{q === FIRST ? choice(q) : 'Another, after a guess'}</button>)}
+      </div>
+      <Reveal panel="rhythms-how" locked="Check a guess to see the method" />
+    </div>
+    <div class="how" id="rhythms-how" hidden>
+      <svg viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} data-method aria-hidden="true"></svg>
+      <StepThrough room="var(--room)" counted />
+    </div>
+  </section>
+)}
+
+<style is:global>
+  :is(#rhythms, #stanza) { --room: 4.5rem; }
+  :is(#rhythms, #stanza) .ask { margin: 0 0 0.6rem; font-weight: 600; }
+  #rhythms [data-goal] { min-height: 1.5rem; }
+  :is(#rhythms, #stanza) svg { max-width: 29rem; margin: 0.6rem auto 0; }
+  #rhythms .line { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; max-width: 29rem; margin: 0 auto; padding: 6px; border-radius: 9px; background: #e3c48c; border: 1px solid #b98f52; }
+  #rhythms .line button { display: grid; justify-items: center; align-content: center; gap: 0.35rem; padding: 0; min-height: 3.6rem; border: 1px solid #b98f52; border-radius: 6px; background: #fffaf0; color: var(--ink); font-size: 0.9rem; }
+  #rhythms .line .mark { height: 10px; width: 14px; border-radius: 4px; background: #2d2216; transition: width 0.2s; }
+  #rhythms .line .long { background: #ffd48f; }
+  #rhythms .line .long .mark { width: 80%; }
+  #rhythms .now { margin: 0.4rem 0 0.6rem; min-height: 1.5rem; }
+  #rhythms .guessing { flex-wrap: wrap; align-items: center; }
+  #rhythms .verdict { min-height: 4.2rem; }
+  #rhythms [data-reveal]:not(.main) { width: 100%; }
+  #rhythms .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+  #rhythms .choices button { padding: 0 0.3rem; }
+  #rhythms .choices [aria-pressed='true'] { background: var(--good); border-width: 2px; }
+  #rhythms .how { margin-top: 1rem; }
+  #rhythms .fresh { animation: rhythm-lands 1s cubic-bezier(0.3, 0.7, 0.3, 1); }
+  @keyframes rhythm-lands { from { transform: translateY(-140px); opacity: 0.2; } }
+  @media (max-width: 44rem) {
+    :is(#rhythms, #stanza) { --room: 6rem; }
+    #rhythms :is([data-goal], .now) { min-height: 3rem; }
+    #rhythms .verdict { min-height: 5.7rem; }
+  }
+  @media (max-width: 36rem) { :is(#rhythms, #stanza) { --room: 9rem; } #rhythms .verdict { min-height: 7.2rem; } }
+  @media (max-width: 22.4rem) { :is(#rhythms, #stanza) { --room: 12rem; } #rhythms :is([data-goal], .now) { min-height: 4.5rem; } #rhythms .verdict { min-height: 8.7rem; } }
+  @media (prefers-reduced-motion: reduce) { #rhythms .fresh { animation: none; } #rhythms .line .mark { transition: none; } }
+</style>
+
+<script>
+  import { numberFields, reveal, stepThrough, verdict } from './controls/controls.ts';
+  import { FIRST, KINDS, NOT_WHOLE, PROMPT, type Question, START, choice, goal, guess, method, opening, stanza, status, steps, syllable, tally, tap } from './long-and-short.ts';
+
+  /** Marks the chosen one of a row of buttons. Pressing it again does nothing. */
+  function choose(buttons: HTMLButtonElement[], chosen: (b: HTMLButtonElement) => void) {
+    for (const b of buttons) b.addEventListener('click', () => {
+      if (b.getAttribute('aria-pressed') === 'true') return;
+      buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      chosen(b);
+    });
+  }
+
+  const root = document.querySelector<HTMLElement>('#rhythms');
+  if (root) {
+    const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const say = verdict(root), panel = $<HTMLElement>('.how'), check = $<HTMLButtonElement>('[data-check]'), typed = $<HTMLInputElement>('[data-field=guess]');
+    const line = [...root.querySelectorAll<HTMLButtonElement>('[data-syllable]')], choices = [...root.querySelectorAll<HTMLButtonElement>('[data-choice]')];
+    let q: Question = FIRST, made = opening;
+
+    function draw() {
+      $('[data-art]').innerHTML = tally(q, made);
+      $('[data-status]').innerHTML = status(q, made);
+      line.forEach((b, i) => {
+        const word = syllable(made.now, i);
+        b.classList.toggle('long', word === 'long');
+        b.setAttribute('aria-label', `Syllable ${i + 1}: ${word}`);
+        b.querySelector('[data-word]')!.textContent = word;
+      });
+    }
+    line.forEach((b, i) => b.addEventListener('click', () => { made = tap(made, i); draw(); }));
+
+    const field = numberFields(root, ['guess'], () => { lead(false); say(field.read() ? PROMPT : NOT_WHOLE); });
+    /** The filled button is the next thing to do. */
+    function lead(toCount: boolean) { check.classList.toggle('main', !toCount); $('[data-reveal]').classList.toggle('main', toCount); }
+    function tryIt() {
+      const g = field.read();
+      if (!g) return say(NOT_WHOLE);
+      const said = guess(q, g.guess);
+      say(said);
+      // The method opens only after a guess, and is then the next thing to do.
+      how.enable(true);
+      // The second question gives away the first, so it waits for a guess too.
+      choices.forEach((b) => { b.disabled = false; b.textContent = choice(b.dataset.choice as Question); });
+      lead(said.right);
+    }
+    check.addEventListener('click', tryIt);
+    typed.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryIt(); });
+    typed.addEventListener('focus', () => typed.select());
+
+    const walk = stepThrough(root, (i) => { const m = method(q, i); $('[data-method]').innerHTML = m.art; return m.caption; });
+    const how = reveal(root);
+    function ask() {
+      made = { ...made, fresh: false };
+      $('[data-goal]').textContent = goal(q);
+      field.write({ guess: START });
+      field.read();
+      lead(false);
+      say(PROMPT);
+      // A new question is a new guess, so the method closes again, and waits for it.
+      if (!panel.hidden) $<HTMLButtonElement>('[data-reveal]').click();
+      how.enable(false);
+      walk.start(steps(q));
+      draw();
+    }
+    choose(choices, (b) => { q = b.dataset.choice as Question; ask(); });
+    ask();
+  }
+
+  const four = document.querySelector<HTMLElement>('#stanza');
+  if (four) {
+    const walk = stepThrough(four, (i) => { const s = stanza(i); four.querySelector('[data-art]')!.innerHTML = s.art; return s.caption; });
+    walk.start(KINDS);
+  }
+</script>

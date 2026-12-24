@@ -1,0 +1,746 @@
+[
+  {
+    "entry": 47,
+    "through": 48,
+    "pages": [
+      117
+    ],
+    "text": "Rule of inversion: two stanzas.\nTo investigate a quantity, one being given, make the divisor a multiplicator: and the multiplier, a divisor; the square, a root; and the root, a square; turn the negative into positive; and the positive into negative. If a quantity was to be increased or diminished by its own proportionate part, let the [lower] denominator, being increased or diminished by its numerator, become the [corrected] denominator, and the numerator remain unchanged; and then proceed with the other operations of inversion, as before directed.",
+    "footnotes": [
+      {
+        "page": 117,
+        "mark": "1",
+        "text": "Pracírńa miscellaneous. The rules, contained in the five first sections of this chapter, have none answering to them in the Arithmetic of Brahmegupta and Śríd'hara. Some of the examples, however, serving to illustrate the reduction of fractions (as § 51—54.) do correspond. Compare § 54 with Gań. sár. § 52."
+      },
+      {
+        "page": 117,
+        "mark": "2",
+        "text": "Vilóma-vid'hi, Vilóma-criyá, Vyasta-vid'hi, inversion."
+      },
+      {
+        "page": 117,
+        "mark": "3",
+        "text": "Drĭśya; the quantity or number, which is visible; the one known by the enunciation of the problem: the given quantity."
+      },
+      {
+        "page": 117,
+        "mark": "4",
+        "text": "And the cube, a cube-root; and the cube-root, a cube. Gań."
+      },
+      {
+        "page": 117,
+        "mark": "5",
+        "text": "Gangád'hara."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 49,
+    "pages": [
+      117,
+      118
+    ],
+    "text": "Example. Pretty girl with tremulous eyes, if thou know the correct method of inversion, tell me, what is the number, which multiplied by three, and added to three quarters of the quotient, and divided by seven, and reduced by subtraction of a third part of the quotient, and then multiplied into itself, and having fifty-two subtracted from the product, and the square root of the remainder extracted, and eight added, and the sum divided by ten, yields two?\nStatement: Multiplier 3. Additive 3/4. Divisor 7. Decrease 1/3. Square —. Subtractive 52. Square-root —. Additive 8. Divisor 10. Given number 2.\nAnswer. Proceeding as directed, the result is 28; the number sought.",
+    "footnotes": [
+      {
+        "page": 118,
+        "mark": "1",
+        "text": "All the operations are inverted. The known number 2, multiplied by the divisor 10 converted into a multiplicator, makes 20; from which the additive 8, being subtracted, leaves 12; the square whereof (extraction of the root being directed) is 144; and adding the subtractive 52, becomes 196: the root of this (squaring was directed) is 14: added to its half, 7, it amounts to 21; and multiplied by 7, is 147. This again divided by 7 and multiplied by 3, makes 63; which, subtracted from 147, leaves 84: and this, divided by 3, gives 28. Manó."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 50,
+    "pages": [
+      119
+    ],
+    "text": "Rule of supposition: one stanza.\nOr any number, assumed at pleasure, is treated as specified in the particular question; being multiplied and divided, raised or diminished by fractions: then the given quantity, being multiplied by the assumed number and divided by that [which has been found,] yields the number sought. This is called the process of supposition.",
+    "footnotes": [
+      {
+        "page": 119,
+        "mark": "1",
+        "text": "Isht́a-carman: operation with an assumed number. It is the rule of false position, supposition, and trial and error."
+      },
+      {
+        "page": 119,
+        "mark": "2",
+        "text": "In this method, multiplication, division, and fractions only are employed. Gań."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 51,
+    "pages": [
+      119,
+      120
+    ],
+    "text": "Example. What is that number, which multiplied by five, and having the third part of the product subtracted, and the remainder divided by ten, and one-third, a half and a quarter of the original quantity added, gives two less than seventy?\nStatement: Mult. 5. Subtractive 1/3 of itself. Div. 10. Additive 1/3 1/2 1/4 of the quantity. Given 68.\nPutting 3; this, multiplied by 5, is 15; less its third part, is 10; divided by ten, yields 1. Added to the third, half and quarter of the assumed number three, viz. 3/3 3/2 3/4, the sum is 17/4. By this divide the given number 68 taken into the assumed one 3; the quotient is 48.\nThe answer is the same with any other assumed number, as one, &c.\nThus, by whatever number the quantity is multiplied or divided in any example, or by whatever fraction of the quantity, it is increased or diminished; by the same should the like operations be performed on a number arbitrarily assumed: and by that, which results, divide the given number taken into the assumed one; the quotient is the quantity sought.",
+    "footnotes": [
+      {
+        "page": 119,
+        "mark": "3",
+        "text": "Reduction of a given number with affirmative fractions is the subject of this example; as reduction of a number given, with negative fractions, is that of the next. Súr.\nIn the rule of position or reduction appertaining to it, are comprehended reduction of given quantity (with fractions affirmative or negative), reduction of fractions of residues, and reduction of differences of fractions. Gang."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 52,
+    "pages": [
+      120
+    ],
+    "text": "Example of reduction of a given quantity. Out of a heap of pure lotus flowers, a third part, a fifth and a sixth, were offered respectively to the gods Śiva, Vishńu and the Sun; and a quarter was presented to Bhavání. The remaining six lotuses were given to the venerable preceptor. Tell quickly the whole number of flowers.\nStatement: 1/3 1/5 1/6 1/4; known 6.\nPutting one for the assumed number, and proceeding as above, the quantity is found 120.",
+    "footnotes": [
+      {
+        "page": 120,
+        "mark": "1",
+        "text": "Drĭśya-játi; assimilation of the visible; reduction of the given quantity with fractions affirmative or negative: here, with negative; in the preceding example, with affirmative."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 53,
+    "pages": [
+      120
+    ],
+    "text": "Example of reduction of residues: A traveller, engaged in a pilgrimage, gave half his money at Prayága; two-ninths of the remainder at Cáśi; a quarter of the residue in payment of taxes on the road; six-tenths of what was left at Gáyá; there remained sixty-three nishcas; with which he returned home. Tell me the amount of his original stock of money, if you have learned the method of reduction of fractions of residues.\nStatement: 1/2 2/9 1/4 6/10; known 63.\nPutting one for the assumed number; subtracting the numerator from its denominator, multiplying denominators together, and in other respects proceeding as directed, the remainder is found 7/60. By this dividing the given number 63 taken into the assumed quantity, the original sum comes out 540.\nOr it may be found by the method of reduction of fractional decrease [§ 33]. Statement: 1/1 -1/2 -2/9 -1/4 -6/10. Being reduced to homogeneous form, the result is 7/60: whence the sum is deduced 540.\nOr this may also be found by the rule of inversion [§ 47.]",
+    "footnotes": [
+      {
+        "page": 120,
+        "mark": "2",
+        "text": "Śésha-játi, assimilation of residue; reduction of fractions of residues or successive fractional remainders."
+      }
+    ],
+    "unclear": [
+      "In the second Statement the five fractions are printed sideways (turned a quarter turn to the left). The last four have a clear dot beside the numerator, read as a minus sign: -1/2 -2/9 -1/4 -6/10.",
+      "The comma after 'homogeneous form' is damaged and looks almost like a full stop."
+    ]
+  },
+  {
+    "entry": 54,
+    "pages": [
+      120,
+      121
+    ],
+    "text": "Example of reduction of differences. Out of a swarm of bees, one-fifth part settled on a blossom of Cadamba; and one-third on a flower of Silínd'hrí: three times the difference of those numbers flew to the bloom of a Cut́aja. One bee, which remained, hovered and flew about in the air, allured at the same moment by the pleasing fragrance of a jasmin and pandanus. Tell me, charming woman, the number of bees.\nStatement: 1/5 1/3 2/15; known quantity, 1; assumed, 30.\nA fifth of the assumed number is 6; a third is 10; difference 4; multiplied by three gives 12; and the remainder is 2. Then the product of the known quantity by the assumed one, being divided by this remainder, shows the number of bees 15.\nHere also putting unit for the assumed quantity, the number of the swarm is found 15.\nSo in other instances likewise.",
+    "footnotes": [
+      {
+        "page": 120,
+        "mark": "3",
+        "text": "Viślésha-játi, assimilation of difference; reduction of fractional differences."
+      },
+      {
+        "page": 121,
+        "mark": "1",
+        "text": "Cadamba, Nauclea orientalis or N. Cadamba."
+      },
+      {
+        "page": 121,
+        "mark": "2",
+        "text": "Silínd'hrí, a plant resembling the Cachóra. Crĭshń. on Víja-gań."
+      },
+      {
+        "page": 121,
+        "mark": "3",
+        "text": "Echites antidysenterica."
+      },
+      {
+        "page": 121,
+        "mark": "4",
+        "text": "See the same example in Víja-gańita, § 108."
+      },
+      {
+        "page": 121,
+        "mark": "5",
+        "text": "The Manóranjana introduces one more example, which is there placed after the second. It is similar to one which occurs in Śríd'hara's Gánita-sára, § 50; and is here subjoined:—\"The third part of a necklace of pearls, broken in an amorous struggle, fell to the ground: its fifth part rested on the couch; the sixth part was saved by the wench; and the tenth part was taken up by her lover: six pearls remained strung. Say, of how many pearls the necklace was composed.\"\nStatement: 1/3 1/5 1/6 1/10; Rem. 6. Answer 30."
+      }
+    ],
+    "unclear": [
+      "Note 5: in 'Gánita-sára' the first accent stands between the a and the n; put on the a.",
+      "Note 2 on page 121: the accent over the n of 'gań.' is blurred by a speck. Specks above the S of 'Silínd'hrí' in the same note are taken as dirt, not an accent."
+    ]
+  },
+  {
+    "entry": 55,
+    "pages": [
+      122
+    ],
+    "text": "Rule of concurrence: half a stanza.\nThe sum with the difference added and subtracted, being halved, gives the two quantities. This is termed concurrence.",
+    "footnotes": [
+      {
+        "page": 122,
+        "mark": "1",
+        "text": "The rules comprised in this section are treated under the same titles (Sancramańa and Vishama-carman) by Brahmegupta, in his chapter on Algebra, or, as by him termed, lecture on the pulverizer, § 25. See Chaturvéda on Arithm. of Brahm. § 66."
+      },
+      {
+        "page": 122,
+        "mark": "2",
+        "text": "Sancramańa, concurrence or mutual penetration in the shape of sum and difference.—Gang. Investigation of two quantities concurrent or grown together in form of sum and difference.—Gan. Calculation of quantities latent within those exhibited.—Súr. The same term signifies transition (or transposition). See Brahmegupta, Arithm. § 12."
+      }
+    ],
+    "unclear": [
+      "Note 2: 'Gan.' has no visible accent here, though notes 3 and 4 on the page have 'Gań.'"
+    ]
+  },
+  {
+    "entry": 56,
+    "pages": [
+      122
+    ],
+    "text": "Example. Tell me the numbers, the sum of which is a hundred and one; and the difference, twenty-five; if thou know the rule of concurrence, dear child.\nStatement: Sum 101; diff. 25.—Answer: the two numbers are 38 and 63.",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 57,
+    "pages": [
+      122
+    ],
+    "text": "Rule of dissimilar operation: half a stanza.\nThe difference of the squares, divided by the difference of the radical quantities, gives their sum: whence the quantities are found in the mode before directed.",
+    "footnotes": [
+      {
+        "page": 122,
+        "mark": "3",
+        "text": "Vishama-carman: the finding of the quantities, when the difference of their squares is given, and either the sum or the difference of the quantities.—Gań. A species of concurrence.—Gang. See below Lílávatí, § 135. Víja-gań. § 148."
+      },
+      {
+        "page": 122,
+        "mark": "4",
+        "text": "Or divided by their sum, gives their difference.—Gań."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 58,
+    "pages": [
+      122,
+      123
+    ],
+    "text": "Example. Tell me quickly, skilful calculator, what numbers are they, of which the difference is eight, and the difference of squares four hundred?\nStatement: Diff. of the quantities 8. Diff. of the squares 400.\nAnswer. The numbers are 21 and 29.\nA certain problem relative to squares is propounded in the next instance.",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 59,
+    "through": 60,
+    "pages": [
+      123
+    ],
+    "text": "Rule: The square of an arbitrary number, multiplied by eight and lessened by one, then halved and divided by the assumed number, is one quantity: its square, halved and added to one, is the other. Or unity, divided by double an assumed number and added to that number, is a first quantity; and unity is the other. These give pairs of quantities, the sum and difference of whose squares, lessened by one, are squares.\nTell me, my friend, numbers, the sum and difference of whose squares, less one, afford square roots: which dull smatterers in algebra labor to excruciate, puzzling for it in the six-fold method of discovery there taught.\nTo bring out an answer by the first rule, let the number put be 1/2. Its square, 1/4, multiplied by eight, is 2; which, lessened by one, is 1. This halved is 1/2, and divided by the assumed number (1/2) gives 1/1 for the first quantity. Its square halved is 1/2; which, added to one, makes 3/2. Thus the two quantities are 1/1 and 3/2.\nSo, putting one for the assumed number, the numbers obtained are 7/2, and 57/8. With the supposition of two, they are 31/4 and 993/32.\nBy the second method, let the assumed number be 1. Unity divided by the double of it is 1/2, which, added to the assumed number, makes 3/2. The first quantity is thus found. The second is unity, 1. With the supposition of two, the quantities are 9/4 and 1/1. Putting three, they are 19/6 and 1/1.",
+    "footnotes": [
+      {
+        "page": 123,
+        "mark": "1",
+        "text": "Varga-carman. Operation relative to squares. An indeterminate problem; admitting innumerable solutions."
+      },
+      {
+        "page": 123,
+        "mark": "2",
+        "text": "This question, found in some copies of the text, and interpreted by Gangád'hara and the Manóranjana, is unnoticed by other commentators."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 61,
+    "pages": [
+      123,
+      124
+    ],
+    "text": "Another Rule: The square of the square of an arbitrary number, and the cube of that number, respectively multiplied by eight, adding one to the first product, are such quantities; equally in arithmetic and in algebra.\nPut 1/2. The square of the square of the assumed number is 1/16; which, multiplied by eight, makes 1/2. This, added to one, is 3/2; and is the first quantity. Again put 1/2. Its cube is 1/8; which, multiplied by eight, gives the second quantity 1/1. Next, supposing one, the two quantities are 9 and 8. Assuming two, they are 129 and 64. Putting three, they are 649 and 216. And so on, without end, by means of various suppositions, in the several foregoing methods.\n\"Algebraic solution, similar to arithmetical rules, appears obscure; but is not so, to the intelligent: nor is it sixfold, but manifold.\"",
+    "footnotes": [
+      {
+        "page": 123,
+        "mark": "3",
+        "text": "To bring out answers in whole numbers: the two preceding solutions giving fractions. Gań. and Súr."
+      },
+      {
+        "page": 124,
+        "mark": "1",
+        "text": "The greater quantity is to be taken such, that the square of it may consist of three portions, whereof one shall be unity; and the remaining two be squares; and twice the product of the roots of those squares constitute a square, the root of which will be the second quantity. Rang."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 62,
+    "through": 63,
+    "pages": [
+      125
+    ],
+    "text": "Rule for assimilation of the root's coefficient: two stanzas.\nThe sum or difference of a quantity and of a multiple of its square-root being given, the square of half the coefficient is added to the given number; and the square root of their sum [is extracted: that root,] with half the coefficient added or subtracted, being squared, is the quantity sought by the interrogator. If the quantity have a fraction added, or subtracted, divide the number given and the multiplicator of the root, by unity increased or lessened by the numerator, and the required quantity may be then discovered, proceeding with those quotients as above directed.\nA quantity, increased or diminished by its square-root multiplied by some number, is given. Then add the square of half the multiplier of the root to the given number: and extract the square-root of the sum. Add half the multiplier, if the difference were given; or subtract it, if the sum were so. The square of the result will be the quantity sought.",
+    "footnotes": [
+      {
+        "page": 125,
+        "mark": "1",
+        "text": "Múla-játi, mula-guńaca-játi or Isht́a-mulánśa-játi, assimilation and reduction of the root's coefficient with a fraction."
+      },
+      {
+        "page": 125,
+        "mark": "2",
+        "text": "Guńa, multiplicator; mula-guńa, root's multiplier; the coefficient of the root."
+      },
+      {
+        "page": 125,
+        "mark": "3",
+        "text": "The quantity sought consists of two portions; one the square-root taken into its multiplicator; the other the given number. The number given too is the quantity required less the root taken into its multiplicator: and the quantity sought is the square of that root. Therefore the number given is one that consists of two portions; viz. the square of the root less the root taken into its multiplier. Now the root taken into its multiplier is equivalent to twice the product of the root by half the multiplicator. By adding then the square of half the multiplicator to the given number, a quantity results of which the root may be taken; and this root is the root (of the quantity sought) less half the multiplier. Therefore that added to half the multiplier is the root (of the quantity required); and its square, of course, is the number sought. Rang."
+      }
+    ],
+    "unclear": [
+      "Note 2: the accent on the n of the first word \"Guńa\" is short, almost a dot; read as an acute, as in \"mula-guńa\"."
+    ]
+  },
+  {
+    "entry": 64,
+    "pages": [
+      125,
+      126
+    ],
+    "text": "Example (the root subtracted, and the difference given). One pair out of a flock of geese remained sporting in the water, and saw seven times the half of the square-root of the flock proceeding to the shore tired of the diversion. Tell me, dear girl, the number of the flock.\nStatement: Coeff. 7/2. Given 2. Half the coefficient is 7/4. Its square 49/16; added to the given number, makes 81/16; the square root of which is 9/4. Half the coefficient being added, the sum is 16/4; or, reduced to least terms, 4. This squared is 16; the number of the flock, as required.",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 65,
+    "pages": [
+      126
+    ],
+    "text": "Example (the root added and the sum given). Tell me what is the number, which, added to nine times its square-root, amounts to twelve hundred and forty?\nStatement: Coeff. 9. Given 1240. Answer 961.",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 66,
+    "pages": [
+      126
+    ],
+    "text": "Example (the root and a fraction both subtracted). Of a flock of geese, ten times the square-root of the number departed for the Mánasa lake, on the approach of a cloud: an eighth part went to a forest of St'halapadminís: three couples were seen engaged in sport, on the water abounding with delicate fibres of the lotus. Tell, dear girl, the whole number of the flock.\nStatement: Coeff. 10. Fraction 1/8. Given 6.\nBy the [second] rule (§ 63); unity, less the numerator of the fraction, is 7/8; and the coefficient and given number, being both divided by that, become 80/7 and 48/7; and the half coefficient is 40/7. With these, proceeding by the [first] rule (§ 62), the number of the flock is found 144.",
+    "footnotes": [
+      {
+        "page": 126,
+        "mark": "1",
+        "text": "Wild geese are observed to quit the plains of India, at the approach of the rainy season; and the lake called Mánasaróvar (situated in the Ún- or Hún-dés) is covered with water-fowl, geese especially, during that season. The Hindus suppose the whole tribe of geese to retire to the holy lake at the approach of rain. The bird is sacred to Brahmá."
+      },
+      {
+        "page": 126,
+        "mark": "2",
+        "text": "The plant intended is not ascertained. The context would seem to imply that it is arboreous: as the term signifies forest."
+      }
+    ],
+    "unclear": [
+      "Note 1: a small mark between the r and the first a of \"Brahmá\" is taken as a speck, not an accent."
+    ]
+  },
+  {
+    "entry": 67,
+    "pages": [
+      126,
+      127
+    ],
+    "text": "Example. The son of Prit'ha, irritated in fight, shot a quiver of arrows to slay Carńa. With half his arrows, he parried those of his antagonist; with four times the square-root of the quiver-full, he killed his horses; with six arrows, he slew Śalya; with three he demolished the umbrella, standard and bow; and with one, he cut off the head of the foe. How many were the arrows, which Arjuna let fly?\nStatement: Fraction 1/2. Coeff. 4. Given 10.\nThe given number and coefficient being divided (by unity less the fraction) become 20 and 8; and proceeding by the rule (§ 63), the number of arrows comes out 100.",
+    "footnotes": [
+      {
+        "page": 126,
+        "mark": "3",
+        "text": "This example is likewise inserted in the Víja-gańita, § 133."
+      },
+      {
+        "page": 126,
+        "mark": "4",
+        "text": "Arjuna, surnamed Párt'ha: his matronymic from Prĭt'há or Kunt'hí."
+      },
+      {
+        "page": 127,
+        "mark": "1",
+        "text": "One of the Cauravas, and charioteer of Carńa."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 68,
+    "pages": [
+      127
+    ],
+    "text": "Example. The square-root of half the number of a swarm of bees is gone to a shrub of jasmin; and so are eight-ninths of the whole swarm: a female is buzzing to one remaining male that is humming within a lotus, in which he is confined, having been allured to it by its fragrance at night. Say, lovely woman, the number of bees.\nHere eight-ninths of the quantity, and the root of its half, are negative [and consequently subtractive] from the quantity: and the given number is two of the specific things. The negative quantity and the number given, being halved, bring out half the quantity sought. Thus,\nStatement: Fraction -8/9. Coeff. -1/2. Given 1/1.\nA fraction of half the quantity is the same with half the fraction of the quantity: the fraction is therefore set down [unaltered].\nHere, proceeding as above directed, there comes out half the quantity, 36; which, being doubled, is the number of bees in the swarm, 72.",
+    "footnotes": [
+      {
+        "page": 127,
+        "mark": "2",
+        "text": "Inserted also in the Víja-gańita. § 132."
+      },
+      {
+        "page": 127,
+        "mark": "3",
+        "text": "Málatí, Jasminum grandiflorum."
+      },
+      {
+        "page": 127,
+        "mark": "4",
+        "text": "The lotus being open at night and closed in the day, the bee might be caught in it. Gań."
+      },
+      {
+        "page": 127,
+        "mark": "5",
+        "text": "In such questions, it is necessary to observe whether the coefficient of the root be so of the root of the whole number, or of that of its part. For that quantity is found, of whose root the coefficient is used. But, in the present case, the root of half the quantity is proposed; and accordingly, the half of the quantity will be found by the rule. The number given, however, belongs to the entire quantity. Therefore, taking half the given number, half the required number is to be brought out by the process before directed. Manó. and Súr."
+      }
+    ],
+    "unclear": [
+      "The minus signs of -8/9 and -1/2 are printed as a dot at the upper left of each fraction, not directly over it.",
+      "Note 2: the accent on the n of \"gańita\" is short, almost a dot; read as an acute."
+    ]
+  },
+  {
+    "entry": 69,
+    "pages": [
+      127,
+      128
+    ],
+    "text": "Example. Find quickly, if thou have skill in arithmetic, the quantity, which added to its third part and eighteen times its square root, amounts to twelve hundred.\nStatement: Fraction 1/3. Coeff. 18. Given 1200.\nHere, dividing the coefficient and given number by unity added to the fraction [§ 63] and proceeding as before directed, the number is brought out, 576.",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 70,
+    "pages": [
+      129
+    ],
+    "text": "Rule of three terms.\nThe first and last terms, which are the argument and requisition, must be of like denomination; the fruit, which is of a different species, stands between them: and that, being multiplied by the demand and divided by the first term, gives the fruit of the demand. In the inverse method, the operation is reversed.",
+    "footnotes": [
+      {
+        "page": 129,
+        "mark": "1",
+        "text": "The rule of proportion, direct and inverse, simple and compound, including barter, has been similarly treated by Brahmegupta, Arithm. § 10—13; and by Śríd'hara (adding, however, as a distinct article, the sale of live animals and slaves, which Bháscara places under the rule of three inverse). Gań. sár. § 58—90."
+      },
+      {
+        "page": 129,
+        "mark": "2",
+        "text": "Trairáśica, calculation belonging to a set of three terms.—Gang. Rule of three.\nThe first term is pramáńa, the measure or argument; the second is its fruit, phala, or produce of the argument; the third is ich'há, the demand, requisition, desire or question. Gań."
+      },
+      {
+        "page": 129,
+        "mark": "3",
+        "text": "Ich'há-phala, produce of the requisition, or fruit of the question: it is of the same denomination or species with the second term."
+      },
+      {
+        "page": 129,
+        "mark": "4",
+        "text": "See § 74."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 71,
+    "pages": [
+      129
+    ],
+    "text": "Example. If two and a half palas of saffron be obtained for three-sevenths of a nishca; say instantly, best of merchants, how much is got for nine nishcas?\nStatement: 3/7 5/2 9/1. Answer: 52 palas and 2 carshas.",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 72,
+    "pages": [
+      129
+    ],
+    "text": "Example. If one hundred and four nishcas are got for sixty-three palas of best camphor, consider and tell me, friend, what may be obtained for twelve and a quarter palas?\nStatement: 63 104 49/4. Answer: 20 nishcas, 3 drammas, 8 pańas, 3 cácinís, 11 cowryshells and 1/9th part.",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 73,
+    "pages": [
+      129,
+      130
+    ],
+    "text": "Example. If a c'hárí and one eighth of rice, may be procured for two drammas, say quickly what may be had for seventy pańas?\nStatement (reducing drammas to pańas): 32 9/8 70.\nAnswer: 2 c'hárís, 7 dróńas, 1 ád̀'haca, 2 prast'has.",
+    "footnotes": [],
+    "unclear": [
+      "ád̀'haca: the grave accent is printed about halfway between the a (which has its own acute) and the d; put on the d."
+    ]
+  },
+  {
+    "entry": 74,
+    "pages": [
+      130
+    ],
+    "text": "Rule of three inverse.\nIf the fruit diminish as the requisition increases, or augment as that decreases, they, who are skilled in accounts, consider the rule of three terms to be inverted.\nWhen there is diminution of fruit, if there be increase of requisition, and increase of fruit if there be diminution of requisition, then the inverse rule of three is [employed]. For instance,",
+    "footnotes": [
+      {
+        "page": 130,
+        "mark": "1",
+        "text": "Vyasta-trairáśica or Vilóma-trairáśica, rule of three terms inverse."
+      },
+      {
+        "page": 130,
+        "mark": "2",
+        "text": "The method of performing the inverse rule has been already taught (§ 70). \"In the inverse method, the operation is reversed.\" That is, the fruit is to be multiplied by the argument and divided by the demand. Súr.\nWhen fruit increases or decreases, as the demand is augmented or diminished, the direct rule (crama-trairáśica) is used. Else the inverse. Gań."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 75,
+    "pages": [
+      130
+    ],
+    "text": "When the value of living beings is regulated by their age; and in the case of gold, where the weight and touch are compared; or when heaps are subdivided; let the inverted rule of three terms be [used].",
+    "footnotes": [
+      {
+        "page": 130,
+        "mark": "3",
+        "text": "Slaves and cattle. The price of the older is less; of the younger, greater. Gang. and Súr."
+      },
+      {
+        "page": 130,
+        "mark": "4",
+        "text": "Colour on the touchstone. See Alligation, § 101."
+      },
+      {
+        "page": 130,
+        "mark": "5",
+        "text": "See Chap. 10. When heaps of grain, which had been meted with a small measure, are again meted with a larger one, the number decreases; and when those, which had been meted with a large measure, are again meted with a smaller one, there is increase of number. Gang and Súr."
+      }
+    ],
+    "unclear": [
+      "Footnote 5: no full point is visible after Gang."
+    ]
+  },
+  {
+    "entry": 76,
+    "pages": [
+      130
+    ],
+    "text": "Example. If a female slave sixteen years of age, bring thirty-two [nishcas], what will one aged twenty cost? If an ox, which has been worked a second year, sell for four nishcas, what will one, which has been worked six years, cost?\n1st Qu. Statement: 16 32 20. Answer: 25 3/5 nishcas.\n2d Qu. Statement: 2 4 6. Answer: 1 1/3 nishca.",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 77,
+    "pages": [
+      130,
+      131
+    ],
+    "text": "Example. If a gadyánaca of gold of the touch of ten may be had for one nishca [of silver], what weight of gold of fifteen touch may be bought for the same price?\nStatement: 10 1 15. Answer 2/3.",
+    "footnotes": [],
+    "unclear": [
+      "Answer 2/3: the numerator is blotted with ink; its shape is a 2."
+    ]
+  },
+  {
+    "entry": 78,
+    "pages": [
+      131
+    ],
+    "text": "Example. A heap of grain having been meted with a measure containing seven ád̀'hacas, if a hundred such measures were found, what would be the result with one containing five ád̀'hacas?\nStatement: 7 100 5. Answer 140.",
+    "footnotes": [],
+    "unclear": [
+      "ád̀'hacas (twice): the grave accent is printed about halfway between the a (which has its own acute) and the d; put on the d."
+    ]
+  },
+  {
+    "entry": 79,
+    "pages": [
+      131
+    ],
+    "text": "Rule of compound proportion.\nIn the method of five, seven, nine or more terms, transpose the fruit and divisors; and the product of multiplication of the larger set of terms, being divided by the product of the less set of terms, the quotient is the produce [sought].",
+    "footnotes": [
+      {
+        "page": 131,
+        "mark": "1",
+        "text": "This, which is the compound rule of three, comprises, according to the remark of Gańéśa, two or more sets of three terms (trairáśica); or two or more proportions (anupáta), as Súryadása observes. \"Thus the rule of five (pancha-ráśica) comprises two proportions; that of seven (sapta-ráśica), three; that of nine (nava-ráśica), four; and that of eleven (écádaśa-ráśica), five.\""
+      },
+      {
+        "page": 131,
+        "mark": "2",
+        "text": "Meaning eleven.—Manó. Eleven or more.—Súr. It is a rule for finding a sixth term, five being given; (or, from seven known terms; an eighth; from nine, a tenth; from eleven, a twelfth)."
+      },
+      {
+        "page": 131,
+        "mark": "3",
+        "text": "Gańéśa and the commentator of the Vásaná understand this last word (ch'hid divisor) as relating to denominators of fractions; and the transposing of them (if any there be) is indeed right: accordingly the author gives, under this rule, an example of working with fractions (§ 81). But the Manóranjana and Súryadása explain it otherwise; and the latter cites an ancient commentary entitled Gańita-caumudí (also quoted by Ranganát'ha) in support of his exposition. 'There are two sets of terms; those which belong to the argument; and those which appertain to the requisition. The fruit, in the first set, is called produce of the argument; that, in the second, is named divisor of the set. They are to be transposed, or reciprocally brought from one set to the other. That is, put the fruit in the second set; and place the divisor in the first. Would it not be enough to say transpose the fruits of both sets? The author of the Caumudí replies \"the designation of divisor serves to indicate, that, after transposition, the fruit of the second set, being included in the product of the multiplication of the less set of terms, the product of the greater set is to be divided by it.\" 'Some, however, interpret it as relative to fractions [\"transpose denominators, if any there be.\"—Gang.] But that is wrong: for the word would be superfluous.'"
+      },
+      {
+        "page": 131,
+        "mark": "4",
+        "text": "Bahu-ráśi (pacsha), set of many terms: the one which is most numerous. (That, to which the fruit is brought, is the larger set.—Gang. Or, if there be fruit on both sides, that, in which the fruit of the requisition is.—Gań.) Laghu-ráśi, set of fewer terms; that, which is less numerous."
+      }
+    ],
+    "unclear": [
+      "Footnote 2: the stop after 'seven known terms' is small and looks like a semicolon; it could be a comma with a speck above it."
+    ]
+  },
+  {
+    "entry": 80,
+    "pages": [
+      132
+    ],
+    "text": "Example. If the interest of a hundred for a month be five, say what is the interest of sixteen for a year? Find likewise the time from the principal and interest; and knowing the time and produce, tell the principal sum.\nStatement: [1 / 100 / 5] [12 / 16] Answer: the interest is 9 3/5.\nTo find the time; Statement: [1 / 100 / 5] [16 / 48/5] Answer: months 12.\nTo find the principal; Statement: [1 / 100 / 5] [12 / 48/5] Answer: principal 16.",
+    "footnotes": [
+      {
+        "page": 132,
+        "mark": "1",
+        "text": "Transposing the fruit, [1 / 100] [12 / 16 / 5] Product of the larger set, 960 of the less set, 100. Quotient, 960/100 or 48/5."
+      },
+      {
+        "page": 132,
+        "mark": "2",
+        "text": "Transposing both fruits, [1 / 100 / 48/5] [16 / 5] and the denominator, [1 / 100 / 48] [16 / 5 / 5]\nProduct of the larger set, 4800 of the less set, 400. Quotient, 12."
+      },
+      {
+        "page": 132,
+        "mark": "3",
+        "text": "Transposing both fruits, [1 / 100 / 48/5] [12 / 5] and the denominator, [1 / 100 / 48] [12 / 5 / 5]\nProduct of the larger set 4800 of the less set 300. Quotient, 16."
+      }
+    ],
+    "unclear": [
+      "First statement: the second column is empty in the third (bottom) place.",
+      "Second statement (time): the second column is empty in the first (top) place.",
+      "Third statement (principal): the second column is empty in the second (middle) place, beside 100.",
+      "Footnote 1: the first column is empty in the third (bottom) place.",
+      "Footnote 2: in the first pair the second column is empty in the first (top) place; in the second pair the second column is empty in the first (top) place and the first column in the fourth (bottom) place.",
+      "Footnote 3: in the first pair the second column is empty in the second place, beside 100; in the second pair the second column is empty in the second place, beside 100, and the first column in the fourth (bottom) place."
+    ]
+  },
+  {
+    "entry": 81,
+    "pages": [
+      132
+    ],
+    "text": "Example. If the interest of a hundred for a month and one-third, be five and one fifth, say what is the interest of sixty-two and a half for three months and one fifth?\nStatement: [4/3 / 100/1 / 26/5] [16/5 / 125/2] Answer: interest 7 4/5.",
+    "footnotes": [
+      {
+        "page": 132,
+        "mark": "4",
+        "text": "Transposing the fruit, [4/3 / 100/1] [16/5 / 125/2 / 26/5] and the denominators, [4 / 5 / 100 / 2 / 5] [16 / 3 / 125 / 1 / 26] Abridging by correspondent reduction on both sides [1 / 5 / 4 / 2 / 5] [4 / 3 / 5 / 1 / 26], and by further reduction, [1 / 1 / 1 / 1 / 5] [1 / 3 / 1 / 1 / 13] Answer 39/5 or 7 4/5"
+      },
+      {
+        "page": 132,
+        "mark": "*",
+        "text": "The Manóranjana teaches to abridge the work by reduction of terms on both sides by their common divisors."
+      }
+    ],
+    "unclear": [
+      "Statement: the second column is empty in the third (bottom) place.",
+      "Statement and answer: the denominator 5 of 26/5 and of 7 4/5 is blotted.",
+      "Footnote 4: in the first pair the first column is empty in the third (bottom) place.",
+      "Footnote 4: the comma after the pair ending 5 and 26 is printed on the top line, after the 4.",
+      "Footnote 4: the numerator of the last fraction, 7 4/5, is blotted and could be another figure, such as 2. No full stop is visible after it."
+    ]
+  },
+  {
+    "entry": 82,
+    "pages": [
+      133
+    ],
+    "text": "Example of the rule of seven: If eight, best, variegated, silk scarfs, measuring three cubits in breadth and eight in length, cost a hundred [nishcas]; say quickly, merchant, if thou understand trade, what a like scarf, three and a half cubits long and half a cubit wide, will cost.\nStatement: [3 / 8 / 8 / 100] [1/2 / 7/2 / 1] Answer: Nishca 0, drammas 14, pańas 9, cáciní 1, cowryshells 6 2/3.",
+    "footnotes": [
+      {
+        "page": 133,
+        "mark": "1",
+        "text": "Transposing fruit and denominators; [3 / 2 / 8 / 2 / 8] [1 / 7 / 1 / 100] Product of larger set, 700 of less set, 768. Quotient, 0 14 9 1 6 2/3"
+      }
+    ],
+    "unclear": [
+      "Statement: the second column is empty in the fourth (bottom) place.",
+      "Footnote 1: the second column is empty in the second and fourth places, beside the two 2s; the first column is empty in the sixth (bottom) place, beside 100.",
+      "Footnote 1: the denominator of the last fraction, 6 2/3, is blotted. No full stop is visible after it."
+    ]
+  },
+  {
+    "entry": 83,
+    "pages": [
+      133
+    ],
+    "text": "Example of the rule of nine: If thirty benches, twelve fingers thick, square of four wide, and fourteen cubits long, cost a hundred [nishcas]; tell me, my friend, what price will fourteen benches fetch, which are four less in every dimension?\nStatement: [12 / 16 / 14 / 30 / 100] [8 / 12 / 10 / 14] Answer: Nishcas 16 2/3.",
+    "footnotes": [
+      {
+        "page": 133,
+        "mark": "2",
+        "text": "Transposing fruit, [12 / 16 / 14 / 30] [8 / 12 / 10 / 14 / 100] abridging by correspondent reduction on both sides; [1 / 2 / 1 / 3] [1 / 1 / 1 / 1 / 100] Product of larger set, 100 of less set, 6. Quotient, 16 2/3"
+      }
+    ],
+    "unclear": [
+      "Statement: the second column is empty in the fifth (bottom) place.",
+      "Answer: both figures of the fraction in 16 2/3 are blotted, the denominator most.",
+      "Footnote 2: in both pairs the first column is empty in the fifth (bottom) place, beside 100.",
+      "Footnote 2: the letter o in 'Quotient' and in 'of less set' is broken at the foot and looks like n ('Quntient', 'nf').",
+      "Footnote 2: the denominator of the last fraction, 16 2/3, is blotted and hard to read. No full stop is visible after it."
+    ]
+  },
+  {
+    "entry": 84,
+    "pages": [
+      133,
+      134
+    ],
+    "text": "Example of the rule of eleven: If the hire of carts to convey the benches of the dimensions first specified, a distance of one league (gavyúti,) be eight drammas; say what should be the cart-hire for bringing the benches last mentioned, four less in every dimension, a distance of six leagues? Statement: [12 / 16 / 14 / 30 / 1 / 8] [8 / 12 / 10 / 14 / 6] Answer: Drammas 8.",
+    "footnotes": [
+      {
+        "page": 133,
+        "mark": "3",
+        "text": "Gavyúti; two cróśas or half a yójana: it contains 4000 dańd̀as or fathoms; about 8000 yards; and is about 3, 8 B. miles: the cróśa being 1, 9 B. m. See As. Res. 5. 105."
+      },
+      {
+        "page": 134,
+        "mark": "1",
+        "text": "Transposing the fruit, [12 / 16 / 14 / 30 / 1] [8 / 12 / 10 / 14 / 6 / 8] abridging by correspondent reduction on both sides, [1 / 2 / 1 / 3 / 1] [1 / 1 / 1 / 1 / 6 / 8] and by further reduction, [1 / 1 / 1 / 1 / 1] [1 / 1 / 1 / 1 / 2 / 4]\nProduct of larger set, 8 of less set, 1 Quotient, 8."
+      }
+    ],
+    "unclear": [
+      "The statement is at the top of page 134 and starts at the margin, so it is written as continuing the paragraph.",
+      "Statement: the second column is empty in the sixth (bottom) place.",
+      "Footnote 3 (page 133): in 'dańd̀as' an acute and a grave accent stand close together between n and d; the acute is put on n and the grave on d.",
+      "Footnote 1 (page 134): in all three pairs the first column is empty in the sixth (bottom) place."
+    ]
+  },
+  {
+    "entry": 85,
+    "pages": [
+      134
+    ],
+    "text": "Rule of barter; half a stanza.\nSo in barter likewise, the same process is [followed;] transposing both prices, as well as the divisors.",
+    "footnotes": [
+      {
+        "page": 134,
+        "mark": "2",
+        "text": "Bháńd̀a-prati-bháńd̀aca commodity for commodity; computation of the exchange of goods (vastu-vinimaya-gańita,—Gang.): barter."
+      },
+      {
+        "page": 134,
+        "mark": "3",
+        "text": "Gangád'hara, Súryadása and the Manóranjana so read this passage: karánś-cha maulyé. But Gańéśa and Ranganát'ha have the affirmative adverb sadá-hi, in place of the words \"and the divisors;\" haránś-cha. At all events, the transposition of denominators takes place, as usual; and so does that of the lower term, as in the rule of five; to which, as Súryadáśa remarks, this is analogous. It comprises two proportions, thus stated by him from the example in the text. \"If for one pańa, thirty pomegranates may be had, how many for sixteen? Answer, 480. Again, if for three hundred mangoes, four hundred and eighty pomegranates may be had, how many for ten? Answer, 16. Here thirty is first multiplied by sixteen and then divided by one; and then multiplied by ten and divided by three hundred. For brevity, the prices are transposed, and the result is the same.\" Súr."
+      }
+    ],
+    "unclear": [
+      "Footnote 2: in 'Bháńd̀a' and 'bháńd̀aca' an acute and a grave accent stand close together between n and d; the acute is put on n and the grave on d.",
+      "Footnote 3: the first letter of 'karánś-cha' (before 'maulyé') looks like k, but it is worn and could be h, as in 'haránś-cha' two lines below.",
+      "Footnote 3: a speck stands above the full stop after 'maulyé'.",
+      "Footnote 3: the third name is printed 'Súryadáśa', with an accent on the s, unlike the first."
+    ]
+  },
+  {
+    "entry": 86,
+    "pages": [
+      134
+    ],
+    "text": "Example. If three hundred mangoes be had in this market for one dramma, and thirty ripe pomegranates for a pańa, say quickly, friend, how many should be had in exchange for ten mangoes?\nStatement: [16 / 300 / 10] [1 / 30] Answer: 16 pomegranates.",
+    "footnotes": [
+      {
+        "page": 134,
+        "mark": "4",
+        "text": "Transposing the prices, [1 / 300 / 10] [16 / 30] and, transferring the fruit, [1 / 300] [16 / 30 / 10] Then product of the larger set, 4800 of the less set, 300. Quotient, 16. Or, by correspondent reduction, [1 / 10] [16 / 1 / 10] and further [1 / 1] [16 / 1 / 1] Whence products [16 / 1] and quotient 16."
+      }
+    ],
+    "unclear": [
+      "Statement: the second column is empty in the third (bottom) place.",
+      "Footnote 4: in the first pair the second column is empty in the third (bottom) place; in the second, third and fourth pairs the first column is empty in the third (bottom) place."
+    ]
+  }
+]

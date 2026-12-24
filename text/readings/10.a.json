@@ -1,0 +1,91 @@
+[
+  {
+    "entry": 233,
+    "pages": [
+      199
+    ],
+    "text": "Rule. The tenth part of the circumference is equal to the depth [height] in the case of coarse grain; the eleventh part, in that of fine; and the ninth, in the instance of bearded corn. A sixth of the circumference being squared and multiplied by the depth [height], the product will be the solid cubits: and they are c'hárís of Magad'ha.",
+    "footnotes": [
+      {
+        "page": 199,
+        "mark": "1",
+        "text": "Ráśi-vyavahára determination of a mound, meaning of grain."
+      },
+      {
+        "page": 199,
+        "mark": "2",
+        "text": "Béd'ha depth. See § 217. Here it is the perpendicular from the top of the mound of corn to the ground.—Gań. It is the height in the middle from the ground to the summit of the mound of grain.—Súr."
+      },
+      {
+        "page": 199,
+        "mark": "3",
+        "text": "Ańu, sucshma-d'hánya, fine grain, as mustard seed, &c.—Gań. As Paspalum Kora, &c.—Manór. As wheat, &c.—Súr.\nAnańu, st'húla-d'hánya, coarse grain, as chiches (Cicer arietinum).—Gań. and Súr. As wheat, &c.—Manóranjana. Barley, &c.—Ch. on Brahm.\nŚúcin, śúca-d'hánya, bearded corn, as rice, &c.\nThe coarser the grain, the higher the mound. The rule is founded on trial and experience; and, for other sorts of grain, other proportions may be taken, as 9 1/2 or 10 1/2, or 12 times the height, equal to the circumference.—Gań. and Súr. The rule, as it is given in the text, is taken from Brahmegupta.—Arithm. of Brahm. § 50."
+      },
+      {
+        "page": 199,
+        "mark": "4",
+        "text": "This is a rough calculation, in which the diameter is taken at one-third of the circumference. The content may be found with greater precision by taking a more nearly correct proportion between the circumference and diameter. Gań."
+      },
+      {
+        "page": 199,
+        "mark": "5",
+        "text": "See § 7. The proportion of the c'hárí or other dry measure of any province to the solid cubit being determined, a rule may be readily formed for computing the number of such measures in a conical mound of grain. Gańéśa accordingly delivers rules by him devised for the c'hárí of Nandigráma and for that of Dévagiri: 'the circumference measured by the human cubit, squared and divided by sixteen, gives the chárí of Nandigráma; and by sixty, that of Dévagiri.' He further observes, that a vessel measuring a span every way contains a mańa; that one measured by a cubit every way, taking the natural human cubit, contains eight mańas; and that the cubit, intended by the text, is a measure in use with artisans, called in vulgar speech gaj [or gaz]; and a c'hárí, equal to such a solid cubit, will contain twenty-five mańas and three quarters."
+      },
+      {
+        "page": 202,
+        "mark": "*",
+        "text": "In the vernacular dialect, Nandigaon and Déögir: the latter is better known by the name of Dauletabad, which the Emperor Muhammed conferred on it in the 14th century. The Hindus, however, have continued to it its ancient name of Dévagiri, mountain of the gods. Nandigráma, the town or village of Nandi (Siva's bull and vehicle), retains the antique name; and is situated about 65 miles west of Dévagiri; and is accordingly said by this commentator in the colophon of his work to be near that remarkable place."
+      }
+    ],
+    "unclear": [
+      "Note 5: 'chárí' of Nandigráma is printed without the apostrophe after c, unlike the other places.",
+      "Note *: 'Déögir' seems to have two dots over the o; the print is small and heavy.",
+      "Note *: no accent can be seen on the S of 'Siva'."
+    ]
+  },
+  {
+    "entry": 234,
+    "pages": [
+      199,
+      202
+    ],
+    "text": "Example. Mathematician, tell me quickly how many c'hárís are contained in a mound of coarse grain standing on even ground, the circumference of which (mound) measures sixty cubits? and separately say how many in a like mound of fine grain and in one of bearded corn?\nStatement: [Figure: circle; 60, slanted, outside it at the upper left] Circumference 60. Height 6.\nAnswer: 600 c'hárís of coarse grain. But of fine grain, height 60/11, and quantity thence deduced 6000/11. So, of bearded corn, height 60/9, and quantity 6000/9 c'hárís.",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 235,
+    "pages": [
+      202
+    ],
+    "text": "Rule: In the case of a mound piled against the side of a wall, or against the inside or outside of a corner of it, the product is to be sought with the circumference multiplied by two, four, and one and a third; and is to be divided by its own multiplier.",
+    "footnotes": [
+      {
+        "page": 202,
+        "mark": "1",
+        "text": "Against the wall, the mound is half a cone; in the inner corner, a quarter of one; and against the outer corner, three quarters. The circumference intended is a like portion of a circular base; and the rule finds the content of a complete cone, and then divides it in the proportion of the part. See Gań. &c."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 236,
+    "through": 237,
+    "pages": [
+      202,
+      203
+    ],
+    "text": "Example: two stanzas. Tell me promptly, friend, the number of solid cubits contained in a mound of grain, which rests against the side of a wall, and the circumference of which measures thirty cubits; and that contained in one piled in the inner corner and measuring fifteen cubits; as also in one raised against the outer corner and measuring nine times five cubits.\nStatement: [Figure: rectangle, wider than high; inside it, a half circle hanging from the top side, and a quarter circle in the top right corner; outside it, three quarters of a circle around the bottom left corner, from the left side to the bottom side; 30 inside the half circle, 15, slanted, inside the quarter circle, 45, slanted, inside the three-quarter circle at its lower left]\nTwice the first-mentioned circumference is 60. Four times the next is 60. The last multiplied by one and a third is likewise 60. With these the product is alike 600. This, being divided by the respective multipliers, gives the several answers, 300, 150 and 450.",
+    "footnotes": [
+      {
+        "page": 203,
+        "mark": "1",
+        "text": "For coarse grain: but the product is 6000/11 for fine; and 6000/9 for bearded corn: and the answers are 3000/11, 1500/11, 4500/11; and 3000/9, 1500/9, 4500/9. Gań. &c."
+      }
+    ],
+    "unclear": [
+      "Note 1: 'but' looks like 'bnt', which may be a worn u or a turned letter.",
+      "'Twice the first-mentioned' is slightly indented beside the figure, so it is given as a new paragraph."
+    ]
+  }
+]

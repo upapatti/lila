@@ -1,0 +1,64 @@
+[
+  {
+    "entry": 224,
+    "through": 225,
+    "pages": [
+      196
+    ],
+    "text": "Rule: a stanza and a half. The area of the plane figure [or base] of the stack, multiplied by the height, will be the solid content. The content of the whole pile, being divided by that of one brick, the number of bricks is found. The height of the stack, divided by that of one brick, gives the number of layers. So likewise with piles of stones.",
+    "footnotes": [
+      {
+        "page": 196,
+        "mark": "1",
+        "text": "Chiti-vyavahára."
+      },
+      {
+        "page": 196,
+        "mark": "2",
+        "text": "To find the solid content of a stack or pile of bricks, or of stones or other things of uniform dimensions: also the number of bricks and of strata contained in the stack."
+      },
+      {
+        "page": 196,
+        "mark": "3",
+        "text": "Chiti: a pile or stack: an oblong with quadrangular sides.\nUchch'hraya, Uchch'hrĭti, Auchchya, height.\nStara, layer or stratum."
+      },
+      {
+        "page": 196,
+        "mark": "4",
+        "text": "The principle of the rule is obvious: being the extension of the preceding rule concerning the content of excavations, to a solid pile; and the application of the rule of proportion. Gań."
+      }
+    ],
+    "kind": "rule",
+    "plain": "The area of the base of a stack multiplied by its height is its solid content. Divide that by the content of one brick to get the number of bricks. Divide the height of the stack by the height of one brick to get the number of layers. Piles of stones are worked the same way.",
+    "speaker": "The rule is the author's, a stanza and a half. \"[or base]\" is an addition in square brackets. Notes 1 to 3 are unsigned, and note 3 lists the Sanskrit names for a stack, its height and a layer. Note 4 is Ganesa's.",
+    "sums": [],
+    "noSums": "States a method. Entry 226-227 has the numbers.",
+    "editions": [],
+    "settled": "Checked at 300 dpi. The mark in \"Uchch'hrĭti\" is a breve, as in other words with the same vowel. It is set a little to the left of the i. Note 1 belongs to the chapter title.",
+    "smallDifferences": 0
+  },
+  {
+    "entry": 226,
+    "through": 227,
+    "pages": [
+      196
+    ],
+    "text": "Example: two stanzas. The bricks of the pile being eighteen fingers long, twelve broad and three high, and the stack being five cubits broad, eight long, and three high, say what is the solid content of that pile? and what the number of bricks? and how many the layers?\nStatement: [Figure: rectangular box drawn in outline, showing its front, top and right end; 3 to the right of the back upright edge of the right end, 5 beside the sloping bottom edge of the right end, 8 below the bottom edge of the front] Bricks 3/4, 1/2, 1/8.\nAnswer: Solid content of the brick 3/64; of the stack 120. Number of bricks 2560. Number of layers 24.\nSo likewise in the case of a pile of stones.",
+    "footnotes": [],
+    "kind": "example",
+    "plain": "The bricks are 18 fingers long, 12 broad and 3 high. The stack is 8 cubits long, 5 broad and 3 high. What is its content, and how many bricks and layers does it have? A brick is 3/64 of a solid cubit and the stack is 120. There are 2560 bricks in 24 layers.",
+    "speaker": "The question is the example, two stanzas. Worked answer; the page does not name its author.",
+    "sums": [
+      "18 / 24 = 3/4",
+      "12 / 24 = 1/2",
+      "3 / 24 = 1/8",
+      "3/4 * 1/2 * 1/8 = 3/64",
+      "8 * 5 * 3 = 120",
+      "120 / (3/64) = 2560",
+      "3 / (1/8) = 24"
+    ],
+    "editions": [],
+    "settled": "Checked at 300 dpi. The lower figures are partly filled with ink. They read 4, 2, 8 and 64, as in 1893, and the sums agree: 3 fingers of the 24 in a cubit are 1/8.",
+    "smallDifferences": 0
+  }
+]

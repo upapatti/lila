@@ -1,0 +1,10 @@
+---
+// Piles of coins that grow by the same amount, and a line that is not yet level with them.
+const times = (n: number) => Array.from({ length: n }, (_, i) => i);
+const piles = [2, 5, 8, 11, 14];
+---
+<rect x="-400" y="-60" width="1040" height="200" fill="#fbe3a4" />
+<path d="M-400 112V74H-330V58H-250V74H-120V62H-60V74H300V60H380V74H520V54H600V74H640V112Z" fill="#eec987" />
+<rect x="-400" y="110" width="1040" height="30" fill="#a56a3a" /><path d="M-400 119H640" stroke="#87532b" stroke-width="2" />
+{piles.flatMap((n, i) => times(n).map((j) => <rect x={32 + i * 36} y={103 - j * 6.6} width="31" height="6.6" rx="3" fill={j < 2 ? '#c98a12' : '#f0bd3c'} stroke="#7a4c12" stroke-width="1.2" />))}
+<path d="M16 82H224" stroke="#0f625f" stroke-width="4" stroke-linecap="round" /><circle cx="16" cy="82" r="7" fill="#0f625f" stroke="#fff" stroke-width="2" />

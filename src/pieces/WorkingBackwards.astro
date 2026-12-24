@@ -1,0 +1,122 @@
+---
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import Verdict from './controls/Verdict.astro';
+import { chains, choices } from './working-backwards.ts';
+const first = chains[0]!, initial = choices(first.steps.at(-1)!, first.steps.length);
+---
+<section class="piece" id="backwards" aria-label="Undo the steps">
+  <p class="wb-goal" data-goal></p>
+  <svg class="scene" data-chain aria-hidden="true"></svg>
+  <p class="sr" data-words></p>
+  <div class="controls">
+    <p class="wb-ask" aria-live="polite" data-question></p>
+    <div class="wb-choices" role="group" aria-label="Choose the step that undoes it" data-choices>
+      {initial.map((c, i) => <button type="button" data-option={i} set:html={c.words} />)}
+    </div>
+    <button type="button" class="main" data-run hidden>Send it through the steps</button>
+    <Verdict />
+    <svg class="wb-bar" viewBox="0 0 400 96" aria-hidden="true" data-bar style="display:none"></svg>
+    <p class="wb-ask" id="wb-chains">Try another chain:</p>
+    <div class="wb-chains" role="group" aria-labelledby="wb-chains">
+      {chains.map((c, i) => <button type="button" data-choose={i} aria-pressed={i === 0 ? 'true' : 'false'}>{c.name}</button>)}
+    </div>
+    <div data-ending hidden>
+      <Slider id="wb-end" min={3} max={20} value={5} less="Ending number down one" more="Ending number up one">Number it ends as: <output data-end>5</output></Slider>
+    </div>
+    <Reveal panel="wb-how" nudge="Try undoing a step first." />
+  </div>
+  <div id="wb-how" hidden><ol class="steps" data-method></ol></div>
+</section>
+
+<style is:global>
+  #backwards .wb-goal { margin: 0; font-weight: 600; }
+  #backwards .wb-ask { margin: 0; }
+  #backwards .wb-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+  #backwards .wb-choices button { padding: 0.2rem 0.25rem; min-height: 3.1rem; }
+  #backwards .wb-chains { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  #backwards .wb-chains button { padding: 0 0.7rem; font-size: 0.9rem; }
+  #backwards .wb-chains button[aria-pressed='true'] { background: var(--well); box-shadow: inset 0 0 0 1px var(--leaf); }
+  #backwards .verdict { min-height: 6.2rem; }
+  #backwards .wb-sum { white-space: nowrap; }
+  #backwards .wb-bar { max-width: 30rem; margin: 0 auto; }
+</style>
+
+<script>
+  import { reveal, slider, verdict } from './controls/controls.ts';
+  import { type Chain, bar, chains, checked, choices, drawing, goal, inWords, judge, lineOf, method, question } from './working-backwards.ts';
+
+  const root = document.querySelector<HTMLElement>('#backwards')!;
+  const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+  const say = verdict(root);
+  const options = [...root.querySelectorAll<HTMLButtonElement>('[data-option]')], names = [...root.querySelectorAll<HTMLButtonElement>('[data-choose]')];
+  const run = $<HTMLButtonElement>('[data-run]'), picture = $<SVGElement>('[data-bar]');
+  let chain: Chain = chains[0]!, end = chain.end, line = lineOf(chain, end), at = chain.steps.length, timer = 0;
+
+  function draw(lit = -1) {
+    const d = drawing(chain, line, at, lit), svg = $('[data-chain]');
+    svg.setAttribute('viewBox', `0 0 ${d.w} ${d.h}`);
+    svg.innerHTML = d.art;
+  }
+  function show(art: string) {
+    picture.innerHTML = art;
+    picture.style.display = art ? '' : 'none';
+  }
+  function ask() {
+    draw();
+    $('[data-question]').innerHTML = question(chain, line, at);
+    $('[data-words]').innerHTML = inWords(chain, line, at);
+    $<HTMLElement>('[data-choices]').hidden = at === 0;
+    run.hidden = at > 0;
+    if (at) choices(chain.steps[at - 1]!, at).forEach((c, i) => { options[i]!.innerHTML = c.words; });
+  }
+
+  function restart() {
+    clearTimeout(timer);
+    line = lineOf(chain, end);
+    at = chain.steps.length;
+    $('[data-goal]').textContent = goal(chain, end);
+    $('[data-end]').textContent = String(end);
+    $('[data-method]').innerHTML = method(chain, line).map((m) => `<li>${m.words}${m.bar && `<svg class="wb-bar" viewBox="0 0 400 96" aria-hidden="true">${m.bar}</svg>`}</li>`).join('');
+    // A new chain is a new guess, so the method closes.
+    if (!$<HTMLElement>('#wb-how').hidden) $<HTMLButtonElement>('[data-reveal]').click();
+    say({ right: false, words: 'Pick one of the three. A wrong one tells you why it fails.' });
+    show('');
+    ask();
+  }
+
+  options.forEach((b, i) => b.addEventListener('click', () => {
+    const step = chain.steps[at - 1]!, now = line[at]!, told = judge(step, choices(step, at)[i]!.step, now);
+    say(told);
+    if (!told.right) { show(bar(step, now, false)); return; }
+    show(bar(step, now, true));
+    at--;
+    ask();
+    // The buttons are gone once the number is found, so the keyboard goes on to what comes next.
+    if (!at) run.focus();
+    // The parts of the next step are shown before it is answered.
+    else if (bar(chain.steps[at - 1]!, line[at]!, false)) show(bar(chain.steps[at - 1]!, line[at]!, false));
+  }));
+
+  run.addEventListener('click', () => {
+    clearTimeout(timer);
+    const last = chain.steps.length;
+    const finish = () => { draw(last); say({ right: true, words: checked(chain, line) }); };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return finish();
+    const go = (i: number) => { if (i === last) return finish(); draw(i); timer = window.setTimeout(() => go(i + 1), 450); };
+    go(0);
+  });
+
+  reveal(root);
+  const ending = slider(root, 'wb-end', () => { end = ending.input.valueAsNumber; restart(); });
+  names.forEach((b, i) => b.addEventListener('click', () => {
+    chain = chains[i]!;
+    end = chain.end;
+    names.forEach((n, j) => n.setAttribute('aria-pressed', String(i === j)));
+    $<HTMLElement>('[data-ending]').hidden = !chain.ends;
+    if (chain.ends) [ending.input.min, ending.input.max] = chain.ends.map(String) as [string, string];
+    ending.input.valueAsNumber = end;
+    restart();
+  }));
+  restart();
+</script>

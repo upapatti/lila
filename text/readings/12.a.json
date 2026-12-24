@@ -1,0 +1,360 @@
+[
+  {
+    "entry": 248,
+    "pages": [210, 211],
+    "text": "Rule. In the first place, as preparatory to the investigation of a pulverizer, the dividend, divisor and additive quantity are, if practicable, to be reduced by some number. If the number, by which the dividend and divisor are both measured, do not also measure the additive quantity, the question is an ill put [or impossible] one.",
+    "footnotes": [
+      {
+        "page": 210,
+        "mark": "1",
+        "text": "Cut́t́aca-vyavahára or cut́t́acád'hyáya determination of a grinding or pulverizing multiplier, or quantity such, that a given number being multiplied by it, and the product added to a given quantity, the sum (or, if the additive be negative, the difference) may be divisible by a given divisor without remainder.\nSee Víja-Gańita, chapter 2, from which this is borrowed, the contents being copied, (with some variation of the order,) nearly word for word. For this, as well as the following chapter 13, on Combination, belongs to algebra rather than arithmetic; according to the remark of the commentator Gańéśa bhat́t́a: and they are here introduced, as he observes, and treated without employing algebraic forms, to gratify such as are unacquainted with analysis.\nThe commentator begins by asking ‘why this subject has been admitted into a treatise of arithmetic, while a passage of Árya-bhat́t́a expressly distinguishes it from both arithmetic and algebra: “the multifarious doctrine of the planets, arithmetic, the pulverizer, (cut́t́aca) and analysis (víja), and the rest of the science treating of seen objects;” and Brahmegupta, at the beginning of his chapter on Arithmetic, excludes it from this head; when describing the complete mathematician (see Arithm. of Brahm. § 1)? The commentator proceeds to answer,—‘Mathematics consist of two branches treating of known and of unknown quantity; as expressly declared: “The science of computation (gańita) is pronounced two-fold, denominated vyacta and avyacta (distinct and indistinct).” The investigation of the pulverizer, like the problem of the affected square, (varga-pracrĭti. See Víja-gańita, ch. 3), is comprehended in algebra, being subservient to its solutions; as hinted by the author. (See Víja. § 99). The separate mention of the head of investigation of the pulverizer, in passages of Árya-bhat́t́a and other ancient authors, as well as in those of Bháscara and the rest (“By arithmetic, by algebra, by investigation of the pulverizer, and by resolution of the affected square, answers are found”) is designed as an intimation of the difficulty and importance of the matter; not to indicate it as the subject of a separate treatise: and this, no less than the head of combination treated in the next chapter (chapter 13), with other topics (all exclusive of arithmetic, which comprises logistics and the rest of the enumerated heads terminating with measurement by shadow,) falls within algebra, as the precepts of the rules concur with exercise of sagacity to effect the solution. (See Víja, § 224). It is then true, concludes this commentator, that mathematics consist but of two branches. Nevertheless the subjects of this and of the following chapter are here introduced, to be treated without reference to algebraic solutions, as the Bhadra-gańita and other problems have found place in the arithmetical treatises of Náráyańa and other writers, to be there wrought without algebra; and for the same purpose of gratifying such as are not conversant with this branch. Gań.\nIn Brahmegupta's work the whole of algebra is comprised under this title of Cut́t́acád'hyáya, chapter on the pulverizer. See Brahm. ch. 18, and Chaturvéda on Brahmegupta, ch. 12, § 66."
+      },
+      {
+        "page": 210,
+        "mark": "*",
+        "text": "Seen, or physical; as opposed to astrology, which is considered to be conversant with matters of an unseen and spiritual nature, the invisible influence which connects effects with causes."
+      },
+      {
+        "page": 211,
+        "mark": "*",
+        "text": "Bhadra-gańita, on the construction of magical squares, &c. is the 13th head termed vyavahára, as Anca-pása oo combination of numerals, is the 14th, in Náráyańa's treatise of arithmetic entitled Caumudí."
+      },
+      {
+        "page": 211,
+        "mark": "1",
+        "text": "Cut́t́aca or Cut́t́a, from cut́t́, to grind or pulverize; (to multiply: all verbs importing tendency to destruction also signifying multiplication.—Gań.)\nThe term is here employed in a sense independent of its etymology to signify a multiplier such, that a given dividend being multiplied by it, and a given quantity added to (or subtracted from) the product, the sum (or difference) may be measured by a given divisor. Súr. on Víj.-gań. and Líl. Rang. on Vás. Gań. on Líl.\nThe derivative import is, however, retained in the present version to distinguish this from multiplier in general; cut́t́aca being restricted to the particular multiplier of the problem in question."
+      },
+      {
+        "page": 211,
+        "mark": "2",
+        "text": "Cshépa, or cshépaca, or yuti, additive. From cship to cast or throw in, and from yu to mix. A quantity superinduced, being either affirmative or negative, and consequently in some examples an additive, in others a subtractive, term.\nViśudd'hi, subtractive quantity, contradistinguished from cshépa additive, when this is restricted to an affirmative one. See § 263."
+      },
+      {
+        "page": 211,
+        "mark": "3",
+        "text": "Apavartana, abridgment; abbreviation.—Gań. Depression or reduction to least terms; division without remainder: also the number which serves to divide without residue; the common measure, or common divisor of equal division. Súr."
+      }
+    ],
+    "unclear": [
+      "Page 210 note 1: its sign is on the chapter title PULVERIZER, not in the text of 248. Placed here because the title has no entry of its own.",
+      "The two * notes (pages 210 and 211) hang from words inside note 1: 'seen' and 'other problems'.",
+      "Page 211 note 3: the sign 3 is printed twice, once in 248 (after 'some number.') and once in 249-251 (after 'common measure.').",
+      "Page 211 * note: 'oo combination' is clear in print, apparently a misprint for 'or'. 'Anca-pása' is small and blurred: no accent is visible on the A or the s.",
+      "Page 210 note 1: the single quotes opened before 'why' and before 'Mathematics' have no visible closing quote."
+    ]
+  },
+  {
+    "entry": 249,
+    "through": 251,
+    "source": "banerji1893",
+    "pages": [160],
+    "text": "The last remainder, when the dividend and divisor are mutually divided, is their common measure. Being divided by that common measure, they are termed reduced quantities. Divide mutually the reduced dividend and divisor, until unity be the remainder in the dividend. Place the quotients one under the other, and the additive quantity beneath them, and cipher at the bottom. By the penult multiply the number next above it and add the lowest term. Then reject the last and repeat the operation until a pair of numbers be left. The uppermost of these being abraded by the reduced dividend, the remainder is the quotient. The other (or lowermost) being in like manner abraded by the reduced divisor, the remainder is the multiplier.",
+    "footnotes": [
+      { "page": 211, "mark": "4", "text": "Drĭd'ha, firm: reduced by the common divisor to the least term. The word is applicable to the reduced additive, as well as to the dividend and divisor. Brahmegupta uses nich'héda and nirapavarta in this sense.—Brahm. 18, § 9." },
+      { "page": 160, "mark": "4", "text": "Tashta abraded; from taksh, to pare or abrade: divided, but the residue taken, disregarding the quotient.—Súr. As it were a residue after repeated subtractions.—Gang.\nTakshana, the abrader; the divisor employed in such operation." }
+    ],
+    "unclear": [
+      "Change of edition: from 'The last remainder' to 'Divide mutually the' is read from 1817 (colebrooke PDF page 211); from 'reduced dividend and divisor, until unity' to the end is read from 1893 (banerji PDF page 160).",
+      "The sign 3 after 'common measure' (1817) is also used in entry 248, so its note is left out here.",
+      "The two notes marked 4 are different notes: the first is from 1817, page 211, the second from 1893, page 160.",
+      "1817 note 4, 'Drĭd'ha': the mark over the i is blurred; it looks like a breve, perhaps with a dot or an accent at its right.",
+      "1893 note 4 is smudged; there is no comma visible after 'Tashta', and the stop after 'Súr' is blurred.",
+      "1893, 'and cipher': a blot stands between the two words; taken as a speck, not a sign."
+    ]
+  },
+  {
+    "entry": 252,
+    "source": "banerji1893",
+    "pages": [160, 161],
+    "text": "Thus precisely is the operation when the number of quotients is even. But if the number be odd, the numbers as found must be subtracted from their respective abraders, and the residues will be the true quotient and multiplier.",
+    "footnotes": [],
+    "unclear": ["Read wholly from 1893."]
+  },
+  {
+    "entry": 253,
+    "source": "banerji1893",
+    "pages": [163, 164],
+    "text": "Example. Say quickly, mathematician, what that multiplier is, by which two hundred and twenty-one being multiplied, and sixty-five added to the product, the sum divided by a hundred and ninety-five becomes exhausted.\nStatement: dividend 221, divisor 195. Additive 65. Here the dividend and divisor being mutually divided, the last of the remainders (or divisors) is 13. By this common measure, the dividend, divisor and additive, being reduced to their least terms, are dividend 17, divisor 15, additive 5. The reduced dividend and divisor being divided reciprocally, and the quotients put one under the other, the additive under them, and cipher at the bottom, the series which results is [1 / 7 / 5 / 0].\nThen multiplying by the penult the number above it and proceeding as directed, the two quantities are obtained [40 / 35]. These being abraded by the reduced dividend and divisor 17 and 15, the quotient and multiplier are obtained 6 and 5. Or, by the subsequent rule (§ 262), adding them to their abraders multiplied by an assumed number, the quotient and multiplier (putting 1) are 23 and 20; or putting 2, they are 40 and 35; and so forth.",
+    "footnotes": [
+      { "page": 163, "mark": "1", "text": "Valli, series." }
+    ],
+    "unclear": [
+      "Read wholly from 1893.",
+      "'Additive 65': the second i has not printed, leaving a gap ('Addit ve').",
+      "The full stops after the columns are printed beside the top numbers, 1 and 40.",
+      "'the quotient and multiplier (putting 1)': a blot stands after 'the', and another before 'an assumed'; taken as specks, not signs."
+    ]
+  },
+  {
+    "entry": 254,
+    "source": "banerji1893",
+    "pages": [164],
+    "text": "Rule. The multiplier is also found by the method of the pulverizer, the additive quantity and dividend, being either reduced by a common measure (or used unreduced). But if the additive and divisor be so reduced, the multiplier found, being multiplied by the common measure, is the true one.",
+    "footnotes": [
+      { "page": 164, "mark": "1", "text": "Gan." }
+    ],
+    "unclear": ["Read wholly from 1893.", "Note 1, 'Gan.', is smudged."]
+  },
+  {
+    "entry": 255,
+    "source": "banerji1893",
+    "pages": [164, 165],
+    "text": "Example. If thou be expert in the investigation of such questions, tell me the precise multiplier by which a hundred being multiplied, with ninety added to the product, or subtracted from it, the sum or the difference may be divisible by sixty-three without a remainder.\nStatement: dividend 100, divisor 63. Additive 90.\nThe quotient and multiplier are found by proceeding as before, 30 and 18.\nOr, the dividend and additive being reduced by the common measure ten, we get dividend 10, divisor 63, additive 9. Placing the quotients of reciprocal division, the additive quantity and cipher, one under the other, the series is [0 / 6 / 3 / 9 / 0]. And the multiplier is found by the former process 45. The quotient (3) is here not to be taken; and the number of quotients (of the series) being odd, the multiplier 45 is to be subtracted from its own abrader 63; the true multiplier is thus found 18. The dividend being multiplied by that multiplier, and the additive quantity being added, and the sum divided by the divisor, the quotient is found 30.\nOr, the divisor and additive quantity are reduced by the common measure nine. Dividend 100, Divisor 7. Additive 10. Here the quotients, the additive and cipher make the series [14 / 3 / 10 / 0] The multiplier is found 2, which, multiplied by the common measure 9, gives the true multiplier 18.\nOr, the dividend and additive are reduced, and further the divisor and additive, by common measures. Dividend 10, Divisor 7. Additive 1. Proceeding as before, the series is [1 / 2 / 1 / 0] The multiplier hence deduced is 2; which, taken into the common measure 9, gives 18: and hence, by multiplication and division, the quotient comes out 30.\nOr, adding the quotient and multiplier as found, to [multiples of] their divisors, the quotient and multiplier are 130 and 81; or 230 and 144; and so forth.",
+    "footnotes": [
+      { "page": 164, "mark": "2", "text": "An example of the subsequent rule in § 256." },
+      { "page": 212, "mark": "1", "text": "As 330 and 201; &c. Gang." }
+    ],
+    "unclear": [
+      "Change of edition: from 'Example. If thou be expert' to 'the quotient is found 30.' is read from 1893 (banerji PDF pages 164 and 165); from 'Or, the divisor and additive quantity are reduced' to the end is read from 1817 (colebrooke PDF page 212).",
+      "1893, 'the multiplier 45 is to be subtracted': the first i has not printed, leaving a gap ('mult plier').",
+      "1893, 'The quotient (3)': the sign 1 after 'quotient' leads to a note wholly in square brackets by the 1893 editor, so it is left out.",
+      "1817: no stop is printed after the columns 14, 3, 10, 0 and 1, 2, 1, 0."
+    ]
+  },
+  {
+    "entry": 256,
+    "pages": [212],
+    "text": "Rule: half a stanza. The multiplier and quotient, as found for an additive quantity, being subtracted from their respective abraders, answer for the same as a subtractive quantity.\nHere the quotient and multiplier, as found for the additive quantity ninety in the preceding example, namely 30 and 18, being subtracted from their respective abraders, namely 100 and 63; the remainders are the quotient and multiplier, which answer when ninety is subtractive: viz. 70 and 45.\nOr, these being added to arbitrary multiples of their respective abraders, the quotient and multiplier are 170 and 108; or 270 and 131; &c.",
+    "footnotes": [
+      {
+        "page": 212,
+        "mark": "2",
+        "text": "The rule serves when the additive quantity is negative.—Gań. Súr. It is followed in the Víja-gańita by half a stanza relating to the change induced by reversing the sign, affirmative or negative, of the dividend. See Víj.-gań. § 59."
+      }
+    ],
+    "unclear": [
+      "'270 and 131': 131 is clear in print, but 108 + 63 = 171, so it looks like a misprint in the book."
+    ]
+  },
+  {
+    "entry": 257,
+    "pages": [212, 213],
+    "text": "Example. Tell me, mathematician, the multipliers severally, by which sixty being multiplied, and sixteen being added to the product, or subtracted from it, the sum or difference may be divisible by thirteen without a remainder.\nStatement: Dividend 60, Divisor 13. Additive 16.\nThe series of quotients, found as before, is [4 / 1 / 1 / 1 / 1 / 16 / 0]\nHence the multiplier and quotient are deduced 2 and 8. But the quotients [of the series] are here uneven: wherefore the multiplier and quotient must be subtracted from their abraders 13 and 60: and the multiplier and quotient, answering to the additive quantity sixteen, are 11 and 52. These being subtracted from the abraders, the multiplier and quotient, corresponding to the subtractive quantity sixteen, are 2 and 8.",
+    "footnotes": [
+      {
+        "page": 212,
+        "mark": "3",
+        "text": "This additional example is unnoticed by Gańéśa; but expounded by the rest of the commentators, and found in all copies of the text that have been collated. See a corresponding one with an essential variation however in the reading; Víj.-gań. § 67."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 258,
+    "pages": [213],
+    "text": "Rule: a stanza and a half. The intelligent calculator should take a like quotient [of both divisions] in the abrading of the numbers for the multiplier and quotient [sought]. But the multiplier and quotient may be found as before, the additive quantity being [first] abraded by the divisor; the quotient, however, must have added to it the quotient obtained in the abrading of the additive. But, in the case of a subtractive quantity, it is subtracted.",
+    "footnotes": [
+      {
+        "page": 213,
+        "mark": "1",
+        "text": "Applicable when the additive quantity exceeds the dividend and divisor. Gań."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 259,
+    "pages": [213, 214],
+    "text": "Example. What is the multiplier, by which five being multiplied and twenty-three added to the product, or subtracted from it, the sum or difference may be divided by three without remainder.\nStatement: Dividend 5, Divisor 3. Additive 23.\nHere the series is [1 / 1 / 23 / 0] and the pair of numbers found as before [46 / 23] They are abraded by the dividend and divisor [5 / 3] The lower number being abraded by 3, the quotient is 7 [and residue 2]. The upper number being abraded by 5, the quotient would be 9 [and residue 1]: nine, however, is not taken; but, under the rule for taking like quotients, seven only, [and the residue consequently is eleven]. Thus the multiplier and quotient come out 2 and 11.\nAnd by the former rule (§ 256) the multiplier and quotient answering to the same as a negative quantity are found, 1 and -6. Added to arbitrary multiples of their abraders, double for example so as the quotient may be affirmative, the multiplier and quotient are 7 and 4. So in every [similar] case.\nOr, statement for the second rule: Dividend 5, Divisor 3. Additive abraded 2.\nThe multiplier and quotient hence found as before are 2 and 4. These subtracted from their respective divisors, give 1 and 1; as answering to the subtractive quantity. The quotient obtained in the abrading of the additive, [viz. 7] being added in one instance and subtracted in the other, the results are 2 and 11 answering to the additive quantity; and 1 and 6 answering to the subtractive: or, to obtain an affirmative quotient, add to the latter twice their divisors, and the result is 7 and 4.",
+    "footnotes": [
+      {
+        "page": 214,
+        "mark": "*",
+        "text": "The difference between 5 and 11, viz. 5—11= —6. The quotient therefore is negative."
+      },
+      {
+        "page": 214,
+        "mark": "†",
+        "text": "Thus 10 (5×2) —6=4."
+      },
+      {
+        "page": 214,
+        "mark": "‡",
+        "text": "23, abraded by the divisor 3, gives the quotient 7 and residue 2."
+      },
+      {
+        "page": 214,
+        "mark": "4",
+        "text": "4+7=11 and 1—7=—6."
+      },
+      {
+        "page": 214,
+        "mark": "5",
+        "text": "1+ (3×2) =7 and —6+(5×2)=4."
+      }
+    ],
+    "unclear": [
+      "'are found, 1 and -6': the minus is a small dot at the upper right of the 6, seen clearly only when enlarged. The * note gives -6 too.",
+      "'and 1 and 6 answering to the subtractive': no dot is visible over this 6, even enlarged, so it is written 6. Note 4 gives -6."
+    ]
+  },
+  {
+    "entry": 260,
+    "pages": [214],
+    "text": "Rule: If there be no additive quantity; or if the additive be measured by the divisor; the multiplier may be considered as cipher, and the quotient as the additive divided by the divisor.",
+    "footnotes": [
+      {
+        "page": 214,
+        "mark": "6",
+        "text": "Applicable if there be no additive; or if it be divisible by the divisor without remainder."
+      },
+      {
+        "page": 214,
+        "mark": "7",
+        "text": "It is so in the latter case: but in the former (where the additive is null) the quotient is cipher.—Súr. &c. See Víj.-gań. § 63."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 261,
+    "pages": [214, 215],
+    "text": "Example. Tell me promptly, mathematician, the multiplier by which five being multiplied and added to cipher, or added to sixty-five, the division by thirteen shall in both cases be without remainder.\nStatement: Dividend 5, Divisor 13. Additive 0.\nThere being no additive, the multiplier and quotient are 0 and 0; or 13 and 5; or 26 and 10; and so forth.\nStatement: Dividend 5, Divisor 13. Additive 65.\nBy the rule (§ 260) the multiplier and quotient come out 0 and 5; or 13 and 10; [or 26 and 15;] and so forth.\nRule: Or, the dividend and additive being abraded by the divisor, the multiplier may thence be found as before; and the quotient from it, by multiplying the dividend, adding the additive, and dividing by the divisor.\nIn the former example (§ 253) the reduced dividend, divisor and additive furnish this statement: Dividend 17, Divisor 15. Additive 5.\nAbraded by the divisor (15) the additive and dividend become 5 and 2; and the statement now is Dividend 2, Divisor 15. Additive 5.\nProceeding as before the two terms found are [5 / 35] The lower one, abraded by the divisor (15), gives the multiplier 5. Whence, by multiplying with it the dividend (17) and adding (the additive) and dividing (by the divisor), the quotient comes out 6.",
+    "footnotes": [
+      {
+        "page": 215,
+        "mark": "1",
+        "text": "This is found in one copy of the text; and is expounded by a single commentator Gangád'hara; but unnoticed by the rest. It occurs, however, in the similar chapter of the Víja-gańita, § 62."
+      }
+    ],
+    "unclear": [
+      "The passage from 'Rule: Or, the dividend and additive' is a separate rule printed with no number, so it is kept under 261."
+    ]
+  },
+  {
+    "entry": 262,
+    "pages": [215],
+    "text": "Rule for finding divers multipliers and quotients in every case: half a stanza. The multiplier and quotient, being added to their respective [abrading] divisors multiplied by assumed numbers, become manifold.\nThe influence and operation of this rule have been already shown in various instances.",
+    "footnotes": [
+      {
+        "page": 215,
+        "mark": "2",
+        "text": "See Víj.-gań. § 64."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 263,
+    "pages": [215, 216],
+    "text": "Rule for a constant pulverizer: two half stanzas. Unity being taken for the additive quantity, or for the subtractive, the multiplier and quotient, which may be thence deduced, being severally multiplied by an arbitrary additive or subtractive, and abraded by the respective divisors, will be the multiplier and quotient for such assumed quantity.\nIn the first example (§ 253) the reduced dividend and divisor with additive unity furnish this statement: Dividend 17, Divisor 15. Additive 1.\nHere the multiplier and quotient (found in the usual manner) are 7 and 8. These, multiplied by an assumed additive five, and abraded by the respective divisors (15 and 17), give the multiplier and quotient 5 and 6, for that additive.\nNext unity being the subtractive quantity, the multiplier and quotient thence deduced are 8 and 9. These, multiplied by five and abraded by the respective divisors, give 10 and 11.\nSo in every [similar] case.\nOf this method of investigation great use is made in the computation of planets. On that account something is here said [by way of instance.]",
+    "footnotes": [
+      {
+        "page": 215,
+        "mark": "3",
+        "text": "St'hira-cut́t́aca, steady pulverizer. See explanation of the term in the commentary on Brahmegupta's algebra.—Brahm. ch. 18, § 9—11. Drĭdha-cut́t́aca is there used as a synonymous term."
+      },
+      {
+        "page": 216,
+        "mark": "1",
+        "text": "See Víj.-gań. § 71."
+      },
+      {
+        "page": 216,
+        "mark": "2",
+        "text": "See Gólád'hyaya."
+      },
+      {
+        "page": 216,
+        "mark": "3",
+        "text": "See Brahmegupta, ch. 18, § 9—12."
+      }
+    ],
+    "unclear": [
+      "Page 216 note 2: 'Gólád'hyaya' has no accent on the a after hy, though pages 217 and 218 print 'Gólád'hyáya'."
+    ]
+  },
+  {
+    "entry": 264,
+    "pages": [216, 217],
+    "text": "A stanza and a half. Let the remainder of seconds be made the subtractive quantity, sixty the dividend, and terrestrial days the divisor. The quotient deduced therefrom will be the seconds; and the multiplier will be the remainder of minutes. From this again the minutes and remainder of degrees are found: and so on upwards. In like manner, from the remainder of exceeding months and deficient days, may be found the solar and lunar days.\nThe finding of [the place of] the planet and the elapsed days, from the remainder of seconds in the planet's place, is thus shown. It is as follows. Sixty is there made the dividend; terrestrial days, the divisor; and the remainder of seconds, the subtractive quantity: with which the multiplier and quotient are to be found. The quotient will be seconds; and the multiplier the remainder of minutes. From this remainder of minutes taken [as the subtractive quantity] the quotient deduced will be minutes; and the multiplier, the remainder of degrees. The residue of degrees is next the subtractive quantity; terrestrial days, the divisor; and thirty, the dividend: the quotient will be degrees; and the multiplier, the remainder of signs. Then twelve is made the dividend; terrestrial days, the divisor; and the remainder of signs, the subtractive quantity: the quotient will be signs; and the multiplier, the remainder of revolutions. Lastly, the revolutions in a calpa become the dividend; terrestrial days, the divisor; and the remainder of revolutions, the subtractive quantity: the quotient will be the elapsed revolutions; and the multiplier, the number of elapsed days. Examples of this occur [in the Śirómańi] in the chapter of the problems.\nIn like manner the exceeding months in a calpa are made the dividend; solar days, the divisor; and the remainder of exceeding months, the subtractive quantity: the quotient will be the elapsed additional months; and the multiplier, the elapsed solar days. So the deficient days in a calpa are made the dividend; lunar days, the divisor; and the remainder of deficient days, the subtractive quantity: the quotient will be the elapsed fewer days; and the multiplier, the elapsed lunar days.",
+    "footnotes": [
+      {
+        "page": 216,
+        "mark": "4",
+        "text": "The present rule is for finding a planet's place and the elapsed time, when the fraction above seconds is alone given. Gań."
+      },
+      {
+        "page": 216,
+        "mark": "5",
+        "text": "The number of terrestrial days (nycthemera) in a calpa is stated at 1577916450000. Śirómańi, computation of planets, ch. 1, § 20—21."
+      },
+      {
+        "page": 216,
+        "mark": "6",
+        "text": "The dividend varies, when the question ascends above the sexagesimal scale, to signs, revolutions, &c."
+      },
+      {
+        "page": 216,
+        "mark": "7",
+        "text": "Ád'hi-máśa, additive months; and Avama (or Cshaya) dina, subtractive days. See Śirómańi on planets, ch. 1, § 42. The exceeding months, or more lunar than solar months, in a calpa, are 1593300000. The deficient days or fewer terrestrial days than lunar, in a calpa, are 25082550000."
+      },
+      {
+        "page": 217,
+        "mark": "1",
+        "text": "The elapsed days of the calpa to the time for which the planet's place is found. The method of computing elapsed days to any given time is taught in the Śirómańi on planets, ch. 1, § 47—49."
+      },
+      {
+        "page": 217,
+        "mark": "2",
+        "text": "Tri-praśnád'hyáya. Also in the Gólád'hyáya, and Mad'hyagrahád'hyáya. Gang."
+      },
+      {
+        "page": 217,
+        "mark": "3",
+        "text": "The solar days, each equal to the sun's passage through one degree of its annual revolution, are 1555200000000 in the calpa. See Śirómańi 1, § 40."
+      },
+      {
+        "page": 217,
+        "mark": "4",
+        "text": "The lunar days, reckoning thirty to the month or synodical revolution, are 1602999000000 in the calpa. See Śirómańi 1, § 40."
+      },
+      {
+        "page": 217,
+        "mark": "5",
+        "text": "These may be illustrated, as the preceding astronomical example is, and rendered distinctly intelligible, by instances given by the commentators Gangád'hara and Gańéśa, and the Manóranjana, in arbitrary numbers. Put the terrestrial days in a calpa 19, the revolutions of the planet 10, the elapsed days 12. Then, by the proportion 19 | 10 | 12 | the planet's place comes out in revolutions, signs, &c. 6r 3s 23° 41′ 3″ 3/19. In bringing out the seconds, the remainder of seconds is 3. From this, by an inverse process, the planet's place is to be found. Here the remainder of seconds is the subtractive quantity 3; the dividend is 60; and the divisor, 19. Proceeding as directed (§ 256) the multiplier and quotient are found 1 and 3. The quotient is the number of seconds 3; and the multiplier is the remainder of minutes 1. Let this be the subtractive quantity, 1; the dividend 60; and the divisor, 19. Proceeding as directed, the multiplier and quotient are found 13 and 41. The minutes are therefore 41; and the remainder of degrees 13. This again being the subtractive quantity, 13; the dividend, 30; and the divisor, 19; the multiplier and quotient are 15 and 23. The degrees then are 23; and the remainder of signs 15. The subtractive quantity then being 15; the dividend 12; and the divisor 19; the multiplier and quotient are 6 and 3. Thus the signs are 3; and the remainder of revolutions 6. This becomes the subtractive quantity, 6; the dividend, 10; and divisor, 19; whence the multiplier and quotient come out 12 and 6. The revolutions therefore are 6; and the elapsed time is 12. Gang. Gań. &c."
+      }
+    ],
+    "unclear": [
+      "Page 216 note 5: 1577916450000 is read clearly at 300 dpi.",
+      "Page 216 note 7: 1593300000 has specks under the first two zeros, but the digits are legible.",
+      "Page 217 note 5: in '6r 3s' the r and s are small raised letters, for revolutions and signs."
+    ]
+  },
+  {
+    "entry": 265,
+    "pages": [218],
+    "text": "Rule for a conjunct pulverizer. If the divisor be the same and the multipliers various; then, making the sum of those multipliers the dividend, and the sum of the remainders a single remainder, and applying the foregoing method of investigation, the precise multiplier so found is denominated a conjunct one.",
+    "footnotes": [
+      {
+        "page": 218,
+        "mark": "1",
+        "text": "Sanślisht́a-cut́t́aca or sanślisht́a-sphut́a-cut́t́aca, a distinct pulverizing multiplier belonging to conjunct residues.—Gań. A multiplier (cut́t́aca) consequent on conjunction; one deduced from the sum of multipliers and that of remainders. Súr."
+      },
+      {
+        "page": 218,
+        "mark": "2",
+        "text": "Whether two, three or more.—Gań. on Líl. and Crĭshń. on Víj."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 266,
+    "pages": [218],
+    "text": "Example. What quantity is it, which multiplied by five, and divided by sixty-three; gives a residue of seven; and the same multiplied by ten and divided by sixty-three, a remainder of fourteen? declare the number.\nHere the sum of the multipliers is made the dividend; and the sum of the residues, a subtractive quantity; and the statement is Dividend 15, Divisor 63. Subtractive 21. Or reduced to least terms Dividend 5, Divisor 21. Subtractive 7.\nProceeding as before, the multiplier is found 14.",
+    "footnotes": [
+      {
+        "page": 218,
+        "mark": "3",
+        "text": "See another example in the Gólád'hyáya or spherics of the astronomical portion of the Śirómańi. Gań. and Crĭshń."
+      },
+      {
+        "page": 218,
+        "mark": "*",
+        "text": "The quotient as it comes out in this operation is not to be taken: but it is to be separately sought with the several original multipliers applied to this quantity and divided by the divisor as given. Gań."
+      }
+    ],
+    "unclear": []
+  }
+]

@@ -1,0 +1,53 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Mill from '../scenes/Mill.astro';
+import Pulveriser from '../pieces/Pulveriser.astro';
+import { type Solved, pulveriser } from '../maths/pulveriser.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const s = pulveriser(221, 195, 65) as Solved;
+const full = pulveriser(100, 63, 90) as Solved;
+const nine = pulveriser(100, 7, 10) as Solved;
+const both = pulveriser(10, 7, 1) as Solved;
+const odd = pulveriser(60, 13, 16) as Solved;
+const col = (r: Solved) => [...r.divisions.map((d) => d.quotient), r.additive, 0].join(', ');
+---
+<Page theme="mill" heading="The pulveriser" title="The pulveriser · Līlāvatī" description="Find the whole number that makes a division come out exactly, with Bhāskara's pulveriser.">
+  <Mill slot="scene" numbered={true} />
+  <div class="problem">
+    <p>Multiply 221 by some whole number, then add 65. The total has to divide by 195 with nothing left over. What is the number?</p>
+  </div>
+  <Pulveriser />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 253, retold from Colebrooke’s translation.</p>
+
+  <p><strong>The rule</strong> (entries 248 to 252). First divide all three numbers by whatever divides them all. Divide the first by the last, then each by the other in turn, until 1 is left. Write the quotients in a column, then the number to add, then 0. Multiply the last but one by the number above it and add the last. Put the result in place of the number above, and drop the last. Go on until two are left. Cut them down by the first and last numbers, equally often (entry 258). If there is an odd number of quotients, subtract both from those numbers.</p>
+
+  <h2>Why it works</h2>
+  <p>Ask for 17 × ? + 5 to divide by 15. Whole 15s always do, so only the 2 left over from 17 matters. The question is the same, with a smaller number. Go on like that, one side and then the other, and it answers itself. Then every answer gives the one above it, once you put back what was left out. The commentator Kṛṣṇa gives this reason in his notes to Bhāskara’s algebra book, the <cite>Vīja-gaṇita</cite>. The ladder is our drawing of it.</p>
+
+  <details>
+    <summary>The solution in words</summary>
+    <p>{s.measure} divides 221, 195 and 65, leaving {s.dividend}, {s.divisor} and {s.additive}. Divide in turn: {s.divisions.map((d) => `${d.long} ÷ ${d.short} is ${d.quotient}, remainder ${d.remainder}`).join('; ')}. The column is {col(s)}. Going up: {s.rises.map((r) => `${r.by} × ${r.upper} + ${r.lower} = ${r.result}`).join(', then ')}. That leaves {s.found.quotient} and {s.found.multiplier}. Take away {s.dividend} and {s.divisor} twice each, leaving {s.answer.quotient} and {s.answer.multiplier}. The multiplier is {s.answer.multiplier}, and the division gives {s.answer.quotient}.</p>
+    <p>In modern notation:</p>
+    <div class="scroll" set:html={tex('\\begin{gathered}221x+65=195y\\\\[4pt]x=5+15k,\\quad y=6+17k\\end{gathered}')} />
+  </details>
+  <details>
+    <summary>Bhāskara’s short cuts</summary>
+    <p>Take 100, with 90 to add and 63 to divide by. The full column is {col(full)}. But 9 divides both 63 and 90, so solve 100, 10 and 7 instead. The column is only {col(nine)}, and the multiplier is {nine.answer.multiplier}. Multiply it by the 9 to get {full.answer.multiplier}.</p>
+    <p>You can also divide 100 and 10 by 10, leaving 10, 1 and 7. The column is {col(both)}, and the multiplier is again {both.answer.multiplier}. (Entries 254 and 255.)</p>
+  </details>
+  <details>
+    <summary>Why some answers are turned round</summary>
+    <p>With an even number of quotients, the last question answers itself for adding. With an odd number it does so only for taking away, so the column gives the pair for taking away. Entry 252 then subtracts both numbers from the reduced dividend and divisor.</p>
+    <p>Take 60, 16 and 13. 60 × {odd.divisor} divides by {odd.divisor}. If 60 × {odd.abraded.multiplier} is 16 too many, then the other {odd.answer.multiplier} sixties, which make up the {odd.divisor}, are 16 too few. Add 16 and they come out exactly. The same step turns any pair for adding into one for taking away (entries 256 and 257). Kṛṣṇa explains this too.</p>
+  </details>
+  <Source entries={[{ entry: 253, first: 1 }, { entry: 255, first: 1 }, { entry: 257, first: 1 }]}>
+    <p>H. T. Colebrooke’s translation. The rules are entries 248 to 252, 254, 256, 258 and 260. The name, <i>cuttaca</i>, comes from a word meaning to grind or pulverise, says a note to entry 248. Pages 114 and 115 are missing from the 1817 scan we used, so entries 249 to 255 (including 253 and 255 above) come partly or wholly from H. C. Banerji’s 1893 edition of the same translation.</p>
+    <p>In entry 256 the 1817 edition prints a further multiplier for 100, 90 and 63 as 131. It should be 171, as in the 1893 edition.</p>
+    <p>Kṛṣṇa’s reasons are in Colebrooke’s notes to the <cite>Vīja-gaṇita</cite> (1817, pages 157 to 160). He splits each dividend into a multiple of the divisor and what is left over, and climbs back up the same way. His example is 1211, 497 and 21. The editor of the 1893 edition gives a reason in algebra after entry 252, with continued fractions (pages 148 to 150).</p>
+    <p>The question with 311, 5 and 251, the guessing and the ladder with its blanks are ours. The mill is only an illustration of the name.</p>
+  </Source>
+</Page>

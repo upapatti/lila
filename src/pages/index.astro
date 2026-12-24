@@ -1,0 +1,31 @@
+---
+import Page from '../layouts/Page.astro';
+import Lake from '../scenes/Lake.astro';
+import Cards from '../layouts/Cards.astro';
+import { groups, pages, startHere } from '../data/pages.ts';
+import { link } from '../data/link.ts';
+---
+<Page home theme="lake" heading="Līlāvatī" title="Līlāvatī (Lilavati): Bhāskara’s arithmetic, to play with" description="Bhāskara's book of arithmetic, from about 1150, to read in plain words and to play with.">
+  <Lake slot="scene" />
+  <p slot="lead" class="lead">A book of arithmetic from about 1150, to play with.</p>
+  <p class="promise">Solve Bhāskara’s scenes—bees, snapped bamboos, lotuses, peacocks—by moving things around, then see his rule and why it works.</p>
+
+  <h2 class="start-heading">Start here</h2>
+  <Cards pages={startHere} level={3} />
+
+  <h2>Explore all {pages.length} pages</h2>
+  <ul class="groups">
+    {groups.map((g) => (
+      <li>
+        <a class="group-card" href={link(`/ideas#group-${g.part}`)}>
+          <h3><span>{g.name}</span><small>{g.pages.length} pages</small></h3>
+          <p>{g.blurb}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="more-link"><a href={link('/ideas')}>See every page with Core and Deeper labels</a>, or <a href={link('/ideas#by-idea')}>browse by mathematical idea</a>.</p>
+
+  <h2>Read the book</h2>
+  <p>Every rule, example and note in order—all 277 entries in plain modern words with H. T. Colebrooke’s 1817 translation and Devanāgarī verses. <a href={link('/book')}>Browse all 13 chapters</a>, or <a href={link('/about')}>read about the book</a>.</p>
+</Page>

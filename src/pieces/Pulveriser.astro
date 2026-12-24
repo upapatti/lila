@@ -1,0 +1,155 @@
+---
+import NumberField from './controls/NumberField.astro';
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { WIDE } from './pulveriser.ts';
+const examples = [
+  { a: 221, c: 65, b: 195 }, { a: 100, c: 90, b: 63 }, { a: 100, c: -90, b: 63 }, { a: 60, c: 16, b: 13 }, { a: 60, c: -16, b: 13 },
+];
+const name = (e: (typeof examples)[number]) => `${e.a}, ${e.c < 0 ? '−' : '+'}${Math.abs(e.c)}, ÷${e.b}`;
+---
+<section class="piece" id="pulv" aria-label="Find the number">
+  <div class="controls">
+    <div class="sum">
+      <NumberField name="a" min={1} max={999} value={221}>Multiply</NumberField>
+      <span>by <output data-x class="big">1</output></span>
+      <NumberField name="c" min={-999} max={999} value={65}>add</NumberField>
+      <NumberField name="b" min={1} max={999} value={195}>divide by</NumberField>
+    </div>
+    <Slider id="pulv-x" min={0} max={20} value={1} less="Number down one" more="Number up one">Find a number that leaves nothing over</Slider>
+  </div>
+  <svg class="scene" viewBox="0 0 400 158" aria-hidden="true" data-plot>
+    <rect width="400" height="158" fill="#f8e8cd" /><rect y="126" width="400" height="32" fill="#e6c79a" />
+    <line x1="34" x2="390" y1="126" y2="126" stroke="var(--leaf)" stroke-width="3" />
+    <text x="8" y="17" font-size="13" fill="var(--ink)">left over</text>
+    <text x="26" y="122" text-anchor="end" font-size="13" fill="var(--leaf)">0</text>
+    <text x="212" y="147" text-anchor="middle" font-size="13" fill="var(--ink)">numbers you have tried</text>
+    <text x="390" y="147" text-anchor="end" font-size="13" fill="var(--ink)" data-max></text>
+    <text x="34" y="147" font-size="13" fill="var(--ink)">0</text>
+    <g data-dots></g>
+  </svg>
+  <div class="controls">
+    <Verdict />
+    <div class="pv-offer" aria-live="polite"><p data-offer hidden></p><button type="button" data-big hidden>Try the big numbers</button></div>
+    <fieldset class="chips"><legend>Bhāskara’s numbers, or type your own above:</legend>
+      {examples.map((e) => <button type="button" data-example={`${e.a},${e.c},${e.b}`}>{name(e)}</button>)}
+    </fieldset>
+    <Reveal panel="pulv-how" locked="Try a multiplier to see the method" />
+  </div>
+  <div id="pulv-how" hidden>
+    <svg class="pv-ladder" viewBox={`0 0 ${WIDE} 260`} aria-hidden="true" data-ladder></svg>
+    <p class="sr" data-words></p>
+    <StepThrough room="var(--pv-room)" counted />
+  </div>
+</section>
+
+<style is:global>
+  #pulv .sum { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; }
+  #pulv .sum span { display: inline-flex; align-items: center; gap: 0.4rem; }
+  #pulv .sum .big { font-size: 1.5rem; font-weight: 700; min-width: 2ch; text-align: center; }
+  #pulv .chips { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  #pulv .chips legend { padding: 0; margin-bottom: 0.4rem; }
+  #pulv .chips button { font-weight: 500; padding: 0 0.75rem; }
+  #pulv .chips button[aria-pressed='true'] { background: var(--good); }
+  #pulv .pv-offer { display: grid; gap: 0.5rem; justify-items: start; }
+  #pulv .pv-offer p { margin: 0; }
+  #pulv .pv-offer:not(:has(> :not([hidden]))) { display: none; }
+  #pulv-how { --pv-room: calc(var(--pv-long, 200) / 60 * 1.5rem + 1.15rem); max-width: 32rem; margin: 1.25rem auto 0; }
+  #pulv .pv-ladder { border-radius: 9px; max-width: 27rem; margin: 0 auto; }
+  /* New rungs come in one after the other: downwards on the way down, upwards on the climb. */
+  @keyframes pv-come { from { opacity: 0; } }
+  #pulv .pv-come { animation: pv-come 0.5s ease-out both; animation-delay: calc(var(--i) * 0.3s); }
+  @media (max-width: 36rem) { #pulv-how { --pv-room: calc(var(--pv-long, 200) / 37 * 1.5rem + 1.05rem); } }
+  @media (max-width: 22rem) { #pulv-how { --pv-room: calc(var(--pv-long, 200) / 30 * 1.5rem + 1rem); } }
+  @media (prefers-reduced-motion: reduce) { #pulv .pv-come { animation: none; } }
+</style>
+
+<script>
+  import { pulveriser } from '../maths/pulveriser.ts';
+  import { numberFields, reveal, slider, stepThrough, verdict } from './controls/controls.ts';
+  import { spokenOf } from './show.ts';
+  import { BIG, type Step, WIDE, dots, drawing, guess, inWords, method, offer, reach } from './pulveriser.ts';
+
+  const root = document.querySelector<HTMLElement>('#pulv')!;
+  const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+  const say = verdict(root), note = $<HTMLElement>('[data-offer]'), big = $<HTMLButtonElement>('[data-big]');
+  const examples = [...root.querySelectorAll<HTMLButtonElement>('[data-example]')];
+
+  let question = { a: 221, b: 195, c: 65 };
+  let result = pulveriser(221, 195, 65);
+  let steps: Step[] = [];
+  let tried = new Set<number>(), offered = false, triedOne = false;
+
+  function start() {
+    // Other numbers are a new question, so the method closes.
+    if (!$<HTMLElement>('#pulv-how').hidden) $<HTMLButtonElement>('[data-reveal]').click();
+    const good = fields.read();
+    multiplier.enable(!!good);
+    triedOne = false;
+    answer.enable(false, good ? 'Try a multiplier to see the method' : 'Put the numbers right first');
+    const { a, b, c } = good ?? { a: 0, b: 0, c: 0 };
+    examples.forEach((e) => e.setAttribute('aria-pressed', String(e.dataset.example === `${a},${c},${b}`)));
+    if (!good) {
+      say({ right: false, words: 'Use whole numbers from 1 to 999. The number to add can be from −999 to 999.' });
+      note.hidden = big.hidden = true;
+      walk.clear();
+      return;
+    }
+    question = good;
+    result = pulveriser(a, b, c);
+    steps = method(question, result);
+    tried = new Set();
+    offered = false;
+    multiplier.input.max = String(reach(question, result));
+    multiplier.input.value = '1';
+    // Room for the longest caption of this question, so that Next stays where it is.
+    $<HTMLElement>('#pulv-how').style.setProperty('--pv-long', String(Math.max(...steps.map((s) => spokenOf(s.caption).length))));
+    update();
+    walk.start(steps.length);
+  }
+
+  function update() {
+    const x = multiplier.input.valueAsNumber, max = Number(multiplier.input.max);
+    tried.add(x);
+    $('[data-x]').textContent = String(x);
+    $('[data-max]').textContent = String(max);
+    $('[data-dots]').innerHTML = dots(question, tried, x, max);
+    const told = guess(question, x);
+    say(told);
+    if (triedOne || told.right) answer.enable(true);
+    // Once made, the offer stays as it is: it must not come and go under a finger.
+    if (offered) return;
+    const made = offer(question, result, x, tried.size);
+    offered = !!made?.button;
+    note.hidden = !made;
+    big.hidden = !made?.button;
+    if (made && note.textContent !== made.words) note.textContent = made.words;
+  }
+
+  const fields = numberFields(root, ['a', 'b', 'c'], start);
+  const multiplier = slider(root, 'pulv-x', () => { triedOne = true; update(); });
+  const answer = reveal(root);
+  const walk = stepThrough(root, (at) => {
+    const step = steps[at]!, drawn = drawing(question, result, step, steps[at - 1] ?? null), svg = $('[data-ladder]');
+    svg.toggleAttribute('hidden', !drawn);
+    if (drawn) svg.setAttribute('viewBox', `0 0 ${WIDE} ${drawn.h}`);
+    svg.innerHTML = drawn?.art ?? '';
+    $('[data-words]').textContent = inWords(question, result, step);
+    return step.caption;
+  });
+  examples.forEach((e) => e.addEventListener('click', () => {
+    if (e.getAttribute('aria-pressed') === 'true') return;
+    const [a, c, b] = e.dataset.example!.split(',').map(Number) as [number, number, number];
+    fields.write({ a, b, c });
+    start();
+  }));
+  big.addEventListener('click', () => {
+    fields.write(BIG);
+    start();
+    // The button is gone, so the keyboard goes on to the slider.
+    multiplier.input.focus({ preventScroll: true });
+  });
+  start();
+</script>

@@ -1,0 +1,48 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Mill from '../scenes/Mill.astro';
+import WorkingBackwards from '../pieces/WorkingBackwards.astro';
+import { mul, sub } from '../maths/fraction.ts';
+import { backwards, book, forwards } from '../maths/working-backwards.ts';
+import { text } from '../pieces/show.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const line = backwards(book, 2)!, n = line.map(text);
+const half = text(sub(line[3]!, line[4]!)), added = text(sub(line[2]!, line[1]!));
+const other = forwards(book, mul(line[0]!, -1))!.map(text);
+---
+<Page theme="mill" heading="Working backwards" title="Working backwards · Līlāvatī" description="A number goes through nine changes and comes out as 2. Undo them one at a time, with Bhāskara's rule of inversion.">
+  <Mill slot="scene" />
+  <div class="problem">
+    <p>Take a number and multiply it by 3. Add three quarters of what you have. Divide by 7, then take away a third of what you have. Multiply the result by itself, take away 52, and find the square root. Add 8 and divide by 10. You get 2. What was the number?</p>
+  </div>
+  <WorkingBackwards />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 49, retold from Colebrooke’s 1817 translation. The book puts the question to a “pretty girl”. We left that out.</p>
+
+  <p>Bhāskara’s rule (entries 47 and 48) starts from the number you know and turns every step into its opposite. Divide where the question multiplied, and multiply where it divided. Add where it took away, and take away where it added. A square becomes a root, and a root becomes a square.</p>
+  <p>A part of the number itself needs more care. Keep the top of the fraction. If the part was taken away, take the top from the bottom, so a third becomes a half. If it was added, add the top to the bottom, so three quarters become three sevenths. Then undo that step like the others.</p>
+  <p><strong>Why it works.</strong> The last thing done is the first to undo, as with shoes and socks. Each step back then gives the number that was there just before. The fractions change because the part was measured on the old number, and now you only have the new one. Take a third away and two parts are left, so the missing part is half of them. Add three quarters and four parts become seven, so the added parts are three of the seven. The book gives no reason for its rule, and nor do the notes of the 1817 edition. The editor of the 1893 edition explains it with algebra. This way of saying it, with parts and bars, is ours.</p>
+
+  <details>
+    <summary>The solution in words</summary>
+    <p>Start from {n[9]}. Times 10 is {n[8]}. Less 8 is {n[7]}. Its square is {n[6]}. Add 52 to get {n[5]}, whose root is {n[4]}. Add half of that, {half}, to get {n[3]}. Times 7 is {n[2]}. Three sevenths of that is {added}, and taking it away leaves {n[1]}. Divide by 3, and the number is {n[0]}.</p>
+    <p>In modern notation, with x the number:</p>
+    <div class="scroll" set:html={tex('\\frac{\\sqrt{\\left(\\frac23\\cdot\\frac17\\cdot\\frac74\\cdot 3x\\right)^2-52}+8}{10}=2')} />
+    <p>The first four steps together only halve the number, so the bracket is x/2. That is our remark.</p>
+  </details>
+  <details>
+    <summary>The other root, and other endings</summary>
+    <p>A square has two roots. The book takes the positive root of {n[5]}, which is {n[4]}. The other is {other[4]}, and it leads back to {other[0]}. That number also passes through all nine steps and ends as {other[9]}. The book doesn’t mention it.</p>
+    <p>You can’t change the 2 to any whole number you like. With any other whole number at the end, the root on the way back is not a whole number or a fraction. That is why our two extra chains have no squares.</p>
+    <p>Some steps can’t be undone at all. Multiply by 0, or take away the whole of a number, and nothing is left to say what it was.</p>
+  </details>
+  <Source entries={[47, 49]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 47 to 49, pages 21 and 22. The steps with their numbers are in the note to entry 49, from the commentary <cite>Manorañjana</cite>. It adds the half of 14 directly. For the three sevenths it divides 147 by 7 and multiplies by 3. The words “lower” and “corrected” in the rule come from the commentator Gaṅgādhara.</p>
+    <p>In entry 49 the 1817 edition says three quarters “of the quotient”. The 1893 edition has “of the product”, which is right, because nothing has been divided yet.</p>
+    <p>A note to the chapter’s title says that Brahmagupta’s arithmetic has no such rule. His algebra does, in the same 1817 volume (page 333, rule 17). It swaps the same pairs, and says to put “first as converse for last”. It has nothing on parts of the number itself.</p>
+    <p>The pots, the wrong choices and the two short chains are ours.</p>
+  </Source>
+</Page>

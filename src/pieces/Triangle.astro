@@ -1,0 +1,107 @@
+---
+import DragPoint from './controls/DragPoint.astro';
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import Verdict from './controls/Verdict.astro';
+---
+<section class="piece" id="tri" aria-label="Guess the diagonal">
+  <svg class="scene" viewBox="0 0 400 296" data-tri aria-hidden="true">
+    <rect width="400" height="296" fill="#dcebf7" />
+    <path d="M0 196H400V266H0Z" fill="#f0dcb8" /><path d="M0 190H400V199H0Z" fill="#dfc191" />
+    {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <path d={`M${i * 50 + 5} 190v-7h7v-7h7v-7h12v7h7v7h7v7z`} fill="#dfc191" />)}
+    {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => <path d={`M${i * 40} 266h40v30h-40z`} fill={i % 2 ? '#c3d6ec' : '#faf5e8'} />)}
+    <path d="M0 266H400" stroke="#8a6a44" stroke-width="2" />
+    <path data-shape fill="#fff" fill-opacity=".78" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" />
+    <path data-corner fill="none" stroke="var(--ink)" />
+    <line data-rope stroke="var(--mark)" stroke-width="5" stroke-linecap="round" />
+    <circle data-end r="6" fill="var(--mark)" />
+    <text data-side-label text-anchor="middle" font-size="15" font-weight="700" fill="#0f5670" stroke="#fff" stroke-width="4" paint-order="stroke"></text>
+    <text data-upright-label text-anchor="end" font-size="15" font-weight="700" fill="#6d3385" stroke="#fff" stroke-width="4" paint-order="stroke"></text>
+    <DragPoint name="side" fill="var(--kutaja)" />
+    <DragPoint name="upright" fill="var(--silindhri)" />
+  </svg>
+  <div class="controls">
+    <Slider id="tri-rope" min={5} max={120} value={70} less="Rope one tenth shorter" more="Rope one tenth longer">Guess the diagonal: <output data-guess>7</output> long</Slider>
+    <Verdict />
+    <p style="margin:0">Change the triangle: drag its corners, or use these.</p>
+    <div class="legs">
+      <label for="tri-side">Side <output data-side-out>3</output><input id="tri-side" data-side type="range" min="1" max="8" value="3" /></label>
+      <label for="tri-upright">Upright <output data-upright-out>4</output><input id="tri-upright" data-upright type="range" min="1" max="8" value="4" /></label>
+    </div>
+    <div class="row">
+      <button type="button" data-preset="3,4">3 and 4</button>
+      <button type="button" data-preset="15,20">15 and 20</button>
+    </div>
+    <Reveal panel="tri-how" what="why" nudge />
+  </div>
+  <div id="tri-how" hidden>
+    <svg viewBox="0 0 320 300" data-figure aria-hidden="true"></svg>
+    <label class="slide" for="tri-slide">Slide two of the triangles</label>
+    <input id="tri-slide" type="range" min="0" max="100" value="0" />
+    <p data-caption aria-live="polite" class="tri-caption"></p>
+  </div>
+</section>
+
+<style is:global>
+  .legs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .legs label { font-weight: 600; }
+  .legs output { font-size: 1.2rem; margin-left: 0.25rem; }
+  .slide { display: block; font-weight: 600; margin-top: 0.5rem; }
+  .tri-caption { min-height: 8rem; margin: 0.25rem 0 0; }
+</style>
+
+<script>
+  import { dragPoint, reveal, slider, verdict } from './controls/controls.ts';
+  import { drawing, figure, frame, guess, legAt, tenths } from './triangle.ts';
+
+  const root = document.querySelector<HTMLElement>('#tri')!;
+  const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+  const side = $<HTMLInputElement>('[data-side]'), upright = $<HTMLInputElement>('[data-upright]'), slide = $<HTMLInputElement>('#tri-slide');
+  const say = verdict(root);
+  let { unit } = frame(side.valueAsNumber, upright.valueAsNumber);
+  const at = (sel: string, a: Record<string, number | string>) => { const e = $(sel); for (const k in a) e.setAttribute(k, String(a[k])); };
+
+  function update() {
+    const a = side.valueAsNumber, b = upright.valueAsNumber, t = rope.input.valueAsNumber;
+    const d = drawing(t, a, b, unit);
+    at('[data-shape]', { d: d.shape });
+    at('[data-corner]', { d: d.corner });
+    at('[data-rope]', { x1: d.right[0], y1: d.right[1], x2: d.end[0], y2: d.end[1] });
+    at('[data-end]', { cx: d.end[0], cy: d.end[1] });
+    at('[data-side-label]', { x: d.sideLabel[0], y: d.sideLabel[1] });
+    at('[data-upright-label]', { x: d.uprightLabel[0], y: d.uprightLabel[1] });
+    sidePoint.place(...d.right);
+    uprightPoint.place(...d.top);
+    $('[data-side-label]').textContent = $('[data-side-out]').textContent = String(a);
+    $('[data-upright-label]').textContent = $('[data-upright-out]').textContent = String(b);
+    $('[data-guess]').textContent = tenths(t);
+    rope.input.setAttribute('aria-valuetext', tenths(t));
+    say(guess(t, a, b));
+    show();
+  }
+
+  function show() {
+    const f = figure(side.valueAsNumber, upright.valueAsNumber, slide.valueAsNumber / 100);
+    $('[data-figure]').innerHTML = f.art;
+    $('[data-caption]').innerHTML = f.caption;
+  }
+
+  const rope = slider(root, 'tri-rope', update);
+  const sidePoint = dragPoint(root, 'side', (x) => { side.valueAsNumber = legAt.side(x, unit); update(); });
+  const uprightPoint = dragPoint(root, 'upright', (_, y) => { upright.valueAsNumber = legAt.upright(y, unit); update(); });
+  [side, upright].forEach((e) => e.addEventListener('input', update));
+  slide.addEventListener('input', show);
+  root.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((b) => b.addEventListener('click', () => {
+    const [a, c] = b.dataset.preset!.split(',').map(Number) as [number, number];
+    const f = frame(a, c);
+    unit = f.unit;
+    side.max = upright.max = String(f.max);
+    rope.input.max = String(f.rope);
+    side.valueAsNumber = a; upright.valueAsNumber = c;
+    rope.input.valueAsNumber = (a + c) * 10;
+    slide.value = '0';
+    update();
+  }));
+  reveal(root);
+  update();
+</script>

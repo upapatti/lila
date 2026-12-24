@@ -1,0 +1,156 @@
+---
+import Reveal from './controls/Reveal.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { FIG, HIGH, QUESTION, REACH, START, WIDE, dividerName, drawing, goal, options, spoken } from './digit-sum.ts';
+const first = START[13];
+---
+<section class="piece" id="digit-sum" aria-label="Move dividers in a row of beads to make numbers, and count the numbers">
+  <p class="ds-goal" data-goal aria-live="polite">{goal('guess', 13)}</p>
+  <div class="ds-stage">
+    <div role="group" aria-label="Dividers">
+      {first.map((gap, i) => <input type="range" class="sr" id={`ds-divider-${i + 1}`} data-divider={i} min="1" max="12" value={gap} aria-label={`${dividerName[i]} divider`} aria-valuetext={spoken(first, i, 13)} />)}
+    </div>
+    <svg viewBox={`0 0 ${WIDE} ${HIGH}`} aria-hidden="true">
+      <rect width={WIDE} height={HIGH} fill="#f6e6c0" />
+      <g data-art set:html={drawing(first, 13)} />
+      {first.map((_, i) => <g class="ds-divider" data-post={i}><circle class="ds-ring" cy="20" r="14" /><path d="M0 20V84" stroke="#fff6dc" stroke-width="7" stroke-linecap="round" /><path d="M0 20V84" stroke="#8c3320" stroke-width="4" stroke-linecap="round" /><circle cy="20" r="10" fill="#8c3320" stroke="#fff" stroke-width="2" /><path d="M-4 16.5 -7.5 20-4 23.5M4 16.5 7.5 20 4 23.5" fill="none" stroke="#fff" stroke-width="1.6" /></g>)}
+      <rect class="ds-reach" data-reach width={WIDE} height={REACH} fill="transparent" />
+    </svg>
+  </div>
+  <p class="sr" data-words></p>
+  <div class="controls">
+    <div data-guess>
+      <p class="ds-ask" id="ds-question">{QUESTION}</p>
+      <div class="ds-choices" role="group" aria-labelledby="ds-question">
+        {options.map((o, i) => <button type="button" data-option={i} aria-pressed="false">{o}</button>)}
+      </div>
+    </div>
+    <Verdict />
+    <Reveal panel="ds-how" />
+  </div>
+  <div class="ds-how" id="ds-how" hidden>
+    <svg viewBox={`0 0 ${FIG.w} ${FIG.h}`} data-figure aria-hidden="true"></svg>
+    <StepThrough room="var(--ds-room)" counted />
+  </div>
+  <div class="ds-sums" role="group" aria-labelledby="ds-sums">
+    <span id="ds-sums">Beads in the row</span>
+    {[13, 14].map((s, i) => <button type="button" data-sum={s} aria-pressed={i === 0 ? 'true' : 'false'} disabled={i > 0} data-first={i > 0 || undefined}>{i > 0 ? `then ${s}` : s}</button>)}
+  </div>
+</section>
+
+<style is:global>
+  #digit-sum .ds-goal { margin: 0 0 0.75rem; font-weight: 600; min-height: 1.5rem; }
+  #digit-sum .ds-stage { position: relative; width: min(calc(100% + 2rem), 33rem); margin: 0 max(-1rem, calc((100% - 33rem) / 2)) 0.75rem; }
+  #digit-sum .ds-reach { cursor: ew-resize; touch-action: pan-y; display: block; } /* inline, it would ignore touch-action */
+  #digit-sum .ds-divider { transition: transform 0.12s ease-out; }
+  #digit-sum .ds-ring { fill: none; stroke: none; }
+  #digit-sum .ds-divider[data-focus='true'] .ds-ring { stroke: var(--leaf); stroke-width: 4; }
+  #digit-sum .ds-ask { margin: 0 0 0.4rem; font-weight: 600; }
+  #digit-sum .ds-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+  #digit-sum .ds-choices button { padding: 0.3rem 0.1rem; }
+  #digit-sum [aria-pressed='true'] { background: var(--good); box-shadow: inset 0 0 0 1px var(--leaf); }
+  #digit-sum .ds-how { --ds-room: 6.2rem; max-width: 30rem; margin: 1rem auto 0; }
+  #digit-sum .ds-sums { display: flex; gap: 0.5rem; align-items: center; margin-top: 1rem; font-weight: 600; }
+  #digit-sum .ds-sums span { margin-right: 0.25rem; }
+  #digit-sum .n { white-space: nowrap; }
+  @media (max-width: 36rem) {
+    #digit-sum .ds-goal { min-height: 3rem; }
+    #digit-sum .verdict { min-height: 7.2rem; }
+    #digit-sum .ds-how { --ds-room: 10.5rem; }
+  }
+  @media (max-width: 22rem) { #digit-sum .ds-goal { min-height: 4.5rem; } #digit-sum .ds-how { --ds-room: 12rem; } }
+  @media (prefers-reduced-motion: reduce) { #digit-sum .ds-divider { transition: none; } }
+</style>
+
+<script>
+  import { reveal, stepThrough, verdict } from './controls/controls.ts';
+  import { FOUND, START, type Stage, type Sum, broken, drawing, gapAt, gapX, goal, inWords, judge, method, move, nearest, opening, spoken } from './digit-sum.ts';
+
+  const root = document.querySelector<HTMLElement>('#digit-sum')!;
+  const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+  const inputs = [...root.querySelectorAll<HTMLInputElement>('[data-divider]')], posts = [...root.querySelectorAll<SVGGElement>('[data-post]')];
+  const answers = [...root.querySelectorAll<HTMLButtonElement>('[data-option]')], choices = [...root.querySelectorAll<HTMLButtonElement>('[data-sum]')];
+  const how = $<HTMLElement>('#ds-how'), reach = $<SVGRectElement>('[data-reach]');
+  const say = verdict(root), open = reveal(root);
+  let sum: Sum = 13, gaps = START[sum], stage: Stage = 'guess', steps = method(sum);
+  const walk = stepThrough(root, (at) => { $('[data-figure]').innerHTML = steps[at]!.art; return steps[at]!.caption; });
+
+  /** `stopped` is the divider that ran into something, if one did. */
+  function draw(stopped = -1) {
+    $('[data-goal]').textContent = goal(stage, sum);
+    $('[data-art]').innerHTML = drawing(gaps, sum, stopped >= 0);
+    $('[data-words]').textContent = inWords(gaps, sum, stopped >= 0);
+    inputs.forEach((e, i) => {
+      e.max = String(sum - 1);
+      e.value = String(gaps[i]);
+      e.setAttribute('aria-valuetext', spoken(gaps, i, sum, i === stopped));
+      posts[i]!.style.transform = `translateX(${gapX(gaps[i]!, sum)}px)`;
+    });
+  }
+
+  /** Moves a divider. In the row of 14, a group of ten opens the way to the method. */
+  function shift(i: number, to: number) {
+    const next = move(gaps, i, to, sum);
+    gaps = next.gaps;
+    if (stage === 'find' && broken(gaps, sum)) { stage = 'done'; say(FOUND); open.enable(true); }
+    draw(next.stopped ? i : -1);
+  }
+
+  /** Other beads are a new question, so the method closes and is locked again. */
+  function start(next: Sum) {
+    sum = next;
+    gaps = START[sum];
+    stage = sum === 13 ? 'guess' : 'find';
+    steps = method(sum);
+    $<HTMLElement>('[data-guess]').hidden = sum === 14;
+    for (const b of answers) b.setAttribute('aria-pressed', 'false');
+    if (!how.hidden) $<HTMLButtonElement>('[data-reveal]').click();
+    open.enable(false, sum === 13 ? 'Make a guess to see the method' : 'Make a group of ten to see the method');
+    walk.start(steps.length);
+    say({ right: false, words: opening(sum) });
+    draw();
+  }
+
+  inputs.forEach((e, i) => {
+    e.addEventListener('input', () => shift(i, e.valueAsNumber));
+    e.addEventListener('focus', () => { posts[i]!.dataset.focus = String(e.matches(':focus-visible')); });
+    e.addEventListener('blur', () => { posts[i]!.dataset.focus = 'false'; });
+  });
+
+  // A tap brings the nearest divider to that gap, and a drag takes it along. A finger that scrolls the page moves nothing.
+  let held = -1, from = 0, dragged = false;
+  const place = (e: PointerEvent) => new DOMPoint(e.clientX, e.clientY).matrixTransform(reach.ownerSVGElement!.getScreenCTM()!.inverse()).x;
+  reach.addEventListener('pointerdown', (e) => {
+    if (e.button) return;
+    e.preventDefault();
+    held = nearest(place(e), gaps, sum);
+    from = e.clientX;
+    dragged = false;
+    reach.setPointerCapture(e.pointerId);
+  });
+  reach.addEventListener('pointermove', (e) => {
+    if (held < 0 || (!dragged && Math.abs(e.clientX - from) < 5)) return;
+    dragged = true;
+    shift(held, gapAt(place(e), sum));
+  });
+  reach.addEventListener('pointerup', (e) => { if (held >= 0 && !dragged) shift(held, gapAt(place(e), sum)); held = -1; });
+  reach.addEventListener('pointercancel', () => { held = -1; });
+
+  answers.forEach((b, i) => b.addEventListener('click', () => {
+    if (b.getAttribute('aria-pressed') === 'true') return;
+    answers.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    const told = judge(i);
+    stage = told.right ? 'done' : 'guess';
+    say(told);
+    $('[data-goal]').textContent = goal(stage, sum);
+    open.enable(true);
+    for (const c of choices) { c.disabled = false; c.textContent = c.dataset.sum!; }
+  }));
+  choices.forEach((b) => b.addEventListener('click', () => {
+    if (b.getAttribute('aria-pressed') === 'true') return;
+    choices.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    start(Number(b.dataset.sum) as Sum);
+  }));
+  start(sum);
+</script>

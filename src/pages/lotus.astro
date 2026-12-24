@@ -1,0 +1,47 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Lake from '../scenes/Lake.astro';
+import Lotus from '../pieces/Lotus.astro';
+import { link } from '../data/link.ts';
+import { frac, mul } from '../maths/fraction.ts';
+import { lotus } from '../maths/lotus.ts';
+import { text } from '../pieces/show.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const above = frac(1, 2), side = frac(2), l = lotus(above, side)!;
+---
+<Page theme="lake" heading="The lotus in the lake" title="The lotus in the lake · Līlāvatī" description="The wind pushes a lotus over until it slips under the water. Guess the depth of the lake, and see why Bhāskara's rule finds it.">
+  <Lake slot="scene" compact />
+  <div class="problem">
+    <p>On a lake full of geese and cranes, the tip of a lotus bud stands half a cubit above the water. The wind pushes it slowly over, and it goes under 2 cubits from where it stood. How deep is the water?</p>
+  </div>
+  <Lotus />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 153, retold from Colebrooke’s 1817 translation. The book says a span, and counts it as half a cubit.</p>
+
+  <p>Before the question, Bhāskara stops to tell a friend which length is which (entry 152). From where the lotus stood to where it went under is the <strong>side</strong> of a right triangle. The stalk under the water is the <strong>upright</strong>, and that is the depth. The part seen above the water is what the longest side, the <strong>hypotenuse</strong>, has over the upright.</p>
+  <p>The rule (entry 151): divide the square of the side by that difference. Take the difference away from the result and halve it for the depth. Add the difference and halve it for the whole stalk.</p>
+  <p><strong>Why it works.</strong> The stalk keeps its length as it leans. The commentator Gaṇeśa points back to the reason he gave for an earlier rule, that of the <a href={link('/broken-bamboo/')}>broken bamboo</a>. The square of the side is the difference between the squares of the other two lengths, and that is their sum times their difference. So dividing by the difference gives the sum. With a sum and a difference, both lengths follow. For the bamboo the sum is known and the difference is found. Here it is the other way round.</p>
+  <p>The same sum-and-difference split also solves <a href={link('/peacock-and-snake/')}>The peacock and the snake</a>, where the sum of the two paths is known.</p>
+
+  <details>
+    <summary>The solution in words</summary>
+    <p>The square of {text(side)} is {text(l.squared)}. Divided by {text(above)} it is {text(l.sum)}, which is the stalk and the depth together. Take away {text(above)} to get {text(l.less)}. Half of that is {text(l.depth)}, the depth in cubits. Add {text(above)} to {text(l.sum)} instead to get {text(l.more)}. Half of that is {text(l.stalk)}, the whole stalk.</p>
+    <p>To check, the square of the depth is {text(mul(l.depth, l.depth))}. Add {text(l.squared)} to get {text(mul(l.stalk, l.stalk))}, which is the square of the stalk.</p>
+    <p>In modern notation, with a the distance, h the height above the water and d the depth:</p>
+    <div class="scroll" set:html={tex('(d+h)^2 - d^2 = a^2 \\quad\\Rightarrow\\quad d = \\tfrac12\\left(\\frac{a^2}{h} - h\\right)')} />
+  </details>
+  <details>
+    <summary>When there is no answer</summary>
+    <p>The lotus must go under farther away than it stood above the water. If the two lengths are equal, the rule gives a depth of nothing: the whole stalk was above the water, and simply lies down on it. If the distance is shorter still, no lake fits.</p>
+    <p>The rule also takes the stalk as straight, turning about its root. A real stalk bends.</p>
+  </details>
+  <Source entries={[151, 152, 153]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 151 to 153, page 66. Gaṇeśa’s reason is note 2 to entry 147, page 64. His note 2 to entry 151 points back to “a preceding rule” without giving its number. We take it to be that one, because the reason fits.</p>
+    <p>That note 2 to 147 has a slip in the 1817 edition: it divides by the sum of “the hypotenuse and side”. The 1893 edition has the hypotenuse and upright, which is right.</p>
+    <p>A note to entry 153 says that the same example is in Bhāskara’s own <cite>Vīja-gaṇita</cite>, and under rule 41 of Brahmagupta’s arithmetic. That chapter is in the same 1817 volume (pages 309–310). There the lotus is in the notes of the commentator Chaturveda, with other numbers: 8 fingers above the water and 24 away, so 32 deep.</p>
+    <p>The flag, the squares cut into strips, and the three other lotuses are ours.</p>
+  </Source>
+</Page>

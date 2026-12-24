@@ -1,0 +1,224 @@
+---
+import DragPoint from './controls/DragPoint.astro';
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import {
+  BIN, FIGURE, FIRST, LARGE, LOAN_SLIDER, MOST, NEW, OLD, SHARES_SLIDER, SHOP, SMALL, TRAPS,
+  bought, goal, loanAsk, loanOutput, loanScene, loanSpoken, loanSteps,
+  picks, sharesOutput, sharesSummary, trapTabs, turned,
+} from './rule-of-three.ts';
+import { spokenOf } from './show.ts';
+// The page has three pieces: saffron (direct), grain (inverse), and traps (entries 89 and 93). All three sit on the page, and the script connects each.
+interface Props { part: 'saffron' | 'grain' | 'traps' }
+const { part } = Astro.props;
+---
+{part === 'saffron' ? (
+  <section class="piece three-terms" id="saffron" aria-label="Buy saffron until the money is spent">
+    <p class="ask">{goal}</p>
+    <svg class="scene" viewBox={`0 0 ${SHOP.w} ${SHOP.h}`} aria-hidden="true">
+      <rect width={SHOP.w} height={SHOP.h} fill="#fdf0d0" />
+      <g data-art></g>
+      <path data-hint d="M-15 -6L-22 0 -15 6M15 -6L22 0 15 6" fill="none" stroke="var(--mark)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <DragPoint name="saffron" fill="var(--mark)" />
+    </svg>
+    <div class="controls">
+      <Slider id="saffron-heaps" min={1} max={MOST} value={FIRST} less="Buy less saffron" more="Buy more saffron">Saffron: <output data-out>{bought(FIRST)}</output></Slider>
+      <Verdict />
+      <Reveal panel="saffron-how" what="working" nudge />
+    </div>
+    <div class="how" id="saffron-how" hidden>
+      <svg viewBox={`0 0 ${FIGURE.w} ${FIGURE.h}`} data-figure aria-hidden="true"></svg>
+      <StepThrough room="8.75rem" counted />
+    </div>
+  </section>
+) : part === 'grain' ? (
+  <section class="piece three-terms" id="grain" aria-label="Measure the same grain with a smaller measure">
+    <p class="ask" id="grain-ask">This grain filled a measure of {OLD} āḍhakas 100 times. How often will it fill a measure of {NEW}? Pick, then move the wall.</p>
+    <div class="choices" role="group" aria-labelledby="grain-ask">
+      {picks.map((p) => <button type="button" data-pick={p.key} aria-pressed="false">{p.name}</button>)}
+    </div>
+    <svg class="scene" viewBox={`0 0 ${BIN.w} ${BIN.h}`} aria-hidden="true">
+      <rect width={BIN.w} height={BIN.h} fill="#fdf0d0" />
+      <g data-art></g>
+      <g data-knob>
+        <path data-hint d="M-15 -6L-22 0 -15 6M15 -6L22 0 15 6" fill="none" stroke="var(--mark)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <DragPoint name="wall" fill="var(--mark)" />
+      </g>
+    </svg>
+    <div class="controls">
+      <Slider id="grain-size" min={SMALL} max={LARGE} value={OLD} less="A smaller measure" more="A larger measure">The measure holds <output data-out>{OLD} āḍhakas</output></Slider>
+      <Verdict />
+      <Reveal panel="grain-how" what="working" locked="Test your guess to see the working" />
+    </div>
+    <div class="how" id="grain-how" hidden><ol class="steps" set:html={turned().map((s) => `<li>${s}</li>`).join('')} /></div>
+  </section>
+) : (
+  <section class="piece three-terms" id="traps" aria-label="Two traps in trade proportions">
+    <div class="choices trap-tabs" role="group" aria-label="Choose a trade trap">
+      {trapTabs.map((t, i) => <button type="button" data-tab={t.key} aria-pressed={i === 0 ? 'true' : 'false'}>{t.name}</button>)}
+    </div>
+    <p class="ask" data-ask>{loanAsk}</p>
+    <svg class="scene" viewBox={`0 0 ${TRAPS.w} ${TRAPS.h}`} aria-hidden="true" data-art set:html={loanScene(LOAN_SLIDER.first)} />
+    <p class="sr" data-spoken>{spokenOf(loanSpoken(LOAN_SLIDER.first))}</p>
+    <div class="controls">
+      <div data-panel="loan">
+        <Slider id="trap-loan" min={LOAN_SLIDER.min} max={LOAN_SLIDER.max} value={LOAN_SLIDER.first} less="Less lent" more="More lent">Lent: <output data-loan-out>{loanOutput(LOAN_SLIDER.first)}</output></Slider>
+      </div>
+      <div data-panel="shares" hidden>
+        <Slider id="trap-shares" min={SHARES_SLIDER.min} max={SHARES_SLIDER.max} value={SHARES_SLIDER.first} less="Less gain for the first trader" more="More gain for the first trader">First trader’s gain: <output data-shares-out>{sharesOutput(SHARES_SLIDER.first)}</output></Slider>
+        <p class="shares-line" data-shares-line>{sharesSummary(SHARES_SLIDER.first)}</p>
+      </div>
+      <Verdict />
+      <Reveal panel="traps-how" what="working" nudge />
+    </div>
+    <div class="how" id="traps-how" hidden><ol class="steps" data-steps set:html={loanSteps().map((s) => `<li>${s}</li>`).join('')} /></div>
+  </section>
+)}
+
+<style is:global>
+  .three-terms .ask { margin: 0 0 0.5rem; font-weight: 600; }
+  .three-terms svg.scene { width: min(calc(100% + 2rem), 32rem); margin: 0.5rem max(-1rem, calc((100% - 32rem) / 2)); }
+  .three-terms .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+  .three-terms .trap-tabs { grid-template-columns: repeat(2, 1fr); margin-bottom: 0.75rem; }
+  .three-terms .choices button { padding: 0.3rem 0.4rem; font-size: 0.95rem; line-height: 1.25; }
+  .three-terms .choices [aria-pressed='true'] { background: var(--good); border-width: 2px; }
+  .three-terms .guess output { white-space: nowrap; }
+  .three-terms .shares-line { margin: 0.4rem 0 0; font-size: 0.95rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+  .three-terms .how { max-width: 30rem; margin: 1rem auto 0; }
+  .three-terms [data-knob][data-off] { display: none; }
+  .three-terms .verdict { min-height: 4.8rem; }
+  #traps .verdict { min-height: 6.2rem; }
+  @media (max-width: 36rem) {
+    #saffron .verdict { min-height: 6.6rem; }
+    #grain .verdict { min-height: 8.75rem; }
+    #traps .verdict { min-height: 8.75rem; }
+  }
+</style>
+
+<script>
+  import { dragPoint, reveal, slider, stepThrough, verdict } from './controls/controls.ts';
+  import {
+    type Pick, type TrapTab, FIRST, LOAN_SLIDER, NEW, OLD, SHARES_SLIDER, STEPS,
+    answer, bin, bought, guess, heapsAt, loanAsk, loanOutput, loanScene, loanSpoken, loanSteps, loanVerdict,
+    measureAt, method, sharesAsk, sharesOutput, sharesScene, sharesSpoken, sharesSteps, sharesSummary, sharesVerdict, shop,
+  } from './rule-of-three.ts';
+  import { spokenOf } from './show.ts';
+
+  const within = (id: string) => {
+    const root = document.querySelector<HTMLElement>(id)!;
+    const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    /** A new question is a new guess, so the working closes. */
+    const close = () => { if (!$<HTMLElement>('.how').hidden) $<HTMLButtonElement>('[data-reveal]').click(); };
+    return { root, $, say: verdict(root), close };
+  };
+  const press = (buttons: HTMLButtonElement[], on: HTMLButtonElement) => buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === on)));
+
+  {
+    const { root, $, say } = within('#saffron');
+    const update = () => {
+      const heaps = bar.input.valueAsNumber, d = shop(heaps);
+      $('[data-art]').innerHTML = d.art;
+      $('[data-out]').textContent = bought(heaps);
+      $('[data-hint]').setAttribute('transform', `translate(${d.handle})`);
+      point.place(...d.handle);
+      bar.input.setAttribute('aria-valuetext', bought(heaps));
+      say(guess(heaps));
+    };
+    const bar = slider(root, 'saffron-heaps', update);
+    const point = dragPoint(root, 'saffron', (x) => { bar.input.valueAsNumber = heapsAt(x); update(); });
+    const steps = stepThrough(root, (i) => { const s = method(i); $('[data-figure]').innerHTML = s.art; return s.caption; });
+    bar.input.valueAsNumber = FIRST;
+    steps.start(STEPS);
+    reveal(root);
+    update();
+  }
+
+  {
+    const { root, $, say, close } = within('#grain');
+    let pick: Pick | null = null, tried = false;
+    const update = () => {
+      const size = bar.input.valueAsNumber, d = bin(size);
+      if (pick && size === NEW) tried = true;
+      $('[data-art]').innerHTML = d.art;
+      $('[data-out]').textContent = `${size} āḍhakas`;
+      $('[data-hint]').setAttribute('transform', `translate(${d.handle})`);
+      point.place(...d.handle);
+      bar.input.setAttribute('aria-valuetext', `${size} āḍhakas`);
+      working.enable(tried);
+      say(answer(pick, size, tried));
+    };
+    const bar = slider(root, 'grain-size', update);
+    const point = dragPoint(root, 'wall', (x) => { if (pick) { bar.input.valueAsNumber = measureAt(x); update(); } });
+    const working = reveal(root);
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-pick]')];
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      if (b.dataset.pick === pick) return;
+      pick = b.dataset.pick as Pick;
+      tried = false;
+      press(buttons, b);
+      close();
+      bar.input.valueAsNumber = OLD;
+      bar.enable(true);
+      $('[data-knob]').removeAttribute('data-off');
+      update();
+    }));
+    // The guess comes first: the wall stands still until there is one.
+    bar.input.valueAsNumber = OLD;
+    bar.enable(false);
+    $('[data-knob]').setAttribute('data-off', '');
+    update();
+  }
+
+  {
+    const { root, $, say, close } = within('#traps');
+    let tab: TrapTab = 'loan';
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+    const loanPanel = $<HTMLElement>('[data-panel="loan"]');
+    const sharesPanel = $<HTMLElement>('[data-panel="shares"]');
+    const show = $<HTMLButtonElement>('[data-reveal]');
+    const update = () => {
+      if (tab === 'loan') {
+        const stop = loanBar.input.valueAsNumber, said = loanVerdict(stop);
+        $('[data-ask]').textContent = loanAsk;
+        $('[data-art]').innerHTML = loanScene(stop);
+        $('[data-spoken]').textContent = spokenOf(loanSpoken(stop));
+        $('[data-loan-out]').textContent = loanOutput(stop);
+        loanBar.input.setAttribute('aria-valuetext', loanOutput(stop));
+        $('[data-steps]').innerHTML = loanSteps().map((s) => `<li>${s}</li>`).join('');
+        say(said);
+        show.classList.toggle('main', said.right);
+      } else {
+        const stop = sharesBar.input.valueAsNumber, said = sharesVerdict(stop);
+        $('[data-ask]').textContent = sharesAsk;
+        $('[data-art]').innerHTML = sharesScene(stop);
+        $('[data-spoken]').textContent = spokenOf(sharesSpoken(stop));
+        $('[data-shares-out]').textContent = sharesOutput(stop);
+        $('[data-shares-line]').textContent = sharesSummary(stop);
+        sharesBar.input.setAttribute('aria-valuetext', `${sharesOutput(stop)}, ${sharesSummary(stop)}`);
+        $('[data-steps]').innerHTML = sharesSteps().map((s) => `<li>${s}</li>`).join('');
+        say(said);
+        show.classList.toggle('main', said.right);
+      }
+    };
+    const loanBar = slider(root, 'trap-loan', update);
+    const sharesBar = slider(root, 'trap-shares', update);
+    reveal(root);
+    tabs.forEach((b) => b.addEventListener('click', () => {
+      const next = b.dataset.tab as TrapTab;
+      if (next === tab) return;
+      tab = next;
+      press(tabs, b);
+      loanPanel.hidden = tab !== 'loan';
+      sharesPanel.hidden = tab !== 'shares';
+      close();
+      if (tab === 'loan') loanBar.input.valueAsNumber = LOAN_SLIDER.first;
+      else sharesBar.input.valueAsNumber = SHARES_SLIDER.first;
+      update();
+    }));
+    loanBar.input.valueAsNumber = LOAN_SLIDER.first;
+    sharesBar.input.valueAsNumber = SHARES_SLIDER.first;
+    update();
+  }
+</script>

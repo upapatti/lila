@@ -1,0 +1,199 @@
+[
+  {
+    "entry": 238,
+    "pages": [
+      204
+    ],
+    "text": "Rule. The number five hundred and seventy-six being divided by the difference of the squares of the differences of both shadows and of the two hypotenuses, and the quotient being added to one, the difference of the hypotenuses is multiplied by the square-root of that sum; and the product being added to, and subtracted from, the difference of the shadows, the moieties of the sum and difference are the shadows.",
+    "footnotes": [
+      {
+        "page": 204,
+        "mark": "1",
+        "text": "Ch'háyá-vyavahára: determination of shadow; that is, measurement by means of a gnomon."
+      },
+      {
+        "page": 204,
+        "mark": "2",
+        "text": "The difference of the shadows, and difference of the hypotenuses being given, to find the length of the shadows and hypotenuses. Súr.\nThis rule is the first in the chapter, according to all the commentators except Súryadása, who begins with the next, § 240; and places this after § 244."
+      },
+      {
+        "page": 204,
+        "mark": "3",
+        "text": "Ch'háyá, bhá, prabhá, and other synonyma: shadow.\nŚancu, nara, nrĭ; a gnomon. It is usually twelve fingers long.\nCarńa, hypotenuse of the triangle, of which the gnomon is the perpendicular, and the shadow the base."
+      },
+      {
+        "page": 204,
+        "mark": "4",
+        "text": "The rule, as the author hints in the example, which follows, is founded on an algebraic solution. It is given at length in the commentary of Gańéśa. The gnomon and shadow, with the line which joins their extremities, constitute a rectangular triangle, in which the gnomon is the upright, the shadow is the side, and the line joining their extremities the hypotenuse. In like manner another such is constituted; and joining their flanks, a triangle is formed. See [Figure: triangle on a horizontal base, the apex nearer the left end, with a perpendicular drawn from the apex to the base; 12 to the right of the perpendicular] Herein the gnomon is the perpendicular; the two hypotenuses are the sides; the two shadows are the segments; and the sum of these is the base. Put this equal to ya 1; and to pursue the investigation, let the difference of the shadows be given 11; and the difference of the hypotenuses 7. Then, by the rule of concurrence (§ 55), the segments are ya 1/2 ru 11/2 and ya 1/2 ru -11/2. The square of the greater segment, added to the square of the perpendicular twelve, is the square of the greater side: ya v 1/4 ya 22/4 ru 697/4. This is one side of an equation. The difference of the squares of the segments is equal to the difference of the squares of the sides; as has been before shown (§ 164, note). But the difference of squares is equal to the product of the sum and difference. Sum ya 1; diff. ru 11; product ya 11. It is the difference of the squares of the sides. Divided by the difference of the simple quantities, the quotient is the sum ya 11/7. The sum and difference added together and halved give the greater side ya 11/14 ru 49/14. Its square is ya v 121/196 ya 1078/196 ru 2401/196. It is the second side of the equation. Reducing both to the same denomination and dropping the denominator, the equation becomes [ya v 49 ya 1078 ru 34153 / ya v 121 ya 1078 ru 2401]. Now, when equal subtraction is made, the residue [or remaining coefficient] of the square of the unknown is the difference of the squares of the differences of the shadows and hypotenuses. The residue of the simple unknown term is nought. The absolute numbers on both sides being abridged by the square of the difference of hypotenuses as common divisor, there remains on one side of the equation the square of the difference of the hypotenuses, and on the other side the square of the difference of the shadows added to five hundred and seventy-six. Subtraction of like quantities being made, the residue of the absolute number is the difference of the squares of the differences of the hypotenuses and shadows added to five hundred and seventy-six. The remaining term involving the square of the unknown, being divided by the coefficient of the same, gives unity. The remainder of the absolute number being abridged by the common divisor, there results the number five hundred and seventy-six divided by the difference of the squares of the differences of the shadows and hypotenuses together with one. Its square-root is the root of the absolute number. But the absolute number was previously abridged by the square of the difference of the hypotenuses: wherefore the root must be multiplied by the difference of the hypotenuses. Hence the rule § 238. It is the value of yávat-távat as found by the equation: and is the base. It is the sum of the shadows. The difference of the shadows being added and subtracted, the moieties will be the shadows, by the rule of concurrence (§ 55). Gań."
+      }
+    ],
+    "unclear": [
+      "Note 1 (page 204): its sign is on the chapter title, 'Shadow of a Gnomon'.",
+      "Note 3 (page 204): the mark over the i of 'nrĭ' is small, and could be a breve or a small v (caron).",
+      "Note 4 (page 205): the minus sign is a clear dot over the middle of the numerator of the second 11/2; the first 11/2 has none.",
+      "Note 4 (page 205): the equation is in two rows, the second (ya v 121 ya 1078 ru 2401) set directly under the first, term under term. The full stop is after 34153, in the first row.",
+      "Note 4 (page 205): a small mark before 1078 in the second row, and a low dot after 1078/196 at the end of its line, are taken as specks."
+    ]
+  },
+  {
+    "entry": 239,
+    "pages": [
+      205,
+      206
+    ],
+    "text": "Example. The ingenious man, who tells the shadows, of which the difference is measured by nineteen, and the difference of hypotenuses by thirteen, I take to be thoroughly acquainted with the whole of algebra as well as arithmetic.\nStatement: Difference of the shadows 19. Difference of hypotenuses 13. [Gnomon 12.]\nDifference of their squares 192. By this divide 576: quotient 3. Add one. Sum 4. Square-root 2. By which multiply the difference of hypotenuses 13: product 26. Add it to, and subtract it from, the difference of the shadows 19; and halve the sum and difference: the shadows are found 45/2 and 7/2.\nUnder the rule § 134, the gnomon being the upright, and the shadow the side, the square-root of the sum of their squares is the hypotenuse; viz. 51/2 and 25/2.",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 240,
+    "pages": [
+      206
+    ],
+    "text": "Rule: half a stanza. The gnomon, multiplied by the distance of its foot from the foot of the light, and divided by the height of the torch's flame less the gnomon, will be the shadow.",
+    "footnotes": [
+      {
+        "page": 206,
+        "mark": "1",
+        "text": "The elevation of the light and [horizontal] distance of its foot from the foot of the gnomon being given, to find the shadow. Gań."
+      },
+      {
+        "page": 206,
+        "mark": "2",
+        "text": "As the height of the light increases, the shadow of the gnomon decreases; and as the light is lowered, the length of the shadow augments. Now a line drawn strait, in the direction of the diagonal, from the light, meets the extremity of the gnomon's shadow. In like manner, taking off from the tip of the torch's flame a height equal to the gnomon's, and placing the light there, a diagonal line drawn as before meets the base of the gnomon. [Figure: right triangle, the upright on the left; a short upright near the right end of the base, reaching up to the sloping side; and a line parallel to the sloping side, from a point on the tall upright a little below its top down to the foot of the short upright; no numbers or letters] Thus the base between the foot of the gnomon and that of the light is the side of the triangle, and the height of the light less the gnomon is the upright. Hence the proportion: 'as the height of the torch less the gnomon, is to the distance of its foot from that of the gnomon, so is the gnomon to the shadow.' Whence the rule. Súr."
+      }
+    ],
+    "unclear": [
+      "Note 2: the figure stands at the right of the last lines of the note, from 'the light there, a diagonal line' down to 'Whence the'. It is placed after the first sentence that ends beside it."
+    ]
+  },
+  {
+    "entry": 241,
+    "pages": [
+      206
+    ],
+    "text": "Example. If the base between the gnomon and torch be three cubits, and the elevation of the light, three cubits and a half, say quickly, friend, how much will be the shadow of a gnomon, which measures twelve fingers?\nStatement: [Figure: right triangle, the upright on the left, with a short upright near the right end of the base, reaching up to the sloping side; 7/2 to the left of the tall upright, 1/2 to the left of the short upright, 3 under the base between the two uprights, 1/2 under the base to the right of the short upright] Answer: Shadow 12 fingers.",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 242,
+    "pages": [
+      206
+    ],
+    "text": "Rule: half a stanza. The gnomon being multiplied by the distance between the light and it, and divided by the shadow; and the quotient being added to the gnomon; the sum is the elevation of the torch.",
+    "footnotes": [
+      {
+        "page": 206,
+        "mark": "3",
+        "text": "To find the elevation of the torch; the length of the shadow being given, and the [horizontal] distance. Súr."
+      },
+      {
+        "page": 206,
+        "mark": "4",
+        "text": "The demonstration proceeds on the proportion 'as the side measured by the shadow of the gnomon is to an upright equal to the gnomon, so is a base equal to the distance of the gnomon from the light, to a proportional,' which is the elevation of the torch less the height of the gnomon. Súr."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 243,
+    "pages": [
+      207
+    ],
+    "text": "Example. If the base between the torch and gnomon be three cubits, and the shadow be equal to sixteen fingers, how much will be the elevation of the torch? And tell me what is the distance between the torch and gnomon [if the elevation be given]?\nStatement: [Figure: right triangle, the upright on the left, with a short upright near the right end of the base, reaching up to the sloping side; 1/2 to the left of the short upright, 3 under the base between the two uprights, 2/3 under the base to the right of the short upright] Answer: Height of the torch 11/4.",
+    "footnotes": [],
+    "unclear": [
+      "In the figure, the top of the fraction 2/3 is blotted; it is read as 2."
+    ]
+  },
+  {
+    "entry": 244,
+    "pages": [
+      207
+    ],
+    "text": "Rule: half a stanza. The shadow, multiplied by the elevation of the light less the gnomon and divided by the gnomon, will be the interval between the gnomon and light.\nExample, as before proposed (§ 243). [Figure: right triangle, the upright on the left, with a short upright near the right end of the base, reaching up to the sloping side; 11/4 to the left of the tall upright, 1/2 to the left of the short upright, 2/3 under the base to the right of the short upright]\nAnswer: Distance 3 cubits.",
+    "footnotes": [
+      {
+        "page": 207,
+        "mark": "1",
+        "text": "To find the [horizontal] distance; the elevation of the torch and length of the shadow being given. Súr. and Gań."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 245,
+    "pages": [
+      207
+    ],
+    "text": "Rule: a stanza and a half. The length of a shadow multiplied by the distance between the terminations of the shadows and divided by the difference of the length of the shadows, will be the base. The product of the base and the gnomon, divided by the length of the shadow, gives the elevation of the torch's flame.\nIn like manner is all this, which has been before declared, pervaded by the rule of three with its variations, as the universe is by the Deity.",
+    "footnotes": [
+      {
+        "page": 207,
+        "mark": "2",
+        "text": "The gnomon being set up successively in two places, the distance between which is known, and the length of the two shadows being given, to find the elevation of the light, and the base. Súr. and Gań."
+      },
+      {
+        "page": 207,
+        "mark": "3",
+        "text": "The rule is borrowed from Brahmegupta. See Arithm. of Brahm. § 54."
+      },
+      {
+        "page": 207,
+        "mark": "4",
+        "text": "The double rule of proportion, or rule of five or more quantities, &c.—Gań. The author intimates, that the whole preceding system of computation, as well the rules contained under the present head, as those before delivered, is founded on the rule of proportion. Gań."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 246,
+    "pages": [
+      208,
+      209
+    ],
+    "text": "Example. The shadow of a gnomon measuring twelve fingers being found to be eight, and that of the same placed on a spot two cubits further in the same direction being measured twelve fingers, say, intelligent mathematician, how much is the distance of the shadow from the torch, and the height of the light, if thou be conversant with computation, as it is termed, of shadow?\nStatement: [Figure: right triangle, the upright on the left; a second sloping line from the top of the upright to a point on the base short of its right end; and two short uprights on the base, the left one reaching up to the second sloping line, the right one to the outer sloping side; 12 to the left of the left short upright, 12 to the left of the right short upright; under the base, left to right: 8 between the left short upright and the foot of the second sloping line, 48 between that foot and the right short upright, 12 to the right of the right short upright]\nHere the interval between the termination of the shadows is in fingers 52; and the shadows are 8 and 12. The first of these, viz. 8, multiplied by the interval 52, and divided by the difference of the length of the shadows 4, gives the length of the base 104. It is the distance between the foot of the torch and the tip of the first shadow. So the length of the base to the tip of the second shadow is 156.\nThe product of the base and gnomon, divided by the shadow, gives both ways the same elevation of the light: viz. 6 1/2 cubits.\nIn like manner.] As under the present head of measurement of shadow, the solution is obtained by putting a proportion: viz. 'if so much of the shadow, as is the excess of the second above the first, give the base intercepted between the tips of the shadows, what will the first give?' The distances of the terminations of the shadows from the foot of the torch are in this manner severally found. Then a second proportion is put: 'if, the shadow being the side, the gnomon be the upright; then, the base being the side, what will be the upright?' The elevation of the torch is thus found: and is both ways [that is, computed with either shadow,] alike.\nSo the whole sets of five or more terms are explained by twice putting three terms and so forth.\nAs the being, who relieves the minds of his worshippers from suffering, and who is the sole cause of the production of this universe, pervades the whole, and does so with his various manifestations, as worlds, paradises, mountains, rivers, gods, demons, men, trees, and cities; so is all this collection of instructions for computations pervaded by the rule of three terms.\nThen why has it been set forth by so many different [writers, with much labour, and at great length]? The answer is",
+    "footnotes": [
+      {
+        "page": 208,
+        "mark": "1",
+        "text": "All the commentators appear to have read gnomon in this place; but one copy of the text exhibits shadow as the reading: and this seems to be correct."
+      },
+      {
+        "page": 208,
+        "mark": "2",
+        "text": "Reference to the text: § 245."
+      },
+      {
+        "page": 209,
+        "mark": "1",
+        "text": "Bhuvana, worlds; heaven, earth, and the intermediate region. Bhavana, paradises, the several abodes of Brahmá and the rest of the gods."
+      },
+      {
+        "page": 209,
+        "mark": "2",
+        "text": "Naga, either tree or mountain. The term, however, is read in the text by none of the commentators besides Gańéśa."
+      },
+      {
+        "page": 209,
+        "mark": "3",
+        "text": "As Śríd'hara and the rest.—Manó. As Brahmegupta and others.—Gang."
+      }
+    ],
+    "unclear": [
+      "'In like manner.]' has a closing bracket with no opening one.",
+      "No stop is printed after 'The answer is'; the sentence runs into entry 247.",
+      "Note 2 (page 209): 'Naga' has no clear accent. There is only a faint speck by the N."
+    ]
+  },
+  {
+    "entry": 247,
+    "pages": [
+      209
+    ],
+    "text": "Whatever is computed either in algebra or in this [arithmetic] by means of a multiplier and a divisor, may be comprehended by the sagacious learned as the rule of three terms. Yet has it been composed by wise instructors in miscellaneous and other manifold rules, teaching its easy variations, thinking thereby to increase the intelligence of such dull comprehensions as ours.",
+    "footnotes": [],
+    "unclear": []
+  }
+]

@@ -1,0 +1,15 @@
+---
+// Three cubes, and an empty square frame for them to fill.
+const cubes = [{ x: 22, s: 16, fill: '#f3c25c' }, { x: 48, s: 32, fill: '#3f8270' }, { x: 92, s: 48, fill: '#dc8630' }], n = [1, 2, 3], u = 16;
+---
+<rect x="-400" y="-60" width="1040" height="200" fill="#efdcb2" />
+<path d="M-400 122H640V140H-400Z" fill="#d9b87c" />
+<g stroke="#5a3214" stroke-width="1.4" stroke-linejoin="round">
+  {cubes.map(({ x, s, fill }, i) => <>
+    <path d={`M${x} ${122 - s}l${s * 0.3} ${-s * 0.3}h${s}l${-s * 0.3} ${s * 0.3}Z`} fill={fill} /><path d={`M${x} ${122 - s}l${s * 0.3} ${-s * 0.3}h${s}l${-s * 0.3} ${s * 0.3}Z`} fill="#fff" fill-opacity=".4" />
+    <path d={`M${x + s} ${122 - s}l${s * 0.3} ${-s * 0.3}v${s}l${-s * 0.3} ${s * 0.3}Z`} fill={fill} /><path d={`M${x + s} ${122 - s}l${s * 0.3} ${-s * 0.3}v${s}l${-s * 0.3} ${s * 0.3}Z`} fill="#2d1608" fill-opacity=".28" />
+    <rect x={x} y={122 - s} width={s} height={s} fill={fill} />
+    <path d={n.slice(0, i).map((j) => `M${x + j * u} ${122 - s}v${s}M${x} ${122 - j * u}h${s}`).join('') || 'M0 0'} stroke-width=".9" fill="none" />
+  </>)}
+</g>
+<rect x="166" y="66" width="56" height="56" rx="1" fill="#fbf0d3" stroke="#8c3320" stroke-width="3" stroke-dasharray="7 5" />

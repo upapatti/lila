@@ -1,0 +1,9 @@
+---
+// A rectangle of strips, cut in two.
+const strips = Array.from({ length: 9 }, (_, i) => i);
+---
+<rect x="-400" y="-60" width="1040" height="200" fill="#f3e3bd" />
+<g stroke="#2d2216" stroke-width="1.5">
+  {strips.map((i) => <rect x={24 + i * 20 + (i > 5 ? 14 : 0)} y={i > 5 ? 40 : 30} width="20" height="80" fill={i > 5 ? '#d98a5b' : '#e8b75c'} />)}
+</g>
+<path d="M151 14V126" stroke="#8c3320" stroke-width="3" stroke-dasharray="6 4" />

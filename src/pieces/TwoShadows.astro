@@ -1,0 +1,93 @@
+---
+import DragPoint from './controls/DragPoint.astro';
+import Slider from './controls/Slider.astro';
+import Verdict from './controls/Verdict.astro';
+import { BOX as B, SETS, SHORT, goal, opening, scene } from './two-shadows.ts';
+const first = opening(0);
+const stars = [[104, 14], [150, 40], [186, 16], [384, 78], [340, 98], [302, 84], [12, 88]] as const;
+---
+<section class="piece" id="two-shadows" aria-label="Find two shadows from their differences">
+  <p class="two-goal" aria-live="polite" data-goal>{goal(first)}</p>
+  <div class="two-night">
+    <svg viewBox={`0 0 ${B.w} ${B.h}`} aria-hidden="true">
+      <rect width={B.w} height={B.h} fill="#3b3163" />
+      {stars.map(([x, y]) => <circle cx={x} cy={y} r="1.4" fill="#fff6dc" opacity=".7" />)}
+      <path d={`M0 132Q110 108 220 124T400 112V${B.y}H0Z`} fill="#332a57" />
+      <rect y={B.y} width={B.w} height={B.h - B.y} fill="#463660" /><rect y={B.y} width={B.w} height="5" fill="#e3ae7c" />
+      <g data-scene set:html={scene(first)} />
+      <DragPoint name="tips" fill="#c4570f" />
+      <path data-hint d="M-15-5L-20 0-15 5M15-5L20 0 15 5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none" />
+    </svg>
+  </div>
+  <p class="sr" data-spoken></p>
+  <div class="controls">
+    <Slider id="two-short" min={SHORT.min} max={SHORT.max} value={SHORT.start} less="Slide both tips nearer to the stick" more="Slide both tips farther from the stick">Shadows: <output data-out></output></Slider>
+    <Verdict />
+    <div class="two-sets" role="group" aria-label="The two differences, in fingers">
+      {SETS.map((x, i) => <button type="button" data-set={i} aria-pressed={i === 0 ? 'true' : 'false'}>{x.shadows} and {x.slants}<small>{x.whose} numbers</small></button>)}
+    </div>
+  </div>
+  <p class="two-note">Both flames are one lamp, at two distances. The gold part is the difference of the lines. Lengths are in fingers, and “about” means rounded. Only the gauge is not to scale.</p>
+</section>
+
+<style is:global>
+  #two-shadows .two-goal { margin: 0; font-weight: 600; min-height: 3rem; }
+  #two-shadows .two-night { margin: 0.5rem -1rem 0.6rem; }
+  #two-shadows .guess label output { white-space: nowrap; }
+  #two-shadows .verdict { min-height: 9.5rem; }
+  #two-shadows .two-sets { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  #two-shadows .two-sets button { padding: 0.25rem 0.2rem; line-height: 1.25; }
+  #two-shadows .two-sets small { display: block; font-weight: 400; font-size: 0.8rem; }
+  #two-shadows .two-sets [aria-pressed='true'] { background: var(--good); border-width: 2px; }
+  #two-shadows .two-note { margin: 0.75rem 0 0; font-size: 0.9rem; color: var(--soft); }
+  @media (max-width: 22.4rem) { #two-shadows .verdict { min-height: 11.8rem; } #two-shadows .guess label { min-height: 3.5rem; } }
+  @media (min-width: 40rem) {
+    #two-shadows .two-goal { min-height: 1.5rem; }
+    #two-shadows .two-night { margin-inline: 0; }
+    #two-shadows .two-night svg { border-radius: 10px; }
+    #two-shadows .verdict { min-height: 6.1rem; }
+  }
+</style>
+
+<script>
+  import { dragPoint, slider, verdict as verdictBox } from './controls/controls.ts';
+  import { type State, goal, handleAt, opening, placeAt, scene, shadowsOf, spoken, spokenShadows, verdict } from './two-shadows.ts';
+
+  const root = document.querySelector<HTMLElement>('#two-shadows')!;
+  const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+  const say = verdictBox(root);
+  const sets = [...root.querySelectorAll<HTMLButtonElement>('[data-set]')];
+  let s: State = opening(0), tried = false;
+
+  const moved = () => { s = { ...s, at: short.input.valueAsNumber }; tried = true; update(); };
+  const short = slider(root, 'two-short', moved);
+  const tips = dragPoint(root, 'tips', (x) => {
+    const at = placeAt(x, s.set);
+    if (at === s.at) return;
+    short.input.valueAsNumber = at;
+    moved();
+  });
+
+  function update() {
+    $('[data-goal]').textContent = goal(s);
+    $('[data-scene]').innerHTML = scene(s);
+    $('[data-spoken]').textContent = spoken(s);
+    say(verdict(s));
+    $('[data-out]').textContent = shadowsOf(s);
+    short.input.setAttribute('aria-valuetext', spokenShadows(s));
+    const [x, y] = handleAt(s);
+    tips.place(x, y);
+    $('[data-hint]').setAttribute('transform', `translate(${x},${y})`);
+    $<SVGElement>('[data-hint]').style.display = tried ? 'none' : '';
+  }
+  /** Other differences: a new guess. */
+  function start(set: number) {
+    s = opening(set);
+    tried = false;
+    short.input.valueAsNumber = s.at;
+    for (const b of sets) b.setAttribute('aria-pressed', String(Number(b.dataset.set) === set));
+    update();
+  }
+  for (const b of sets) b.addEventListener('click', () => { if (Number(b.dataset.set) !== s.set) start(Number(b.dataset.set)); });
+  start(0);
+</script>

@@ -1,0 +1,15 @@
+---
+// One stick with two shadows, and the two slanting lines that end them: true shapes, but not the numbers of the page.
+const ground = 116, top = 50, stick = 62, near = 118, far = 208;
+const ray = (tip: number) => { const slope = (ground - top) / (tip - stick), up = Math.min(110, (top + 60) / slope); return `M${stick - up} ${top - up * slope}L${tip} ${ground}`; };
+---
+<rect x="-400" y="-60" width="1040" height="200" fill="#3b3163" />
+<path d="M212 14a13 13 0 1 0 12 18 11 11 0 1 1-12-18Z" fill="#fff6dc" />
+{[[-90, 20], [-50, 50], [14, 18], [104, 14], [150, 34], [172, 58], [268, 52], [300, 18]].map(([x, y]) => <circle cx={x} cy={y} r="1.5" fill="#fff6dc" opacity=".7" />)}
+<path d="M-400 92Q-160 66 20 84T260 76 640 88V140H-400Z" fill="#2c2450" />
+<path d={`M-400 ${ground}H640V140H-400Z`} fill="#5d4a72" /><path d={`M-400 ${ground}H640V${ground + 6}H-400Z`} fill="#e3ae7c" />
+<path d={`M${stick} ${top}L${far} ${ground}H${stick}Z`} fill="#17102c" opacity=".45" /><path d={`M${stick} ${top}L${near} ${ground}H${stick}Z`} fill="#17102c" opacity=".55" />
+<path d={`M${stick} ${ground}H${far}V${ground + 6}H${stick}Z`} fill="#17102c" />
+<path d={ray(far)} stroke="#93d5ee" stroke-width="3" /><path d={ray(near)} stroke="#ffb27a" stroke-width="3" />
+<path d={`M${near} ${ground + 13}H${far}M${near} ${ground + 7}V${ground + 19}M${far} ${ground + 7}V${ground + 19}`} stroke="#cdb6ff" stroke-width="4" fill="none" />
+<path d={`M${stick} ${ground}V${top}`} stroke="#ff9a56" stroke-width="7" />

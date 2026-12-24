@@ -1,0 +1,30 @@
+{
+  "name": "lilavati",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "vitest run --maxWorkers=1",
+    "typecheck": "astro sync && tsc --runExternalCode --noEmit",
+    "check": "npm run text:check && npm run sanskrit:check && npm run typecheck && npm test && npm run build",
+    "sanskrit:build": "node src/text/sanskrit-cli.mjs build",
+    "sanskrit:check": "node src/text/sanskrit-cli.mjs check",
+    "look": "npm run build && node scripts/look.mjs",
+    "text:build": "node src/text/cli.mjs build",
+    "text:check": "node src/text/cli.mjs check --complete",
+    "text:report": "node src/text/cli.mjs report",
+    "text:scan": "node src/text/cli.mjs scan"
+  },
+  "dependencies": {
+    "astro": "7.5.3",
+    "katex": "0.19.1"
+  },
+  "devDependencies": {
+    "@astrojs/ts-content-mapper": "0.2.1",
+    "playwright-core": "1.66.1",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}

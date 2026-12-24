@@ -1,0 +1,138 @@
+---
+import DragPoint from './controls/DragPoint.astro';
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { AWAY, BOX as B, CLOSE as C, FIGURE, SETS, UP, closeUp, goal, opening, scene } from './far-lamp.ts';
+import { cubits } from './lamp.ts';
+const first = opening(0);
+const stars = [[22, 26], [70, 60], [132, 22], [196, 52], [252, 18], [300, 74], [352, 30], [384, 96], [330, 130], [270, 112]] as const;
+---
+<section class="piece" id="far-lamp" aria-label="Find the lamp from two shadows">
+  <p class="far-goal" aria-live="polite" data-goal>{goal(first)}</p>
+  <div class="far-night">
+    <svg viewBox={`0 0 ${B.w} ${B.h}`} aria-hidden="true">
+      <rect width={B.w} height={B.h} fill="#3b3163" />
+      {stars.map(([x, y]) => <circle cx={x} cy={y} r="1.4" fill="#fff6dc" opacity=".7" />)}
+      <path d={`M0 218Q90 190 190 210T400 198V${B.y}H0Z`} fill="#332a57" /><path d={`M0 246Q120 226 240 242T400 232V${B.y}H0Z`} fill="#2c2450" />
+      <rect y={B.y} width={B.w} height={B.h - B.y} fill="#463660" /><rect y={B.y} width={B.w} height="5" fill="#e3ae7c" />
+      <g data-scene set:html={scene(first)} />
+      <DragPoint name="lamp" fill="#c4570f" />
+      <g data-hint fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-15-5L-20 0-15 5M15-5L20 0 15 5M-5 15L0 20 5 15" /></g>
+    </svg>
+    <div class="far-close">
+      {([0, 1] as const).map((i) => (
+        <svg viewBox={`0 0 ${C.w} ${C.h}`} aria-hidden="true">
+          <rect width={C.w} height={C.h} fill="#3b3163" /><rect y={C.y} width={C.w} height={C.h - C.y} fill="#463660" /><rect y={C.y} width={C.w} height="5" fill="#e3ae7c" />
+          <g data-close={i} set:html={closeUp(first, i)} />
+        </svg>
+      ))}
+    </div>
+  </div>
+  <p class="sr" data-spoken></p>
+  <div class="controls">
+    <div class="far-sliders">
+      <Slider id="far-away" min={AWAY.min} max={AWAY.max} value={AWAY.start} less="Move the lamp nearer to stick 1" more="Move the lamp farther from stick 1">Lamp to stick 1: <output data-out="away"></output></Slider>
+      <Slider id="far-up" min={UP.min} max={UP.max} value={UP.start} less="Lower the flame" more="Raise the flame">Flame: <output data-out="up"></output></Slider>
+    </div>
+    <Verdict />
+    <div class="far-sets" role="group" aria-label="The two shadows, in fingers">
+      {SETS.map((x, i) => <button type="button" data-set={i} aria-pressed={i === 0 ? 'true' : 'false'}>{x.first}, then {x.second}<small>after {cubits(x.moved)}</small></button>)}
+    </div>
+    <Reveal panel="far-how" nudge />
+  </div>
+  <div id="far-how" hidden>
+    <svg data-figure viewBox={`0 0 ${FIGURE.w} ${FIGURE.h}`} aria-hidden="true"></svg>
+    <StepThrough room="var(--room)" counted />
+  </div>
+  <p class="far-note">Sticks 1 and 2 are one stick, in its two places. Pegs mark the measured tips. The evening is drawn to scale, with a closer look at each shadow. A cubit is 24 fingers.</p>
+</section>
+
+<style is:global>
+  #far-lamp { --room: 12.6rem; }
+  #far-lamp .far-sets { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  #far-lamp .far-sets button { padding: 0.25rem 0.2rem; font-size: 0.95rem; line-height: 1.25; }
+  #far-lamp .far-sets small { display: block; font-weight: 400; font-size: 0.8rem; }
+  #far-lamp .far-sets [aria-pressed='true'] { background: var(--good); border-width: 2px; }
+  #far-lamp .far-goal { margin: 0; font-weight: 600; min-height: 3rem; }
+  #far-lamp .far-night { margin: 0.5rem -1rem 0.6rem; display: grid; gap: 4px; }
+  #far-lamp .far-close { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; align-content: start; }
+  #far-lamp .far-sliders { display: grid; gap: 0.5rem 1.5rem; }
+  #far-lamp .guess label output { white-space: nowrap; }
+  #far-lamp .verdict { min-height: 9.1rem; }
+  #far-lamp [data-figure] { width: min(100%, 32rem); margin: 0.75rem auto 0; }
+  #far-lamp .far-note { margin: 0.75rem 0 0; font-size: 0.9rem; color: var(--soft); }
+  @media (max-width: 22rem) { #far-lamp { --room: 16.9rem; } #far-lamp .far-goal { min-height: 4.5rem; } #far-lamp .verdict { min-height: 10.6rem; } }
+  @media (min-width: 40rem) {
+    #far-lamp { --room: 7.8rem; }
+    #far-lamp .far-goal { min-height: 1.5rem; }
+    #far-lamp .far-night { margin-inline: 0; grid-template-columns: 1.78fr 1fr; gap: 8px; }
+    #far-lamp .far-close { grid-template-columns: 1fr; gap: 8px; }
+    #far-lamp .far-night svg { border-radius: 10px; }
+    #far-lamp .far-sliders { grid-template-columns: 1fr 1fr; }
+    #far-lamp .verdict { min-height: 6.1rem; }
+  }
+  @media (min-width: 46rem) { #far-lamp { --room: 6.5rem; } }
+  #far-lamp .slides { animation: far-slide 1.3s cubic-bezier(0.3, 0.7, 0.3, 1); }
+  @keyframes far-slide { from { transform: translateX(var(--from)); } }
+  @media (prefers-reduced-motion: reduce) { #far-lamp .slides { animation: none; } }
+</style>
+
+<script>
+  import { dragPoint, reveal, slider, stepThrough, verdict as verdictBox } from './controls/controls.ts';
+  import { STEPS, type State, closeUp, flameOf, goal, handleAt, method, moveTo, opening, placeAt, scene, spoken, spokenUp, verdict } from './far-lamp.ts';
+  import { cubits } from './lamp.ts';
+
+  const root = document.querySelector<HTMLElement>('#far-lamp')!;
+  const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+  const say = verdictBox(root), panel = $<HTMLElement>('#far-how');
+  const sets = [...root.querySelectorAll<HTMLButtonElement>('[data-set]')];
+  let s: State = opening(0), movedOnce = false, shown = 0;
+
+  reveal(root);
+  const moved = () => { s = moveTo(s, away.input.valueAsNumber, up.input.valueAsNumber); movedOnce = true; update(); };
+  const away = slider(root, 'far-away', moved), up = slider(root, 'far-up', moved);
+  const lamp = dragPoint(root, 'lamp', (x, y) => {
+    const to = placeAt(x, y);
+    if (to.away === s.away && to.up === s.up) return;
+    away.input.valueAsNumber = to.away; up.input.valueAsNumber = to.up;
+    moved();
+  });
+  const steps = stepThrough(root, (at) => {
+    // The second stick slides when people come to a step, not when it is drawn again.
+    const m = method(s.set, at, at === shown);
+    shown = at;
+    $('[data-figure]').innerHTML = m.art;
+    return m.caption;
+  });
+
+  function update() {
+    $('[data-goal]').textContent = goal(s);
+    $('[data-scene]').innerHTML = scene(s);
+    for (const i of [0, 1] as const) $(`[data-close="${i}"]`).innerHTML = closeUp(s, i);
+    $('[data-spoken]').textContent = spoken(s);
+    say(verdict(s));
+    $('[data-out=away]').textContent = cubits(s.away);
+    $('[data-out=up]').textContent = `${cubits(flameOf(s))} up`;
+    away.input.setAttribute('aria-valuetext', cubits(s.away));
+    up.input.setAttribute('aria-valuetext', spokenUp(s.up));
+    const [x, y] = handleAt(s);
+    lamp.place(x, y);
+    $('[data-hint]').setAttribute('transform', `translate(${x},${y})`);
+    $<SVGElement>('[data-hint]').style.display = movedOnce ? 'none' : '';
+  }
+  /** Other shadows: a new guess, with the method closed. */
+  function start(set: number) {
+    s = opening(set);
+    movedOnce = false;
+    away.input.valueAsNumber = s.away; up.input.valueAsNumber = s.up;
+    for (const b of sets) b.setAttribute('aria-pressed', String(Number(b.dataset.set) === set));
+    if (!panel.hidden) $<HTMLButtonElement>('[data-reveal]').click();
+    shown = 0;
+    steps.start(STEPS);
+    update();
+  }
+  for (const b of sets) b.addEventListener('click', () => { if (Number(b.dataset.set) !== s.set) start(Number(b.dataset.set)); });
+  start(0);
+</script>

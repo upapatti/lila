@@ -1,0 +1,92 @@
+---
+import DragPoint from './controls/DragPoint.astro';
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { ROOM, SIZE, goals, loose } from './two-diagonals.ts';
+const arrows = 'M-15 -6L-22 0 -15 6M15 -6L22 0 15 6';
+---
+<section class="piece" id="two-diagonals" aria-label="Find the second diagonal, then move the first">
+  <p class="ask goal" data-goal>{goals[0]}</p>
+  <svg class="scene" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true">
+    <rect width="400" height={SIZE.h} fill="#e7eef8" /><path d="M0 40H400M0 80H400M0 120H400M0 160H400M0 200H400M40 0V240M80 0V240M120 0V240M160 0V240M200 0V240M240 0V240M280 0V240M320 0V240M360 0V240" stroke="#d5e0f0" stroke-width="1.5" />
+    <g data-art></g>
+    <path data-hint d={arrows} fill="none" stroke="var(--mark)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <g data-mode="0"><DragPoint name="loose" fill="var(--mark)" /></g>
+    <g data-mode="1" style="display:none"><DragPoint name="first" fill="var(--mark)" /></g>
+  </svg>
+  <div class="controls">
+    <Slider id="diagonals-long" min={loose.low} max={loose.high} value={loose.start} less="Make it shorter" more="Make it longer"><span data-name>The loose rod is</span> <output data-out></output></Slider>
+    <Verdict />
+    <Reveal panel="diagonals-how" nudge />
+    <div class="choices" role="group" aria-label="What to do with the figure">
+      <button type="button" data-choice="0" aria-pressed="true">Find the other diagonal</button>
+      <button type="button" data-choice="1" aria-pressed="false" disabled data-first>Then move the first one</button>
+    </div>
+  </div>
+  <div class="how" id="diagonals-how" hidden>
+    <svg viewBox={`0 0 ${ROOM.w} ${ROOM.h}`} data-method aria-hidden="true"></svg>
+    <StepThrough room="12rem" counted />
+  </div>
+</section>
+
+<style is:global>
+  #two-diagonals .goal { margin: 0 0 0.5rem; font-weight: 600; min-height: 4.5rem; }
+  #two-diagonals .verdict { min-height: 5.7rem; }
+  #two-diagonals .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  #two-diagonals .choices button { padding: 0.3rem 0.4rem; font-size: 0.95rem; line-height: 1.25; }
+  #two-diagonals .choices [aria-pressed='true'] { background: var(--good); border-width: 2px; }
+  #two-diagonals .how { max-width: 30rem; margin: 1rem auto 0; }
+  @media (max-width: 36rem) { #two-diagonals .goal { min-height: 6rem; } #two-diagonals .verdict { min-height: 10.3rem; } }
+</style>
+
+<script>
+  import { dragPoint, reveal, slider, stepThrough, verdict } from './controls/controls.ts';
+  import { STEPS, finding, firstAt, firsts, follows, goals, guess, loose, looseAt, method, moving } from './two-diagonals.ts';
+
+  const root = document.querySelector<HTMLElement>('#two-diagonals')!;
+  const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+  const say = verdict(root), hint = $('[data-hint]');
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-choice]')];
+  /** 0 for finding the other diagonal, 1 for moving the first. Each keeps its own length. */
+  const modes = [
+    { ...loose, at: loose.start, name: 'The loose rod is', draw: finding, say: guess },
+    { ...firsts, at: firsts.start, name: 'The first diagonal is', draw: moving, say: follows },
+  ];
+  let mode = 0;
+  /** The first diagonal can move once the other one is found, or once the method has shown it. */
+  const unlock = () => { buttons[1]!.disabled = false; buttons[1]!.textContent = 'Move the first diagonal'; };
+
+  function update() {
+    const m = modes[mode]!, at = m.at = bar.input.valueAsNumber, d = m.draw(at), said = m.say(at);
+    $('[data-art]').innerHTML = d.art;
+    hint.setAttribute('transform', `translate(${d.handle}) rotate(${d.turn})`);
+    points[mode]!.place(...d.handle);
+    $('[data-out]').textContent = String(at);
+    say(said);
+    if (said.right) unlock();
+  }
+
+  const bar = slider(root, 'diagonals-long', update);
+  const pull = (to: number) => { bar.input.valueAsNumber = to; update(); };
+  const points = [dragPoint(root, 'loose', (x, y) => pull(looseAt(x, y))), dragPoint(root, 'first', (x, y) => pull(firstAt(x, y)))];
+  const steps = stepThrough(root, (i) => { const m = method(i); $('[data-method]').innerHTML = m.art; return m.caption; });
+  buttons.forEach((b, i) => b.addEventListener('click', () => {
+    if (mode === i) return;
+    mode = i;
+    buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    for (const e of root.querySelectorAll<SVGElement>('[data-mode]')) e.style.display = e.dataset.mode === String(i) ? '' : 'none';
+    const m = modes[i]!;
+    bar.input.min = String(m.low);
+    bar.input.max = String(m.high);
+    bar.input.valueAsNumber = m.at;
+    $('[data-name]').textContent = m.name;
+    $('[data-goal]').textContent = goals[i]!;
+    update();
+  }));
+  reveal(root);
+  $('[data-reveal]').addEventListener('click', unlock);
+  steps.start(STEPS);
+  update();
+</script>

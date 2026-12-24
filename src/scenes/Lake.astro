@@ -1,0 +1,58 @@
+---
+// Problems from the book in one landscape: the lotus (153), the broken bamboo (148), the peacock on a pillar (150), the bees (54).
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const every = (step: number) => Array.from({ length: Math.ceil(2400 / step) }, (_, i) => i * step);
+const lotus = compact
+  ? ([[1010, 200, 0.72], [1090, 214, 0.88], [860, 216, 0.65], [1345, 210, 0.72], [1500, 218, 0.85], [420, 210, 0.72], [2010, 212, 0.78]] as const)
+  : ([[1010, 296, 1], [1090, 318, 1.25], [860, 322, 0.9], [1345, 312, 1], [1500, 326, 1.2], [420, 312, 1], [2010, 316, 1.1]] as const);
+---
+<svg viewBox={compact ? '0 0 2400 240' : '0 0 2400 360'} preserveAspectRatio={compact ? undefined : 'xMidYMax slice'} aria-hidden="true">
+  {compact ? (
+    <>
+      <circle cx="1480" cy="54" r="28" fill="#fbe3a2" />
+      <path d="M0 138Q220 108 470 134T960 128 1420 132 1880 122 2400 136V240H0Z" fill="#c98f86" opacity=".55" />
+      <path d="M0 156Q300 132 640 152T1260 148 1820 154 2400 144V240H0Z" fill="#8a6a86" opacity=".6" />
+      <path d="M0 172Q260 162 560 170T1180 168 1760 172 2400 166V240H0Z" fill="#3f6b5c" />
+      <rect y="178" width="2400" height="62" fill="#2f6f86" />
+      {every(150).map((x, i) => <path d={`M${x + (i % 3) * 22} ${188 + (i % 4) * 12}h${54 + (i % 3) * 20}`} stroke="#8fc3cd" stroke-width="2" stroke-linecap="round" opacity=".55" />)}
+      <path d="M1444 184h72" stroke="#fbe3a2" stroke-width="4" stroke-linecap="round" opacity=".7" /><path d="M1460 194h40" stroke="#fbe3a2" stroke-width="3" stroke-linecap="round" opacity=".5" />
+    </>
+  ) : (
+    <>
+      <circle cx="1470" cy="112" r="46" fill="#fbe3a2" />
+      <path d="M0 196Q220 118 470 184T960 172 1420 178 1880 164 2400 186V360H0Z" fill="#c98f86" opacity=".55" />
+      <path d="M0 226Q300 160 640 216T1260 206 1820 214 2400 200V360H0Z" fill="#8a6a86" opacity=".6" />
+      <path d="M0 252Q260 232 560 248T1180 246 1760 250 2400 240V360H0Z" fill="#3f6b5c" />
+      <rect y="268" width="2400" height="92" fill="#2f6f86" />
+      {every(150).map((x, i) => <path d={`M${x + (i % 3) * 22} ${282 + (i % 4) * 18}h${54 + (i % 3) * 20}`} stroke="#8fc3cd" stroke-width="2.5" stroke-linecap="round" opacity=".55" />)}
+      <path d="M1424 274h92" stroke="#fbe3a2" stroke-width="5" stroke-linecap="round" opacity=".7" /><path d="M1444 288h52" stroke="#fbe3a2" stroke-width="4" stroke-linecap="round" opacity=".5" />
+    </>
+  )}
+  {lotus.map(([x, y, s]) => (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <ellipse cx="-26" cy="7" rx="26" ry="6" fill="#3d8a66" /><ellipse cx="30" cy="10" rx="22" ry="5" fill="#357a5a" />
+      <path d="M0 4C-26 2-32-12-30-20-18-18-6-10 0 4ZM0 4C26 2 32-12 30-20 18-18 6-10 0 4Z" fill="#e58aa8" />
+      <path d="M0 4C-16-4-18-22-13-32-3-24 1-10 0 4ZM0 4C16-4 18-22 13-32 3-24-1-10 0 4Z" fill="#f2a9bf" />
+      <path d="M0 4C-8-8-8-28 0-38 8-28 8-8 0 4Z" fill="#fbd3dd" />
+    </g>
+  ))}
+  <g transform={compact ? 'translate(905 178) scale(0.68) translate(-905 -268)' : undefined} stroke-linecap="round" fill="none">
+    <path d="M905 268V188" stroke="#6f8f3a" stroke-width="9" /><path d="M905 188L1005 266" stroke="#86a648" stroke-width="7" />
+    <path d="M900 242h10M900 214h10M928 200l-5 8M956 222l-5 8M981 242l-5 8" stroke="#4d6a26" stroke-width="2.5" />
+    <path d="M985 250q18-2 26 6M962 233q20-8 30 0" stroke="#6f8f3a" stroke-width="4" />
+  </g>
+  <g transform={compact ? 'translate(1690 178) scale(0.62) translate(-1622 -268)' : undefined}>
+    <path d="M1604 268V150H1640V268Z" fill="#d9b48a" /><path d="M1596 150H1648V139H1596Z" fill="#b98a5c" /><path d="M1596 268H1648V258H1596Z" fill="#b98a5c" />
+    <path d="M1628 134C1662 138 1700 170 1712 212 1690 196 1650 170 1622 142Z" fill="#2d7a64" />
+    {[[1662, 156], [1680, 174], [1696, 193]].map(([x, y]) => <><circle cx={x} cy={y} r="5" fill="#e8c14d" /><circle cx={x} cy={y} r="2.4" fill="#1d4f8a" /></>)}
+    <path d="M1604 132C1604 116 1632 112 1636 130 1638 142 1610 146 1604 132Z" fill="#1f5fa0" /><path d="M1610 128C1598 118 1602 104 1596 96" stroke="#1f5fa0" stroke-width="8" stroke-linecap="round" fill="none" />
+    <circle cx="1595" cy="93" r="6.5" fill="#1f5fa0" /><path d="M1589 93l-9 3 9 2Z" fill="#e8c14d" /><circle cx="1593" cy="92" r="1.4" fill="#fff" />
+    <path d="M1595 86v-9M1598 87l5-8M1592 87l-5-8" stroke="#1f5fa0" stroke-width="1.8" stroke-linecap="round" /><path d="M1616 142v8M1624 142v8" stroke="#8a5a2c" stroke-width="2.5" />
+  </g>
+  <g transform={compact ? 'translate(535 178) scale(0.6) translate(-700 -268)' : undefined}>
+    <path d="M700 268V206" stroke="#5a3d28" stroke-width="14" stroke-linecap="round" /><circle cx="700" cy="168" r="48" fill="#2c5d4b" /><circle cx="664" cy="192" r="32" fill="#356b56" /><circle cx="738" cy="190" r="34" fill="#356b56" />
+    {[[684, 150], [716, 172], [668, 190], [742, 186], [706, 200]].map(([x, y]) => <circle cx={x} cy={y} r="7" fill="#e79a3c" />)}
+    {[[790, 150], [824, 176], [772, 196]].map(([x, y]) => <g transform={`translate(${x} ${y})`}><ellipse cx="-2" cy="-6" rx="5" ry="3.5" fill="#fff" opacity=".85" /><ellipse rx="8" ry="5" fill="#e8b52f" /><path d="M-2-4.6v9.2M2.5-4.6v9.2" stroke="#33251a" stroke-width="2.2" /></g>)}
+  </g>
+</svg>

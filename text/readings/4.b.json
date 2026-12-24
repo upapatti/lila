@@ -1,0 +1,480 @@
+[
+  {
+    "entry": 87,
+    "through": 88,
+    "pages": [
+      135
+    ],
+    "text": "Rule: a stanza and a half.\nThe argument multiplied by its time, and the fruit multiplied by the mixt quantity's time, being severally set down, and divided by their sum and multiplied by the mixt quantity, are the principal and interest [composing the quantity]. Or the principal being found by the rule of supposition, that, taken from the mixt quantity, leaves the amount of interest.",
+    "footnotes": [
+      {
+        "page": 135,
+        "mark": "1",
+        "text": "Miśra-vyavahára, investigation of mixture, ascertainment of composition, as principal and interest joined, and so forth.—Gań. It is chiefly grounded on the rule of proportion.—Ibid. The rules in this chapter bear reference to the examples which follow them. Generally they are quæstiones otiosæ; problems for exercise."
+      },
+      {
+        "page": 135,
+        "mark": "2",
+        "text": "To investigate a mixt amount of principal and interest.—Gań. The first rule agrees with Śríd'hara's (Gań. sár. § 91). The second answers to one deduced from Brahmegupta by his Commentator. Arithm. of Brahm. § 14."
+      },
+      {
+        "page": 135,
+        "mark": "3",
+        "text": "Pramáńa argument; and phala fruit (§ 70): principal and interest."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 89,
+    "pages": [
+      135,
+      136
+    ],
+    "text": "Example. If the principal sum, with interest at the rate of five on the hundred by the month, amount in a year to one thousand, tell the principal and interest respectively.\nStatement: [1 / 100 / 5] [12 / 1000]. Answer: Principal, 625; Interest, 375.\nOr, by the rule of position, put one; and proceeding according to that rule (§ 50), the interest of unity is 3/5; which, added to one, makes 8/5. The given quantity 1000, multiplied by unity, and divided by that, shows the principal 625. This, taken from the mixt amount, leaves the interest 375.",
+    "footnotes": [
+      {
+        "page": 135,
+        "mark": "4",
+        "text": "100 multiplied by 1 is 100; 5 by 12 is 60. Their sum 160 is the divisor. The first number, 100, multiplied by 1000, and divided by 160, is 625. The second 60, multiplied by 1000 and divided by 160, gives 375. Gang."
+      },
+      {
+        "page": 136,
+        "mark": "1",
+        "text": "Or the principal being known, the interest may be found by the rule of five. Súr."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 90,
+    "pages": [
+      136
+    ],
+    "text": "Rule: The arguments taken into their respective times are divided by the fruit taken into the elapsed times; the several quotients, divided by their sum and multiplied by the mixt quantity, are the parts as severally lent.",
+    "footnotes": [
+      {
+        "page": 136,
+        "mark": "2",
+        "text": "For determining parts of a compound sum. Súr."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 91,
+    "pages": [
+      136
+    ],
+    "text": "Example: The sum of six less than a hundred nishcas being lent in three portions at interest of five, three and four per cent. an equal interest was obtained on all three portions, in seven, ten, and five months respectively. Tell, mathematician, the amount of each portion.\nStatement: [1 / 100 / 5] 7 [1 / 100 / 3] 10 [1 / 100 / 4] 5 Mixt amount 94.\nAnswer: the portions are 24, 28 and 42. The equal amount of interest 8 2/5.",
+    "footnotes": [
+      {
+        "page": 136,
+        "mark": "3",
+        "text": "Since the amount of interest on all the portions is the same, put unity for its arbitrarily assumed amount: whence corresponding principal sums are found by the rule of five. For instance, if a hundred be the capital, of which five is the interest for a month, what is the capital of which unity is the interest for seven months? and, in like manner, the other principal sums are to be found. Thus, a compound proportion being wrought, the time is multiplied by the argument to which it appertains, and divided by the fruit taken into the elapsed time. Then, as the total of those principal sums is to them severally, so is the given total to the respective portions lent. They are thus severally found by the rule of three. Gań."
+      },
+      {
+        "page": 136,
+        "mark": "4",
+        "text": "Multiplying the argument and fruit by the times, and dividing one product by the other, there result the fractions 100/35 100/30 100/20 or 20/7 20/6 20/4; which reduced to a common denominator and summed, make 1880/168 or 235/21; multiplied by the mixt amount 94, they are 1880/7, 1880/6, 1880/4; and then divided by the sum 1880/168, they give 168/7, 168/6, 168/4, or 24, 28, 42. Manó.\nTo find the interest, employ the rule of five; [1 / 100 / 5] [7 / 24]. Answer, 8 2/5. By the same method, with all three portions, the interest comes out the same. Súr."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 92,
+    "pages": [
+      136,
+      137
+    ],
+    "text": "Rule: half a stanza.\nThe contributions, being multiplied by the mixt amount and divided by the sum of the contributions, are the respective fruits.",
+    "footnotes": [
+      {
+        "page": 136,
+        "mark": "5",
+        "text": "The capital sums, their aggregate amount, and the sum of the gains being given; to apportion the gains.—Gań. The rule is taken from Brahmegupta, Arithm. § 16. It answers to Śríd'hara's, Gań. sár. § 109."
+      },
+      {
+        "page": 137,
+        "mark": "1",
+        "text": "Pracshépaca, that which is thrown in or mixt.—Gań. Joined together.—Súr."
+      },
+      {
+        "page": 137,
+        "mark": "2",
+        "text": "The principle of the rule is obvious, being simply the rule of three.—Gań. 'If by this sum of contributions, this contribution be had, then by the compound sum what will be? The numbers thus found, less the contributions, are the gains.' Vásaná by Rang."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 93,
+    "pages": [
+      137
+    ],
+    "text": "Example. Say, mathematician, what are the apportioned shares of three traders, whose original capitals were respectively fifty-one, sixty-eight, and eighty-five; which have been raised by commerce conducted by them on joint stock, to the aggregate amount of three hundred?\nStatement: 51, 68, 85. Sum: 204. Mixt amount: 300.\nAnswer: 75, 100, 125. These, less the capital sums, are the gains: viz. 24, 32, 40.\nOr the mixt amount, less the sum of aggregate capital, is the profit on the whole: viz. 96. This being multiplied by the contributions, and divided by the sum of the contributions, gives the respective gains; viz. 24, 32, and 40.",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 94,
+    "pages": [
+      138
+    ],
+    "text": "Rule: half a stanza.\nDivide denominators by numerators; and then divide unity by those quotients added together. The result will be the time of filling [a cistern by several fountains.]",
+    "footnotes": [
+      {
+        "page": 138,
+        "mark": "1",
+        "text": "To apportion the time for a mixture of springs to fill a well or cistern.—Gań. To solve an instance relative to fractions.—Súr. A similar problem occurs in Brahmegupta's Arithmetic, § 8."
+      },
+      {
+        "page": 138,
+        "mark": "2",
+        "text": "The rule is grounded on a double proportion, according to Gańéśa and Ranganát'ha; but on the rule of three inverse, according to Súryadása and the Manóranjana: \"if by one fountain's time one day be had; then, by all the fountains' times in portions of days, summed together, what is had?\" Or, \"If, by this portion of a day one cistern be filled, how many by a whole day?\" Then, after adding together the number of full cisterns, \"if, by so many, one day be had, then by one cistern what will be?\""
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 95,
+    "pages": [
+      138
+    ],
+    "text": "Example. Say quickly, friend, in what portion of a day will [four] fountains, being let loose together, fill a cistern, which, if severally opened, they would fill in one day, half a day, the third, and the sixth part, respectively?\nStatement: 1/1 1/2 1/3 1/6.\nAnswer: 1/12th part of a day.",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 96,
+    "pages": [
+      139
+    ],
+    "text": "Rule. By the [measure of the] commodities, divide their prices taken into their respective portions [of the purchase]; and by the sum of the quotients divide both them and those portions severally multiplied by the mixt sum: the prices and quantities are found in their order.",
+    "footnotes": [
+      {
+        "page": 139,
+        "mark": "1",
+        "text": "For a case where a mixture of portions, and composition of things, are given.—Gań. Concerning measure of grain, &c.—Súr. See Śríd'hara, § 116."
+      },
+      {
+        "page": 139,
+        "mark": "2",
+        "text": "Pańya: the measure of the grain or other commodity procurable for the current price in the market. Súr. and Manó."
+      },
+      {
+        "page": 139,
+        "mark": "3",
+        "text": "Founded on the rule of proportion: 'if by this measure of goods this price be obtained, then by this portion of goods what will be?' So for the second commodity. Then, summing the prices so found, 'if by this sum, these several prices, then by this mixt amount what prices?' and, 'if by this sum, these portions, then by this mixt amount what quantities?' Rang."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 97,
+    "pages": [
+      139,
+      140
+    ],
+    "text": "Example: If three and a half mánas of rice may be had for one dramma, and eight of kidney-beans for the like price, take these thirteen cácinís, merchant, and give me quickly two parts of rice with one of kidney-beans; for we must make a hasty meal and depart, since my companion will proceed onwards.\nStatement: [2/1 / 1/1 / 7/2] [1/1 / 1/1 / 8/1] Mixt sum 13/64.\nThe prices, 1/1 1/1, multiplied by the portions 2/1 1/1, and divided by the goods 7/2 8/1, make 4/7 1/8; the sum of which is 39/56. By this divide the same fractions (4/7 8/1) taken into the mixt sum (13/64); and the portions (2/1 1/1) taken into that mixt sum (13/64). There result the prices of the rice and kidney-beans, 1/5 and 7/192 of a dramma; or 10 cácinís and 13 1/3 shells for the rice, and 2 cácinís and 6 2/3 shells for the kidney-beans; and the quantities are 7/12 and 7/24 of a mána of rice and kidney-beans respectively.",
+    "footnotes": [
+      {
+        "page": 139,
+        "mark": "4",
+        "text": "See Víja-gańita, § 115; which is word for word the same."
+      },
+      {
+        "page": 139,
+        "mark": "5",
+        "text": "Mána or Mánaca a measure; seemingly intending a particular one; the same with the máńicá, according to the Manóranjana, if a passage in the margin of that commentary be genuine. The Máńicá is the quarter of the c'hárí. See Chaturvéda on Brahmegupta, § 11. But, according to Gańéśa, the mańa (apparently the same with the máńicá) is at most an eighth of a c'hárí; being a cubic span. See note to § 236. A spurious couplet (see note on § 2.) makes it the modern measure of weight containing forty sérs."
+      },
+      {
+        "page": 139,
+        "mark": "6",
+        "text": "Mùdga: Phaseolus mungo; sort of kidney-bean."
+      }
+    ],
+    "unclear": [
+      "Footnote 6: the grave accent in 'Mùdga' is printed halfway between u and d; put on the u.",
+      "In 'the prices of the rice and kidney-beans, 1/5', the lower figure is small and slightly worn; it looks like 5, not 6."
+    ]
+  },
+  {
+    "entry": 98,
+    "pages": [
+      140
+    ],
+    "text": "Example. If a pala of best camphor may be had for two nishcas, and a pala of sandal-wood for the eighth part of a dramma, and half a pala of aloe-wood also for the eighth of a dramma, good merchant, give me the value of one nishca in the proportions of one, sixteen and eight: for I wish to prepare a perfume.\nStatement: [32 / 1 / 1] [1/8 / 1 / 16] [1/8 / 1/2 / 8] Mixt sum 16.\nAnswer: Prices: drammas 14 2/9 8/9 8/9.\nQuantities: palas 4/9 64/9 32/9.",
+    "footnotes": [
+      {
+        "page": 140,
+        "mark": "1",
+        "text": "Chandana: Santalum album."
+      },
+      {
+        "page": 140,
+        "mark": "2",
+        "text": "Aguru: Aquillaria Agallochum."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 99,
+    "pages": [
+      141
+    ],
+    "text": "Rule. Problem concerning a present of gems.\nFrom the gems subtract the gift multiplied by the persons; and any arbitrary number being divided by the remainders, the quotients are numbers expressive of the prices. Or the remainders being multiplied together, the product, divided by the several reserved remainders, gives the values in whole numbers.",
+    "footnotes": [
+      {
+        "page": 141,
+        "mark": "1",
+        "text": "The problem is an indeterminate one. The solution gives relative values only."
+      },
+      {
+        "page": 141,
+        "mark": "2",
+        "text": "Súryadása cites the Víja-gańita for the solution of the problem. (See Víja-gań. § 11. where the same example occurs.) The principle is explained by Ranganát'ha without reference to algebra. It is founded on the axiom, that \"equality continues, if addition or subtraction of equal things be made to or from equal things.\" After interchange of presents, each person has one of every sort of gem, and a certain further number of one sort. Deducting then one of each sort from the equalized stock of every person, remains a number of a single sort equal in value one to the other. Put an arbitrary number for that value; and make the proportion; 'as this number of gems is to this equal value, so is one gem to its price.' Rang."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 100,
+    "pages": [
+      141
+    ],
+    "text": "Example. Four jewellers, possessing respectively eight rubies, ten sapphires, a hundred pearls, and five diamonds, presented, each from his own stock, one apiece to the rest in token of regard and gratification at meeting: and they thus become owners of stock of precisely equal value. Tell me, severally, friend, what were the prices of their gems respectively?\nStatement: Rub. 8; sapph. 10; pearls 100; diam. 5. Gift 1. Persons 4.\nHere, the product of the gift 1 by the persons 4, viz. 4, being severally subtracted, there remain rubies 4; sapphires 6; pearls 96; diamond 1. Any number arbitrarily assumed being divided by these remainders, the quotients are the relative values. Taking it at random, they may be fractional values; or by judicious selection, whole numbers: thus, put 96; and the prices thence deduced are 24, 16, 1, 96; and the equal stock 233.\nOr the remainders being multiplied together, and the product severally divided by those remainders, the prices are 576, 384, 24, 2304: and the equal amount of stock (after interchange of presents) is 5592.",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 101,
+    "pages": [
+      142
+    ],
+    "text": "Rule. The sum of the products of the touch and [weight of several parcels] of gold being divided by the aggregate of the gold, the touch of the mass is found. Or [after refining] being divided by the fine gold, the touch is ascertained; or divided by the touch, the quantity of purified gold is determined.",
+    "footnotes": [
+      {
+        "page": 142,
+        "mark": "1",
+        "text": "Suverńa-gańita; computation of gold; that is, of its weight and fineness. Alligation medial. Śríd'hara has similar rules, § 99—108. The topic is unnoticed by Brahmegupta; but the omission is supplied by his commentator. See Chaturvéda on Brahmegupta's Arithm. note to Sect. 2."
+      },
+      {
+        "page": 142,
+        "mark": "2",
+        "text": "To find the fineness produced by mixture of parcels of gold; and, after refining, the weight, if the fineness be known; and the fineness, if the weight of refined gold be given. Gań."
+      },
+      {
+        "page": 142,
+        "mark": "3",
+        "text": "Varńa, colour of gold on the touchstone. Fineness of gold determined by that touch. See § 77. \"The degrees of fineness increase as the weight is reduced by refining.\"—Gań."
+      },
+      {
+        "page": 142,
+        "mark": "4",
+        "text": "Gang."
+      },
+      {
+        "page": 142,
+        "mark": "5",
+        "text": "The solution of the problem is grounded on the rule of supposition, together with the rule of three inverse: as shown at large by Ranganát'ha and Gańéśa under this and § 77."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 102,
+    "through": 103,
+    "pages": [
+      142,
+      143
+    ],
+    "text": "Example. Parcels of gold weighing severally ten, four, two and four máshas, and of the fineness of thirteen, twelve, eleven and ten respectively, being melted together, tell me quickly, merchant, who art conversant with the computation of gold, what is the fineness of the mass? If the twenty máshas above described be reduced to sixteen by refining, tell me instantly the touch of the purified mass. Or, if its purity when refined be sixteen, prithee what is the number to which the twenty máshas are reduced?\nStatement: Touch 13 12 11 10. Weight 10 4 2 4.\nAnswer: After melting, fineness 12. Weight 20.\nAfter refining, the weight being sixteen máshas; touch 15. The touch being sixteen; weight 15.",
+    "footnotes": [
+      {
+        "page": 142,
+        "mark": "6",
+        "text": "Products 130, 48, 22, 40. Their sum 240; divided by 20, gives 12: divided by 16, gives 15."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 104,
+    "pages": [
+      143
+    ],
+    "text": "Rule. From the acquired fineness of the mixture, taken into the aggregate quantity of gold, subtract the sum of the products of the weight and fineness [of the parcels, the touch of which is known,] and divide the remainder by the quantity of gold of unknown fineness; the quotient is the degree of its touch.",
+    "footnotes": [
+      {
+        "page": 143,
+        "mark": "1",
+        "text": "To discover the fineness of a parcel of unknown degree of purity mixed with others of which the touch was known. Gań."
+      },
+      {
+        "page": 143,
+        "mark": "2",
+        "text": "The rule being the converse of the preceding, the principle of it is obvious. Rang."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 105,
+    "pages": [
+      143
+    ],
+    "text": "Example. Eight máshas of ten, and two of eleven by the touch, and six of unknown fineness, being mixed together, the mass of gold, my friend, became of the fineness of twelve; tell the degree of unknown fineness.\nStatement: [10 / 8] [11 / 2] [ / 6] Fineness of the mixture 12.\nAnswer: Degree of the unknown fineness 15.",
+    "footnotes": [],
+    "unclear": [
+      "In the statement nothing is printed above the 6; written as [ / 6]."
+    ]
+  },
+  {
+    "entry": 106,
+    "pages": [
+      143
+    ],
+    "text": "Rule. The acquired fineness of the mixture being multiplied by the sum of the gold [in the known parcels], subtract therefrom the aggregate products of the weight and fineness [of the parcels]: divide the remainder by the difference between the fineness of the gold of unknown weight and that of the mass, the quotient is the weight of gold that was unknown.",
+    "footnotes": [
+      {
+        "page": 143,
+        "mark": "3",
+        "text": "To find the weight of a parcel of known fineness, but unknown weights, mixt with other parcels of known weight and fineness. Gań."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 107,
+    "pages": [
+      143
+    ],
+    "text": "Example. Three máshas of gold of the touch of ten, and one of the fineness of fourteen, being mixt with some gold of the fineness of sixteen, the degree of purity of the mixture, my friend, is twelve. How many máshas were there of the fineness of sixteen?\nStatement: [10 / 3] [14 / 1] [16 / ] Fineness of the mixture 12.\nAnswer: Másha 1.",
+    "footnotes": [],
+    "unclear": [
+      "In the statement nothing is printed below the 16; written as [16 / ]."
+    ]
+  },
+  {
+    "entry": 108,
+    "pages": [
+      144
+    ],
+    "text": "Rule. Subtract the effected fineness from that of the gold of a higher degree of touch, and that of the one of lower touch from the effected fineness; the differences, multiplied by an arbitrarily assumed number, will be the weight of gold of the lower and higher degrees of purity respectively.",
+    "footnotes": [
+      {
+        "page": 144,
+        "mark": "1",
+        "text": "To find the weight of two parcels of given fineness and unknown weight.—Gań. and Súr. A rule of alligation alternate in the simplest case. The problem is an indeterminate one: as is intimated by the author."
+      },
+      {
+        "page": 144,
+        "mark": "2",
+        "text": "By as much as the higher degree of fineness exceeds the fineness effected, so much is the measure of the weight of less pure gold; and by as much as the lower degree of purity is under the standard of the mixture, so much is the weight of the purer gold. Súr."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 109,
+    "pages": [
+      144
+    ],
+    "text": "Example. Two ingots of gold, of the touch of sixteen and ten respectively, being mixt together, the gold became of the fineness of twelve: tell me, friend, the weight of gold in both lumps.\nStatement: 16, 10. Fineness resulting 12.\nPutting one, and multiplying by that; and proceeding as directed; the weights of gold are found, máshas 2 and 4. Assuming two, they are 4 and 8. Taking half, they come out 1 and 2. Thus, manifold answers are obtained by varying the assumption.",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 110,
+    "through": 112,
+    "pages": [
+      145
+    ],
+    "text": "Rule: three stanzas.\nLet the figures from one upwards, differing by one, put in the inverse order, be divided by the same [arithmeticals] in the direct order; and let the subsequent be multiplied by the preceding, and the next following by the foregoing [result]. The several results are the changes, ones, twos, threes, &c. This is termed a general rule. It serves in prosody, for those versed therein, to find the variations of metre; in the arts [as in architecture] to compute the changes upon apertures [of a building]; and [in music] the scheme of musical permutations; in medicine, the combinations of different savours. For fear of prolixity, this is not [fully] set forth.",
+    "footnotes": [
+      {
+        "page": 145,
+        "mark": "1",
+        "text": "To find the possible permutations of long and short syllables in prosody; combinations of ingredients in pharmacy; variations of notes, &c. in music; as well as changes in other instances. Gań."
+      },
+      {
+        "page": 145,
+        "mark": "2",
+        "text": "According to Gańéśa, there is no demonstration of the rule, besides acceptation and experience. Ranganát'ha delivers an explanation of the principle of it grounded on the summing of progressions."
+      },
+      {
+        "page": 145,
+        "mark": "3",
+        "text": "Commentators appear to interpret this as a name of the rule here taught; sád'hárańa, or sád'hárańa-ch'handó-gańita, general rule of prosodian permutation: subject to modification in particular instances; as in music, where a special method (asád'hárańa) must be applied. Gang. Súr."
+      },
+      {
+        "page": 145,
+        "mark": "4",
+        "text": "C'han̂da-méru: a certain scheme.—Gań. It is more fully explained by other commentators: but the translator is not sufficiently conversant with the theory of music to understand the term distinctly."
+      }
+    ],
+    "unclear": [
+      "Note 4: the accent on the n of C'han̂da looks like a circumflex, not the usual acute (Gań.); it could be a damaged acute."
+    ]
+  },
+  {
+    "entry": 113,
+    "pages": [
+      145,
+      146
+    ],
+    "text": "A single example in prosody: In the permutations of the gáyatrí metre, say quickly, friend, how many are the possible changes of the verse? and tell severally, how many are the combinations with one, [two, three,] &c. long syllables?\nHere the verse of the gáyatrí stanza comprises six syllables. Wherefore, the figures from one to six are set down, and the statement of them, in direct and inverse order is [6 / 1] [5 / 2] [4 / 3] [3 / 4] [2 / 5] [1 / 6]. Proceeding as directed, the results are, changes with one long syllable, 6; with two, 15; with three, 20; with four, 15; with five, 6; with six, 1; with all short, 1. The sum of these is the whole number of permutations of the verse, 64.\nIn like manner, setting down the numbers of the whole tetrastic, in the mode directed, and finding the changes with one, two, &c. and summing them, the permutations of the entire stanza are found: 16777216.\nIn the same way may be found the permutations of all varieties of metre, from Uctá [which consists of monosyllabic verses] to Utcrĭti [the verses of which contain twenty-six syllables.]",
+    "footnotes": [
+      {
+        "page": 145,
+        "mark": "5",
+        "text": "The Gáyatrí metre in sacred prosody is a triplet comprising twenty-four syllables: as in the famous prayer containing the Brahmenical creed, called gáyatrí, (See As. Res. vol. 10, p. 463). But, in the prosody of profane poetry, the same number of syllables is distributed in a tetrastic: and the verse consequently contains six syllables. (As. Res. vol. 10, p. 469.)"
+      },
+      {
+        "page": 146,
+        "mark": "1",
+        "text": "Asiat. Res. vol. 10, p. 468—473."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 114,
+    "pages": [
+      146
+    ],
+    "text": "Example: In a pleasant, spacious and elegant edifice, with eight doors, constructed by a skilful architect, as a palace for the lord of the land, tell me the permutations of apertures taken one, two, three, &c. Say, mathematician, how many are the combinations in one composition, with ingredients of six different tastes, sweet, pungent, astringent, sour, salt and bitter, taking them by ones, twos, or threes, &c.\nStatement [1st Example]: [8 / 1] [7 / 2] [6 / 3] [5 / 4] [4 / 5] [3 / 6] [2 / 7] [1 / 8].\nAnswer: the number of ways in which the doors may be opened by ones, twos, or threes, &c. is [8 / 1], [28 / 2], [56 / 3], [70 / 4], [56 / 5], [28 / 6], [8 / 7], [1 / 8]. And the changes on the apertures of the octagon palace amount to 255.\nStatement 2d example: [6 / 1] [5 / 2] [4 / 3] [3 / 4] [2 / 5] [1 / 6].\nAnswer: the number of various preparations with ingredients of divers tastes is [6 / 1], [15 / 2], [20 / 3], [15 / 4], [6 / 5], [1 / 6].",
+    "footnotes": [
+      {
+        "page": 146,
+        "mark": "2",
+        "text": "Múc'há, aperture for the admission of air: a door or window; (same with gavácsha;—Gań.) a portico or terrace, (bhúmi-viśésha;—Gang. and Súr.)"
+      },
+      {
+        "page": 146,
+        "mark": "3",
+        "text": "The variations of one window or portico open (or terrace unroofed) and the rest closed; two open, and the rest shut; and so forth."
+      },
+      {
+        "page": 146,
+        "mark": "4",
+        "text": "Amera-cósha 1. 3. 18."
+      },
+      {
+        "page": 146,
+        "mark": "*",
+        "text": "An octagon building, with eight doors (or windows; porticos or terraces;) facing the eight cardinal points of the horizon, is meant. See Gań."
+      },
+      {
+        "page": 146,
+        "mark": "†",
+        "text": "Total number of possible combinations, 63. Gang."
+      }
+    ],
+    "unclear": [
+      "In both answers the lower numbers (1 to 8, 1 to 6) are small figures printed under a full-size line of text; written as columns."
+    ]
+  }
+]

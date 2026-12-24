@@ -1,0 +1,103 @@
+---
+import NumberField from './controls/NumberField.astro';
+import Reveal from './controls/Reveal.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { FIGURE, FIRST, MOST, SIZE, button, drawing, goal, nameOf, sets } from './gems.ts';
+---
+<section class="piece" id="gems" aria-label="Exchange gems, then find their prices">
+  <p class="gems-goal" aria-live="polite" data-goal>{goal('start')}</p>
+  <button type="button" class="main gems-next" data-next-stage>{button.start}</button>
+  <svg class="scene" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true" data-drawing set:html={drawing(sets[0]!, 'start', [FIRST, FIRST, 1, FIRST])} />
+  <p class="sr" data-spoken></p>
+  <div class="controls">
+    <div class="gems-prices" role="group" aria-label="The price of each gem">
+      {[0, 1, 2, 3].map((k) => k === 2 ? <div class="number">Pearl <b>1</b></div> : <NumberField name={`price-${k}`} min={1} max={MOST} value={FIRST}>{nameOf(k)}</NumberField>)}
+    </div>
+    <Verdict />
+    <Reveal panel="gems-how" locked="Set four sets aside to see the method" />
+    <fieldset class="choice">
+      <legend>Rubies, sapphires, pearls and diamonds at the start:</legend>
+      {sets.map((s, i) => <label><input type="radio" name="gems-set" value={i} checked={i === 0} />{s.join(', ')}</label>)}
+    </fieldset>
+  </div>
+  <div id="gems-how" hidden>
+    <svg data-figure viewBox={`0 0 ${FIGURE.w} ${FIGURE.h}`} aria-hidden="true"></svg>
+    <StepThrough room="var(--room)" counted />
+  </div>
+</section>
+
+<style is:global>
+  #gems { --room: 11.1rem; }
+  #gems .gems-goal { margin: 0 0 0.5rem; font-weight: 600; min-height: 4.5rem; }
+  #gems .gems-next { width: 100%; margin-bottom: 0.75rem; }
+  #gems svg { width: min(calc(100% + 2rem), 32rem); margin-inline: max(-1rem, calc((100% - 32rem) / 2)); }
+  #gems [data-figure] { margin-top: 1.25rem; }
+  /* The fields are in the order of the rows, right under the bars. */
+  #gems .gems-prices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; max-width: 32rem; width: 100%; margin: 0.6rem auto 0; }
+  #gems .number { flex-direction: column; align-items: stretch; gap: 0.15rem; }
+  #gems .number input { width: 100%; }
+  #gems .number input:disabled { opacity: 0.5; }
+  #gems .number b { font-size: 1.1rem; min-height: 2.75rem; display: flex; align-items: center; padding: 0 0.5rem; border-radius: 9px; background: var(--well); }
+  #gems .verdict { min-height: 8.8rem; }
+  @media (min-width: 40rem) {
+    #gems { --room: 6.2rem; }
+    #gems .gems-goal { min-height: 3rem; }
+    #gems .verdict { min-height: 4.2rem; }
+  }
+  #gems .gift { animation: gems-gift 0.9s cubic-bezier(0.3, 0.7, 0.3, 1); }
+  @keyframes gems-gift { from { transform: translate(var(--x), var(--y)); } }
+  @media (prefers-reduced-motion: reduce) { #gems .gift { animation: none; } }
+</style>
+
+<script>
+  import { numberFields, reveal, stepThrough, verdict } from './controls/controls.ts';
+  import { FIRST, STEPS, type Stage, button, drawing, goal, guess, method, nextStage, open, sets, spoken } from './gems.ts';
+
+  const root = document.querySelector<HTMLElement>('#gems')!;
+  const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+  const next = $<HTMLButtonElement>('[data-next-stage]'), pick = [...root.querySelectorAll<HTMLInputElement>('input[type=radio]')];
+  const say = verdict(root), method$ = reveal(root), inputs = [...root.querySelectorAll<HTMLInputElement>('[data-field]')];
+  const opening = { 'price-0': FIRST, 'price-1': FIRST, 'price-3': FIRST };
+  let stage: Stage = 'start', tried = false, price = [FIRST, FIRST, 1, FIRST];
+
+  const stocks = () => sets[pick.findIndex((r) => r.checked)]!;
+  const fields = numberFields(root, ['price-0', 'price-1', 'price-3'], () => update());
+  const steps = stepThrough(root, (at) => {
+    const step = method(stocks())[at]!;
+    $('[data-figure]').innerHTML = step.art;
+    return step.caption;
+  });
+
+  function update(moving = false) {
+    const p = fields.read();
+    if (p) price = [p['price-0'], p['price-1'], 1, p['price-3']];
+    $('[data-drawing]').innerHTML = drawing(stocks(), stage, price, moving);
+    $('[data-spoken]').textContent = spoken(stocks(), stage, price);
+    say(guess(stocks(), stage, price, { tried, valid: p !== null }));
+  }
+  function go(to: Stage) {
+    stage = to;
+    for (const f of inputs) f.disabled = !open(stage);
+    method$.enable(open(stage));
+    $('[data-goal]').textContent = goal(stage);
+    next.textContent = button[stage];
+    next.classList.toggle('main', !open(stage));
+    $('[data-reveal]').classList.toggle('main', open(stage));
+    update(stage !== 'start');
+  }
+  /** New stocks are a new guess, so the method closes and the prices start again. */
+  function restart() {
+    if (!$<HTMLElement>('#gems-how').hidden) $<HTMLButtonElement>('[data-reveal]').click();
+    fields.write(opening);
+    tried = false;
+    steps.start(STEPS);
+    go('start');
+  }
+  next.addEventListener('click', () => go(nextStage[stage]));
+  // Only a finished entry is a try, not each digit on the way to it.
+  for (const f of inputs) f.addEventListener('change', () => { tried = true; update(); });
+  pick.forEach((r) => r.addEventListener('change', restart));
+  pick[0]!.checked = true;
+  restart();
+</script>

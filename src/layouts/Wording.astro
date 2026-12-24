@@ -1,0 +1,15 @@
+---
+// The book's own wording, from text/. The chapter reader and <Source> both print it with this.
+import type { Entry } from '../text/build.ts';
+import { line, opening, paragraphs } from '../text/format.ts';
+interface Props { entry: Entry; /** Print only this many paragraphs, without the notes. */ first?: number }
+const { entry: e, first } = Astro.props;
+---
+<div class="old">
+  {e.heading?.split('\n').map((h) => <p class="over" set:html={line(h)} />)}
+  <Fragment set:html={paragraphs(first === undefined ? e.text : opening(e.text, first))} />
+</div>
+{first === undefined && e.footnotes.length > 0 && <>
+  <p class="notes-title">Notes printed with it</p>
+  <ul class="notes">{e.footnotes.map((f) => <li><span>{f.mark}</span><div set:html={paragraphs(f.text)} /></li>)}</ul>
+</>}

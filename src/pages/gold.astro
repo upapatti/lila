@@ -1,0 +1,53 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Mill from '../scenes/Mill.astro';
+import Gold from '../pieces/Gold.astro';
+import { link } from '../data/link.ts';
+import { FINENESS107, KNOWN105, KNOWN107, LUMPS102, MIX105, MIX107, PAIR109, REFINED103, WEIGHT105, mix, plainAverage, refinedFineness, refinedWeight, twoWeights, unknownFineness, unknownWeight } from '../maths/gold.ts';
+import { text } from '../pieces/show.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const list = (x: readonly Parameters<typeof text>[0][]) => `${x.slice(0, -1).map(text).join(', ')} and ${text(x.at(-1)!)}`;
+const m = mix(LUMPS102)!, f = unknownFineness(KNOWN105, WEIGHT105, MIX105)!, w = unknownWeight(KNOWN107, FINENESS107, MIX107)!, p = twoWeights(PAIR109.high, PAIR109.low, PAIR109.mix)!;
+---
+<Page theme="mill" heading="Mixing gold" title="Mixing gold · Līlāvatī" description="Melt four lumps of gold together. Guess how fine the mix is, and test it on a balance, with a problem from Bhāskara's Līlāvatī.">
+  <Mill slot="scene" numbered={false} />
+  <div class="problem">
+    <p>Lumps of gold weigh 10, 4, 2 and 4 māṣas. Their fineness is 13, 12, 11 and 10. Tell me quickly, merchant: melted together, how fine is the mix?</p>
+  </div>
+  <p class="credit">A māṣa is a small weight. Higher numbers mean finer gold.</p>
+
+  <Gold />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 102, retold from Colebrooke’s 1817 translation.</p>
+
+  <p><strong>The rule</strong> is entry 101. Multiply each weight by its fineness, and add the products. Divide by the whole weight, and you have the fineness of the mix. After refining, divide the same sum by the weight that is left, or by the fineness reached.</p>
+  <p>Three more rules turn this round. If the fineness of one lump is hidden, multiply the fineness of the mix by the whole weight, take away the known products, and divide by the lump’s weight (104). If its weight is hidden, multiply the fineness of the mix by the weight you know, and take the difference from the known products. Divide that by the difference between the lump’s fineness and that of the mix (106). If two weights are hidden, the two differences from the mix change places, and any number may multiply them both (108).</p>
+  <p><strong>Why it works.</strong> Weight times fineness measures the gold in a lump. Melting makes no gold and loses none, so the products add up. Refining takes none away either. That is our wording. An unsigned note to 101 names the grounds of the rule, supposition and the inverse rule of three, and says that Raṅganātha and Gaṇeśa show them at large. It doesn’t repeat what they show. The 1893 edition takes the price of a māṣa as proportional to its fineness, and calls the reason obvious.</p>
+  <p><strong>Why it balances.</strong> The beam is our picture. A weight turns a beam by its size times its distance from the support. On this beam, that distance is how much finer or less fine a lump is than the mix. So the beam is level when what is over on one side makes up for what is missing on the other. It tips all the way, however small the difference is. The two sums, not the slope, show how near you were. We take the beam itself to weigh nothing.</p>
+
+  <details>
+    <summary>The solution in words</summary>
+    <p><strong>The mix (102).</strong> The products are {list(m.products)}, together {text(m.sum)}. Divided by the whole weight, {text(m.weight)}, that gives fineness {text(m.fineness)}. The plain average of the four numbers is {text(plainAverage(LUMPS102)!)}. It is too low, because half of the weight is of the finest kind.</p>
+    <div class="scroll" set:html={tex(`\\frac{10\\cdot13+4\\cdot12+2\\cdot11+4\\cdot10}{10+4+2+4}=\\frac{${m.sum.n}}{${m.weight.n}}=${m.fineness.n}`)} />
+    <p><strong>Refining (103).</strong> The gold stays and the weight goes down, so divide the same {text(m.sum)} by what is left. If {REFINED103.weight} māṣas are left, their fineness is {text(refinedFineness(m, REFINED103.weight)!)}. If the fineness has become {REFINED103.fineness}, there are {text(refinedWeight(m, REFINED103.fineness)!)} māṣas.</p>
+    <p><strong>One fineness (105).</strong> 8 māṣas of fineness 10, 2 of 11 and 6 of unknown fineness make a mix of 12. The whole is 12 × 16 = {text(f.whole)}. Take away {text(f.known)}, and {text(f.left)} is left. Divided by 6, that is {text(f.answer)}. Here the plain average of 10, 11 and {text(f.answer)} happens to be 12 as well. That is luck, and with our numbers it fails.</p>
+    <p><strong>One weight (107).</strong> 3 māṣas of fineness 10, 1 of 14 and some of 16 make a mix of 12. The known gold would need 12 × 4 = {text(w.whole)}, and has {text(w.known)}. It has {text(w.left)} too little. Each māṣa of 16 brings 16 − 12 = {text(w.divisor)} too much, so {text(w.answer)} māṣa is enough. On a beam, 3 × 2 on the left would stand against 1 × 2 and {text(w.answer)} × 4 on the right.</p>
+    <p><strong>Two weights (109).</strong> Gold of fineness 16 and of 10 makes a mix of 12. The differences are 4 and 2, and they change places: {text(p.high)} māṣas of 16 and {text(p.low)} of 10. The book also gives 4 of 16 with 8 of 10, and 1 with 2, and says that other choices give more answers. Only the ratio is fixed, as the 1893 edition shows in algebra.</p>
+  </details>
+  <details>
+    <summary>When there is no answer</summary>
+    <p>These remarks are ours. A mix is never finer than its finest lump, nor less fine than its least fine one. So for 108 the wanted fineness must lie between the two. Outside them, no weights will do. If it is equal to one of them, only that gold can be used.</p>
+    <p>In 106, gold that is just as fine as the mix can’t change the fineness, whatever its weight. The rule would then divide by 0. And if the known gold is already too fine, adding finer gold can’t help.</p>
+  </details>
+  <Source entries={[101, 102, 104, 105, 106, 107, 108, 109]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 101 to 109, pages 46 to 48. Entries 102 and 103 are one paragraph there: the mix, and then the two questions about refining.</p>
+    <p>Fineness is also called “touch” there. Note 3 to 101 explains it as the colour of gold on the touchstone. The highest number in these entries is 16. The text doesn’t call it pure, so we don’t either.</p>
+    <p>Note 2 to 104 is Raṅganātha’s. It says that this rule is the converse of the one before, so its principle is obvious. Note 2 to 108 is Sūryadāsa’s, and says the rule again in other words. No reason is given for 106 and 108 there. The 1893 edition (pages 58 to 61) leaves out note 5 to 101 and Sūryadāsa’s note. It adds algebra in square brackets after 105, 107 and 109. In 109 it also leaves out the words about multiplying by the chosen number.</p>
+    <p>Note 1 to 101 says that Brahmagupta doesn’t treat this topic, but that his commentator does. That remark is on page 289 of the same volume, signed “Ch.”, for Chaturveda. He quotes a stanza with the same rule, and works it for 5, 6 and 7 suvarṇas of touch 12, 13 and 14. He gives no reason, and there is no balance.</p>
+    <p>Gold also stands in entry 75, as a case for the inverse rule of three, with an example in 77. See <a href={link('/rule-of-three')}>the rule of three</a>.</p>
+    <p>The beam, its props, the bars, the areas and the colours are ours. So are the numbers marked “our numbers”.</p>
+  </Source>
+</Page>

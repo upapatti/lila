@@ -1,0 +1,10 @@
+---
+// Heaps of cowry shells that double along a stall.
+const heaps = [[40, 104, 2], [106, 104, 4], [190, 104, 8]] as const;
+const rows: Record<number, readonly number[]> = { 2: [2], 4: [3, 1], 8: [4, 3, 1] };
+const shells = heaps.flatMap(([x, y, n]) => rows[n]!.flatMap((wide, r) => Array.from({ length: wide }, (_, i) => [x + (i - (wide - 1) / 2) * 19, y - 9 - r * 13] as const)));
+---
+<rect x="-400" y="-60" width="1040" height="200" fill="#fbe3a4" />
+{Array.from({ length: 26 }, (_, i) => <path d={`M${-400 + i * 40} -60h40V22a20 11 0 0 1-40 0Z`} fill={i % 2 ? '#c4452f' : '#fff6e0'} />)}
+<rect x="-400" y="104" width="1040" height="36" fill="#a56a3a" /><path d="M-400 112H640" stroke="#87532b" stroke-width="2" />
+{shells.map(([x, y]) => <g transform={`translate(${x} ${y})`}><ellipse rx="9.5" ry="8" fill="#fffaf0" stroke="#8a5a34" stroke-width="1.6" /><path d="M-5.5 0H5.5" stroke="#8a5a34" stroke-width="2.2" stroke-dasharray="1.6 1.2" /></g>)}

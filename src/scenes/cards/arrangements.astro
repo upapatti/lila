@@ -1,0 +1,14 @@
+---
+// Three digit tiles on a palm leaf, with two of them changing places.
+const tiles = [[62, 84, '3', '#f0b64a', -4], [120, 84, '9', '#a5c9a4', 0], [178, 84, '8', '#e9a184', 4]] as const;
+---
+<rect x="-400" y="-60" width="1040" height="200" fill="#efdcb2" />
+<rect x="-400" y="112" width="1040" height="28" fill="#7d4a2e" /><path d="M-400 112H640V118H-400Z" fill="#9a6240" />
+<rect x="2" y="96" width="236" height="22" rx="4" fill="#e3c48c" stroke="#b98f52" stroke-width="1.5" /><circle cx="18" cy="107" r="3.5" fill="#7d4a2e" /><circle cx="222" cy="107" r="3.5" fill="#7d4a2e" />
+{tiles.map(([x, y, digit, fill, turn]) => (
+  <g transform={`translate(${x} ${y - 12}) rotate(${turn})`}>
+    <rect x="-24" y="-22" width="48" height="50" rx="8" fill="#5e3a1c" /><rect x="-24" y="-26" width="48" height="50" rx="8" fill={fill} stroke="#5e3a1c" stroke-width="2" />
+    <text y="11" text-anchor="middle" font-size="34" font-weight="700" fill="#2d2216">{digit}</text>
+  </g>
+))}
+<g fill="none" stroke="#8c3320" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M122 36C134 14 164 14 176 34" /><path d="M165 31 177 36 181 24" /><path d="M133 34 121 38 117 26" /></g>

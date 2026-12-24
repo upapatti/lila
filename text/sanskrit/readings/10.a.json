@@ -1,0 +1,43 @@
+[
+  {
+    "entry": 233,
+    "page": 287,
+    "heading": "[दशमोऽध्यायः ।] अथ राशिव्यवहारे करणसूत्रं वृत्तम् ।",
+    "text": "अनणुषु दशमांशोऽणुष्वथैकादशांशः परिधिनवमभागः शूकधान्येषु वेधः । भवति परिधिषष्ठे वर्गिते वेधनिघ्ने घनगणितकराः स्युर्मागधास्ताश्च खार्य्यः ॥",
+    "doubts": [
+      "शूकधान्येषु: the print's शू sort has a small crossing stroke and could be taken for श्रू; the same sort stands in every शूकधान्य heading on pages 288 and 290, while the figure on page 290 has a plain शू; read शू"
+    ]
+  },
+  {
+    "entry": 234,
+    "page": 287,
+    "heading": "उदाहरणम् ।",
+    "text": "समभुवि किल राशिर्यः स्थितः स्थूलधान्यः परिधिपरिमितिः स्याद्धस्तषष्टिर्यदीया । प्रवद गणक खार्य्यः किम्मिताः सन्ति तस्मिन्नथ पृथगणुधान्यैः शूकधान्यैश्च शीघ्रम् ॥",
+    "doubts": [
+      "शूकधान्यैश्च: the print's शू sort has a small crossing stroke and could be taken for श्रू; the same sort stands in every शूकधान्य heading on pages 288 and 290, while the figure on page 290 has a plain शू; read शू"
+    ]
+  },
+  {
+    "entry": 235,
+    "page": 288,
+    "heading": "अथ भित्त्यन्तर्वाह्यकोणसंलग्नराशिप्रमाणानयनकरणसूत्रं वृत्तम् ।",
+    "text": "द्विवेदसत्रिभागैकनिघ्नात्तु परिधेः फलम् । भित्त्यन्तर्वाह्यकोणस्थराशेः स्वगुणभाजितम् ॥",
+    "doubts": [
+      "the verse runs on from page 288 to page 289 after परिधेः",
+      "वाह्यकोणस्थराशेः: the left side of को is broken, and of रा only the right part of र and the ा are left with a speck of the headline; the traces fit रा",
+      "वाह्य is printed with व in the heading and in the verse"
+    ]
+  },
+  {
+    "entry": 236,
+    "through": 237,
+    "page": 289,
+    "heading": "उदाहरणम् ।",
+    "text": "परिधिर्भित्तिलग्नस्य राशेस्त्रिंशत्करः किल । अन्तःकोणस्थितस्यापि तिथितुल्यकरः सखे ॥ वहिःकोणस्थितस्यापि पञ्चघ्ननवसम्मितः । तेषामाचक्ष्व मे क्षिप्रं घनहस्तान् पृथक् पृथक् ॥",
+    "after": "इति राशिव्यवहारः समाप्तः ।",
+    "doubts": [
+      "वहिःकोण is printed with व",
+      "आचक्ष्व: क्ष्व is a joined sort that looks rather like द्त्व, as in प्रचक्ष्व on page 287"
+    ]
+  }
+]

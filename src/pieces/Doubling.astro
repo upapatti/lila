@@ -1,0 +1,170 @@
+---
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { DAYS, GUESS, ROOM, SIZE, choices, guessGoal, guessWords, guessing } from './doubling.ts';
+---
+<section class="piece" id="doubling" aria-label="Guess the total, then reach the last day by squaring">
+  <p class="ask" data-goal>{guessGoal}</p>
+  <svg class="scene" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true" data-art set:html={guessing(GUESS.start)} />
+  <p class="sr" data-words></p>
+  <div class="controls">
+    <div data-guessing>
+      <Slider id="doubling-guess" min={GUESS.min} max={GUESS.max} value={GUESS.start} less="Guess ten times less" more="Guess ten times more">Your guess: <output data-out>{guessWords(GUESS.start)}</output> shells</Slider>
+    </div>
+    <div class="two" data-climbing hidden>
+      <button type="button" class="main" data-square>Square it</button>
+      <button type="button" class="main" data-times>× {choices[0]!.by}</button>
+    </div>
+    <Verdict />
+    <div class="row" data-guessing><button type="button" class="main" data-give>See the thirty days</button></div>
+    <div class="row" data-climbing hidden>
+      <button type="button" data-undo>Back one</button>
+      <button type="button" data-again>Start again</button>
+      <span class="count" data-presses></span>
+    </div>
+    <div class="other" data-climbing hidden>
+      <div data-own hidden>
+        <Slider id="doubling-days" min={DAYS[0]} max={DAYS[1]} value={choices[2]!.days} less="One day less" more="One day more">Days: <output data-days></output></Slider>
+      </div>
+      <Reveal panel="doubling-how" />
+    </div>
+  </div>
+  <div class="how" id="doubling-how" hidden>
+    <svg viewBox={`0 0 ${ROOM.w} ${ROOM.h}`} data-method aria-hidden="true"></svg>
+    <StepThrough room="6.4rem" counted />
+  </div>
+  <div class="other" data-climbing hidden>
+    <p class="ask" id="doubling-other">Try other numbers</p>
+    <div class="two" role="group" aria-labelledby="doubling-other">
+      {choices.map((c, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}>{c.name}</button>)}
+      <button type="button" data-back-to-guess>Back to the guess</button>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  #doubling .ask { margin: 0 0 0.5rem; font-weight: 600; }
+  #doubling [data-goal] { min-height: 3rem; }
+  #doubling .verdict { min-height: 7.3rem; font-variant-numeric: tabular-nums; }
+  #doubling .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  #doubling .two button { padding: 0.3rem 0.4rem; }
+  #doubling [aria-pressed='true'] { background: var(--good); border-width: 2px; }
+  #doubling .other { display: grid; gap: 0.5rem; }
+  #doubling .how + .other { margin-top: 1.25rem; }
+  #doubling .how { max-width: 30rem; margin: 1rem auto 0; }
+  @media (max-width: 36rem) {
+    #doubling [data-goal] { min-height: 4.5rem; }
+    #doubling .verdict { min-height: 11.8rem; }
+    #doubling .row button { padding: 0 0.7rem; }
+    #doubling .caption { min-height: 9.4rem !important; }
+  }
+</style>
+
+<script>
+  import { reveal, slider, stepThrough, verdict } from './controls/controls.ts';
+  import { type Choice, type Press, choices, climbGoal, climbWords, climbed, climbing, guessDone, guessGoal, guessStart, guessWords, guessing, judge, method, press, presses, thirty } from './doubling.ts';
+
+  const root = document.querySelector<HTMLElement>('#doubling')!;
+  const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const say = verdict(root), art = $<SVGElement>('[data-art]'), panel = $('#doubling-how');
+  const give = $<HTMLButtonElement>('[data-give]'), square = $<HTMLButtonElement>('[data-square]'), times = $<HTMLButtonElement>('[data-times]');
+  const undo = $<HTMLButtonElement>('[data-undo]'), again = $<HTMLButtonElement>('[data-again]'), show = $<HTMLButtonElement>('[data-reveal]');
+  let c: Choice = choices[0]!, trail: Press[] = [], steps = method(c), seen = false, timer = 0;
+
+  const stage = (climb: boolean) => {
+    root.querySelectorAll<HTMLElement>('[data-guessing]').forEach((e) => { e.hidden = climb; });
+    root.querySelectorAll<HTMLElement>('[data-climbing]').forEach((e) => { e.hidden = !climb; });
+  };
+
+  // First the guess.
+  function guess() {
+    const g = bar.input.valueAsNumber, words = guessWords(g);
+    $('[data-out]').textContent = words;
+    bar.input.setAttribute('aria-valuetext', `${words} shells`);
+    art.innerHTML = guessing(g);
+  }
+  function ask() {
+    clearTimeout(timer);
+    seen = false;
+    stage(false);
+    bar.enable(true);
+    give.disabled = false;
+    give.textContent = 'See the thirty days';
+    $('[data-goal]').textContent = guessGoal;
+    $('[data-words]').textContent = 'Day 1, 2 shells. Day 2, 4 shells. Day 3, 8 shells. Day 4, 16 shells.';
+    say({ right: false, words: guessStart });
+    guess();
+  }
+  const bar = slider(root, 'doubling-guess', guess);
+  give.addEventListener('click', () => {
+    if (seen) { choose(0); square.focus(); return; }
+    const g = bar.input.valueAsNumber;
+    seen = true;
+    bar.enable(false);
+    const finish = () => {
+      art.innerHTML = thirty(g, 30);
+      $('[data-goal]').textContent = guessDone;
+      say(judge(g));
+      give.disabled = false;
+      give.textContent = 'Now find it quickly';
+      give.focus({ preventScroll: true });
+    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return finish();
+    give.disabled = true;
+    const run = (day: number) => { if (day === 30) return finish(); art.innerHTML = thirty(g, day); timer = window.setTimeout(() => run(day + 1), 70); };
+    run(1);
+  });
+
+  // Then the climb.
+  function climb() {
+    const told = climbed(c, trail);
+    art.innerHTML = climbing(c, trail);
+    $('[data-words]').textContent = climbWords(c, trail);
+    $('[data-presses]').textContent = presses(trail);
+    say(told);
+    const focused = document.activeElement;
+    square.disabled = !press(trail, 'square', c.days);
+    times.disabled = !press(trail, 'multiply', c.days);
+    undo.disabled = again.disabled = !trail.length;
+    again.classList.toggle('main', told.done && !told.right);
+    show.classList.toggle('main', told.right);
+    // A button that goes grey hands the keyboard on.
+    if (focused instanceof HTMLButtonElement && focused.disabled && root.contains(focused)) (told.right ? show : told.done ? again : focused === square ? times : square).focus({ preventScroll: true });
+  }
+  function start() {
+    trail = [];
+    steps = method(c);
+    // New numbers are a new guess, so the method closes.
+    if (!panel.hidden) show.click();
+    times.textContent = `× ${c.by}`;
+    $('[data-goal]').textContent = climbGoal(c);
+    walk.start(steps.length);
+    climb();
+  }
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-choice]')];
+  function choose(i: number) {
+    c = choices[i]!;
+    if (c.own) c = { ...c, days: days.input.valueAsNumber };
+    buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+    $('[data-own]').hidden = !c.own;
+    stage(true);
+    start();
+  }
+  for (const [b, note] of [[square, 'square'], [times, 'multiply']] as const) b.addEventListener('click', () => { trail = press(trail, note, c.days) ?? trail; climb(); });
+  undo.addEventListener('click', () => { trail = trail.slice(0, -1); climb(); });
+  again.addEventListener('click', () => { trail = []; climb(); });
+  buttons.forEach((b, i) => b.addEventListener('click', () => { if (b.getAttribute('aria-pressed') !== 'true') choose(i); }));
+  $('[data-back-to-guess]').addEventListener('click', () => { if (!panel.hidden) show.click(); ask(); bar.input.focus({ preventScroll: true }); });
+  const days = slider(root, 'doubling-days', () => {
+    if (days.input.valueAsNumber === c.days) return;
+    $('[data-days]').textContent = days.input.value;
+    c = { ...choices[2]!, days: days.input.valueAsNumber };
+    start();
+  });
+  $('[data-days]').textContent = days.input.value;
+  const walk = stepThrough(root, (i) => { $('[data-method]').innerHTML = steps[i]!.art; return steps[i]!.caption; });
+  reveal(root);
+  ask();
+</script>

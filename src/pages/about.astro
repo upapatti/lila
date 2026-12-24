@@ -1,0 +1,53 @@
+---
+import Page from '../layouts/Page.astro';
+import Court from '../scenes/Court.astro';
+import { chapters } from '../data/chapters.ts';
+import { link } from '../data/link.ts';
+import { pages } from '../data/pages.ts';
+const entry = (n: number) => link(`/book/${chapters.find((c) => n >= c.first && n <= c.last)!.n}#entry-${n}`);
+const licenses = link('/third-party-licenses.txt').replace(/\/$/, '');
+const scan = (id: string) => `https://archive.org/details/${id}`;
+---
+<Page theme="court" heading="About the book" title="About the book · Līlāvatī" description="Who wrote the Līlāvatī, when, what its name means, who explained it, and which editions this site is made from.">
+  <Court slot="scene" />
+  <p>The <cite>Līlāvatī</cite>, often written Lilavati, is a book of arithmetic and geometry in Sanskrit verse. Bhāskara gives a rule, then asks a question that needs it, often in a small scene. He seldom says why a rule works. That is left to teachers and commentators, and here to you.</p>
+
+  <h2>Who wrote it, and when</h2>
+  <p>Bhāskara II (often called simply Bhāskara, or Bhāskarācārya) was a mathematician and astronomer. He tells us himself that he was born in the year 1036 of the Śaka era, an Indian calendar. That is 1114 CE. He finished his great work at 36, in 1150.</p>
+  <p>The great work is a course on astronomy, the <cite>Siddhāntaśiromaṇi</cite>. The <cite>Līlāvatī</cite> is its arithmetic, and the <cite>Vīja-gaṇita</cite> is its algebra. One commentator hints that these two were added after the part on the planets, but before the part that gives the date. So the <cite>Līlāvatī</cite> is from 1150, or a little earlier.</p>
+
+  <h2>Who was Līlāvatī?</h2>
+  <p>We don’t know. Bhāskara speaks to a “dear intelligent Līlāvatī” in his first question (<a href={entry(13)}>entry 13</a>). It may be a person’s name. The word also means “charming” or “delightful”, and some commentators read it that way. The first and last verses play on it (<a href={entry(1)}>1</a> and <a href={entry(277)}>277</a>).</p>
+  <p><strong>A legend</strong> says that she was his daughter. The stars foretold that she would never marry, so he worked out the one lucky hour. A cup with a small hole was set on water, to sink when the hour came. She leaned over to watch, and a pearl from her dress fell in and stopped the hole. The hour passed unnoticed. To console her, he promised a book with her name that would last to the end of time.</p>
+  <p>The story is in the preface to Faizi’s Persian translation of 1587, more than four hundred years after the book. John Taylor, who retold it in 1816, wrote that nobody in India had confirmed it to him, and that he had not seen it in any Hindu author.</p>
+
+  <h2>People you will meet on these pages</h2>
+  <dl class="people">
+    <dt>Brahmagupta, about 628</dt><dd>An earlier astronomer and mathematician. Many of Bhāskara’s rules are already in his book. The commentator on Brahmagupta whom we quote is Chaturveda Pṛthūdaka (called Chaturveda or Pṛthūdaka on these pages).</dd>
+    <dt>Gaṅgādhara, about 1420</dt><dd>His is the oldest dated commentary that Colebrooke had.</dd>
+    <dt>Sūryadāsa, 1538–1541</dt><dd>He wrote commentaries on the <cite>Līlāvatī</cite> and the <cite>Vīja-gaṇita</cite> (dated 1538 and 1541), explaining the text clearly and the principles of the rules briefly.</dd>
+    <dt>Gaṇeśa, 1545</dt><dd>He gives reasons for the rules. Colebrooke thought him the best guide to the book. Many of the reasons on this site are his.</dd>
+    <dt>Kṛṣṇa, late 1500s</dt><dd>He explained Bhāskara’s algebra book, with full reasons. Some of the reasons for the pulveriser are his.</dd>
+    <dt>Raṅganātha, 1600s</dt><dd>Author of the <cite>Mitabhāṣiṇī</cite> commentary on the <cite>Līlāvatī</cite>, dated by Colebrooke to the middle of the sixteenth century of the Śaka era (the 1600s). His father Nṛsiṃha glossed Bhāskara’s <cite>Vāsanā</cite> on the <cite>Siddhāntaśiromaṇi</cite> in 1621.</dd>
+    <dt>The <cite>Manorañjana</cite>, date unknown</dt><dd>A commentary by Rāmakṛṣṇa. It often shows how a sum was set out.</dd>
+  </dl>
+
+  <h2>Where our text comes from</h2>
+  <p>The English is H. T. Colebrooke’s translation of 1817. The numbers of the entries, 1 to 277, and the 13 chapters are the ones in his book. We checked it against the edition that Haran Chandra Banerji published in 1893, which adds reasons in modern algebra. The Devanāgarī is an AI transcription from H. C. Banerji’s 1893 edition, checked against metre where possible, and has not yet been proofread by a human Sanskrit reader.</p>
+  <p>Both copies we used have two pages missing. So entries 249 to 255 come partly or wholly from Banerji’s 1893 edition of the same translation, and entries 267 to 271 have no Sanskrit here.</p>
+  <p>The plain versions, the drawings and the {pages.length} pages to play with are ours. When a reason, a picture or a set of numbers is ours, the page says so, and when a rule is only nearly right, the page shows how near.</p>
+  <p>© 2026 Pravir Kumar. Original text and SVG illustrations are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; source code is under the MIT License; historical editions (1816, 1817, 1893) are in the public domain. Mathematical notation is rendered with KaTeX; see <a href={licenses}>third-party licenses</a>.</p>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>H. T. Colebrooke, <cite>Algebra, with Arithmetic and Mensuration, from the Sanscrit of Brahmegupta and Bháscara</cite>, London, 1817 (<a href={scan('algebrawitharith00brahuoft')}>scan</a>). The dates are on pages iii, vi and xxv to xxxiv.</li>
+    <li>Haran Chandra Banerji, <cite>Colebrooke’s Translation of the Lílávatí, with Notes</cite>, Calcutta, 1893 (<a href={scan('in.ernet.dli.2015.91778')}>scan</a>). See the preface for the birth year, and for his remark that Bhāskara did not divide the work into Colebrooke’s 13 chapters and numbered sections. A note in Colebrooke’s book (page 97, note 1) does speak of the author’s “chapters”, referring to Bhāskara’s topical divisions (<i lang="sa">vyavahāra</i>, such as excavations, stacks, sawing and grain mounds) rather than Colebrooke’s editorial numbering.</li>
+    <li>John Taylor, <cite>Lilawati</cite>, Bombay, 1816 (<a href={scan('lilavatiatreatiseonarithmeticandmenustrationjohntaylor1816_96_I')}>scan</a>). The legend is on page 3 of the introduction, in Edward Strachey’s translation from the Persian.</li>
+  </ul>
+
+  <h2>Further reading</h2>
+  <ul>
+    <li>Kim Plofker, <cite>Mathematics in India</cite>, 2009.</li>
+    <li>K. S. Patwardhan, S. A. Naimpally and S. L. Singh, <cite>Līlāvatī of Bhāskarācārya</cite>, 2001.</li>
+  </ul>
+</Page>

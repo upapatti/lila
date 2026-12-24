@@ -1,0 +1,70 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Court from '../scenes/Court.astro';
+import TwoDiagonals from '../pieces/TwoDiagonals.astro';
+import { mul, toNumber } from '../maths/fraction.ts';
+import { type Rods, rootsNear } from '../maths/four-rods.ts';
+import { areaNear, cut, levelTop, limits, mirrored, otherNear } from '../maths/two-diagonals.ts';
+import { link } from '../data/link.ts';
+import { text } from '../pieces/show.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const rods: Rods = { base: 75, right: 40, top: 51, left: 68 }, c = cut(rods, 77 * 77)!, l = limits(rods)!;
+const near = (squared: Parameters<typeof rootsNear>[0][number]) => toNumber(rootsNear([squared])).toFixed(1);
+const areaAt = (first: number) => toNumber(areaNear(cut(rods, first * first)!)).toFixed(1);
+const old: Rods = { base: 60, right: 52, top: 25, left: 39 }, a = cut(old, 63 * 63)!, b = cut(mirrored(old), 32 * 32)!, level = levelTop(old)!;
+---
+<Page theme="court" heading="Two diagonals" title="Two diagonals · Līlāvatī" description="Fix one diagonal of a four-sided figure and everything else is fixed: the other diagonal, the heights and the area.">
+  <Court slot="scene" />
+  <div class="problem">
+    <p>A four-sided figure has a base of 75, a top of 51, a left side of 68 and a right side of twice 20. Find its diagonal, its height and its area.</p>
+  </div>
+  <TwoDiagonals />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 178, retold from Colebrooke’s 1817 translation. The sides alone don’t settle it, as <a href={link('/four-rods')}>four rods</a> show. So the working in the book takes one diagonal to be 77.</p>
+
+  <p><strong>The rule</strong> is in entries 181 and 182. Choose one diagonal. It cuts the figure into two triangles, and it is the base of both. Find the <a href={link('/triangle-height')}>height of each triangle</a>, and where it stands. Square the distance between the feet of the two heights. Square the sum of the heights. Add the two squares, and the square root is the other diagonal. The area is the two triangles added together (184).</p>
+  <p><strong>Why it works.</strong> The verse gives no reason, but the commentator Gaṇeśa does. Lengthen one height by the other, and you have one side of a right triangle. The distance between the feet is its second side. Its long side runs from corner to corner, so it is the other diagonal.</p>
+  <p>Bhāskara puts the idea in one line (179). If the height is known, so is the diagonal. If the diagonal is known, so is the height. Once they are settled, so is the area.</p>
+
+  <h2>How long can a diagonal be?</h2>
+  <p>You may choose the first diagonal, but not freely (183). It closes a triangle with the 51 and the 40, so it can’t be longer than {text(l.longest)}.</p>
+  <p>For the shortest, the book looks at the other diagonal, which can’t be longer than 75 + 40 = {text(l.otherLongest)}. Stretched that far, the figure becomes a triangle with a base of {text(l.otherLongest)} and sides of 68 and 51. The first diagonal, says the verse, can’t be shorter than the height of that triangle. That is about {near(l.bookShortestSquared)}.</p>
+  <p>For a figure with no corner pointing inwards that is true, but the real limit is higher (ours). In that triangle the first diagonal doesn’t go straight down. It leans, to the place where the 75 and the 40 join, and there it is about {near(l.shortestSquared)} long. If it is any shorter, that corner points inwards. The rule still gives the right lengths then, but the other diagonal runs outside the figure. The slider stops at 18.</p>
+
+  <h2>One set of sides, many diagonals</h2>
+  <p>Older writers gave a figure with a base of 60, a top of 25 and sides of 39 and 52. They said that its diagonals were 63 and 56, as if nothing else were possible. Bhāskara asks for others (187 to 189):</p>
+  <ul>
+    <li>If one diagonal is 63, the other is indeed {text(a.other.exact!)}.</li>
+    <li>If the second is 32 instead of 56, the first is about {toNumber(otherNear(b)).toFixed(1)}.</li>
+    <li>If the top runs parallel to the base, they are about {near(level.firstSquared)} and {near(level.otherSquared)}.</li>
+  </ul>
+  <p>In the last case nobody has to choose a diagonal, because the parallel top settles the figure. The rule is in entries 185 and 186, and Gaṇeśa gives the reason. Cut out the middle, 25 wide, and push the two ends together. They make a triangle with a base of 60 − 25 = 35 and sides of 39 and 52. Its height is the height of the figure.</p>
+
+  <details>
+    <summary>The solution in words</summary>
+    <p>The large triangle has sides 75, 68 and 77. With 77 as its base, the height is {text(c.lower.exact!)}, and it stands {text(c.feet!.lower)} from the right end. The small triangle has sides 40, 51 and 77. Its height is {text(c.upper.exact!)}, and it stands {text(c.feet!.upper)} from the same end.</p>
+    <p>The feet are {text(c.feet!.lower)} − {text(c.feet!.upper)} = {text(c.gap.exact!)} apart, and the heights add up to {text(c.span!)}. The squares are {text(c.gap.squared)} and {text(mul(c.span!, c.span!))}. Together they are {text(c.other.squared!)}, and the square root is {text(c.other.exact!)}.</p>
+    <p>The areas are {text(c.areas.lower.exact!)} and {text(c.areas.upper.exact!)}, and together {text(c.areas.whole!)}.</p>
+    <p>The question also asks for the height of the figure over its base (179). Use the large triangle again, with 75 as its base. The upright from the top of the left side cuts the 75 into {text(c.standing.left)} and {text(c.standing.right)}, and it is {text(c.standing.height.exact!)} high. Entry 180 goes back from that height to the diagonal, and finds 77 again.</p>
+    <p>In modern notation, with heights p and q over the first diagonal, and their feet at x and y from the same end of it:</p>
+    <div class="scroll" set:html={tex('\\text{other diagonal} = \\sqrt{(x-y)^2 + (p+q)^2}')} />
+    <div class="scroll" set:html={tex('\\text{area} = \\tfrac{1}{2}\\,(\\text{first diagonal})\\,(p+q)')} />
+  </details>
+  <details>
+    <summary>Why the old rule is right here</summary>
+    <p>This part is ours, except that the 1893 edition also notes the right angle between the 75 and the 40. The <a href={link('/four-rods')}>old rule</a> uses only the four sides, and gives {text(c.areas.whole!)} for these. With 77 that is exactly right. The squares show why: 75² + 40² = 85², and 68² + 51² = 85². So the 85 cuts the figure into two right triangles, and all four corners lie on one circle, 85 across. That is the one shape for which the old rule is right.</p>
+    <p>For every other diagonal the old rule gives too much. With the first diagonal at 60 the area is about {areaAt(60)}, and at 18 it is only about {areaAt(18)}.</p>
+  </details>
+  <Source entries={[178, 179, 180, 181, 183, 184, 185, 187]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 178 to 189, pages 75 to 80. The question and the rules are Bhāskara’s. The working that takes 77 follows the verses, and the 1817 edition doesn’t say who wrote it.</p>
+    <p>The reason for the other diagonal is in note 4 to entries 181 and 182, signed Gaṇeśa. The editor of the 1893 edition points to it too, and adds a warning. In this figure the two heights stand equally far from the two ends of the 77, at 32, and that need not be so in others.</p>
+    <p>The working in entry 179 ends with a height of 308/3 in 1817. That is a wrong digit. The figure beside it and entry 180 have 308/5, and so does the 1893 edition.</p>
+    <p>The same note 4 says that the two heights stand at one place in a figure with equal sides, and also in one whose base is the longest side and whose top is the shortest. The second part is wrong as a general rule, and the 1893 edition leaves it out. The figure of entry 177 has a base of 22, a top of 11 and sides of 13 and 20, and its two heights stand apart (our example).</p>
+    <p>For the limits of a diagonal (183), the prose after the verse gives the reason: squeeze two opposite corners, and the figure becomes a triangle. The editor of the 1893 edition calls the first sentence of the rule meaningless, and that proof too. That edition says only that a diagonal is longer than the upright and shorter than two sides together. We think both make sense. The proof only stops at the height, where the leaning line is what counts.</p>
+    <p>For the figure with a base of 60, the book gives the first diagonal beside 32 as the square roots of 621 and 2700 added together, or about 76 22/25. For the level top it gives the square roots of 5049 and 2176, or about 71 1/25 and 46 16/25. We rounded all three to one decimal place. The reason for the level top is in note 3 to entries 185 and 186, signed Gaṇeśa.</p>
+    <p>The loose rod, the round glass, the turning of the figure until the 77 lies flat, and the slider for the first diagonal are ours. So are all the lengths and areas for first diagonals other than 77.</p>
+  </Source>
+</Page>

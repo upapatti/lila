@@ -1,0 +1,44 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Market from '../scenes/Market.astro';
+import Gems from '../pieces/Gems.astro';
+import { STOCKS100, leastWhole, prices, product, remainders, worths } from '../maths/gems.ts';
+import { text } from '../pieces/show.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const left = remainders(STOCKS100)!, least = leastWhole(left), whole = product(left);
+const list = (x: readonly (Parameters<typeof text>[0])[]) => `${x.slice(0, -1).map(text).join(', ')} and ${text(x.at(-1)!)}`;
+const p = prices(left, least), q = prices(left, whole);
+---
+<Page theme="market" heading="The gift of gems" title="The gift of gems · Līlāvatī" description="Four jewellers give each other gems and end up equally rich. Find what each gem is worth, in a problem from Bhāskara's Līlāvatī.">
+  <Market slot="scene" />
+  <div class="problem">
+    <p>Four jewellers have 8 rubies, 10 sapphires, 100 pearls and 5 diamonds. They are glad to meet, so each gives one of his own gems to each of the others. Now their stocks are worth exactly the same. What was the price of each gem?</p>
+  </div>
+  <Gems />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 100, retold from Colebrooke’s 1817 translation.</p>
+
+  <p>The rule (entry 99): multiply the gift by the number of persons, and take that from each stock. Choose any number, and divide it by each remainder. The quotients are the prices. To be sure of whole numbers, choose the product of the remainders.</p>
+  <p><strong>Why it works.</strong> Bhāskara gives the reason in his algebra book, the <cite>Vīja-gaṇita</cite>, where he sets the same problem. Equals stay equal when you take the same from each. So take one gem of every kind from each stock, and what remains is still equal. The commentator Raṅganātha explains it in the same way, without algebra, in a note to entry 99.</p>
+  <p><strong>Many right answers.</strong> Double every price, and the stocks are still equal. So one price can be chosen freely, and in the piece we set the pearl at 1.</p>
+
+  <details>
+    <summary>The solution in words</summary>
+    <p>The gift is 1 and there are 4 persons, so take 4 from each stock. That leaves {list(left)}. Choose {least}, and divide it by each: the prices are {list(p)}. Each stock is then worth {text(worths(STOCKS100, p)[0]!)}. Or multiply the remainders to get {whole}. Then the prices are {list(q)}, and each stock is worth {text(worths(STOCKS100, q)[0]!)}.</p>
+    <p>In modern notation, with <i>r</i>, <i>s</i>, <i>p</i> and <i>d</i> for the prices:</p>
+    <div class="scroll" set:html={tex('\\begin{gathered}5r+s+p+d\\\\[4pt]{}=r+7s+p+d\\\\[4pt]{}=r+s+97p+d\\\\[4pt]{}=r+s+p+2d\\end{gathered}')} />
+    <div class="scroll" set:html={tex('4r=6s=96p=d')} />
+  </details>
+  <details>
+    <summary>When it fails</summary>
+    <p>Suppose one jeweller had only 4 gems, and the others had more. After the gifts that jeweller would hold one of each and nothing else. The extra gems of the others would then have to be worth nothing. The rule stops there too, because it would divide by 0. (Our remark.)</p>
+  </details>
+  <Source entries={[99, 100]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 99 and 100, page 45. Note 2 to entry 99 is signed “Rang.”, for Raṅganātha. It points to § 11 of the <cite>Vīja-gaṇita</cite>, but the problem is entry 111, pages 195 and 196 of the same volume. The reason is in the main text there, not in a note.</p>
+    <p>The 1893 edition explains the rule by algebra, in square brackets (pages 57 and 58). There {least} is chosen as the least common multiple of the remainders. Page 58 calls Raṅganātha’s explanation “meaningless” and “obscure”. But Bhāskara gives the same reason himself in the <cite>Vīja-gaṇita</cite>.</p>
+    <p>The stocks other than 8, 10, 100 and 5 are ours, and so are the pearl at 1, the pile of sets, the bars and the shapes of the gems.</p>
+  </Source>
+</Page>

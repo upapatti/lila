@@ -1,0 +1,42 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Lake from '../scenes/Lake.astro';
+import Cistern from '../pieces/Cistern.astro';
+import { together } from '../maths/cistern.ts';
+import { BOOK } from '../pieces/cistern.ts';
+import { text } from '../pieces/show.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const all = together(BOOK)!, three = together(BOOK.slice(0, 3))!;
+const each = all.quotients.map((q) => text(q));
+---
+<Page theme="lake" heading="Four fountains" title="Four fountains · Līlāvatī" description="Four fountains fill a cistern at four speeds. Open them, and guess how long all four take together.">
+  <Lake slot="scene" compact />
+  <div class="problem">
+    <p>Four fountains run into a cistern. Alone, the first would fill it in a day, the second in half a day, the third in a third of a day, and the fourth in a sixth. Say quickly, friend: if all four are opened together, in what part of a day is it full?</p>
+  </div>
+  <Cistern />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 95, retold from Colebrooke’s 1817 translation.</p>
+
+  <p><strong>The rule</strong> is entry 94. Write each time as a fraction of a day. Divide each denominator by its numerator, and add the results. Then divide 1 by the sum.</p>
+  <p><strong>Why it works.</strong> Times don’t add, but speeds do. Turn a time upside down and it becomes a speed. A fountain that needs a third of a day for one cistern would fill three in a whole day. Fountains that run together add up what they fill, so the sum is what they all fill in a day. Dividing the day by that number gives the time for one. The verse has only the rule. This reasoning is in the 1893 edition, in algebra, and in an unsigned note in the 1817 edition.</p>
+  <p>All this takes the flow as steady: a fountain never slows down, not even when the others are open. The book doesn’t say so, but the rule needs it.</p>
+
+  <details>
+    <summary>The solution in words</summary>
+    <p>The times are 1/1, 1/2, 1/3 and 1/6 of a day. Dividing each denominator by its numerator gives {each.slice(0, -1).join(', ')} and {each.at(-1)}. Together that is {text(all.sum)}, so the time is 1 ÷ {text(all.sum)} = {text(all.time)} of a day.</p>
+    <p>There is a quick check, which is ours. The first three fountains fill {each.slice(0, 3).join(' + ')} = {text(three.sum)} cisterns in a day, just as many as the fourth alone. So all four take half as long as the fourth: half of {text(three.time)} is {text(all.time)}.</p>
+    <p>In modern notation, with t for the time of all four:</p>
+    <div class="scroll" set:html={tex('t=\\frac{1}{\\tfrac11+\\tfrac21+\\tfrac31+\\tfrac61}=\\frac{1}{12}')} />
+  </details>
+  <Source entries={[94, 95]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 94 and 95, page 42. The word “four” is in square brackets there, as an addition. The page prints the four times and the answer. We worked out the steps between by the rule.</p>
+    <p>Note 2 to entry 94 is unsigned. It says that the rule rests on a double proportion for Gaṇeśa and Raṅganātha, and on the inverse rule of three for Sūryadāsa and the <cite>Manorañjana</cite>. It then words the reasoning in two ways, without making clear whose words they are. The second counts the cisterns filled in a whole day, as this page does.</p>
+    <p>The 1893 edition (pages 53 and 54) leaves that note out. It gives the reason in algebra, in square brackets, and calls the commentators’ explanations vague and unsatisfactory.</p>
+    <p>Note 1 says that Brahmagupta’s arithmetic has a similar problem, in § 8. In the same volume we find it under § 9 (page 282), and not in his own text. It is an example in a note signed “Ch.”, for his commentator Chaturveda. The four times there are a day, a half, a quarter and a fifth. They also make 12 cisterns in a day, so the answer is the same.</p>
+    <p>The drawing, the guess, the cover on the cistern and the other times to choose from are ours. A wider stream stands for a faster fountain. On the screen a day passes in six seconds. Hours and minutes are ours too: the book gives only parts of a day.</p>
+  </Source>
+</Page>

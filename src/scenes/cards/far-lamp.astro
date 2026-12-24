@@ -1,0 +1,17 @@
+---
+// A far light behind a hill, and one stick in two places, with true rays and shadows, but not the numbers of the page.
+const ground = 116, light = [30, 24] as const, tall = 24;
+const sticks = [118, 176].map((x) => ({ x, tip: x + (tall * (x - light[0])) / (ground - light[1] - tall) }));
+---
+<rect x="-400" y="-60" width="1040" height="200" fill="#3b3163" />
+<path d="M212 14a13 13 0 1 0 12 18 11 11 0 1 1-12-18Z" fill="#fff6dc" />
+{[[-90, 20], [-50, 50], [84, 14], [120, 26], [168, 44], [262, 52], [300, 18]].map(([x, y]) => <circle cx={x} cy={y} r="1.5" fill="#fff6dc" opacity=".7" />)}
+<path d={`M${light[0]} ${light[1]}L${sticks[1]!.tip} ${ground}H${light[0]}Z`} fill="#ffd98a" opacity=".16" />
+<circle cx={light[0]} cy={light[1]} r="34" fill="#ffd98a" opacity=".25" /><circle cx={light[0]} cy={light[1]} r="19" fill="#ffe2a0" opacity=".6" />
+<path d={`M${light[0]} ${light[1] + 9}V${ground}`} stroke="#b0702a" stroke-width="6" />
+<path d={`M${light[0]} ${light[1] - 13}q11 13 0 21q-11-8 0-21Z`} fill="#f7a52c" stroke="#fff2c0" stroke-width="1.5" />
+<path d="M-400 92Q-190 58 -40 66T88 116V140H-400Z" fill="#2c2450" />
+<path d={`M-400 ${ground}H640V140H-400Z`} fill="#5d4a72" /><path d={`M88 ${ground}H640V${ground + 6}H88Z`} fill="#e3ae7c" />
+{sticks.map(({ x, tip }) => <><path d={`M${x} ${ground - tall}L${tip} ${ground}H${x}Z`} fill="#17102c" opacity=".55" /><path d={`M${x} ${ground}H${tip}V${ground + 6}H${x}Z`} fill="#17102c" /></>)}
+{sticks.map(({ tip }) => <path d={`M${light[0]} ${light[1]}L${tip} ${ground}`} stroke="#ffe9b8" stroke-width="2.5" />)}
+{sticks.map(({ x }) => <path d={`M${x} ${ground}V${ground - tall}`} stroke="#ff9a56" stroke-width="7" />)}

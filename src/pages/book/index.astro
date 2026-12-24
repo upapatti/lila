@@ -1,0 +1,26 @@
+---
+import Page from '../../layouts/Page.astro';
+import Leaves from '../../scenes/Leaves.astro';
+import { chapters } from '../../data/chapters.ts';
+import { link } from '../../data/link.ts';
+import { pages } from '../../data/pages.ts';
+import { done, total } from '../../text/corpus.ts';
+---
+<Page theme="leaf" heading="Read the book" title="Read the book · Līlāvatī" description="All 13 chapters and 277 entries of Bhāskara's Līlāvatī in plain modern words, with Colebrooke's 1817 translation and Banerji's 1893 Sanskrit.">
+  <Leaves slot="scene" />
+  <p>The reader holds all {total} entries in the 13 chapters of Bhāskara’s <cite>Līlāvatī</cite>: our plain modern wording, H. T. Colebrooke’s 1817 English (with H. C. Banerji’s 1893 wording for entries 249–255), commentator notes, edition differences, and Banerji’s Sanskrit where our scan has it (entries 267–271 are missing).</p>
+  <p>Looking to try the problems instead? <a href={link('/ideas')}>Explore all {pages.length} interactive pages</a>, or <a href={link('/about')}>read about the sources and editions</a>.</p>
+  <p class="notice">The Devanāgarī verses are an AI transcription from Banerji’s 1893 edition, checked against metre where possible, and have not yet been proofread by a human Sanskrit reader.</p>
+
+  <h2>Chapters</h2>
+  <ol class="contents">
+    {chapters.map((c) => {
+      const have = done(c.n), size = c.last - c.first + 1;
+      return (
+        <li>{have ? <a href={link(`/book/${c.n}`)}><b>{c.n}</b><span>{c.title}</span><small>{have < size ? `${have} of ${size} entries` : `entries ${c.first}–${c.last} (${size})`}</small></a>
+          : <span class="waiting"><b>{c.n}</b><span>{c.title}</span><small>not here yet</small></span>}</li>
+      );
+    })}
+  </ol>
+  <p class="credit" style="margin-top:1.5rem">The chapter titles, plain versions and drawings are ours. Where the old editions disagree or have a slip, the entry says so.</p>
+</Page>

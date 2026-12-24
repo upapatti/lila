@@ -1,0 +1,11 @@
+---
+// Two staircases that have not met yet.
+const times = (n: number) => Array.from({ length: n }, (_, i) => i), u = 19;
+---
+<rect x="-400" y="-60" width="1040" height="200" fill="#efdcb2" />
+<path d="M-400 122H640V140H-400Z" fill="#d9b87c" />
+<g stroke="#7a3f12" stroke-width="1.2">
+  {times(5).flatMap((x) => times(x + 1).map((y) => <rect x={124 + x * u} y={122 - (y + 1) * u} width={u} height={u} fill="#dc8630" />))}
+  {times(5).flatMap((x) => times(5 - x).map((y) => <rect x={42 + x * u} y={8 + y * u} width={u} height={u} fill="#f3c25c" />))}
+</g>
+<path d="M104 92h20m-7-7 8 7-8 7" fill="none" stroke="#b5382a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-18 14)" />

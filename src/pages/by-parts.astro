@@ -1,0 +1,78 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Leaves from '../scenes/Leaves.astro';
+import ByParts from '../pieces/ByParts.astro';
+import { byChange, byDigits, byFactor, byParts, squareByAssumed, squareByDigits, squareOfParts, squareRoot } from '../maths/by-parts.ts';
+import { link } from '../data/link.ts';
+import { show } from '../pieces/by-parts.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const whole = byParts(135, [12])!, parts = byParts(135, [8, 4])!, factor = byFactor(135, 12, 3)!, digits = byDigits(135, 12)!, less = byChange(135, 12, -2)!, more = byChange(135, 12, 8)!;
+const nine = squareOfParts(4, 5)!, tens = squareOfParts(10, 4)!, six = squareOfParts(6, 8)!, near = squareByAssumed(297, 3)!, figures = squareByDigits(297)!;
+---
+<Page theme="leaf" heading="Multiply by parts" title="Multiply by parts · Līlāvatī" description="Cut a rectangle where you like and the pieces still add up. Squares and square roots work the same way.">
+  <Leaves slot="scene" />
+  <div class="problem">
+    <p>Tell me, Līlāvatī, how much is 135 times 12? You may do it whole or in parts.</p>
+  </div>
+  <ByParts part="rectangle" />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 16, retold from Colebrooke’s 1817 translation.</p>
+
+  <p><strong>The rule</strong> is in entries 14 and 15. Split the multiplier into parts, multiply by each part, and add. The parts can be any you like. The same verses give other ways too: use the figures of the multiplier as parts, or one of its factors, or a rounder number, and put the difference right afterwards.</p>
+  <p><strong>Why it works.</strong> The strips are the same strips, wherever you cut. The verses give no reason, and nor do the notes of the 1817 edition. The editor of the 1893 edition writes it as algebra. The picture is ours.</p>
+
+  <h2>Cut a square</h2>
+  <div class="problem">
+    <p>What is the square of three hundred less three?</p>
+  </div>
+  <p class="credit">Entry 20, retold from the same translation. The square of a number is the number times itself.</p>
+
+  <ByParts part="square" />
+
+  <p><strong>The rule</strong> is the last one in entries 18 and 19. Take any smaller number. Multiply your number less the smaller one by your number plus the smaller one, and add the square of the smaller one.</p>
+  <p><strong>Why it works.</strong> A strip has moved and nothing is lost. The 1817 edition gives no reason here. The editor of the 1893 edition gives algebra, and the moving strip is ours. But Bhāskara’s algebra book, the <cite>Vīja-gaṇita</cite>, draws the fact behind it in tiles: take a small square out of a large one, and what is left fills a rectangle, their sum by their difference. The page on <a href={link('/sum-and-difference')}>two hidden numbers</a> shows that drawing.</p>
+
+  <h2>Cut it both ways, and back</h2>
+  <p>The same verses have another rule. Split the number into two parts, and add the squares of the parts to twice their product. <strong>The reason</strong> is in a note by the commentator Raṅganātha. He takes it from a commentator on the <cite>Vāsanā</cite>, who calls the parts by letters and multiplies each part by each. That gives four products, and two of them are alike. Bhāskara’s <cite>Vīja-gaṇita</cite> draws the same cut in tiles, with 3 and 5 as the parts (entry 149). Our drawing has 10 and 4, as entry 20 does.</p>
+  <p>The square root (entry 21) takes the same kinds of pieces off again, the largest first. The working is in a note signed by the <cite>Manorañjana</cite> and Gaṅgādhara. The reasons taken from the drawing are ours.</p>
+
+  <ByParts part="both-ways" />
+
+  <details>
+    <summary>The solutions in words</summary>
+    <p>The book finds 135 × 12 in six ways, and each one gives {whole.total}:</p>
+    <ul>
+      <li>Whole: multiply the figures of 135 one after another by 12.</li>
+      <li>By parts, 8 and 4: {parts.products.join(' + ')} = {parts.total}.</li>
+      <li>By a factor: 12 divided by 3 is {factor.quotient}. 135 × {factor.quotient} = {factor.first}, and {factor.first} × 3 = {factor.total}.</li>
+      <li>By figures, 1 and 2: {digits.rows[0]!.product} in the tens place is {digits.rows[0]!.product * digits.rows[0]!.place}. Add {digits.rows[1]!.product} to get {digits.total}.</li>
+      <li>By 12 less 2: 135 × {less.easy} = {less.product}. Add twice 135, which is {less.repair}, to get {less.total}.</li>
+      <li>By 12 and 8 more: 135 × {more.easy} = {more.product}. Take away eight times 135, which is {more.repair}, to get {more.total}.</li>
+    </ul>
+    <p>Then it asks for the squares of 9, 14, 297 and 10005. They are {[9, 14, 297, 10005].map((n) => show(squareByDigits(n)!.total)).join(', ').replace(/, (?=[^ ]+$)/, ' and ')}.</p>
+    <ul>
+      <li>9 as 4 and 5: twice their product is {nine.doubled}, their squares make {nine.squares}, and together that is {nine.total}.</li>
+      <li>14 as 10 and 4: {tens.doubled} + {tens.squares} = {tens.total}. As 6 and 8: {six.doubled} + {six.squares} = {six.total}.</li>
+      <li>297 less 3 is {near.less}, and 297 and 3 more is {near.more}. {near.less} × {near.more} = {near.product}, and {near.product} + {near.corner} = {near.total}.</li>
+    </ul>
+    <p>The verses also square a number figure by figure. For 297 with the values of the places, that is {figures.terms.join(' + ')} = {figures.total}. It is the square of parts again, with 200, 90 and 7 as the parts. The book doesn’t print this working. The editor of the 1893 edition does, without the noughts.</p>
+    <p>Entry 22 asks for the roots of 4, 9 and the four squares above. They are {[4, 9, 81, 196, 88209, 100100025].map((n) => squareRoot(n)!.root).join(', ').replace(/, (?=\d+$)/, ' and ')}.</p>
+    <p>In modern notation:</p>
+    <div class="scroll" set:html={tex('a(b+c) = ab + ac')} />
+    <div class="scroll" set:html={tex('(a+b)^2 = a^2 + 2ab + b^2')} />
+    <div class="scroll" set:html={tex('n^2 = (n-d)(n+d) + d^2')} />
+  </details>
+  <Source entries={[14, 16, 18, 20, 21, 22]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 14 to 16 and 18 to 22, pages 5 to 10. Entry 17, on page 8, divides {whole.total} by 12 again and gets 135.</p>
+    <p>In the last line of entry 16, the 1817 edition takes away “eight times the multiplier”. That would be 8 × 12. The 1893 edition has “eight times the multiplicand”, 8 × 135, which is what the answer needs.</p>
+    <p>The tiles are in the <cite>Vīja-gaṇita</cite> in the same volume, entry 148, page 223, in the main text. The example there takes a square of 5 out of a square of 7. Entry 149, page 224, also in the main text, cuts a square of 8 both ways into 3 and 5.</p>
+    <p>Note 7 to entry 18 has two parts. The first, with the letters, is signed Raṅganātha. The second is signed Gaṇeśa, and splits a number into three parts. The 1893 edition leaves out the first.</p>
+    <p>The 1893 edition (pages 6 to 11) adds remarks in square brackets. They give the products and the squares in algebra. They also say that the rule for squaring by figures is translated slightly wrongly, and set the working of the root beside what they call the ordinary one.</p>
+    <p>Note 3 to entry 21 marks odd places with an upright stroke and even places with a level one. The stroke over the last figure of the remainder 49 is level in the 1817 edition. It should be upright, because that place is odd.</p>
+    <p>The strips, the moving cut, the strip laid underneath and the square taken apart are ours. So are 24 × 15, 45 × 18 and the square of 98. Bhāskara asks for the square of 10005, but doesn’t say how to find it. Cutting it by 5 is our choice.</p>
+    <p>Our retellings leave out “Beautiful and dear”, “whose eyes are like a fawn’s” and “auspicious woman” in entry 16, and “dear woman” in entries 20 and 22.</p>
+  </Source>
+</Page>

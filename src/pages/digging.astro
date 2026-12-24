@@ -1,0 +1,58 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Field from '../scenes/Field.astro';
+import Digging from '../pieces/Digging.astro';
+import { link } from '../data/link.ts';
+import { measures } from '../maths/circle-and-ball.ts';
+import { averageBox, frustum, mean, pointed, straight } from '../maths/digging.ts';
+import { add, div, mul, sub } from '../maths/fraction.ts';
+import { html, text } from '../pieces/show.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const mouth = { length: 12, breadth: 10 }, bottom = { length: 6, breadth: 5 };
+const well = frustum(mouth, bottom, 7), box = averageBox(mouth, bottom, 7), point = frustum(mouth, { length: 0, breadth: 0 }, 7), pointBox = averageBox(mouth, { length: 0, breadth: 0 }, 7);
+const lengths = mean([10, 11, 12]), breadths = mean([6, 5, 7]), depths = mean([2, 4, 3]);
+const close = measures(10, 'close').area, rough = measures(10, 'rough').area;
+// Brahmagupta 45 and 46, on the well of 222.
+const gross = mul(div(add(well.areas.mouth, well.areas.bottom), 2), 7), gap = sub(gross, box.content);
+---
+<Page theme="field" heading="How much earth?" title="How much earth? · Līlāvatī" description="A pit with sloping sides beside a straight box. Take the pit apart and see why its average sides are not enough.">
+  <Field slot="scene" />
+  <div class="problem">
+    <p>A well is 12 cubits long and 10 broad at its mouth, and half as much at the bottom. It is 7 cubits deep. How much earth was dug out, friend?</p>
+  </div>
+  <Digging />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 222, retold from Colebrooke’s 1817 translation.</p>
+
+  <p><strong>The rule</strong> (entry 221). Find three areas: the mouth, the bottom, and a third one: the two lengths added, times the two breadths added. Add the three and divide by 6. That is the mean area, and the mean area times the depth is what the pit holds.</p>
+  <p><strong>Why it works.</strong> Bhāskara gives no reason. The commentator Gaṇeśa points out where the third area comes from. Half the sum of the sides is the side halfway down, and a bracketed remark in his note adds that the third area is four times the area there. So the rule counts the mouth once, the bottom once and the middle four times, six in all. Cutting the pit into a block, wedges and corners comes from the editor of the 1893 edition. Trying the rule on each kind of piece is ours.</p>
+  <p>Bhāskara also says that a solid that comes to a point holds a third of the straight one. He states it, and the editions don’t show why. The three pointed pieces of a block, in the method above, are our reason. His own rule agrees: when the bottom is a point, its area is nothing, and the sums of the sides are just the sides of the mouth. That leaves twice the mouth, divided by 6, which is a third.</p>
+
+  <details>
+    <summary>The solution in words</summary>
+    <p>The mouth is 12 times 10, which is {text(well.areas.mouth)}. The bottom is 6 times 5, which is {text(well.areas.bottom)}. The sums of the sides are {text(well.sums.length)} and {text(well.sums.breadth)}, and their product is {text(well.areas.sums)}. Together the three make {text(well.total)}. A sixth of that is {text(well.meanArea)}, the mean area. Times 7, the depth, it is {text(well.content)} cubits.</p>
+    <p>In modern notation, with a and b the sides of the mouth, c and d those of the bottom, and h the depth:</p>
+    <div class="scroll" set:html={tex('\\text{content} = \\frac{ab + cd + (a+c)(b+d)}{6}\\,h')} />
+  </details>
+  <details>
+    <summary>Averages: near, but not exact</summary>
+    <p>Before the exact rule Bhāskara gives a simpler one (entries 217 and 218). Measure the length, the breadth and the depth in several places, take the average of each, and multiply the three. His example (219 and 220) is a hollow with slanting sides. The lengths 10, 11 and 12 average to {text(lengths)}, the breadths 6, 5 and 7 to {text(breadths)}, and the depths 2, 4 and 3 to {text(depths)}. The answer is {text(straight(mul(lengths, breadths), depths))} cubits.</p>
+    <p>Gaṇeśa says that measuring in more places brings you nearer the truth. That can help when the sides are uneven. In a pit with even slopes, places evenly spaced from the mouth to the bottom give the same averages, however many you take. For the well of entry 222 they stay {text(box.length)} and {text(box.breadth)}, and the answer stays {text(box.content)}.</p>
+    <p>When the mouth is larger than the bottom both ways, averages always give too little. The worst case is a pit that ends in a point, where a quarter is missing. With a mouth of 12 by 10 and a depth of 7, that is {text(pointBox.content)} in place of {text(point.content)}. If the pit narrows in only one direction, like a long trench, averages are exact. If the mouth is longer than the bottom but narrower, they give too much. The sizes of the errors are ours.</p>
+  </details>
+  <details>
+    <summary>A square pit, a round one, and two that come to a point</summary>
+    <p>Entry 223 asks for four solids. A square pit, 12 each way and 9 deep, has straight sides and holds {text(straight(144, 9))} cubits. One with the same mouth and depth that comes to a point holds a third of that, {text(pointed(144, 9))}.</p>
+    <p>A round pit is 10 across and 5 deep. The area of its mouth needs the way round a circle, and Bhāskara has <a href={link('/circle-and-ball')}>two numbers for that</a>, so there are two answers. The closer one is <span set:html={html(straight(close, 5))} />, and a third of it is <span set:html={html(pointed(close, 5))} />. For everyday use they are <span set:html={html(straight(rough, 5))} /> and <span set:html={html(pointed(rough, 5))} />.</p>
+  </details>
+  <Source entries={[217, 219, 221, 222, 223]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 217 to 223, pages 97 to 99. Gaṇeśa’s reason is note 3 to entry 221. In note 4, Sūryadāsa explains the third part by a proportion, three places against one. It doesn’t show why there should be three.</p>
+    <p>The 1893 edition cuts the pit into nine pieces after entry 221 (pages 129 and 130), and adds them up in letters. It calls the corners “pyramids on square bases”. In this well the bases are 3 by 2½. The sum is right for any oblong. For the pointed solid it only says that the rule “is well known”. On page 128 it calls the rule with averages “very rough”, with a result “much smaller than the true one”. For this well the box is {text(sub(well.content, box.content))} cubits short out of {text(well.content)}.</p>
+    <p>That edition also calls the well a tank. Either way, the mouth and the bottom are oblongs.</p>
+    <p>Brahmagupta has an exact rule too, his 45 and 46, in the main text (pages 312 and 313 of the same 1817 volume). Take the content by average sides, and the content by the average of the two areas. Add a third of their difference to the first. For Bhāskara’s well those are {text(box.content)} and {text(gross)}. A third of the difference is {text(div(gap, 3))}, and the answer is {text(well.content)} again. His rule 44 gives a third for the pointed solid, also without a reason.</p>
+    <p>The straight box beside the pit, the sizes of bottom other than 6 by 5, and the drawings are ours. The book draws the well from above, as one oblong inside another.</p>
+  </Source>
+</Page>

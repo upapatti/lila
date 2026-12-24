@@ -1,0 +1,63 @@
+[
+  {
+    "entry": 272,
+    "page": 304,
+    "heading": "अनियताङ्कैरतुल्यैश्च विभेदे करणसूत्रं वृत्तार्द्धम् ।",
+    "text": "स्थानान्तमेकापचितान्तिमाङ्कघातोऽसमाङ्कैश्च मितिप्रभेदाः ॥",
+    "doubts": [
+      "अनियताङ्कैरतुल्यैश्च in the heading: the र after ङ्कै has lost its lower stroke, but the traces show र."
+    ]
+  },
+  {
+    "entry": 273,
+    "page": 304,
+    "heading": "उदाहरणम् ।",
+    "text": "स्थानषट्कस्थितैरङ्कैरन्योन्यं खेन वर्ज्जितैः । कति सङ्ख्याविभेदाः स्युर्यदि वेत्सि निगद्यताम् ॥",
+    "doubts": [
+      "निगद्यताम्: the त after the line break is blotted at the left."
+    ]
+  },
+  {
+    "entry": 274,
+    "page": 306,
+    "heading": "अन्यत् करणसूत्रं वृत्तद्वयम् ।",
+    "text": "निरेकमङ्कैक्यमिदं निरेकस्थानान्तमेकापचितं विभक्तम् । रूपादिभिस्तन्निहतेः समाः स्युःसङ्ख्याविभेदानियतेऽङ्कयोगे ॥ नवान्वितस्थानकसङ्ख्यकाया ऊनेऽङ्कयोगे कथितं तु वेद्यम् । सङ्क्षिप्तमुक्तं पृथुताभयेन नान्तोऽस्ति यस्माद्गणितार्णवस्य ॥",
+    "doubts": [
+      "करणसूत्रं in the heading: a stray mark stands on the top line of त्रं, left of the anusvara.",
+      "स्युःसङ्ख्याविभेदानियतेऽङ्कयोगे is printed without spaces.",
+      "Two verses under the one number २७४; the first ends with ॥ and has no number."
+    ]
+  },
+  {
+    "entry": 275,
+    "page": 306,
+    "heading": "उदाहरणम् ।",
+    "text": "पञ्चस्थानस्थितैरङ्कैर्यद्यद्योगे त्रयोदश । कति भेदा भवेत्सङ्ख्या यदि वेत्सि निगद्यताम् ॥",
+    "after": "इति श्रीलीलावत्यामङ्कपाशः ।",
+    "doubts": [
+      "अङ्कैर्यद्यद्योगे: the ै over ङ्क is thin and broken, but two strokes show.",
+      "The closing line stands after the worked solution."
+    ]
+  },
+  {
+    "entry": 276,
+    "page": 307,
+    "text": "न गुणो न हरो न कृतिर्न घनः पृष्टस्तथापि दुष्टानाम् । गर्वितगणकबहूनां स्यात्पातोऽवश्यमङ्कपाशेऽस्मिन् ॥",
+    "doubts": [
+      "कृतिर्न: the reph over न is broken into two strokes.",
+      "अङ्कपाशे: the प is thin and worn."
+    ]
+  },
+  {
+    "entry": 277,
+    "page": 307,
+    "text": "येषां सुजातिगुणवर्गविभूषिताङ्गी शुद्धाखिलव्यवहृतिः खलु कण्ठसक्ता । लीलावतीह सरसोक्तिमुदाहरन्ती तेषां सदैव सुखसम्पदुपैति वृद्धिम् ॥",
+    "after": "[अष्टौ व्याकरणानि षट् च भिषजां व्याचष्ट ताः संहिताः षट् तर्कान् गणितानि पञ्च चतुरोवेदानधीते स्म यः । रत्नानां त्रितयं द्वयञ्च बुबुधे मीमांसयोरन्तरं सद्ब्रह्मैकमगाधबोधमहिमा सोऽस्याः कविर्भास्करः ॥] इति श्रीभास्कराचार्य्यविरचिते सिद्धान्तशिरोमणौ लीलावतीनामकः प्रथमः खण्डः सम्पूर्णः ॥",
+    "doubts": [
+      "An extra verse in square brackets, without a number, follows this one; it is in after.",
+      "बुबुधे in the bracketed verse: the second ु is broken off, with only its head left.",
+      "शिरोमणौ in the closing lines: the ो after र is thin and broken.",
+      "Specks beside and above the first line, and above हरन्ती."
+    ]
+  }
+]

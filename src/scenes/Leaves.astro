@@ -1,0 +1,23 @@
+---
+// A palm-leaf book. Its lines are only strokes: no writing is imitated.
+const leaves = [[0, 176, -1.2], [14, 150, 0.8], [-10, 124, -0.6]] as const;
+const words = (row: number) => Array.from({ length: 26 }, (_, i) => ({ x: 40 + i * 23, w: 11 + ((i * 7 + row * 5) % 9) }));
+---
+<svg viewBox="0 0 2400 240" aria-hidden="true">
+  <rect y="196" width="2400" height="44" fill="#7d4a2e" /><path d="M0 196H2400V203H0Z" fill="#9a6240" />
+  {leaves.map(([dx, y, r]) => (
+    <g transform={`translate(${880 + dx} ${y}) rotate(${r} 330 12)`}>
+      <rect width="660" height="42" rx="5" fill="#e3c48c" stroke="#b98f52" stroke-width="1.5" />
+      {[11, 21, 31].map((ly, row) => words(row).filter((w) => Math.abs(w.x - 205) > 16 && Math.abs(w.x - 455) > 16).map((w) => <path d={`M${w.x} ${ly}h${w.w}`} stroke="#7a5524" stroke-width="2.6" stroke-linecap="round" opacity=".55" />))}
+      <circle cx="212" cy="21" r="4.5" fill="#7d4a2e" /><circle cx="462" cy="21" r="4.5" fill="#7d4a2e" />
+    </g>
+  ))}
+  <path d="M1082 145C1060 172 1096 190 1066 218" stroke="#b5382a" stroke-width="3.5" fill="none" stroke-linecap="round" /><path d="M1332 145C1352 168 1322 192 1350 216" stroke="#b5382a" stroke-width="3.5" fill="none" stroke-linecap="round" />
+  {[560, 1800].map((x) => (
+    <g transform={`translate(${x} 196)`}>
+      <circle cy="-52" r="44" fill="#f6d27a" opacity=".28" /><circle cy="-52" r="24" fill="#f6d27a" opacity=".4" />
+      <path d="M-6 0H6L9 7H-9Z" fill="#8a5a1e" /><path d="M-4 0V-14H4V0Z" fill="#b57a28" /><path d="M-36-22C-30-6 24-6 32-22 42-26 48-28 52-28 42-34 20-30-36-22Z" fill="#c98d34" />
+      <path d="M46-30C38-42 48-50 47-62 60-50 58-38 50-30Z" transform="translate(-4 2)" fill="#f08a2c" /><path d="M46-32C43-39 47-44 47-50 53-43 53-37 49-32Z" transform="translate(-4 2)" fill="#fde9a8" />
+    </g>
+  ))}
+</svg>

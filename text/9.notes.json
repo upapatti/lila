@@ -1,0 +1,87 @@
+[
+  {
+    "entry": 228,
+    "kind": "rule",
+    "plain": "To measure sawing along a timber: take half the sum of the thicknesses at the two ends, multiply by the length in fingers and by the number of cuts, and divide by 576. That is the measure in cubits.",
+    "speaker": "The rule is the author's. Note 1 is Suryadasa's. Notes 2 and 3 are unsigned. Note 2 says the rule is two half stanzas: one ends the stanza begun in 225, the other starts the stanza finished in 230.",
+    "sums": [
+      "24 * 24 = 576"
+    ],
+    "editions": [],
+    "rulings": [],
+    "settled": "Checked on the page. The dot under the n of \"stanzas\" is a speck. Note 3 says that 576 turns square fingers into square cubits, which fits 24 fingers to a cubit. Note 1 belongs to the chapter title."
+  },
+  {
+    "entry": 229,
+    "kind": "example",
+    "plain": "A timber is 20 fingers thick at the root, 16 at the tip and 100 long, and is cut by four sections. What is the measure in cubits? The mean thickness is 18, and the answer is 25/2.",
+    "speaker": "The question is the example. Worked answer; the page does not name its author.",
+    "sums": [
+      "(20 + 16) / 2 = 18",
+      "18 * 100 = 1800",
+      "1800 * 4 = 7200",
+      "7200 / 576 = 25/2"
+    ],
+    "editions": [],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: long box seen from the front, above and the right, with four lines along the length of its top face and four upright lines on its right end face; on the front face, 20 at the left edge, 100 in the middle near the top edge, 16 at the right edge]",
+        "b": "[Figure: rectangular beam in perspective, showing its front, top and right end; four lines along the top from end to end, and four upright lines down the right end meeting them; 20 inside the front at the left edge, 100 inside the front below the middle of its top edge, 16 inside the front at the right edge]",
+        "take": "[Figure: long box seen from the front, above and the right, with four lines along the length of its top face and four upright lines on its right end face; on the front face, 20 at the left edge, 100 in the middle near the top edge, 16 at the right edge]",
+        "why": "Same box, with four lines on the top and four on the end, and the same three labels, 20, 100 and 16. All checked on the page."
+      }
+    ]
+  },
+  {
+    "entry": 230,
+    "kind": "rule",
+    "plain": "When the wood is cut across instead, multiply the thickness by the breadth, and go on as before.",
+    "speaker": "The rule is half a stanza. The note is signed with two names, Ganesa and Suryadasa.",
+    "sums": [],
+    "noSums": "States a method. Entry 232 has the numbers.",
+    "editions": [
+      {
+        "colebrooke": "and so must the mean thickness, as before directed, if that be unequal.",
+        "banerji": "",
+        "verdict": "1893 leaves out this half of the note, about the thickness."
+      }
+    ],
+    "rulings": []
+  },
+  {
+    "entry": 231,
+    "kind": "note",
+    "plain": "The price for stacking bricks or stones, for digging or for sawing is settled by agreement with the workman, according to how soft or hard the material is.",
+    "speaker": "The page marks it \"Maxim\", not \"Rule\". The note is unsigned. It says the maxim is aimed at earlier writers who gave rules for prices or wages, and names Aryabhata, as quoted by Ganesa, and Brahmegupta.",
+    "sums": [],
+    "noSums": "A remark about prices, with nothing to work out.",
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 232,
+    "kind": "example",
+    "plain": "A timber is 32 fingers broad and 16 thick, and is cut across nine times. What is the measure in square cubits? The answer is 8.",
+    "speaker": "The question is the example. Worked answer; the page does not name its author.",
+    "sums": [
+      "32 * 16 * 9 / 576 = 8"
+    ],
+    "editions": [
+      {
+        "colebrooke": "Answer: 8 cubits.",
+        "banerji": "Answer : 8 superficial cubits.",
+        "verdict": "1893 makes it clear that these are square cubits. The number is the same."
+      }
+    ],
+    "rulings": [
+      {
+        "where": "text",
+        "a": "[Figure: rectangle, wider than high, with nine upright lines inside from top to bottom; 32 above the top side, 16 to the right of the right side]",
+        "b": "[Figure: rectangle, wider than high, divided into ten upright strips by nine upright lines; 32 above the top side, 16 to the right of the right side]",
+        "take": "[Figure: rectangle, wider than high, with nine upright lines inside from top to bottom; 32 above the top side, 16 to the right of the right side]",
+        "why": "Same rectangle, with nine upright lines inside and the labels 32 and 16, counted on the page."
+      }
+    ]
+  }
+]

@@ -1,0 +1,117 @@
+---
+import DragPoint from './controls/DragPoint.astro';
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { LEVEL_ROOM, SIZE, choices, goal, roomOf } from './cut-the-field.ts';
+// The page has two pieces: four equal sides, and a figure with a level top. Both must be on the page, because the script connects both.
+interface Props { part: 'equal' | 'level' }
+const { part } = Astro.props;
+const first = choices[0]!, room = roomOf(first);
+---
+{part === 'equal' ? (
+  <section class="piece" id="cut-equal" aria-label="Find the other diagonal of a figure with four equal sides, then cut it up">
+    <p class="ask" data-goal>{goal(first)}</p>
+    <svg class="scene" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true">
+      <rect width="400" height={SIZE.h} fill="#dbe4b4" />
+      <path d={Array.from({ length: 12 }, (_, i) => `M0 ${10 + i * 20}q50 -5 100 0t100 0 100 0 100 0`).join('')} fill="none" stroke="#c6d397" stroke-width="3" />
+      <g data-art></g>
+      <path data-hint d="M-15 -6L-22 0 -15 6M15 -6L22 0 15 6" fill="none" stroke="var(--mark)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <DragPoint name="corner" fill="var(--mark)" />
+    </svg>
+    <div class="controls">
+      <Slider id="cut-other" min={first.low} max={first.high} value={first.start} less="Push the corner in" more="Pull the corner out">The other diagonal: <output data-out></output></Slider>
+      <Verdict />
+      <Reveal panel="cut-how" show="Cut it up and find the area" hide="Put it back together" nudge />
+      <div>
+        <p class="ask" id="cut-choose">The diagonal you are given</p>
+        <div class="choices" role="group" aria-labelledby="cut-choose">
+          {choices.map((c, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}>{c.given}</button>)}
+        </div>
+      </div>
+    </div>
+    <div class="how" id="cut-how" hidden>
+      <svg viewBox={`0 0 ${room.w} ${room.h}`} data-picture aria-hidden="true"><g data-under></g><g data-tiles></g><g data-over></g></svg>
+      <StepThrough room="12rem" counted />
+    </div>
+  </section>
+) : (
+  <section class="piece" id="cut-level" aria-label="Cut a figure with a level top into three parts">
+    <p class="ask">Cut the figure into parts that are easy to measure. How much do they hold together?</p>
+    <div class="how">
+      <svg viewBox={`0 0 ${LEVEL_ROOM.w} ${LEVEL_ROOM.h}`} data-picture aria-hidden="true"><g data-under></g><g data-tiles></g><g data-over></g></svg>
+      <StepThrough room="12rem" counted />
+    </div>
+  </section>
+)}
+
+<style is:global>
+  :is(#cut-equal, #cut-level) .ask { margin: 0 0 0.5rem; font-weight: 600; }
+  :is(#cut-equal, #cut-level) .how { max-width: 30rem; margin: 1rem auto 0; }
+  #cut-equal .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  #cut-equal .choices [aria-pressed='true'] { background: var(--good); border-width: 2px; }
+  @media (max-width: 36rem) { #cut-equal .verdict { min-height: 5.7rem; } }
+</style>
+
+<script>
+  import { dragPoint, reveal, slider, stepThrough, verdict } from './controls/controls.ts';
+  import { LEVEL_STEPS, STEPS, choices, drawing, goal, guess, halfAt, level, method, moveOf, other, roomOf, tileArt, type Picture } from './cut-the-field.ts';
+
+  /** Draws a step. The pieces are kept from step to step, so that they can be seen to move. */
+  function pictures(root: HTMLElement) {
+    const $ = (s: string) => root.querySelector(s)!, tiles = $('[data-tiles]');
+    return {
+      show(p: Picture) {
+        $('[data-under]').innerHTML = p.under;
+        $('[data-over]').innerHTML = p.over;
+        if (!tiles.childElementCount) tiles.innerHTML = p.tiles.map(tileArt).join('');
+        else p.tiles.forEach((t, i) => { (tiles.children[i] as SVGGElement).style.transform = moveOf(t); });
+        return p.caption;
+      },
+      clear() { tiles.innerHTML = ''; },
+    };
+  }
+
+  const root = document.querySelector<HTMLElement>('#cut-equal')!;
+  const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+  const say = verdict(root), panel = $<HTMLElement>('#cut-how'), hint = $('[data-hint]'), art = pictures(root);
+  let c = choices[0]!;
+
+  function update() {
+    const at = bar.input.valueAsNumber, d = drawing(at, c);
+    $('[data-art]').innerHTML = d.art;
+    hint.setAttribute('transform', `translate(${d.handle})`);
+    point.place(...d.handle);
+    $('[data-out]').textContent = other(at);
+    bar.input.setAttribute('aria-valuetext', other(at));
+    say(guess(at, c));
+  }
+
+  const bar = slider(root, 'cut-other', update);
+  const point = dragPoint(root, 'corner', (x) => { bar.input.valueAsNumber = halfAt(x, c); update(); });
+  const steps = stepThrough(root, (i) => art.show(method(c, i)));
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-choice]')];
+  buttons.forEach((b, i) => b.addEventListener('click', () => {
+    if (choices[i] === c) return;
+    c = choices[i]!;
+    buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    bar.input.min = String(c.low);
+    bar.input.max = String(c.high);
+    bar.input.valueAsNumber = c.start;
+    $('[data-goal]').textContent = goal(c);
+    // A new diagonal is a new guess, so the method closes again.
+    if (!panel.hidden) $<HTMLButtonElement>('[data-reveal]').click();
+    const { w, h } = roomOf(c);
+    $('[data-picture]').setAttribute('viewBox', `0 0 ${w} ${h}`);
+    art.clear();
+    steps.start(STEPS);
+    update();
+  }));
+  reveal(root);
+  steps.start(STEPS);
+  update();
+
+  const second = document.querySelector<HTMLElement>('#cut-level')!, field = pictures(second);
+  stepThrough(second, (i) => field.show(level(i))).start(LEVEL_STEPS);
+</script>

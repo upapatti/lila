@@ -1,0 +1,99 @@
+---
+import DragPoint from './controls/DragPoint.astro';
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { choices, goal, last, name, roomFor } from './sum-of-legs.ts';
+const first = choices[0]!;
+const groups = [['sum', 'When you know the total of the legs'], ['difference', 'When you know their difference']] as const;
+---
+<section class="piece" id="legsum" aria-label="Find the two legs">
+  <p class="ask" data-goal>{goal(first)}</p>
+  <svg class="scene" viewBox="0 0 400 250" aria-hidden="true">
+    <rect width="400" height="250" fill="#dcebf7" />
+    <path d="M0 154H400V220H0Z" fill="#f0dcb8" /><path d="M0 148H400V157H0Z" fill="#dfc191" />
+    {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <path d={`M${i * 50 + 5} 148v-7h7v-7h7v-7h12v7h7v7h7v7z`} fill="#dfc191" />)}
+    {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => <path d={`M${i * 40} 220h40v30h-40z`} fill={i % 2 ? '#c3d6ec' : '#faf5e8'} />)}
+    <path d="M0 220H400" stroke="#8a6a44" stroke-width="2" />
+    <g data-art></g>
+    <DragPoint name="right" fill="var(--kutaja)" />
+    <DragPoint name="top" fill="var(--silindhri)" />
+    <g data-tip pointer-events="none"></g>
+  </svg>
+  <div class="controls">
+    <Slider id="legsum-side" min={1} max={last(first)} value={first.start} less="Make the side one shorter" more="Make the side one longer">Side <output data-side></output> and upright <output data-upright></output></Slider>
+    <Verdict />
+    {groups.map(([known, words]) => (
+      <div>
+        <p class="ask" id={`legsum-${known}`}>{words}</p>
+        <div class="choices" role="group" aria-labelledby={`legsum-${known}`}>
+          {choices.map((c, i) => c.known === known && <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}><span>{name(c).split(', ')[0]},</span> <span>{name(c).split(', ')[1]}</span></button>)}
+        </div>
+      </div>
+    ))}
+    <Reveal panel="legsum-how" nudge />
+  </div>
+  <div id="legsum-how" hidden>
+    <svg viewBox={`0 0 320 ${roomFor(first)}`} data-method aria-hidden="true"></svg>
+    <StepThrough room="9.25rem" counted />
+  </div>
+</section>
+
+<style is:global>
+  #legsum .ask { margin: 0 0 0.5rem; font-weight: 600; }
+  #legsum .guess output { margin-right: 0.25rem; }
+  @media (max-width: 36rem) { #legsum .verdict { min-height: 7.2rem; } }
+  #legsum .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  #legsum .choices button { padding: 0.3rem 0.4rem; font-size: 0.95rem; line-height: 1.25; }
+  #legsum .choices span { white-space: nowrap; }
+  #legsum .choices [aria-pressed='true'] { background: var(--good); border-width: 2px; }
+  #legsum-how { max-width: 30rem; margin: 1rem auto 0; }
+</style>
+
+<script>
+  import { dragPoint, reveal, slider, stepThrough, verdict } from './controls/controls.ts';
+  import { choices, drawing, goal, guess, last, method, roomFor, sideAt, spoken, steps, uprightOf } from './sum-of-legs.ts';
+
+  const root = document.querySelector<HTMLElement>('#legsum')!;
+  const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+  const say = verdict(root), panel = $<HTMLElement>('#legsum-how');
+  let c = choices[0]!;
+
+  function update() {
+    const side = bar.input.valueAsNumber, d = drawing(side, c);
+    $('[data-art]').innerHTML = d.art;
+    $('[data-tip]').innerHTML = d.tip;
+    right.place(...d.right);
+    top.place(...d.top);
+    $('[data-side]').textContent = String(side);
+    $('[data-upright]').textContent = String(uprightOf(side, c));
+    bar.input.setAttribute('aria-valuetext', spoken(side, c));
+    say(guess(side, c));
+  }
+
+  const bar = slider(root, 'legsum-side', update);
+  const right = dragPoint(root, 'right', (x) => { bar.input.valueAsNumber = sideAt.right(x, c); update(); });
+  const top = dragPoint(root, 'top', (_, y) => { bar.input.valueAsNumber = sideAt.top(y, c); update(); });
+  const walk = stepThrough(root, (i) => {
+    const m = method(c, i);
+    $('[data-method]').innerHTML = m.art;
+    return m.caption;
+  });
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-choice]')];
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    c = choices[Number(b.dataset.choice)]!;
+    buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    bar.input.max = String(last(c));
+    bar.input.valueAsNumber = c.start;
+    $('[data-goal]').textContent = goal(c);
+    $('[data-method]').setAttribute('viewBox', `0 0 320 ${roomFor(c)}`);
+    // New numbers are a new guess, so the method closes again.
+    if (!panel.hidden) $<HTMLButtonElement>('[data-reveal]').click();
+    walk.start(steps(c));
+    update();
+  }));
+  reveal(root);
+  walk.start(steps(c));
+  update();
+</script>

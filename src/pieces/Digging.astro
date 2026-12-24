@@ -1,0 +1,77 @@
+---
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { BOTTOM, GROUND, ROOM, SIZE, answers, goal } from './digging.ts';
+---
+<section class="piece" id="digging" aria-label="A pit with sloping sides beside a straight box">
+  <p class="ask goal">{goal}</p>
+  <svg class="scene" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true">
+    <rect width="400" height={SIZE.h} fill="#c9a877" /><rect width="400" height={GROUND} fill="#c3d293" />
+    <path d="M0 8q20-4 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#adc27a" stroke-width="3" />
+    <path d="M8 130h9M190 158h10M212 184h8M382 100h8M386 176h8M12 178h8" stroke="#a98452" stroke-width="3" stroke-linecap="round" />
+    <path d={`M0 ${GROUND}H400`} stroke="#7d8f45" stroke-width="3" />
+    <g data-art></g>
+  </svg>
+  <div class="controls">
+    <Slider id="digging-bottom" min={BOTTOM.min} max={BOTTOM.max} value={BOTTOM.start} less="Make the bottom smaller" more="Make the bottom larger">Change the bottom: <output data-out></output></Slider>
+    <div class="choices" role="group" aria-label="Which holds more earth?">
+      {answers.map((a, i) => <button type="button" data-answer={i} aria-pressed="false">{a}</button>)}
+    </div>
+    <Verdict />
+    <Reveal panel="digging-how" show="Take the pit apart" hide="Put it back together" locked="Guess a sloping pit to take it apart" />
+  </div>
+  <div class="how" id="digging-how" hidden>
+    <svg viewBox={`0 0 ${ROOM.w} ${ROOM.h}`} data-method aria-hidden="true"></svg>
+    <StepThrough room="var(--room)" counted />
+  </div>
+</section>
+
+<style is:global>
+  #digging .ask { margin: 0 0 0.5rem; font-weight: 600; }
+  #digging .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+  #digging .choices button { padding: 0.35rem 0.3rem; line-height: 1.25; }
+  #digging .choices [aria-pressed='true'] { background: var(--good); border-width: 2px; }
+  #digging .verdict { min-height: 4.6rem; }
+  #digging .how { --room: 9.8rem; max-width: 32rem; margin: 1rem auto 0; }
+  #digging .part { animation: digging-apart 0.9s cubic-bezier(0.3, 0.7, 0.3, 1); }
+  @keyframes digging-apart { from { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { #digging .part { animation: none; } }
+  @media (max-width: 36rem) { #digging .verdict { min-height: 7.9rem; } #digging .how { --room: 15.6rem; } }
+</style>
+
+<script>
+  import { reveal, slider, stepThrough, verdict } from './controls/controls.ts';
+  import { STEPS, bottomWords, drawing, guess, method, truth, unlocks } from './digging.ts';
+
+  const root = document.querySelector<HTMLElement>('#digging')!;
+  const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+  const say = verdict(root), buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-answer]')];
+  let answer: number | null = null, known = false;
+
+  function update() {
+    const at = bar.input.valueAsNumber, said = guess(at, answer, known);
+    known ||= unlocks(at, answer);
+    $('[data-art]').innerHTML = drawing(at, known || said.right);
+    $('[data-out]').textContent = bottomWords(at);
+    bar.input.setAttribute('aria-valuetext', bottomWords(at));
+    buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === answer)));
+    say(said);
+  }
+
+  // Another bottom is another guess, until the numbers are known.
+  const bar = slider(root, 'digging-bottom', () => { answer = known ? truth(bar.input.valueAsNumber) : null; update(); });
+  const steps = stepThrough(root, (i) => { const m = method(i); $('[data-method]').innerHTML = m.art; return m.caption; });
+  const how = reveal(root);
+  how.enable(false);
+  buttons.forEach((b, i) => b.addEventListener('click', () => {
+    if (answer === i) return;
+    answer = i;
+    // The method tells what Bhaskara's pit holds, so a guess about straight sides doesn't open it.
+    if (truth(bar.input.valueAsNumber) === 0) how.enable(true);
+    update();
+  }));
+  steps.start(STEPS);
+  update();
+</script>

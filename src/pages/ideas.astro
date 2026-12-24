@@ -1,0 +1,59 @@
+---
+import Page from '../layouts/Page.astro';
+import Leaves from '../scenes/Leaves.astro';
+import Cards from '../layouts/Cards.astro';
+import IdeaArt from '../scenes/IdeaArt.astro';
+import BeeSymbol from '../pieces/BeeSymbol.astro';
+import GooseSymbols from '../pieces/animals/GooseSymbols.astro';
+import { ideas } from '../data/ideas.ts';
+import { link } from '../data/link.ts';
+import { groups, pages } from '../data/pages.ts';
+const bySlug = new Map(pages.map((p) => [p.slug, p]));
+---
+<Page theme="leaf" heading="All pages and ideas" title="All pages and ideas · Līlāvatī" description="All 43 interactive pages of Bhāskara's Līlāvatī, organised by group with Core and Deeper labels, and by eleven recurring ideas.">
+  <Leaves slot="scene" />
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><BeeSymbol /><GooseSymbols /></svg>
+  <p>All {pages.length} interactive pages appear below in two ways: first by thematic group (ordered easier to harder and marked <strong>Core</strong> or <strong>Deeper</strong>), then by eleven recurring mathematical ideas. The grouping is ours.</p>
+
+  <nav class="jump" aria-label="Browse catalog">
+    <b>By group</b>
+    <ul>{groups.map((g) => <li><a href={`#group-${g.part}`}>{g.name} ({g.pages.length})</a></li>)}</ul>
+    <b class="jump-head">By idea</b>
+    <ul>{ideas.map((i) => <li><a href={`#${i.id}`}>{i.name}</a></li>)}</ul>
+  </nav>
+
+  <section id="by-group">
+    <h2>All {pages.length} pages by group</h2>
+    {groups.map((g) => (
+      <div class="group-section">
+        <h3 class="group" id={`group-${g.part}`}>{g.name} <small>{g.pages.length} pages</small></h3>
+        <Cards pages={g.pages} level={4} showTier />
+        <p class="back-top"><a href="#main">↑ Top</a></p>
+      </div>
+    ))}
+  </section>
+
+  <section id="by-idea">
+    <h2>Browse by mathematical idea</h2>
+    <p>A bamboo, a lotus and a snake can hide the same idea. Here are eleven that come back again and again, with the pages where you can try each one.</p>
+    {ideas.map((i) => (
+      <section class="idea" id={i.id}>
+        <IdeaArt id={i.id} />
+        <h3>{i.name}</h3>
+        <p>{i.says}</p>
+        <ul>
+          {i.pages.map(([slug, how]) => {
+            const p = bySlug.get(slug)!;
+            return (
+              <li>
+                <a href={link(`/${slug}`)}><span><span class="idea-title">{p.title}</span> <span class:list={['tier', p.level]}>{p.level === 'deeper' ? 'Deeper' : 'Core'}</span></span></a>
+                <span>{how}</span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+    <p class="back-top"><a href="#main">↑ Top</a></p>
+  </section>
+</Page>

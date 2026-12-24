@@ -1,0 +1,115 @@
+---
+import NumberField from './controls/NumberField.astro';
+import Reveal from './controls/Reveal.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { FIRST, HIGHEST, ROOM, SIZE, START, allShut, choice, door, doorName, goal, palace, place, questions } from './eight-doors.ts';
+---
+<section class="piece" id="doors" aria-label="Open the doors of the palace and count the ways">
+  <p class="ask" data-goal>{goal(FIRST)}</p>
+  <div class="palace" role="group" aria-label="The eight doors, from the north clockwise">
+    <svg viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true">
+      <rect width={SIZE.w} height={SIZE.h} fill="#cfe0c0" />
+      <path d="M0 40Q100 24 200 40T400 40M0 266Q100 250 200 266T400 266" fill="none" stroke="#bcd1a9" stroke-width="5" />
+      <g data-art set:html={palace(allShut)} />
+    </svg>
+    {door.map((d, i) => { const [x, y] = place(i); return <button type="button" class="door" data-door={i} aria-pressed="false" aria-label={`${d}, ${doorName[i]} door`} style={`left:${((x / SIZE.w) * 100).toFixed(2)}%;top:${((y / SIZE.h) * 100).toFixed(2)}%`}>{d}</button>; })}
+  </div>
+  <p class="now" role="status" data-status></p>
+  <div class="controls">
+    <div class="row guessing">
+      <NumberField name="guess" min={1} max={HIGHEST} value={START}>Your guess</NumberField>
+      <button type="button" class="main" data-check>Check</button>
+    </div>
+    <Verdict />
+    <div>
+      <p class="ask" id="doors-many">How many doors are open?</p>
+      <div class="choices" role="group" aria-labelledby="doors-many">
+        {questions.map((q) => <button type="button" data-choice={q} aria-pressed={q === FIRST ? 'true' : 'false'}>{choice(q)}</button>)}
+      </div>
+    </div>
+    <Reveal panel="doors-how" locked="Check a guess to see the method" />
+  </div>
+  <div class="how" id="doors-how" hidden>
+    <svg viewBox={`0 0 ${ROOM.w} ${ROOM.h}`} data-method aria-hidden="true"></svg>
+    <StepThrough room="10.5rem" counted />
+  </div>
+</section>
+
+<style is:global>
+  #doors .ask { margin: 0 0 0.5rem; font-weight: 600; }
+  #doors [data-goal] { min-height: 3rem; }
+  #doors .palace { position: relative; max-width: 26rem; margin: 0 auto; }
+  #doors .palace svg { border-radius: 9px; }
+  #doors .door { position: absolute; transform: translate(-50%, -50%); width: 2.9rem; height: 2.9rem; padding: 0; border: 2px solid #4a2c14; border-radius: 1.2rem 1.2rem 4px 4px; color: #fff; background: linear-gradient(90deg, #7d4e2b calc(50% - 1px), #4a2c14 calc(50% - 1px) calc(50% + 1px), #7d4e2b calc(50% + 1px)); text-shadow: 0 0 3px #4a2c14, 0 0 3px #4a2c14; }
+  #doors .door[aria-pressed='true'] { color: #1a2436; background: #ffd98a; border-inline-width: 8px; text-shadow: none; }
+  #doors .now { margin: 0.6rem 0; min-height: 3rem; }
+  #doors .guessing { flex-wrap: wrap; align-items: center; }
+  #doors .verdict { min-height: 4.2rem; }
+  #doors [data-reveal]:not(.main) { width: 100%; }
+  #doors .choices { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 0.4rem; }
+  #doors .choices button { padding: 0; }
+  #doors .choices [aria-pressed='true'] { background: var(--good); border-width: 2px; }
+  #doors .how { max-width: 30rem; margin: 1rem auto 0; }
+  @media (max-width: 44rem) { #doors .verdict { min-height: 5.7rem; } }
+  @media (max-width: 36rem) { #doors [data-goal] { min-height: 4.5rem; } #doors .now { min-height: 4.5rem; } #doors .verdict { min-height: 7.2rem; } }
+  @media (max-width: 22.4rem) { #doors .now { min-height: 6rem; } #doors .verdict { min-height: 10.2rem; } #doors .caption { min-height: 13.5rem !important; } }
+</style>
+
+<script>
+  import { numberFields, reveal, stepThrough, verdict } from './controls/controls.ts';
+  import { FIRST, NOT_WHOLE, PROMPT, type Question, START, allShut, goal, guess, method, palace, status, steps, tap } from './eight-doors.ts';
+
+  const root = document.querySelector<HTMLElement>('#doors')!;
+  const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+  const say = verdict(root), panel = $<HTMLElement>('.how'), check = $<HTMLButtonElement>('[data-check]'), typed = $<HTMLInputElement>('[data-field=guess]');
+  const doors = [...root.querySelectorAll<HTMLButtonElement>('[data-door]')], buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-choice]')];
+  let q: Question = FIRST, now = allShut;
+
+  function draw() {
+    $('[data-art]').innerHTML = palace(now);
+    $('[data-status]').innerHTML = status(q, now);
+    doors.forEach((d, i) => d.setAttribute('aria-pressed', String(now.open.includes(i))));
+  }
+  doors.forEach((d, i) => d.addEventListener('click', () => { now = tap(q, now, i); draw(); }));
+
+  const field = numberFields(root, ['guess'], () => { lead(false); say(field.read() ? PROMPT : NOT_WHOLE); });
+  /** The filled button is the next thing to do. */
+  function lead(toRule: boolean) { check.classList.toggle('main', !toRule); $('[data-reveal]').classList.toggle('main', toRule); }
+  function tryIt() {
+    const g = field.read();
+    if (!g) return say(NOT_WHOLE);
+    const said = guess(q, g.guess);
+    say(said);
+    // The rule opens only after a guess, and is then the next thing to do.
+    rule.enable(true);
+    lead(said.right);
+  }
+  check.addEventListener('click', tryIt);
+  typed.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryIt(); });
+  typed.addEventListener('focus', () => typed.select());
+
+  const walk = stepThrough(root, (i) => { const m = method(q, i); $('[data-method]').innerHTML = m.art; return m.caption; });
+  const rule = reveal(root);
+  function ask() {
+    now = allShut;
+    $('[data-goal]').textContent = goal(q);
+    field.write({ guess: START });
+    field.read();
+    lead(false);
+    say(PROMPT);
+    // A new question is a new guess, so the rule closes again, and waits for it.
+    if (!panel.hidden) $<HTMLButtonElement>('[data-reveal]').click();
+    rule.enable(false);
+    walk.start(steps(q));
+    draw();
+  }
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const next = (b.dataset.choice === 'any' ? 'any' : Number(b.dataset.choice)) as Question;
+    if (next === q) return;
+    q = next;
+    buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    ask();
+  }));
+  ask();
+</script>

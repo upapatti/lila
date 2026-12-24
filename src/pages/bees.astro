@@ -1,0 +1,75 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Garden from '../scenes/Garden.astro';
+import Swarm from '../pieces/Swarm.astro';
+import { link } from '../data/link.ts';
+import { swarm54 } from '../maths/supposition.ts';
+import { lotuses, number51, purse, scaled, spentOfWhole } from '../maths/suppose-a-number.ts';
+import { text } from '../pieces/show.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const a = swarm54(30);
+const first = scaled(1, 30, (x) => swarm54(x).left);
+const heap = scaled(6, 1, (x) => lotuses(x).left), offered = lotuses(1);
+const money = scaled(63, 1, (x) => purse(x).left), stops = purse(1).stops, spent = purse(money.answer).stops;
+const three = number51(3), plain = scaled(68, 3, (x) => number51(x).result);
+---
+<Page theme="garden" heading="The swarm of bees" title="The swarm of bees · Līlāvatī" description="Guess a swarm of bees, a heap of lotuses and a pilgrim's purse from Bhāskara's Līlāvatī, then scale any trial to the true number.">
+  <Garden slot="scene" />
+  <div class="problem">
+    <p>A fifth of a swarm settles on a Kadamba blossom, and a third on a Silindhri flower. Three times the difference between those two groups flies to a Kutaja. One bee is left, hovering in the air, drawn by jasmine and pandanus at once. How many bees are there?</p>
+  </div>
+  <Swarm />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 54, retold from Colebrooke’s 1817 translation.</p>
+
+  <p><strong>The rule</strong> is <em>supposition</em> (entry 50): take any number you like, do to it what the question says, multiply what should be left by your trial, and divide by what your trial left. For the bees the book supposes 30, as the slider does at the start. The trial need not be likely, or even possible: for the lotuses and the purse below, the book tries 1, which cuts a flower into sixtieths.</p>
+  <p><strong>Why it works.</strong> The book gives no reason for the rule, and nor do the notes of the 1817 edition. The editor of the 1893 edition explains it with algebra. The reason here, in plain words, is ours. Every step takes a fraction of something, so twice the swarm or the heap gives twice as much to every part, and leaves twice as much. What is left is always the same share: {text(first.share)} of the swarm, {text(heap.share)} of the heap, or {text(money.share)} of the purse. If a trial leaves twice what it should, the trial itself is twice too big.</p>
+
+  <details>
+    <summary>The solution in words: the bees</summary>
+    <p>Suppose {text(first.product)} bees. A fifth is {text(a.fifth)}, a third is {text(a.third)}, their difference is {text(a.difference)}, and three times that is {text(a.triple)}. That leaves {text(a.left)}. One should be left, so the swarm is 1 × 30 ÷ {text(a.left)} = {text(first.answer)}.</p>
+    <p>In modern notation:</p>
+    <div class="scroll" set:html={tex('\\tfrac{x}{5}+\\tfrac{x}{3}+3\\left(\\tfrac{x}{3}-\\tfrac{x}{5}\\right)+1=x,\\qquad x=15')} />
+  </details>
+
+  <h2>Of the whole, or of the rest?</h2>
+  <div class="problem">
+    <p>From a heap of lotus flowers, a third is offered to Śiva, a fifth to Viṣṇu and a sixth to the Sun. A quarter goes to the goddess Bhavānī. The six that are left are given to the teacher. How many flowers were in the heap?</p>
+    <p>A pilgrim gives half his money at Prayāga, and two ninths of the rest at Kāśī. A quarter of what then remains goes in taxes on the road, and six tenths of what is left after that at Gayā. He comes home with 63 nishkas. How much did he set out with?</p>
+  </div>
+  <Swarm part="contrast" />
+  <p class="credit">A nishka is a sum of money. Entries 52 and 53, retold from Colebrooke’s 1817 translation.</p>
+
+  <p>The lotuses are all shared from the same heap, so the four fractions can be added. The pilgrim’s fractions can’t. Each is a part of what he still has, so each bar in the drawing is only as long as what remained in the one above. If every part were of the whole purse, he would part with {text(spentOfWhole)} of it—more than one and a half times what he had.</p>
+
+  <details>
+    <summary>The solution in words: the lotuses</summary>
+    <p>Suppose 1. The four parts together are {text(offered.given)}, so {text(heap.result)} is left. There should be 6. Multiply 6 by 1 and divide by {text(heap.result)}: the heap had {text(heap.answer)} flowers.</p>
+    <p>In modern notation:</p>
+    <div class="scroll" set:html={tex('\\begin{gathered}x\\left(1-\\tfrac13-\\tfrac15-\\tfrac16-\\tfrac14\\right)=\\tfrac{x}{20}=6\\\\[4pt]x=120\\end{gathered}')} />
+  </details>
+  <details>
+    <summary>The solution in words: the purse</summary>
+    <p>Suppose 1. He keeps {text(stops[0]!.kept)} after Prayāga, {text(stops[1]!.kept)} after Kāśī, {text(stops[2]!.kept)} after the taxes and {text(money.result)} after Gayā. The book goes straight to the last of these: take each numerator from its denominator, and multiply the fractions that remain. Multiply 63 by 1 and divide by {text(money.result)}: he set out with {text(money.answer)} nishkas. To check, he then has {text(spent[0]!.kept)}, {text(spent[1]!.kept)}, {text(spent[2]!.kept)} and {text(spent[3]!.kept)}.</p>
+    <p>In modern notation:</p>
+    <div class="scroll" set:html={tex('\\begin{gathered}x\\cdot\\tfrac12\\cdot\\tfrac79\\cdot\\tfrac34\\cdot\\tfrac{4}{10}=\\tfrac{7}{60}x=63\\\\[4pt]x=540\\end{gathered}')} />
+    <p>The book adds that the purse can also be found by the rule for taking a fraction of a quantity from itself (entry 33), or by working backwards from the 63 (entry 47).</p>
+  </details>
+  <details>
+    <summary>One more, without a story</summary>
+    <p>Multiply a number by five, take away a third of the product, and divide what remains by ten. Then add a third, a half and a quarter of the number you began with. The result is 68. What was the number? (Entry 51.)</p>
+    <p>The book supposes 3. Five times that is {text(three.five)}, less its third is {text(three.less)}, and a tenth of that is {text(three.tenth)}. Adding {text(three.third)}, {text(three.half)} and {text(three.quarter)} makes {text(three.result)}. Then 68 × 3 ÷ {text(three.result)} = {text(plain.answer)}. The answer is the same, it says, with 1 or any other trial.</p>
+  </details>
+  <details>
+    <summary>When supposition fails</summary>
+    <p>Zero is no use as a trial, because it leaves nothing to divide by (our remark). The commentator Gaṇeśa notes that the method uses only multiplication, division and fractions. Adding or taking away a fixed number breaks it, unless that is undone first (our remark). So does a square root, because four times a quantity has only twice its root: see <a href={link('/geese-and-arrows')}>Geese, arrows and roots</a> for Bhāskara’s rule when a square root appears.</p>
+  </details>
+  <Source entries={[50, 51, 52, 53, 54]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 50 to 54, pages 23–25. The rule is entry 50, page 23, and Gaṇeśa’s remark is note 2 to it. Our retelling of entry 54 leaves out “charming woman”.</p>
+    <p>The 1817 spellings in entries 52 and 53 are Vishńu, Bhavání, Prayága, Cáśi, Gáyá and nishca. A nishca is 16 drammas (entry 2). The trial 30 for the bees, 3 for entry 51, and 1 for the lotuses and purse are the book’s. The other trials in the pieces, 7 among them, are ours, and so are the amounts left other than 1, 6 and 63. The lotus slider keeps to heaps in multiples of 60, so that no flower is cut. The purse of 540 still has a half in it: the taxes come to {text(spent[2]!.gave)}.</p>
+    <p>The picture of 15 shares, the heap in 60 squares, the bars, the coins and the illustrative garden and flower drawings are ours.</p>
+  </Source>
+</Page>

@@ -1,0 +1,162 @@
+[
+  {
+    "entry": 115,
+    "pages": [147],
+    "text": "Rule: Half the period, multiplied by the period added to unity, is the sum of the arithmeticals one, &c. and is named their addition. This, being multiplied by the period added to two, and being divided by three, is the aggregate of the additions.",
+    "footnotes": [
+      { "page": 147, "mark": "1", "text": "Śrêd'hí, a term employed by the older authors for any set of distinct substances or other things put together.—Gań. It signifies sequence or progression. Śrêd'hí-vyavahára, ascertainment or determination of progressions." },
+      { "page": 147, "mark": "2", "text": "To find the sums of the arithmeticals.—Gań." },
+      { "page": 147, "mark": "3", "text": "Pada the place.—Gań. Any one of the figures, or digits; being that of which the sum is required.—Súr. The last of the numbers to be summed.—Manó. See below: note to § 119." },
+      { "page": 147, "mark": "4", "text": "Sancalitá, the first sum, or addition of arithmeticals. Sancalitaicya, aggregate of additions, summed sums, or second sum." },
+      { "page": 147, "mark": "5", "text": "The first figure is unity. The sum of that and the period being halved, is the middle figure. As the figures decrease behind it, so they increase before it: wherefore the middle figure, multiplied by the period, is the sum of the figures one, &c. continued to the period. The only proof of the rule for the aggregate of sums, is acceptation.—Gań. It is a maxim, that 'a number multiplied by the next following arithmetical, and halved, gives the sum of the preceding:' wherefore, &c.—Súr. Camalácara is quoted by Ranganát'ha for a demonstration grounded on placing the numbers of the progression in the reversed order under the direct one: where it becomes obvious, that each pair of terms gives the like sum: wherefore this sum, multiplied by the number of terms, is twice the sum of the progression." }
+    ],
+    "unclear": ["Note 3: a small dot above the n of Manó looks like a stray speck, not an accent."]
+  },
+  {
+    "entry": 116,
+    "pages": [148],
+    "text": "Example: Tell me, quickly, mathematician, the sums of the several [progressions of] numbers one, &c. continued to nine; and the summed sums of those numbers.\nStatement: Arithmeticals: 1 2 3 4 5 6 7 8 9.\nAnswer: Sums: 1 3 6 10 15 21 28 36 45.\nSummed sums: 1 4 10 20 35 56 84 120 165.",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 117,
+    "pages": [148],
+    "text": "Rule: Twice the period added to one and divided by three, being multiplied by the sum [of the arithmeticals], is the sum of the squares. The sum of the cubes of the numbers one, &c. is pronounced by the ancients equal to the square of the addition.",
+    "footnotes": [
+      { "page": 148, "mark": "1", "text": "To find the sums of squares and of cubes. Súr. and Gań." }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 118,
+    "pages": [148],
+    "text": "Example: Tell promptly the sum of the squares, and the sum of the cubes, of those numbers, if thy mind be conversant with the way of summation.\nStatement: 1 2 3 4 5 6 7 8 9.\nAnswer: Sum of squares 285. Sum of the cubes 2025.",
+    "footnotes": [
+      { "page": 148, "mark": "2", "text": "Sums of the squares, 1 5 14 30 55 91 140 204 285.\nSums of the cubes, 1 9 36 100 225 441 784 1296 2025." }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 119,
+    "pages": [148, 149],
+    "text": "Rule: The increase multiplied by the period less one, and added to the first quantity, is the amount of the last. That, added to the first, and halved, is the amount of the mean: which, multiplied by the period, is the amount of the whole, and is denominated (gańita) the computed sum.",
+    "footnotes": [
+      { "page": 148, "mark": "3", "text": "Where the increase is arbitrary.—Gang. In such cases, to find the last term, mean amount, and sum of the progression.—Súr. From first term, common difference and period, to find the whole amount, &c.—Gań." },
+      { "page": 148, "mark": "4", "text": "Ádi, and múc'ha, vadana, vactra, and other synonyma of face; the initial quantity of the progression; (that, from which as an origin the sequence commences.—Súr.) the first term.\nChaya, prachaya or uttara; the more (ád'hica.—Súr.) or augment (vrĭdd'hi.—Gang.) by which each term increases: the common increase or difference of the terms.\nAntya; the last term.\nMad'hya; the middle term, or the mean of the progression.\nPada or gach'ha; the period (so many days as the sequence reaches.—Súr.) the number of terms.\nSarva-d'hana, Śrêd'hí-phala or Gańita; the amount of the whole; the sum of the progression. 'It is called gańita, because it is found by computation (gańaná).' Gań." },
+      { "page": 149, "mark": "1", "text": "The rule is founded on the proportion; as one day is to the increase of one day, or common difference, so is the number of increasing terms to the total increase: which, added to the initial quantity, gives the last term. Súr. &c." }
+    ],
+    "unclear": ["Note 3 on page 148: 'period,' has a speck above the comma, so it could be taken for a semicolon."]
+  },
+  {
+    "entry": 120,
+    "pages": [149],
+    "text": "Example: A person, having given four drammas to priests on the first day, proceeded, my friend, to distribute daily alms at a rate increasing by five a day. Say quickly how many were given by him in half a month?\nStatement: Initial quant. 4; Com. diff. 5; Period 15.\nHere, First term 4. Middle term 39. Last term 74. Sum 585.",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 121,
+    "pages": [149],
+    "text": "Example: The initial term being seven, the increase five, and the period eight, tell me, what are the nnmbers of the middle and last amounts? And what is the total sum?\nStatement: First term 7; Com. diff. 5; Period 8.\nAnswer: Mean amount 49/2. Last term 42. Sum 196.\nHere, the period consisting of an even number of days, there is no middle day: wherefore the half of the sum of the days preceding and following the mean place, must be taken for the mean amount: and the rule is thus proved.",
+    "footnotes": [
+      { "page": 149, "mark": "2", "text": "To exhibit an instance of an even number of terms; where there can consequently be no middle term [but a mean amount]. Gań." }
+    ],
+    "unclear": ["'nnmbers' is printed so, with a turned u."]
+  },
+  {
+    "entry": 122,
+    "pages": [149],
+    "text": "Rule: half a stanza. The sum of the progression being divided by the period, and half the common difference multiplied by one less than the number of terms, being subtracted, the remainder is the initial quantity.",
+    "footnotes": [
+      { "page": 149, "mark": "3", "text": "The difference, period and sum being given, to find the first term. Gań. Súr." },
+      { "page": 149, "mark": "4", "text": "The rule is converse of the preceding. Gań. and Súr." }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 123,
+    "pages": [149, 150],
+    "text": "We know the sum of the progression, one hundred and five; the number of terms, seven; the increase, three; tell us, dear boy, the initial quantity.\nStatement: First term? Com. diff. 3; Period 7; Sum 105.\nAnswer: First term, 6.\nRule: half a stanza. The sum being divided by the period, and the first term subtracted from the quotient, the remainder, divided by half of one less than the number of terms, will be the common difference.",
+    "footnotes": [
+      { "page": 150, "mark": "1", "text": "The first term, period and sum being known, to find the common difference which is unknown. Gań." },
+      { "page": 150, "mark": "2", "text": "Second half of one, the first half of which contained the preceding rule. § 22." },
+      { "page": 150, "mark": "3", "text": "This rule also is converse of the foregoing. Gań." }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 124,
+    "pages": [150],
+    "text": "Example: On an expedition to seize his enemy's elephants, a king marched two yójanas the first day. Say, intelligent calculator, with what increasing rate of daily march did he proceed, since he reached his foe's city, a distance of eighty yójanas, in a week?\nStatement: First term 2; Com. diff.? Period 7; Sum 80.\nAnswer: Com. diff. 22/7.",
+    "footnotes": [],
+    "unclear": ["'city,' has a speck above the comma, so it could be taken for a semicolon."]
+  },
+  {
+    "entry": 125,
+    "pages": [150],
+    "text": "Rule: From the sum of the progression multiplied by twice the common increase, and added to the square of the difference between the first term and half that increase, the square root being extracted, this root less the first term and added to the [above-mentioned] portion of the increase, being divided by the increase, is pronounced to be the period.",
+    "footnotes": [
+      { "page": 150, "mark": "4", "text": "The first term, common difference and sum being known, to find the period which is unknown. Gań." },
+      { "page": 150, "mark": "5", "text": "By Brahmegupta and the rest.—Gań. See Brahm. c. 12, § 18. and Gań. sár. of Śríd'h. § 123. The rules are substantially the same; the square being completed for the solution of the quadratic equation in the manner taught by Śríd'hara (cited in Víja-gańita § 131) and by Brahmegupta c. 8. § 32—33." }
+    ],
+    "unclear": ["Note 5: the mark over the n of 'Gań. sár.' is short, more like a dot than an acute."]
+  },
+  {
+    "entry": 126,
+    "pages": [150],
+    "text": "Example: A person gave three drammas on the first day, and continued to distribute alms increasing by two [a day]; and he thus bestowed on the priests three hundred and sixty drammas: say quickly in how many days?\nStatement: First term 3; Com. diff. 2; Period? Sum 360.\nAnswer: Period 18.",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 127,
+    "pages": [151],
+    "text": "Rule: a couplet and a half. The period being an uneven number, subtract one, and note \"multiplicator;\" being an even one, halve it, and note \"square:\" until the period be exhausted. Then the produce arising from multiplication and squaring [of the common multiplier] in the inverse order from the last, being lessened by one, the remainder divided by the common multiplier less one, and multiplied by the initial quantity, will be the sum of a progression increasing by a common multiplier.",
+    "footnotes": [
+      { "page": 151, "mark": "1", "text": "To find the sum of a progression, the increase being a multiplier.—Gań. That is, the sum of an increasing geometrical progression. The rule agrees with Prĭt'húdaca's. (See Com. on Brahmegupta, c. 12, § 17.) It is borrowed from prosody (ibid)." },
+      { "page": 151, "mark": "2", "text": "The last note is of course \"multiplicator:\" for in exhausting the number of the period, you arrive at last, at unity an uneven number. The proposed multiplier [the common multiplicator of the progression] is therefore put in the last place; and the operations of squaring and multiplying by it, are continued in the inverse order of the line of the notes. Gań." },
+      { "page": 151, "mark": "3", "text": "The effect of squaring and multiplying, as directed, is the same with the continued multiplication of the multiplier for as many times as the number of the period. For dividing by the multiplier the product of the multiplication, continued to the uneven number, equals the product of multiplication continued to one less than the number; and the extraction of the square root of a product of multiplication, continued to the even number, equals continued multiplication to half that number. Conversely, squaring and multiplying equals multiplication for double and for one more time. Gań." }
+    ],
+    "unclear": ["Note 1: the first figure of '§ 17' is damaged and looks like a small t; read as 1."]
+  },
+  {
+    "entry": 128,
+    "pages": [151],
+    "text": "Example: A person gave a mendicant a couple of cowry shells first; and promised a two-fold increase of the alms daily. How many nishcas does he give in a month?\nStatement: First term, 2; Two-fold increase, 2; Period, 30.\nAnswer, 2147483646 cowries; or 104857 nishcas, 9 drammas, 9 pańas, 2 cácinís, and 6 shells.",
+    "footnotes": [],
+    "unclear": [
+      "'Period,' has a speck above the comma, so it could be taken for a semicolon.",
+      "2147483646: the second and third 4 (fifth and ninth figures) are broken, but both read as 4."
+    ]
+  },
+  {
+    "entry": 129,
+    "pages": [152],
+    "text": "Example: The initial quantity being two, my friend; the daily augmentation, a three-fold increase; and the period, seven; say what is in this case the sum?\nStatement: First term, 2; three-fold increase, 3; Period, 7.\nAnswer: 2186.",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 130,
+    "through": 131,
+    "pages": [152],
+    "text": "Rule: a couplet and an half.\nThe number of syllables in a verse being taken for the period, and the increase two-fold, the produce of multiplication and squaring [as above directed § 127] will be the number [of variations] of like verses. Its square, and square's square, less their respective roots, will be [the variations] of alternately similar, and of dissimilar verses [in tetrastics].",
+    "footnotes": [
+      { "page": 152, "mark": "1", "text": "Incidently introduced in this place, showing a computation serviceable in prosody.—Súr. and Manó. To calculate the variations of verse, which also are found by the sum of permutations [§ 113].—Gań." },
+      { "page": 152, "mark": "2", "text": "Sanscrĭt prosody distinguishes metre in which the four verses of the stanza are alike; or the alternate ones only so; or all four dissimilar. Asiat. Res. vol. 10, Syn. tab. v. vi. & vii." },
+      { "page": 152, "mark": "3", "text": "The number of possible varieties of verse found by the rule of permutation [§ 113] is the same with the continued multiplication of two: this number being taken, because the varieties of syllables are so many; long and short. Accordingly this is assumed for the common multiplier. The product of its continued multiplication is to be found also by this method of squaring and multiplying [§ 127]; assuming for the period a number equal to that of syllables in the verse. The varieties of alternately similar verse, are the same with those of an uniform verse containing twice as many syllables; and the changes in four dissimilar verses are the same with those of one verse comprising four times as many syllables: excepting, however, that these permutations, embracing all the possible varieties, comprehend those of like and half-alike metre. Wherefore the number first found is squared, and this again squared, for twice, or four times, the number of places; and the roots of these squares subtracted, for the permutations of like and alternately like verses. Gań. &c.\nThe product of multiplication and squaring is the amount of the last term of the progression, (the first term and common multiplier being equal)." }
+    ],
+    "unclear": ["The name 'Rang.' is printed at the right on the line of note 4, just below the end of note 3. It is given under note 4 (entry 132), but may be meant for the second paragraph of note 3."]
+  },
+  {
+    "entry": 132,
+    "pages": [152, 153],
+    "text": "Example: Tell me directly the number [of varieties] of like, alternately like, and dissimilar verses, respectively, in the metre named anushtubh.\nStatement: Increase two-fold, 2; Period, 8.\nAnswer: Variations of like verses, 256; of alternately alike verses, 65280; of dissimilar verses, 4294901760.",
+    "footnotes": [
+      { "page": 152, "mark": "4", "text": "As. Res. vol. 10, p. 438, (Syn. tab.) p. 469. Rang." },
+      { "page": 153, "mark": "1", "text": "Possible varieties of the four verses of a tetrastic containing 32 syllables (8 to a verse) are 4294967296 [2 raised to its 32d power]: of which 4294901760 are dissimilar; and 65536 [2 raised to its 16th power] similar: whereof 65280 alternately alike; and 256 [2 raised to its eighth power] wholly alike.—Manó. &c." }
+    ],
+    "unclear": ["Note 4: 'Rang.' is printed at the right on the line of this note, but may belong to the end of note 3 above it."]
+  }
+]

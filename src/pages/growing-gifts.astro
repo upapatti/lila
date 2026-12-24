@@ -1,0 +1,63 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Market from '../scenes/Market.astro';
+import GrowingGifts from '../pieces/GrowingGifts.astro';
+import { daysOf, firstOf, gift, increaseOf, progression } from '../maths/growing-gifts.ts';
+import { link } from '../data/link.ts';
+import { text } from '../pieces/show.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const book = progression({ first: 4, increase: 5, days: 15 })!, eight = { first: 7, increase: 5, days: 8 }, even = progression(eight)!;
+const start = firstOf({ increase: 3, days: 7, sum: 105 })!, march = increaseOf({ first: 2, days: 7, sum: 80 })!, days = daysOf({ first: 3, increase: 2, sum: 360 })!;
+const off = daysOf({ first: 3, increase: 2, sum: 350 })!, half = daysOf({ first: 1, increase: 4, sum: 10 })!;
+---
+<Page theme="market" heading="A bigger gift each day" title="A bigger gift each day · Līlāvatī" description="Four coins on the first day and five more each day after. Level the stairs to add up fifteen days of gifts, then read the stairs backwards.">
+  <Market slot="scene" />
+  <div class="problem">
+    <p>A man gives priests 4 drammas on the first day. After that he gives 5 more each day than the day before. How many has he given in half a month, which is 15 days?</p>
+  </div>
+  <GrowingGifts part="level" />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 120, retold from Colebrooke’s 1817 translation. The dramma is an amount of money (entry 2). We draw it as a coin.</p>
+
+  <h2>Read the stairs backwards</h2>
+  <p>The same stairs answer three more of Bhāskara’s questions. Each time the sum is known and another number is missing. In the second, a king marches out to seize his enemy’s elephants. A yojana is 32000 cubits (entry 5).</p>
+  <GrowingGifts part="back" />
+
+  <p><strong>The rule</strong> is in entry 119. Multiply the increase by the days less one, and add the first gift. That is the last gift. Add the first gift again and halve, for the mean. The mean times the days is the whole. The other three rules undo these steps.</p>
+  <p><strong>Why it works.</strong> Bhāskara’s verse gives no reason, but notes in the same chapter do. For the last gift, a note signed Sūryadāsa “&amp;c.” uses proportion: one day brings one increase, so there are as many increases as there are days after the first. For the whole, the commentator Gaṇeśa explains the sum of 1, 2, 3 and so on by the middle number. The numbers before it fall short by as much as the numbers after it go over. He speaks only of steps of 1, but the same is true of any equal steps, as the stairs show.</p>
+  <p>The levelling comes from Chaturveda, a commentator on the older mathematician Brahmagupta, who has the same rule. Chaturveda makes an oblong with the days along one side and the mean along the other. The parts of the stairs that stick out of it are gathered into the empty places inside. He asks for this figure, but the 1817 book prints none. The drawing here is ours.</p>
+  <p><strong>With an even number of days</strong> there is no middle day. The working under entry 121 then takes half of the two days beside the middle place. It comes to the same as half of the first and last.</p>
+  <p>Half of the first and last gives the level here because every step is the same. For gifts that double, it doesn’t: see <a href={link('/doubling')}>Doubling every day</a>.</p>
+
+  <details>
+    <summary>The solution in words</summary>
+    <p>Entry 120: 5 times 15 less 1 is {text(book.added)}, and with 4 more the last gift is {text(book.last)}. Add 4 and halve, for the mean, {text(book.mean)}. That times 15 is {text(book.sum)} drammas.</p>
+    <p>Entry 121: the first number is 7, the increase 5, and there are 8 days. The last is {text(even.last)}, the mean {text(even.mean)} and the sum {text(even.sum)}. The mean is half of the 4th and 5th together, {text(gift(eight, 4))} and {text(gift(eight, 5))}.</p>
+    <p>In modern notation, with first gift a, increase d and n days:</p>
+    <div class="scroll" set:html={tex('S = n\\cdot\\frac{a + \\bigl(a+(n-1)d\\bigr)}{2}')} />
+  </details>
+  <details>
+    <summary>The three questions read backwards</summary>
+    <p>The first gift, entries 122 and 123: 105 ÷ 7 = {text(start.mean)}. Half of 3, times 6, is {text(start.climb)}. The first gift is {text(start.mean)} − {text(start.climb)} = {text(start.first)}.</p>
+    <p>The increase, the rule after entry 123 and entry 124: 80 ÷ 7 = {text(march.mean)}. Less 2, that is {text(march.climb)}. Divided by half of 6, it is {text(march.increase)}, printed as 22/7. It isn’t π. The sevenths come from dividing 80 by 7 days.</p>
+    <p>The days, entries 125 and 126: 360 times twice 2 is {text(days.product)}. Add the square of 3 − 1, which makes {text(days.squared)}. Its root is {text(days.root!)}. Less 3 and plus 1, that is {text(days.grown!)}, and half of that is {text(days.days!)} days. Finding the days completes a square, as on the page <a href={link('/geese-and-arrows')}>Geese, arrows and roots</a>.</p>
+    <div class="scroll" set:html={tex('n = \\frac{\\sqrt{2dS + \\left(a-\\frac{d}{2}\\right)^2} - a + \\frac{d}{2}}{d}')} />
+  </details>
+  <details>
+    <summary>When the days don’t come out whole</summary>
+    <p>For most sums they don’t. With 3 on the first day and 2 more each day, only 30 of the sums from 1 to 1000 give a whole number of days. Take 350 instead of 360. The rule then needs the square root of {text(off.squared)}, which is not exact. {off.near.days} days take {text(off.near.paid)}. The other {text(off.near.left)} are not enough for the next day, which needs {text(off.near.next)}.</p>
+    <p>Sometimes the root is exact and the days still aren’t whole. With 1 on the first day, 4 more each day and 10 in all, the rule says {text(half.days!)} days. But 2 days take {text(half.near.paid)}, and the {text(half.near.left)} left are not half of the third gift, which is {text(half.near.next)}. The book doesn’t mention these cases, and the numbers in them are ours.</p>
+    <p>A square root can also be taken as negative. For entry 126 that would give −20 days, which means nothing here. Bhāskara’s rule uses only the positive root.</p>
+  </details>
+  <Source entries={[119, 120, 121, 122, 123, 124, 125, 126]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 119 to 126, pages 52–54. The proportion is note 1 on page 53. Gaṇeśa’s middle number is note 5 to entry 115, on page 51, and belongs to the sums on the page <a href={link('/stacked-sums')}>Sums of sums</a>. The same note has Kamalākara’s reason, by pairs, as quoted by Raṅganātha. The remark on an even number of days is printed after the answer to entry 121, and the page doesn’t say who wrote it.</p>
+    <p>Gaṇeśa and Sūryadāsa call the rule for the first gift the converse of the one before, and Gaṇeśa says the same of the rule for the increase. That rule has no number. It is the second half of the verse whose first half is entry 122. Note 2 on page 54 says “§ 22” for § 122, a misprint. The 1893 edition has 122.</p>
+    <p>For the number of days, note 5 on page 54 gives sources. Gaṇeśa names “Brahmegupta and the rest”. The rest of the note is unsigned. It says that the square is completed as Śrīdhara and Brahmagupta teach. We looked these up in the same volume. Brahmagupta’s rule 18 (page 291) is the same rule, with the root, the difference and the divisor all doubled. Śrīdhara’s way of completing a square is quoted in the <cite>Vīja-gaṇita</cite> (§ 131, page 209). Brahmagupta’s is in his chapter 18, on page 346, where it is numbered 48 and marked § 32, 33. The note says chapter 8, a misprint for 18. It also points to § 123 of Śrīdhara’s own arithmetic, which we haven’t seen.</p>
+    <p>Chaturveda’s levelling is in his note to Brahmagupta’s rule 17, on pages 290 and 291. On page 292 he finds the number of days with an equation, and shows where each part of rule 18 comes from. He is also called Pṛthūdaka.</p>
+    <p>The editor of the 1893 edition (pages 68–71) proves all four rules with algebra. On page 66, for the sum of 1, 2, 3 and so on, the editor says that Gaṇeśa’s middle number doesn’t serve when the last number is even, and pairs the numbers from both ends. For the days, the edition remarks that the author takes only one of the two roots.</p>
+    <p>The questions in entries 121 and 123 only give numbers. Telling them with coins is ours, and so are the numbers for “Your own”, the level line, the coloured coins and all the drawings.</p>
+  </Source>
+</Page>

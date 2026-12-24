@@ -1,0 +1,43 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Field from '../scenes/Field.astro';
+import ApeAndTree from '../pieces/ApeAndTree.astro';
+import { leap } from '../maths/ape-and-tree.ts';
+import { text } from '../pieces/show.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const m = leap(100, 200);
+---
+<Page theme="field" heading="The two apes" title="The two apes · Līlāvatī" description="One ape climbs down and walks to the pond. The other leaps up and goes straight there. Find the leap for equal paths, and see why Bhāskara’s rule works.">
+  <Field slot="scene" />
+  <div class="problem">
+    <p>Two apes are at the top of a tree 100 cubits high. A pond is 200 cubits away. One ape climbs down and walks to the pond. The other leaps straight up from the top, then goes down in a straight line to the same pond. Both travel the same distance. How high was the leap?</p>
+  </div>
+  <ApeAndTree />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 155, retold from Colebrooke’s 1817 translation.</p>
+
+  <p>The rule is entry 154. Multiply the height of the tree by its distance from the pond. Divide by twice the height of the tree plus that distance. The result is the height of the leap.</p>
+
+  <p><strong>Why it works.</strong> The <cite>Līlāvatī</cite> gives the rule without a reason. But Bhāskara put the same question in his algebra, the <cite>Vīja-gaṇita</cite>, and there he sets it up. Each ape goes 300. Call the leap the unknown. The upright is then 100 and the leap, and the slant is 300 less the leap. The square of the slant equals the squares of the upright and the ground together. He then gives the answer, 50, without the steps between. The editor of the 1893 edition works them out for this rule. The square of the leap is on both sides, so it cancels, and one division is left. The squares and strips in the figure are our way of drawing this.</p>
+
+  <details>
+    <summary>The solution in words</summary>
+    <p>100 times 200 is 20,000. Twice 100, plus 200, is {text(m.divisor)}. Divide 20,000 by {text(m.divisor)} to get {text(m.leap)}, so the leap is {text(m.leap)} cubits. The top of the leap is {text(m.upright)} cubits above the ground, and the slant from there to the pond is {text(m.slant)}. One ape goes 100 + 200 and the other {text(m.leap)} + {text(m.slant)}. Both are {text(m.each)}.</p>
+    <p>In modern notation, with <i>x</i> for the leap:</p>
+    <div class="scroll" set:html={tex('(300-x)^2=(100+x)^2+200^2')} />
+    <div class="scroll" set:html={tex('x=\\frac{100\\cdot 200}{2\\cdot 100+200}=50')} />
+  </details>
+  <details>
+    <summary>How high can the leap get?</summary>
+    <p>The rule is exact, and every tree and pond has one answer. The leap is always lower than the tree, however far away the pond is. It is also always less than half the distance to the pond. The book doesn’t say this. It follows from the rule.</p>
+  </details>
+  <Source entries={[154, 155]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 154 and 155, pages 66 and 67. The answer gives only the leap, 50. The figure beside it has the slant, 250, and a note adds the whole upright, 150. The notes to these entries give no reason for the rule.</p>
+    <p>Bhāskara’s equation is in the main text of the <cite>Vīja-gaṇita</cite>, section 126, in the same 1817 volume (pages 204 and 205). The algebra for the rule is in square brackets in the 1893 edition (page 87), where the editor puts his own additions.</p>
+    <p>A note to 154 says that Brahmagupta’s arithmetic has the same problem. It does, in the same volume (page 308, rule 39). His rule has a mountain and a town, with the distance chosen as a multiple of the height. Divide the distance by that multiple plus two, and you get the leap. This comes to the same thing. The story is in the note of his commentator Chaturveda. Two ascetics live on a hill, and one of them is a wizard who rises into the air. The hill is 12 high and the town 48 away. The wizard rises 8, and each travels 60.</p>
+    <p>The other trees and ponds, the bars and the drawings are ours. The apes are drawn much too large for the tree.</p>
+  </Source>
+</Page>

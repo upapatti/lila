@@ -1,0 +1,10 @@
+---
+import Page from '../layouts/Page.astro';
+import Lake from '../scenes/Lake.astro';
+import { link } from '../data/link.ts';
+---
+<Page theme="lake" heading="No page here" title="No page here · Līlāvatī" description="This address leads to no page of the site." noindex>
+  <Lake slot="scene" compact />
+  <p>Nothing is at this address. It may have a slip in it, or the page may have moved.</p>
+  <p>Go to <a href={link('/')}>the home page</a>, <a href={link('/ideas')}>all pages and ideas</a>, or <a href={link('/book')}>read the book</a>.</p>
+</Page>

@@ -1,0 +1,64 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Field from '../scenes/Field.astro';
+import CutTheField from '../pieces/CutTheField.astro';
+import { mul, toNumber } from '../maths/fraction.ts';
+import { equalSided, levelArea, threeParts } from '../maths/cut-the-field.ts';
+import { rootsNear } from '../maths/four-rods.ts';
+import { link } from '../data/link.ts';
+import { text } from '../pieces/show.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const a = equalSided(25, 30)!, b = equalSided(25, 14)!, rough = equalSided(25, 20)!;
+const field = { base: 22, top: 11, left: 13, right: 20, height: 12 }, parts = threeParts(field)!, rule = levelArea(field.base, field.top, field.height);
+const near = (x: Parameters<typeof mul>[0]) => toNumber(rootsNear([x])).toFixed(1);
+---
+<Page theme="field" heading="Cutting up a field" title="Cutting up a field · Līlāvatī" description="Pull a corner until four equal sides meet. Then cut the figure up and slide the pieces to see its true area.">
+  <Field slot="scene" />
+  <div class="problem">
+    <p>A figure has four sides of 25. One of its diagonals is 30. How long is the other diagonal, and what is the exact area?</p>
+  </div>
+  <CutTheField part="equal" />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 176, retold from Colebrooke’s 1817 translation. His question gives only the sides. The working then picks the 30. Something must be picked, because <a href={link('/four-rods')}>four sides alone</a> don’t fix a figure, as entries 169 to 172 say. Calling it a field is ours.</p>
+
+  <p><strong>The rule</strong> is in entries 173 and 174. Square the diagonal you know, and take it from four times the square of the side. The square root of what is left is the other diagonal. Half the product of the two diagonals is the exact area.</p>
+  <p><strong>Why it works.</strong> The verses give no reason, and neither do the notes in the 1817 edition. The editor of the 1893 edition says that the diagonals halve each other at right angles, and gets the second diagonal from a right triangle. That edition calls the area evident. The folding, the cutting and the sliding are ours.</p>
+  <p><strong>Where it stops working.</strong> Half the product of the diagonals is right only when they cross squarely (ours). Take the oblong in the same entry, 6 by 8. Both its diagonals are 10, and half of 10 × 10 is 50. But the oblong holds 6 × 8 = 48. Its diagonals cross at a slant, so the four pieces are not right triangles. Bhāskara’s rule keeps the two cases apart: for an oblong, or a square, multiply the side by the upright.</p>
+
+  <h2>Level top, sloping sides</h2>
+  <div class="problem">
+    <p>The top of a figure is 11 and its base is twice that. The sides are 13 and 20, and it is 12 high. What is its area?</p>
+  </div>
+  <p class="credit">Entry 177, retold from the same translation.</p>
+
+  <CutTheField part="level" />
+
+  <p><strong>The rule</strong> is entry 175. When the top runs parallel to the base, add the two, halve, and multiply by the height. The three parts are the book’s own reason. The working of this example says that measuring them one by one, and adding, shows the principle. It doesn’t say who wrote that working. Turning the tips is our way to see why the rule takes half the sum.</p>
+  <p>The working also gives the answer of the <a href={link('/four-rods')}>old rule</a>, which needs only the four sides, and sets the true area beside it: 250 against 198. Here the old rule is more than a quarter too large.</p>
+
+  <details>
+    <summary>The solutions in words</summary>
+    <p>Four times the square of 25 is {text(a.fourSquares)}. The square of 30 is {text(a.given)}. That leaves {text(a.left)}, and its root is {text(a.other!)}. Half of 30 × {text(a.other!)} is {text(a.area!)}.</p>
+    <p>With a diagonal of 14, {text(b.fourSquares)} − {text(b.given)} = {text(b.left)}. The root is {text(b.other!)}, and half of 14 × {text(b.other!)} is {text(b.area!)}.</p>
+    <p>When both diagonals are equal, the figure is a square. The square of each diagonal is 625 + 625 = 1250, which has no exact root. The area is 25 × 25 = 625. Half the product of the diagonals is half of 1250, so it agrees.</p>
+    <p>For the figure with the level top, half of 11 + 22 is {text(rule.width)}, and {text(rule.width)} × 12 = {text(rule.area)}. In parts, it is {parts.areas.map((x) => text(x)).join(' + ')} = {text(parts.area)}.</p>
+    <p>In modern notation, with side s and diagonals d and e, and then with base a, top b and height h:</p>
+    <div class="scroll" set:html={tex('e = \\sqrt{4s^2 - d^2}, \\qquad \\text{area} = \\frac{d\\,e}{2}')} />
+    <div class="scroll" set:html={tex('\\text{area} = \\frac{a+b}{2}\\,h')} />
+  </details>
+  <details>
+    <summary>When the numbers don’t come out whole</summary>
+    <p>This part is ours. The book’s diagonals of 30 and 14 are well chosen. Try 20 with the same sides: {text(rough.fourSquares)} − {text(rough.given)} = {text(rough.left)}, which has no exact root. The other diagonal is about {near(rough.left)}, and the area about {near(rough.areaSquared)}.</p>
+    <p>A diagonal must be shorter than two sides together. At 50, the four sides of 25 lie flat along it, and there is nothing inside.</p>
+  </details>
+  <Source entries={[173, 174, 175, 176, 177]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 173 to 176, page 74, and the end of 176 and entry 177, page 75.</p>
+    <p>The notes to these entries say which figures are meant. Sūryadāsa says that figures with four equal sides are of two kinds, with equal and with unequal diagonals, and that the first rule is for the second kind. For entry 175, Raṅganātha allows two equal sides, three, or none, as long as the uprights are equal.</p>
+    <p>H. C. Banerji’s edition of the same translation, 1893, pages 98 to 100. The reason for the second diagonal is on page 98, in square brackets. In entry 177 the 1817 edition draws the three parts with their lengths, but doesn’t work out their areas. The 1893 edition does: 30, 72 and 96. It adds that the four sides of such a figure already fix its height.</p>
+    <p>For the old rule in entry 177, both editions print 250. The square root of 62920 is nearer to 251.</p>
+    <p>The rods, the corner to pull, the field and its colours are ours. In the 1817 edition the figures are drawn finished, and any diagonals or uprights are dotted.</p>
+  </Source>
+</Page>

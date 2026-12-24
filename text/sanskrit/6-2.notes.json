@@ -1,0 +1,100 @@
+[
+  {
+    "entry": 163,
+    "settled": "Short अ in अबधादि is clear. लब्ध्या has lost the left loop of य, but its two strokes are there. The mark far above रू is a speck. कृ in भुजकृत्यो is worn, and matches कृ in वाहुकृति (173)."
+  },
+  {
+    "entry": 165,
+    "settled": "The त्र of यत्र is light but whole."
+  },
+  {
+    "entry": 166,
+    "settled": "Short अ in अबधे is clear, as in the heading of 163. The specks are not part of any letter."
+  },
+  {
+    "entry": 167,
+    "settled": "At 600 dpi the letter under द् in तद्बधात् has two openings with a stroke between them, like ब in बाहू (168). The द्व of तद्वर्ग (173) has one opening. In the heading, र has lost its tail and सू part of its right side. The parts left match the same word in 163 and 173."
+  },
+  {
+    "entry": 168,
+    "settled": "ङ्ख्य is partly filled with ink, but its parts show. The last letter of बाहू has the open tail of ू at 600 dpi."
+  },
+  {
+    "entry": 169,
+    "settled": "The dot below र्णा is a speck. The dot inside the hook of र्थं is an anusvara."
+  },
+  {
+    "entry": 171,
+    "settled": "The middle digit of 171 is almost gone. The traces and the order give ७. तत्फलम् is printed with a visible virama and no space."
+  },
+  {
+    "entry": 172,
+    "settled": "च्छ is thick with ink, and is the same letter as in पृच्छत्य (171)."
+  },
+  {
+    "entry": 173,
+    "settled": "वाहु is printed with व: at 600 dpi the letter has one clear opening. Kept as printed; the usual spelling has ब. कल्प्याथ has lost the left loop of य. Only the top of the र् hook is left in विवर्जिता."
+  },
+  {
+    "entry": 174,
+    "settled": "The र् hook over द्वि is broken, but its top is there."
+  },
+  {
+    "entry": 175,
+    "settled": "The म of म्बे is worn but whole. The entry is half a stanza, as printed."
+  },
+  {
+    "entry": 176,
+    "settled": "The joined letter in प्रचक्ष्व is an older form of क्ष्व. यद्विस्तृतीरसमिताष्टमितं is printed as one word, with a clear ी."
+  },
+  {
+    "entry": 177,
+    "settled": "द्वि in द्विगुणितेन is broken at the right. The lower letter still has the round counter and the foot of व, as in द्विगुण (178). बाहूत्रयोदश is printed as one word."
+  },
+  {
+    "entry": 178,
+    "settled": "The first ल of लम्ब at the start of the line has lost most of its upright, but the rest is clear. मिती has the single loop of ी. The joined letter in प्रचक्ष्व is the same type as in 176. The dot inside the number 178 is a stray."
+  },
+  {
+    "entry": 179,
+    "settled": "Seen on the page: two half stanzas, numbered १७९ and १७९ऽऽ, each with its own lead-in. Both lead-ins are in the heading. The line between them, कर्णस्यानियतत्वाल्लम्बोऽप्यनियत इत्यर्थः ।, explains the first half in prose and is left out.",
+    "open": [
+      "The book prints two separate half verses here, the second numbered 179 again with two extra marks. We show them together: the first introduction belongs to the first half, and the second to the second."
+    ]
+  },
+  {
+    "entry": 180,
+    "rulings": [
+      {
+        "a": "यल्लम्बलभ्बाश्रितबाहुवर्गविश्लेषमूलं",
+        "b": "यल्लम्बलम्बाश्रितबाहुवर्गविश्लेषमूलं",
+        "take": "यल्लम्बलभ्बाश्रितबाहुवर्गविश्लेषमूलं",
+        "why": "At 600 dpi the letter before बा has the curved hook at the top left and the slanting gap of भ, the same as in भूः (178). The म of यल्लम्ब just before it has an unbroken flat top. So the print has भ, and it is kept."
+      }
+    ],
+    "settled": "Seen on the page: भ is printed in लभ्बा, and अबधा has short अ.",
+    "open": [
+      "The book prints लभ्बाश्रित, with भ. This looks like a printer's slip for लम्बाश्रित, with the word लम्ब (perpendicular) that stands just before it. We keep what is printed."
+    ]
+  },
+  {
+    "entry": 181,
+    "settled": "The य of ल्प्य in प्रकल्प्य and प्रकल्प्यस्त्र्यस्रे is a separate stroke with a small foot, the same type as in 183 and 185. Both अबधे and आबाधयोः are printed. The marks below लम्बैक्य are specks."
+  },
+  {
+    "entry": 183,
+    "settled": "कथं ends a line without a hyphen, so the space is kept. श्रवणोन is printed without a space. ल्प्यः is the same type as in 181."
+  },
+  {
+    "entry": 184,
+    "settled": "The specks near र्भु and फलमत्र are not part of any letter."
+  },
+  {
+    "entry": 185,
+    "settled": "भुजौ is printed twice, and the metre needs both. तस्याबधे and अबाधयोना are both printed so."
+  },
+  {
+    "entry": 187,
+    "settled": "At 600 dpi मिती and तच्छ्रुती have the single loop of ी, and अपरौ and भुजौ have the two strokes of ौ. The letter at the end of the line is त्त्रि, with two bars at the left. The worn ज of भुजौ is clear enough."
+  }
+]

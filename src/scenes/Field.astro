@@ -1,0 +1,42 @@
+---
+// Open fields at harvest, with bamboo and heaps of grain. When broken is set, one bamboo is broken by the wind, 12 up and 16 along (148).
+interface Props { broken?: boolean }
+const { broken = false } = Astro.props;
+const u = 6; // one cubit
+const clumps = [120, 350, 540, 1720, 2000, 2290];
+const stalks = [[-14, 128], [0, 152], [13, 116]] as const;
+const heaps = [300, 960, 1450, 1790, 2130];
+const every = (step: number) => Array.from({ length: Math.ceil(2400 / step) }, (_, i) => i * step);
+const stalk = (dx: number, h: number, i: number, k: number) =>
+  `M${dx} 0Q${dx + 2} ${-h / 2} ${dx + (i - 1) * 12 + (k % 2 ? 6 : -4)} ${-h}`;
+const leaf = (x: number, y: number, side: 1 | -1) => `M${x} ${y}q${side * 14} -10 ${side * 30} 2q${-side * 16} -2 ${-side * 30} -2Z`;
+---
+<svg viewBox="0 0 2400 240" aria-hidden="true">
+  <circle cx="1530" cy="50" r="28" fill="#f8dd86" />
+  <path d="M0 150Q260 96 560 142T1180 128 1760 140 2400 122V240H0Z" fill="#b9cf9a" />
+  <path d="M0 176Q360 150 820 172T1640 166 2400 172V240H0Z" fill="#dcc36a" />
+  <path d="M0 206Q500 194 1200 204T2400 200V240H0Z" fill="#c9a94c" />
+  {every(48).map((x, i) => <path d={`M${x} ${186 + (i % 3) * 5}l6-9M${x + 5} ${187 + (i % 3) * 5}l-1-11M${x + 10} ${186 + (i % 3) * 5}l-7-8`} stroke="#b08a2e" stroke-width="1.8" stroke-linecap="round" />)}
+  {clumps.map((x, k) => (
+    <g transform={`translate(${x} 208)`}>
+      {stalks.map(([dx, h], i) => (
+        <>
+          <path d={stalk(dx, h, i, k)} fill="none" stroke={i === 1 ? '#86a648' : '#6f8f3a'} stroke-width="6" stroke-linecap="round" />
+          <path d={leaf(dx, -h * 0.55, i % 2 ? -1 : 1) + leaf(dx + (i - 1) * 6, -h * 0.78, i % 2 ? 1 : -1)} fill="#5f9140" />
+        </>
+      ))}
+    </g>
+  ))}
+  {heaps.map((x, i) => (
+    <g transform={`translate(${x} ${216 + (i % 2) * 6})`}>
+      <path d="M-46 0Q-18-12 0-34 18-12 46 0Z" fill="#ecd48a" /><path d="M0-34Q18-12 46 0H8Q8-18 0-34Z" fill="#d9bb62" />
+    </g>
+  ))}
+  {broken && (
+    <g transform="translate(1180 212)" stroke-linecap="round" fill="none">
+      <path d={`M0 0V${-12 * u}`} stroke="#6f8f3a" stroke-width="7" /><path d={`M0 ${-12 * u}L${16 * u} 0`} stroke="#86a648" stroke-width="6" />
+      <path d={`M-4 ${-4 * u}h8M-4 ${-8 * u}h8`} stroke="#4d6a26" stroke-width="2" />
+    </g>
+  )}
+  <path d="M0 230Q600 220 1300 228T2400 224V240H0Z" fill="#a5822f" />
+</svg>

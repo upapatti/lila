@@ -1,0 +1,334 @@
+[
+  {
+    "entry": 267,
+    "pages": [
+      219
+    ],
+    "text": "Rule The product of multiplication of the arithmetical series beginning and increasing by unity and continued to the number of places, will be the variations of number with specific figures: that, divided by the number of digits and multiplied by the sum of the figures, being repeated in the places of figures and added together, will be the sum of the permutations.",
+    "footnotes": [
+      {
+        "page": 219,
+        "mark": "1",
+        "text": "Anca-páśa-vyavahára or Anca-páśá'd'hyáya, concatenation of digits: a mutual mixing of the numbers, as it were a rope or halter of numerals: their variations being likened to a coil. See Gań. and Súr.\nThe subject is more fully treated in the Gańita-caumudí of Náráyańa Pańdita."
+      },
+      {
+        "page": 219,
+        "mark": "2",
+        "text": "To find the number of the permutations and the sum or amount of them, with specific numbers. Gań. and Súr."
+      }
+    ],
+    "kind": "rule",
+    "plain": "To count the numbers that a given set of digits can make, multiply 1, 2, 3 and so on up to the number of places. For the sum of all those numbers, divide the count by the number of digits and multiply by the sum of the digits. Write the result once in each place, each time one place further along, and add.",
+    "speaker": "The rule; the page does not say that it is in verse. Note 1 is on the chapter title and cites Ganesa and Suryadasa. Its second paragraph names no commentator. Note 2 is from Ganesa and Suryadasa.",
+    "sums": [],
+    "noSums": "States a method, with no numbers. Entry 268 has the numbers.",
+    "editions": [
+      {
+        "colebrooke": "Rule The product",
+        "banerji": "Rule.² The product",
+        "verdict": "1817 leaves a gap after \"Rule\", with no stop and no sign for note 2. 1893 has both."
+      },
+      {
+        "colebrooke": "note 1: The subject is more fully treated in the Gańita-caumudí of Náráyańa Pańdita.",
+        "banerji": "",
+        "verdict": "1893 leaves this sentence out."
+      }
+    ],
+    "settled": "Checked at 300 dpi. The gap after \"Rule\" is empty, so no stop or sign is written in. Note 2 has no sign in 1817; in 1893 its sign is on this \"Rule\". The two apostrophes in \"Anca-páśá'd'hyáya\" are printed.",
+    "smallDifferences": 0
+  },
+  {
+    "entry": 268,
+    "pages": [
+      219,
+      220
+    ],
+    "text": "Example. How many variations of number can there be with two and eight? or with three, nine and eight? or with the continued series from two to nine? and tell promptly the several sums of their numbers.\nStatement 1st Example: 2. 8.\nHere the number of places is 2. The product of the series from 1 to the number of places and increasing by unity, (1, 2.) will be 2. Thus the permutations of number are found 2.\nThat product 2, multiplied by the sum of the figures, 10 [2 and 8] is 20; and divided by the number of digits 2, is 10. This, repeated in the places of figures [10 / 10] and added together, is 110; the sum of the numbers.\nStatement 2d Example: 3. 9. 8.\nThe arithmetical series is 1. 2. 3; of which the product is 6; and so many are the variations of number. That, multiplied by the sum 20, is 120; which, divided by the number of digits 3, gives 40; and this, repeated in the places of figures [40 / 40 / 40] and summed, makes 4440 the sum of the numbers.\nStatement 3d Example: 2. 3. 4. 5. 6. 7. 8. 9.\nThe arithmetical series beginning and increasing by unity is 1. 2. 3. 4. 5. 6. 7. 8. The product gives the permutation of numbers 40320. This, multiplied by the sum of the figures 44, is 1774080; and divided by the number of terms 8, is 221760; and the quotient being repeated in the eight places of figures and summed, the total is the sum of the numbers 2463999935360.",
+    "footnotes": [],
+    "kind": "example",
+    "plain": "How many numbers can be made with 2 and 8, with 3, 9 and 8, and with all the digits from 2 to 9? What does each set add up to? With 2 and 8 there are 2 numbers, and they add up to 110. With 3, 9 and 8 there are 6, and they add up to 4440. With 2 to 9 there are 40320, and they add up to 2463999975360.",
+    "speaker": "The question is the example. Worked solution; the page does not name its author. The words and numbers in square brackets are set apart on the page as additions.",
+    "sums": [
+      "1 * 2 = 2",
+      "2 + 8 = 10",
+      "2 * 10 = 20",
+      "20 / 2 = 10",
+      "10 * 10 + 10 = 110",
+      "28 + 82 = 110",
+      "1 * 2 * 3 = 6",
+      "3 + 9 + 8 = 20",
+      "6 * 20 = 120",
+      "120 / 3 = 40",
+      "40 * 100 + 40 * 10 + 40 = 4440",
+      "398 + 389 + 938 + 983 + 839 + 893 = 4440",
+      "1 * 2 * 3 * 4 * 5 * 6 * 7 * 8 = 40320",
+      "2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 = 44",
+      "40320 * 44 = 1774080",
+      "1774080 / 8 = 221760",
+      "221760 * 11111111 = 2463999975360"
+    ],
+    "editions": [
+      {
+        "colebrooke": "the sum of the numbers 2463999935360",
+        "banerji": "the sum of the numbers, 2463999975360",
+        "verdict": "1817 is wrong in one digit, 3 for 7. 221760 written in eight places and added gives 2463999975360, and so does adding up all 40320 numbers. The 3 is clear in our scan at 300 dpi."
+      }
+    ],
+    "settled": "Checked at 300 dpi and above. Both columns have their brackets printed. They are stepped, each number one place to the right of the one above, because each stands for ten times less: 10 and 10 make 110. In the third statement the worn digits are 3 and 8.",
+    "smallDifferences": 0
+  },
+  {
+    "entry": 269,
+    "pages": [
+      220
+    ],
+    "text": "Example. How many are the variations of form of the god Sambhu by the exchange of his ten attributes held reciprocally in his several hands: namely the rope, the elephant's hook, the serpent, the tabor, the skull, the trident, the bedstead, the dagger, the arrow, and the bow: as those of Hari by the exchange of the mace, the discus, the lotus and the conch?\nStatement: Number of places 10.\nIn the same mode, as above shown, the variations of form are found 3628800.\nSo the variations of form of Hari are 24.",
+    "footnotes": [
+      {
+        "page": 220,
+        "mark": "1",
+        "text": "Sambhu or Śiva is represented with ten arms, and holding in his ten hands the ten weapons or symbols here specified; and, by changing the several attributes from one hand to another, a variation may be effected in the representation of the idol: in the same manner as the image of Hari or Vishńu is varied by the exchange of his four symbols in his four hands. The twenty-four different representations of Vishńu, arising from this diversity in the manner of placing the weapons or attributes in his four hands, are distinguished by as many discriminative titles of the god allotted to those figures in the theogonies or Puráńas. It does not appear that distinct titles have been in like manner assigned to any part of the more than three millions of varied representations of Śiva.\nThe ten attributes of Śiva are, 1st, páśa, a rope or chain for binding an elephant; 2d, ancuśa, a hook for guiding an elephant; 3d, a serpent; 4th, d̀amaru, a tabor; 5th, a human skull; 6th, a trident; 7th, c'hatwánga, a bedstead, or a club in form of the foot of one; 8th, a dagger; 9th, an arrow; 10th, a bow."
+      }
+    ],
+    "kind": "example",
+    "plain": "Sambhu holds ten things in his ten hands: a rope, an elephant hook, a serpent, a tabor, a skull, a trident, a bedstead, a dagger, an arrow and a bow. In how many ways can they be exchanged among his hands? And Hari's four: the mace, the discus, the lotus and the conch? The answers are 3628800 and 24.",
+    "speaker": "The question is the example. Worked solution; the page does not name its author. Note 1 names no commentator.",
+    "sums": [
+      "1 * 2 * 3 * 4 * 5 * 6 * 7 * 8 * 9 * 10 = 3628800",
+      "1 * 2 * 3 * 4 = 24"
+    ],
+    "editions": [
+      {
+        "colebrooke": "note 1: 3d, a serpent; 5th, a human skull; 6th, a trident; 8th, a dagger; 9th, an arrow; 10th, a bow",
+        "banerji": "3rd, ahi, a serpent; 5th, kapála, a human skull; 6th, trisúla, a trident; 8th, sakti, a dagger; 9th, sara, an arrow; 10th, chápa, a bow",
+        "verdict": "1893 adds the Sanskrit names that 1817 leaves out."
+      }
+    ],
+    "settled": "Checked at 300 dpi and above. The stroke before \"damaru\" is printed at the upper left of the d. \"Sambhu\" has no accent, and \"Śiva\" has one.",
+    "smallDifferences": 0
+  },
+  {
+    "entry": 270,
+    "pages": [
+      221
+    ],
+    "text": "Rule: The permutations found as before, being divided by the combinations separately computed for as many places as are filled by like digits, will be the variations of number; from which the sum of the numbers will be found as before.",
+    "footnotes": [
+      {
+        "page": 221,
+        "mark": "1",
+        "text": "Special; being applicable when two or more of the digits are alike."
+      }
+    ],
+    "kind": "rule",
+    "plain": "When some digits are alike, count the arrangements as before. Then, for each group of like digits, count the arrangements of that many places, and divide by those counts. What is left is how many different numbers there are. Their sum is found as before.",
+    "speaker": "The rule; the page does not say that it is in verse. Note 1 names no commentator.",
+    "sums": [],
+    "noSums": "States a method, with no numbers. Entry 271 has the numbers.",
+    "editions": [
+      {
+        "colebrooke": "divided by the combinations separately computed",
+        "banerji": "divided by the permutations separately computed",
+        "verdict": "1893 is clearer. What is counted is the arrangements of the like digits, as entry 271 shows. 1893 makes the same change in the solution of 271 and in note 2 to 274."
+      }
+    ],
+    "smallDifferences": 0
+  },
+  {
+    "entry": 271,
+    "pages": [
+      221
+    ],
+    "text": "Example. How many are the numbers with two, two, one and one? and tell me quickly, mathematician their sum: also with four, eight, five, five and five; if thou be conversant with the rule of permutation of numbers.\nStatement 1st Example: 2.2.1.1.\nHere the permutations found as before (§ 267) are 24: First, two places are filled by like digits (2.2.); and the combinations for that number of places are 2. Next two other places are filled by like digits (1.1.); and the combinations for these places are also 2. Total 4. The permutations as before 24, divided by (4) the twofold combinations for two pairs of like digits, give 6 for the variations of number: viz. 2211, 2121, 2112, 1212, 1221, 1122. The sum of the numbers is found as before 9999.\nStatement 2d Example: 4.8.5.5.5.\nHere the permutations found as before are 120; which, divided by the combinations for three places 6, give the variations 20: viz. 48555, 84555, 54855, 58455, 55485, 55845, 55548, 55584, 45855, 45585, 45558, 85455, 85545, 85554, 54585, 58545, 55458, 55854, 54558, 58554.\nThe sum of the numbers comes out 1199988.",
+    "footnotes": [
+      {
+        "page": 221,
+        "mark": "2",
+        "text": "The enumeration of the possible combinations is termed prastára."
+      },
+      {
+        "page": 221,
+        "mark": "3",
+        "text": "The variations 6, multiplied by the sum of the figures 6, and divided by the number of digits 4, give 9; which being repeated in four places of figures and summed makes 9999."
+      },
+      {
+        "page": 221,
+        "mark": "4",
+        "text": "Variations 20, multiplied by the sum of the figures 27, give 540; which, divided by the number of digits 5, makes 108: and this being repeated in five places of figures and summed, yields 1199988."
+      }
+    ],
+    "kind": "example",
+    "plain": "How many numbers can be made with 2, 2, 1 and 1, and what do they add up to? And with 4, 8, 5, 5 and 5? The first set gives 6 numbers, which add up to 9999. The second gives 20, which add up to 1199988.",
+    "speaker": "The question is the example, put to a \"mathematician\". Worked solution; the page does not name its author. Notes 2, 3 and 4 name no commentator.",
+    "sums": [
+      "1 * 2 * 3 * 4 = 24",
+      "1 * 2 = 2",
+      "2 * 2 = 4",
+      "24 / 4 = 6",
+      "2 + 2 + 1 + 1 = 6",
+      "6 * 6 / 4 = 9",
+      "9 * 1111 = 9999",
+      "2211 + 2121 + 2112 + 1212 + 1221 + 1122 = 9999",
+      "1 * 2 * 3 * 4 * 5 = 120",
+      "1 * 2 * 3 = 6",
+      "120 / 6 = 20",
+      "4 + 8 + 5 + 5 + 5 = 27",
+      "20 * 27 = 540",
+      "540 / 5 = 108",
+      "108 * 11111 = 1199988",
+      "48555 + 84555 + 54855 + 58455 + 55485 + 55845 + 55548 + 55584 + 45855 + 45585 + 45558 + 85455 + 85545 + 85554 + 54585 + 58545 + 55458 + 55854 + 54558 + 58554 = 1199988"
+    ],
+    "editions": [],
+    "settled": "Checked at 300 dpi and above. After 58455 stands a comma that has lost its tail, as in the rest of the list. In note 4 the first 8 of 1199988 is broken on the left; the text and the sum 108 * 11111 both have 8.",
+    "smallDifferences": 0
+  },
+  {
+    "entry": 272,
+    "pages": [
+      221
+    ],
+    "text": "Rule: half a stanza. The series of the numbers decreasing by unity from the last to the number of places, being multiplied together, will be the variations of number, with dissimilar digits.",
+    "footnotes": [
+      {
+        "page": 221,
+        "mark": "5",
+        "text": "To find the variations for a definite number of places with indeterminate digits. Gań."
+      },
+      {
+        "page": 221,
+        "mark": "6",
+        "text": "That is, from nine. Gań. &c."
+      }
+    ],
+    "kind": "rule",
+    "plain": "If the digits are all different but not named, start from the last digit, 9, and go down by one for as many numbers as there are places. Multiply them together. The result is how many numbers there are.",
+    "speaker": "The rule is a verse (\"half a stanza\"). Note 5 is Ganesa's. Note 6, that \"the last\" is nine, is from Ganesa and others (\"&c.\").",
+    "sums": [],
+    "noSums": "States a method. Entry 273 has the numbers.",
+    "editions": [],
+    "settled": "Checked at 300 dpi. The second dot after \"&c.\" is a speck.",
+    "smallDifferences": 0
+  },
+  {
+    "entry": 273,
+    "pages": [
+      222
+    ],
+    "text": "Example. How many are the variations of number with any digits except cipher exchanged in six places of figures? If thou know, declare them.\nThe last number is nine. Decreasing by unity, for as many as are the places of figures, the statement of the series is 9. 8. 7. 6. 5. 4. The product of these is 60480.",
+    "footnotes": [
+      {
+        "page": 222,
+        "mark": "1",
+        "text": "The combinations of two dissimilar digits, excluding cipher, are 72; with three, 504; with four, 3024; with five, 15120; with six 60480."
+      }
+    ],
+    "kind": "example",
+    "plain": "How many six-place numbers can be made from any digits except zero, all different? Multiply 9, 8, 7, 6, 5 and 4: there are 60480.",
+    "speaker": "The question is the example. Worked solution; the page does not name its author. The question does not say that the digits must differ; the rule before it (272) and note 1 do. Note 1 names no commentator.",
+    "sums": [
+      "9 * 8 = 72",
+      "9 * 8 * 7 = 504",
+      "9 * 8 * 7 * 6 = 3024",
+      "9 * 8 * 7 * 6 * 5 = 15120",
+      "9 * 8 * 7 * 6 * 5 * 4 = 60480"
+    ],
+    "editions": [
+      {
+        "colebrooke": "note 1: with two different digits there are 72, with three 504, with four 3024, with five 15120, with six 60480",
+        "banerji": "",
+        "verdict": "1893 leaves this note out. Its numbers are right."
+      }
+    ],
+    "smallDifferences": 0
+  },
+  {
+    "entry": 274,
+    "pages": [
+      222
+    ],
+    "text": "Rule: a stanza and a half. If the sum of the digits be determinate, the arithmetical series of numbers from one less than the sum of the digits, decreasing by unity, and continued to one less than the places, being divided by one and so forth, and the quotients being multiplied together, the product will be equal to the variations of the number.\nThis rule must be understood to hold good, provided the sum of the digits be less than the number of places added to nine.\nA compendium only has been here delivered for fear of prolixity: since the ocean of calculation has no bounds.",
+    "footnotes": [
+      {
+        "page": 222,
+        "mark": "2",
+        "text": "To find the combinations with indeterminate digits for a definite sum and a specific number of places. Gań."
+      }
+    ],
+    "kind": "rule",
+    "plain": "If the sum of the digits is given, start from one less than that sum and go down by one, for one number fewer than there are places. Divide the first by 1, the second by 2 and so on, and multiply the results. This is how many numbers there are with no zeros in them. It holds only if the sum of the digits is less than the number of places plus 9. Only a summary is given here, for fear of being too long, since calculation is an ocean without bounds.",
+    "speaker": "The rule is a verse (\"a stanza and a half\"). The two paragraphs after it are its second stanza in the Sanskrit printed in 1893. Note 2 is Ganesa's. The page does not say that zeros are left out. The count is right only without them, and note 3 to the example after it (275) lists none.",
+    "sums": [],
+    "noSums": "States a method. Entry 275 has the numbers.",
+    "editions": [
+      {
+        "colebrooke": "Rule: a stanza and a half",
+        "banerji": "Rule: two stanzas",
+        "verdict": "The two editions count the verse differently. The Sanskrit in the 1893 edition is headed as two stanzas and prints two: the second has the limit and the closing words about the ocean."
+      }
+    ],
+    "smallDifferences": 0
+  },
+  {
+    "entry": 275,
+    "pages": [
+      222
+    ],
+    "text": "Example. How many various numbers are there, with digits standing in five places, the sum of which is thirteen? If thou know, declare them.\nHere the sum of the digits less one is 12. The decreasing series from this to one less than the number of digits, divided by unity, &c. being exhibited, the statement is 12/1 11/2 10/3 9/4. The product of their multiplication [11880/24] is equal to the variations of the number, 495.",
+    "footnotes": [
+      {
+        "page": 222,
+        "mark": "3",
+        "text": "91111, 52222, 13333; each five ways. 55111, 22333; each ten ways. 82111, 73111, 64111, 43222, 61222; each twenty ways. 72211, 53311, 44221, 44311; each thirty ways. 63211, 54211, 53221, 43321; each sixty ways. Total four hundred and ninety-five."
+      }
+    ],
+    "kind": "example",
+    "plain": "How many five-place numbers, with no zeros, have digits that add up to 13? Take 12, 11, 10 and 9, divide them by 1, 2, 3 and 4, and multiply: there are 495.",
+    "speaker": "The question is the example. Worked solution; the page does not name its author. The fraction in square brackets is set apart on the page as an addition. Note 3 lists the 18 sets of digits and how many ways each can be arranged. It names no commentator. The question does not say that zeros are left out; note 3 lists only sets without them.",
+    "sums": [
+      "13 - 1 = 12",
+      "5 - 1 = 4",
+      "12 * 11 * 10 * 9 = 11880",
+      "1 * 2 * 3 * 4 = 24",
+      "12/1 * 11/2 * 10/3 * 9/4 = 11880/24 = 495",
+      "3 * 5 + 2 * 10 + 5 * 20 + 4 * 30 + 4 * 60 = 495"
+    ],
+    "editions": [],
+    "smallDifferences": 0
+  },
+  {
+    "entry": 276,
+    "pages": [
+      222
+    ],
+    "text": "Though neither multiplier, nor divisor, be asked, nor square, nor cube, still presumptuous inexpert scholars in arithmetic will assuredly fail in [problems on] this combination of numbers.",
+    "footnotes": [],
+    "kind": "note",
+    "plain": "Nothing is asked here about multipliers, divisors, squares or cubes. Even so, conceited scholars with no skill in arithmetic are sure to fail at problems on these combinations of numbers.",
+    "speaker": "The page names no speaker and does not call this a verse. \"[problems on]\" is in square brackets, as an addition.",
+    "sums": [],
+    "noSums": "A closing remark, with no numbers.",
+    "editions": [],
+    "smallDifferences": 0
+  },
+  {
+    "entry": 277,
+    "pages": [
+      223
+    ],
+    "text": "Joy and happiness is indeed ever increasing in this world for those who have Lílávatí clasped to their throats, decorated as the members are with neat reduction of fractions, multiplication and involution, pure and perfect as are the solutions, and tasteful as is the speech which is exemplified.",
+    "footnotes": [
+      {
+        "page": 223,
+        "mark": "1",
+        "text": "By constant repetition of the text. This stanza, ambiguously expressed and bearing a double import, implies a simile: as a charming woman closely embraced, whose person is embellished by an assemblage of elegant qualities, who is pure and perfect in her conduct, and who utters agreeable discourse. See Gań."
+      }
+    ],
+    "kind": "note",
+    "plain": "Joy and happiness always grow in this world for those who have the Līlāvatī clasped to their throats. Its parts are adorned with neat reduction of fractions, multiplication and powers. Its solutions are pure and perfect, and the language of its examples is tasteful.",
+    "speaker": "Called a stanza in note 1, which explains its double meaning: the words also describe a charming woman held in a close embrace. The note cites Ganesa (\"See Gań.\"). 1893 adds another stanza in square brackets, praising Bháskara's learning. Its editor took it from another edition and thinks a pupil wrote it, so it is left out here.",
+    "sums": [],
+    "noSums": "A closing verse, with no numbers.",
+    "editions": [],
+    "smallDifferences": 0
+  }
+]

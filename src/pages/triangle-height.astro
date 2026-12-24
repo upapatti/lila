@@ -1,0 +1,61 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Court from '../scenes/Court.astro';
+import TriangleHeight from '../pieces/TriangleHeight.astro';
+import { mul, sub } from '../maths/fraction.ts';
+import { triangleHeight } from '../maths/triangle-height.ts';
+import { link } from '../data/link.ts';
+import { text } from '../pieces/show.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const a = triangleHeight(14, 15, 13)!, b = triangleHeight(9, 10, 17)!, six = sub(0, b.leftPart);
+---
+<Page theme="court" heading="The height of a triangle" title="The height of a triangle · Līlāvatī" description="Three sides are enough. Slide a pole until two leaning rods meet on it, and get the height and the exact area.">
+  <Court slot="scene" />
+  <div class="problem">
+    <p>A triangle has a base of 14 and sides of 13 and 15. How high is it, where does the upright line from the top meet the base, and what is the area?</p>
+  </div>
+  <TriangleHeight part="inside" />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 165, retold from Colebrooke’s 1817 translation.</p>
+
+  <p><strong>The rule</strong> is in entries 163 and 164. Multiply the sum of the two sides by their difference, and divide by the base. Take the result from the base and halve it: that is the part of the base beside the shorter side. Add it to the base and halve: that is the part beside the longer side. Square a side, take away the square of its part, and the square root is the height. Half the base times the height is the exact area.</p>
+  <p><strong>Why it works.</strong> The rule comes without a reason. The commentator Gaṇeśa gives one. The upright line makes two <a href={link('/triangle')}>right triangles</a> with the same height. Take the square of that height from the square of each side, and the squares of the two parts are left. So the squares of the parts are as far apart as the squares of the sides. Divide by the sum of the parts, which is the base, and you have their difference. A <a href={link('/sum-and-difference')}>sum and a difference</a> give both parts. For the area, he cuts the top off the triangle and lays it beside the lower half, as in the last step of the method above.</p>
+
+  <h2>A triangle with a surprise</h2>
+  <div class="problem">
+    <p>The sides are 10 and 17, and the base is 9. Find the two parts of the base, the height and the area.</p>
+  </div>
+  <p class="credit">Entry 166, retold from the same translation.</p>
+
+  <TriangleHeight part="outside" />
+
+  <p>The 17 leans so far over that the top of the triangle is not above the base at all. Drop a line from the top, and it lands on the ground outside. The rule still works. Its division gives {text(b.quotient)}, which is more than the whole base, so the first part comes out as less than nothing.</p>
+  <p>The book does not throw this answer away. It says that the part is {text(six)}, that it is negative, and what that means: it lies “in the contrary direction”. From the foot of the line, the near end of the base should lie to the left. It lies {text(six)} to the right instead, on the same side as the far end. So the two parts overlap, and to make the base you take the smaller from the larger: {text(b.rightPart)} − {text(six)} = 9.</p>
+  <p>Now stand the 10 on the other side of the line. The base becomes 21, and the parts are still {text(six)} and {text(b.rightPart)}. The two triangles have traded numbers: with a base of 9 the rule’s division gives 21, and with a base of 21 it gives 9.</p>
+
+  <details>
+    <summary>The solutions in words</summary>
+    <p>For the first triangle, 15 and 13 add up to {text(a.sum)} and differ by {text(a.difference)}. Their product is {text(a.product)}, and divided by 14 it is {text(a.quotient)}. Half of 14 − {text(a.quotient)} is {text(a.rightPart)}, and half of 14 + {text(a.quotient)} is {text(a.leftPart)}. The square of 13 less the square of {text(a.rightPart)} is {text(a.heightSquared)}, so the height is {text(a.height!)}. Half the base is 7, and 7 × {text(a.height!)} = {text(a.area!)}.</p>
+    <p>For the second, 17 and 10 add up to {text(b.sum)} and differ by {text(b.difference)}. Their product is {text(b.product)}, and divided by 9 it is {text(b.quotient)}. Take 9 from {text(b.quotient)} and halve: {text(six)}, the other way. Add 9 to {text(b.quotient)} and halve: {text(b.rightPart)}. The square of 17 is 289, less {text(mul(b.rightPart, b.rightPart))} is {text(b.heightSquared)}. The square of 10 is 100, less {text(mul(six, six))} is {text(b.heightSquared)} again. So the height is {text(b.height!)}, and half of 9 × {text(b.height!)} is {text(b.area!)}.</p>
+    <p>In modern notation, with base c, sides a and b, x the part beside a, and height h:</p>
+    <div class="scroll" set:html={tex('x = \\frac{1}{2}\\left(c + \\frac{(a+b)(a-b)}{c}\\right)')} />
+    <div class="scroll" set:html={tex('h = \\sqrt{a^2 - x^2}, \\qquad \\text{area} = \\frac{c\\,h}{2}')} />
+    <p>If x comes out negative, the line falls outside the base at that end.</p>
+  </details>
+  <details>
+    <summary>When there is no answer</summary>
+    <p>Three lengths make a triangle only if each is shorter than the other two together. Entry 162 gives 3, 6 and 9 as an example that fails: laid on the ground, the rods of 3 and 6 only just cover the 9.</p>
+    <p>The square of the height always comes out exactly, but its square root may not. With a base of 6 and sides of 5 and 7 the square of the height is 24. No whole number or fraction has the square 24, so the height is about 4.9.</p>
+  </details>
+  <Source entries={[163, 164, 165, 166]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 163 to 166, pages 69 to 72. Entry 162 is on page 69. Entries 163 and 164 are one rule in two verses. The reason for the parts and the cutting for the area are in note 4 to entry 164, signed Gaṇeśa. The note goes on with a second argument by Sūryadāsa, who gets the difference of the parts from the inverse rule of three.</p>
+    <p>That note says to subtract “the square of the other side”. The sense needs “from the square of the other side”. The 1893 edition has the same words. Its editor adds the rule in algebra, without the case where the line falls outside.</p>
+    <p>For entry 166, the note by Gaṇeśa says that both parts lie on the same side of the line, so the smaller is inside the larger and is negative compared with it. Sūryadāsa adds that to add two parts of opposite kinds, you take their difference. For the area, Gaṇeśa says only that the same rule holds when the triangle leans over like this. Taking one half box from another is our way to see it.</p>
+    <p>Bhāskara’s algebra book, the <cite>Vīja-gaṇita</cite>, has the rule for subtracting negative numbers in entry 5 (page 132 of the same volume). There the commentator Kṛṣṇa quotes this very line of the <cite>Līlāvatī</cite> to say what “negative” means: the opposite, as west is of east.</p>
+    <p>A note to entry 163 says that the rule comes from Brahmagupta. It is his rule 22 (page 297 of the same volume). It divides the difference of the squares of the sides by the base, which is the same thing. The triangle of 14, 13 and 15 is there too, in a note by the commentator Chaturveda.</p>
+    <p>The pole, the leaning rods, the bars and the swinging of the shorter side are ours, and so are the colours and the courtyard. So are the triangles with base 6 and base 21. The book’s figures have no pole to move. They show the finished triangle with its upright line.</p>
+  </Source>
+</Page>

@@ -1,0 +1,1409 @@
+[
+  {
+    "entry": 133,
+    "pages": [
+      154,
+      155
+    ],
+    "text": "Rule: A side is assumed. The other side, in the rival direction, is called the upright, whether in a triangle or tetragon, by persons conversant with the subject.",
+    "footnotes": [
+      {
+        "page": 154,
+        "mark": "1",
+        "text": "Cshétra-vyavahára, determination of plane figure. Cshétra, as expounded by Gańéśa, signifies plane surface, bounded by a figure; as triangle, &c. Vyavahára is the ascertainment of its dimensions, as diagonal, perpendicular, area, &c.\nRanganát'ha distinguishes the sorts of plane figure, precisely as the commentator of Brahmegupta. See Chat. on Brahm. 12, § 21. Gańéśa says plane figure is four-fold; triangle, quadrangle, circle and bow. Triangle (tryasra, tricóna or tribhuja) is a figure containing (tri) three (asra or cóna) angles, and consisting of as many (bhuja) sides. Quadrangle or tetragon (chaturasra, chaturcóna, chaturbhuja) is a figure comprising (chatur) four (asra, &c.) angles or sides. The circle and bow (he observes) need no definition. Triangle is either (játya) rectangular, as that which is first treated of in the text; or it is (tribhuja) trilateral [and oblique] like the fruit of the Śrĭngát́a (Trapa natans). This again is distinguished according as the (lamba) perpendicular falls within or without the figure: viz. antar-lamba, acutangular; bahirlamba, obtusangular. Quadrangle also is in the first place twofold: with equal, or with unequal, diagonals. The first of these, or equi-diagonal tetragon (sama-carńa) comprises four distinctions: 1st. sama-chaturbhuja, equilateral, a square; 2d. vishama-chaturbhuja, a trapezium; 3d. áyata-dírgha-chaturasra, oblong quadrangle, an oblique parallelogram; 4th, áyata-sama-lamba, oblong with equal perpendiculars; that is, a rectangle. The second sort of quadrangle, or the tetragon with unequal diagonals, (vishama-carńa,) embraces six sorts: 1st. sama-chaturbhuja, equilateral, a rhomb; 2d. sama-tribhuja, containing three sides equal; 3d. sama-dwi-dwi-bhuja, consisting of two pairs of equal sides, a rhomboid; 4th. sama-dwi-bhuja, having two sides equal; 5th. vishama-chaturbhuja, composed of four unequal sides, a trapezium; 6th. sama-lamba, having equal perpendiculars, a trapezoïd. The several sorts of figures, observes the commentator, are fourteen; the circle and bow being but of one kind each. He adds, that pentagons (panchásra), &c. comprise triangles [and are reducible to them]."
+      },
+      {
+        "page": 154,
+        "mark": "2",
+        "text": "Báhu, dósh, bhuja and other synonyma of arm are used for the leg of a triangle, or side of a quadrangle or polygon: so called, as resembling the human arm. Gań. and Súr."
+      },
+      {
+        "page": 155,
+        "mark": "1",
+        "text": "Either leg being selected to retain this appellation, the others are distinguished by different denominations. That, which proceeds in the opposite direction, meaning at right angles, is called cót́i, uchch'hraya, uchch'hrĭti, or any other term signifying upright or elevated. Both are alike sides of the triangle or of the tetragon, differing only in assumed situation and name.—Gań. and Súr. The cót́i or upright is the cathetus."
+      }
+    ],
+    "unclear": [
+      "Note 1 on page 154: its sign is on the title \"Plane Figure.\", not in the text of the entry.",
+      "Note 1 on page 154: the mark over the i of \"trapezoïd\" looks like a short bar; read as a diaeresis with its dots run together."
+    ]
+  },
+  {
+    "entry": 134,
+    "pages": [
+      155
+    ],
+    "text": "The square-root of the sum of the squares of those legs is the diagonal. The square-root, extracted from the difference of the squares of the diagonal and side, is the upright: and that, extracted from the difference of the squares of the diagonal and upright, is the side.",
+    "footnotes": [
+      {
+        "page": 155,
+        "mark": "2",
+        "text": "A thread or oblique line from the two extremities of the legs, joining them, is the carńa, also termed śruti, śravańa, or by any other words importing ear. It is the diagonal or diameter of a tetragon.—Súr. Rang. &c. Or, in the case of a triangle, it is the diagonal of the parallelogram, whereof the triangle is the half: and is the hypothenuse of a right-angled triangle."
+      },
+      {
+        "page": 155,
+        "mark": "3",
+        "text": "The rule concerns (játya) rectangular triangles. The proof is given both algebraically and geometrically by Gańéśa; and the first demonstration is exhibited, both with and without algebra, by Súryadáśa. Ranganát'ha cites one of those demonstrations from his own brother Camalácara; and the other from his father Nrĭsinha, in the Vártica, or critical remarks on the (Vásaná) annotations of the Śirómańi; and censures the Śrĭngára-tilaca for denying any proof of the rule besides experience. Bháscara has himself given a demonstration of the rule in his algebraical work. Vij. Gań. § 146."
+      },
+      {
+        "page": 155,
+        "mark": "*",
+        "text": "Cshétragatópapatti, geometrical demonstration.\nUpapatti avyacta-criyayá, proof by algebra."
+      }
+    ],
+    "unclear": [
+      "Note 3: \"Vij.\" seems to have plain dots here, with no accent, unlike \"Víj.\" in note 5 on the same page."
+    ]
+  },
+  {
+    "entry": 135,
+    "pages": [
+      155
+    ],
+    "text": "Twice the product of two quantities, added to the square of their difference, will be the sum of their squares. The product of their sum and difference will be the difference of their squares: as must be every where understood by the intelligent calculator.",
+    "footnotes": [
+      {
+        "page": 155,
+        "mark": "4",
+        "text": "A stanza of six verses of anushtubh metre."
+      },
+      {
+        "page": 155,
+        "mark": "5",
+        "text": "Gańéśa here also gives both an algebraic and a geometrical proof of the latter rule; and an algebraical one only of the first. See Víj. Gań. under § 148; whence the latter demonstration is borrowed; and § 147, where the first of the rules is given and demonstrated."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 136,
+    "pages": [
+      155,
+      156
+    ],
+    "text": "Example. Where the upright is four and the side three, what is the hypotenuse? Tell me also the upright from the hypotenuse and side; and the side from the upright and hypotenuse.\nStatement: [Figure: right triangle, 4 on the upright, 3 on the base] Side 3; Upright 4. Sum of their squares 25. Or product of the sides, doubled, 24; square of the difference 1: added together, 25. The square-root of this is the hypotenuse 5.\n[Figure: right triangle, 5 on the hypotenuse, 3 on the base] Difference of the squares [of 5 and 3] 16. Or sum 8, multiplied by the difference 2, makes 16. Its square-root is the upright 4.\n[Figure: right triangle, 4 on the upright, 5 on the hypotenuse] Difference of squares, found as before, 9. Its square root is the side 3.",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 137,
+    "pages": [
+      156
+    ],
+    "text": "Example. Where the side measures three and a quarter; and the upright, as much; tell me, quickly, mathematician, what is the length of the hypotenuse?\nStatement: [Figure: right triangle, 13/4 on the upright, 13/4 on the base] Sum of the squares 338/16 or 169/8. Since this has no [assignable] root, the hypotenuse is a surd. A method of finding its approximate root [follows:]",
+    "footnotes": [],
+    "unclear": [
+      "A faint dot after \"[follows:]\" may be a full stop or a speck; left out."
+    ]
+  },
+  {
+    "entry": 138,
+    "pages": [
+      156
+    ],
+    "text": "Rule: From the product of numerator and denominator, multiplied by any large square number assumed, extract the square-root: that, divided by the denominator taken into the root of the multiplier, will be an approximation.\nThis irrational hypotenuse 169/8 [is proposed]. The product of its numerator and denominator is 1352. Multiplied by a myriad (the square of a hundred), the product is 23520000. Its root is 3677 nearly. This divided by the denominator taken into the square-root of the multiplier, viz. 800, gives the approximate root 4 477/800. It is the hypotenuse. So in every similar instance.",
+    "footnotes": [
+      {
+        "page": 156,
+        "mark": "1",
+        "text": "If the surd be not a fraction, unity may be put for the denominator, and the rule holds good. Gań."
+      },
+      {
+        "page": 156,
+        "mark": "2",
+        "text": "Here two quantities are assumed: the denominator and the arbitrary square number. The multiplication of the numerator by the denominator is equivalent to the multiplication of the fraction by the denominator twice; that is, by the square of the denominator. The surd, having been thus multiplied by that and the arbitrary number, both squares, the square-root of the product is divided by the denominator and by the root of the arbitrary number. The quotient is the root of the irrational quantity.—Gań. &c. A like rule occurs in Śríd'hara's compendium.—Gań. sár. § 138."
+      },
+      {
+        "page": 156,
+        "mark": "3",
+        "text": "The remainder being unnoticed."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 139,
+    "pages": [
+      157
+    ],
+    "text": "Rule. A side is put. From that multiplied by twice some assumed number, and divided by one less than the square of the assumed number, an upright is obtained. This, being set apart, is multiplied by the arbitrary number, and the side as put is subtracted; the remainder will be the hypotenuse. Such a triangle is termed rectangular.",
+    "footnotes": [
+      {
+        "page": 157,
+        "mark": "1",
+        "text": "Either the side or upright being given, to find the other two sides.—Súr. To find the upright and hypotenuse, from the side; or the side and hypotenuse from the upright.—Gań. The problem is an indeterminate one, as is intimated by the author. The second rule is in substance the same with Brahmegupta's for the upright and diagonal of a rectangle. See Brahm. 12, § 35.\nSúryadása demonstrates the first rule thus: 'In some triangle (which should be less than that which has the given side) the upright is taken at double of some assumed number, and the side is taken at one less than the assumed number. Then make proportion, \"as this side to this upright, so is the given side to its upright.\" Whence the given side, multiplied by twice the assumed number, and divided by one less than its square, is the upright. When this upright so found is multiplied by the assumed number, the product is the sum of the side and hypotenuse: when divided by it, the quotient is the difference of the side and hypotenuse: for they increase and decrease by virtue of that assumed number. Thus, subtracting the given side from that sum, the remainder is the hypotenuse: or, adding it to the difference, the sum is the hypotenuse. Súr.\nThe demonstration of the second method is given by Gańéśá, and similarly by Súryadása and Ranganát'ha. 'Assume any number for the difference between the upright and hypotenuse. The difference of their squares (which is equal to the square of the given side) being divided by that assumed difference, the quotient is the sum of the upright and hypotenuse. For the difference of the squares is equal to the product of the sum and difference of the roots. (§ 135.) The upright and hypotenuse are therefore found by the rule of concurrence' (§ 55). Gań. &c."
+      }
+    ],
+    "unclear": [
+      "The paragraph \"The demonstration of the second method\" stands first among the notes on page 158 with no sign; read as the end of note 1 from page 157.",
+      "Note 1: the quotation opened before \"In some triangle\" has no closing mark.",
+      "Note 1, page 158: \"Gańéśá\" has an accent after the last a as well."
+    ]
+  },
+  {
+    "entry": 140,
+    "pages": [
+      157
+    ],
+    "text": "Or a side is put. Its square, divided by an arbitrary number, is set down in two places: and the arbitrary number being added and subtracted, and the sum and difference halved, the results are the hypotenuse and upright. Or, in like manner, the side and hypotenuse may be deduced from the upright. Both results are rational quantities.",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 141,
+    "pages": [
+      157,
+      158
+    ],
+    "text": "Example. The side being in both cases twelve, tell quickly, by both methods, several uprights and hypotenuses, which shall be rational numbers.\nStatement: Side 12. Assumption 2. The side, multiplied by twice that, viz. 4, is 48. Divide by the square of the arbitrary number less one, viz. 3, the quotient is the upright 16. This upright, multiplied by the assumed number, is 32: from which subtract the given side, the remainder is the hypotenuse 20. See [Figure: right triangle, 16 on the upright, 20 on the hypotenuse, 12 on the base]\nAssume three. The upright is 9; and hypotenuse 15. Or, putting five, the upright is 5, and hypotenuse 13.\nBy the second method: the side, as put, 12. Its square 144. Divide by 2, the arbitrary number being two, the quotient is 72. Add and subtract the arbitrary number, and halve the sum and difference: the hypotenuse and upright are found: viz. upright 35, hypotenuse 37. See [Figure: right triangle, 35 on the upright, 37 on the hypotenuse, 12 on the base]\nAssume four. The upright is 16, and hypotenuse 20. Assuming six, the upright is 9 and hypotenuse 15.",
+    "footnotes": [
+      {
+        "page": 158,
+        "mark": "1",
+        "text": "In like manner, if the upright be given, 16. Its square 256, divided by the arbitrary number 2, is 128. The arbitrary number subtracted and added, makes 126 and 130; which halved gives the side 63 and hypotenuse 65. Gang. and Súr."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 142,
+    "pages": [
+      158
+    ],
+    "text": "Rule: Twice the hypotenuse taken into an arbitrary number, being divided by the square of the arbitrary number added to one, the quotient is the upright. This taken apart is to be multiplied by the number put: the difference between the product and the hypotenuse is the side.",
+    "footnotes": [
+      {
+        "page": 158,
+        "mark": "2",
+        "text": "From the hypotenuse given, to find the side and upright in rational numbers.—Gań. The problem is an indeterminate one."
+      },
+      {
+        "page": 158,
+        "mark": "3",
+        "text": "Let the upright in a figure be any assumed number doubled; and the hypotenuse be unity added to the square of that arbitrary number. Thence a proportion, as before: If with this hypotenuse, this upright; then with the given hypotenuse, what is the upright? It is consequently found: viz. twice the given hypotenuse multiplied by the arbitrary number, and divided by the square of that number with unity added to it. If that be multiplied by the arbitrary number, the product is the sum of the hypotenuse and side; if divided by it, their difference. Hence, by the rule of concurrence (§ 55), the side and hypotenuse are found. But here, for brevity, the hypotenuse, being already known, is subtracted from the sum of that and the side. Súr."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 143,
+    "pages": [
+      158,
+      159
+    ],
+    "text": "Example: Hypotenuse being measured by eighty-five, say promptly, learned man, what uprights and sides will be rational?\nStatement: The hypotenuse 85, being doubled, is 170; and multiplied by an arbitrary number two, is 340. This, divided by the square of the arbitrary number added to one, viz. 5, is the upright 68. This upright, multiplied by the arbitrary number, makes 136: and subtracting the hypotenuse, the side comes out 51. See [Figure: right triangle, 68 on the upright, 85 on the hypotenuse, 51 on the base]\nOr putting four, the upright will be 40; and side 75. See [Figure: right triangle, 40 on the upright, 85 on the hypotenuse, 75 on the base]",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 144,
+    "pages": [
+      159
+    ],
+    "text": "Rule: Or else hypotenuse is doubled and divided by the square of an assumed number added to one. Hypotenuse, less that quotient, is the upright. The same quotient, multiplied by the assumed number, is the side.\nThe same hypotenuse 85. Putting two, the upright and side are 51 and 68. Or, with four, they are 75 and 40.\nHere the difference between side and upright is in name only, and not essential.",
+    "footnotes": [
+      {
+        "page": 159,
+        "mark": "1",
+        "text": "The assumed upright in the small triangle was before taken at twice a number put. The assumption is now two, and hypotenuse is put as there stated. Then proportion being made as before, the quotient is multiplied by the arbitrary number, because, in comparison with the preceding, it was just so much less. The quotient, as it comes out, is the difference between the hypotenuse and side: and, that being subtracted from the hypotenuse, the residue is the side.—Súr. This and the preceding rule are founded on the same principle; differing only in the order of the operation and names of the sides: the same numbers come out for the side and upright in one mode, which were found for the upright and side by the other."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 145,
+    "pages": [
+      159
+    ],
+    "text": "Rule: Let twice the product of two assumed numbers be the upright; and the difference of their squares, the side: the sum of their squares will be the hypotenuse, and a rational number.",
+    "footnotes": [
+      {
+        "page": 159,
+        "mark": "2",
+        "text": "Having taught the mode of finding a third side, from any two, of hypotenuse, upright and side; and in like manner from one, the other two; the author now shows a method of finding all three rational [none being given.]—Gań. The problem is an indeterminate one."
+      },
+      {
+        "page": 159,
+        "mark": "3",
+        "text": "The demonstration is by resolution of a quadratic equation involving several unknown: Let the length of the side be ya 1, and that of the upright ca 1. The sum of their squares is ya v 1 ca v 1. It is a square quantity. Putting it equal to ni v 1, the root of this side of the equation is ni 1; and those of the other side are to be found by the rule of the affected square. Assuming either term for the affected square, the other will be the additive. Let ya v 1 be the proposed square, and ca v 1 the additive. Then the coefficient being a square, the roots are to be found by the rule (Víj. gán. § 95). Here a fraction of ca is put; an arbitrary number for the numerator, and another arbitrary one for the denominator. For instance ca 2/3. Then by the method taught (Víj. gań. § 95) the least and greatest roots come out ca 5/12, ca 13/12 Here, in the place of the numerator of the least root, is the difference of the squares of the assumed numbers; and, in that of the denominator, twice their product. So, in place of the numerator of the greatest root, is the sum of the squares; and, in that of the denominator, twice the product. The least root is the value of ya, the fraction ca 5/12. Then, by the pulverizer, the multiplier and quotient come out 5 and 12. The multiplier is the value of ya and is the side. The quotient is the value of ca and is the upright 12. Substituting with it for ca in the greatest root, this is found 13. It is the value of ni and is the hypotenuse. Thus the side, upright and hypotenuse are obtained 5, 12, 13. This is the operation directed by the rule, § 145. Gań."
+      },
+      {
+        "page": 159,
+        "mark": "*",
+        "text": "Vij. gań. ch. 3."
+      },
+      {
+        "page": 160,
+        "mark": "*",
+        "text": "Vija-gańita, ch. 2."
+      }
+    ],
+    "unclear": [
+      "Note 3: in the first (Víj. gán. § 95), on page 159, the accent is over the a; in the second, on page 160, it is over the n.",
+      "Note 3: no full stop is visible after ca 13/12.",
+      "Both * notes: the small mark over the first i of Vij. and Vija may be a dot or an accent."
+    ]
+  },
+  {
+    "entry": 146,
+    "pages": [
+      160
+    ],
+    "text": "Example. Tell quickly, friend, three numbers, none being given, with which as upright, side and hypotenuse, a rectangular triangle may be [constructed.]\nStatement. Let two numbers be put, 1 and 2. From these the side, upright and hypotenuse are found, 4, 3, 5. Or, putting 2 and 3, the side, upright and hypotenuse deduced from them, are 12, 5, 13. Or let the assumed numbers be 2 and 4: from which will result 16, 12, 20. In like manner, manifold [answers are obtained].",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 147,
+    "pages": [
+      160
+    ],
+    "text": "Rule. The square of the ground intercepted between the root and tip, is divided by the [length of the] bambu; and the quotient severally added to, and subtracted from, the bambu: the moieties [of the sum and difference] will be the two portions of it representing hypotenuse and upright.",
+    "footnotes": [
+      {
+        "page": 160,
+        "mark": "1",
+        "text": "The sum of hypotenuse and upright being known, as also the side, to discriminate the hypotenuse and upright.—Gań. The rule bears reference to the example which follows."
+      },
+      {
+        "page": 160,
+        "mark": "2",
+        "text": "The height from the root to the fracture is the upright. The remaining portion of the bambu is hypotenuse. The whole bambu, therefore, is the sum of hypotenuse and upright. The ground intercepted between the root and tip is the side: it is equal to the square root of the difference between the squares of the hypotenuse and upright. Hence the square of the side, divided by the sum of the hypotenuse and side, is their difference [§ 135]. With these (sum and difference) the upright and hypotenuse are found by the rule of concurrence (§ 55). Gań."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 148,
+    "pages": [
+      160,
+      161
+    ],
+    "text": "Example. If a bambu, measuring thirty-two cubits and standing upon level ground, be broken in one place, by the force of the wind, and the tip of it meet the ground at sixteen cubits: say, mathematician, at how many cubits from the root is it broken?\nStatement. Bambu 32. Interval between the root and tip of the bambu 16. It is the side of the triangle. Proceeding as directed, the upper and lower portions of the bambu are found 20 and 12. See figure [Figure: right triangle, right angle at the lower left, its upright continued upward beyond the triangle, its hypotenuse a dotted line from a point on the upright down to the right end of the base; 20 on the left of the upper part of the upright, 32 set sideways on the left of the upright near the point where the dotted line meets it, 20 set slantwise above the dotted line, 12 on the left of the lower part of the upright, 16 under the base]",
+    "footnotes": [
+      {
+        "page": 160,
+        "mark": "3",
+        "text": "See Arithm. of Brahmegupta under § 41; and Víj.-gań. § 124; where the same example occurs."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 149,
+    "pages": [
+      161
+    ],
+    "text": "Rule. The square [of the height] of the pillar is divided by the distance of the snake from his hole; the quotient is to be subtracted from that distance. The meeting of the snake and peacock is from the snake's hole half the remainder, in cubits.",
+    "footnotes": [
+      {
+        "page": 161,
+        "mark": "1",
+        "text": "The sum of the side and hypotenuse being known, as also the upright, to discriminate the hypotenuse and side. Gań."
+      },
+      {
+        "page": 161,
+        "mark": "2",
+        "text": "The rule bears reference to the example which follows. The principle is the same with that of the preceding rule."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 150,
+    "pages": [
+      161
+    ],
+    "text": "Example. A snake's hole is at the foot of a pillar, and a peacock is perched on its summit. Seeing a snake, at the distance of thrice the pillar, gliding towards his hole, he pounces obliquely upon him. Say quickly at how many cubits from the snake's hole do they meet, both proceeding an equal distance?\nStatement. Pillar 9. It is the upright. Distance of the snake from his hole 27. It is the sum of hypotenuse and side. Proceeding as directed, the meeting is found in cubits; viz. 12. See figure [Figure: right triangle, right angle at the lower left, its base continued to the right beyond the triangle; 15 set slantwise above the hypotenuse, 9 on the left of the upright, 12 inside the triangle above the base, 15 above the continued part of the base, 27 under the whole base line]",
+    "footnotes": [
+      {
+        "page": 161,
+        "mark": "3",
+        "text": "This occurs also in some copies of the Víja-gańita, after § 139; as appears from the commentary of Súryadása, giving an interpretation of it in that place. It is borrowed from the Arithm. of Brahmegupta under § 41, with a change of a snake and a peacock substituted for a rat and a cat."
+      },
+      {
+        "page": 161,
+        "mark": "4",
+        "text": "Subtracted from the sum of hypotenuse and side, this leaves 15 for the hypotenuse. The snake had proceeded the same distance of 15 cubits towards his hole, as the peacock in pouncing upon him. Their progress is therefore equal. Súr."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 151,
+    "pages": [
+      162
+    ],
+    "text": "Rule. The quotient of the square of the side divided by the difference between the hypotenuse and upright is twice set down: and the difference is subtracted from the quotient [in one place] and added to it [in the other]. The moieties [of the remainder and sum] are in their order the upright and hypotenuse.\nThis is to be generally applied by the intelligent mathematician.",
+    "footnotes": [
+      {
+        "page": 162,
+        "mark": "1",
+        "text": "The difference between the hypotenuse and upright being known, as also the side, to find the upright and hypotenuse. Gań."
+      },
+      {
+        "page": 162,
+        "mark": "2",
+        "text": "The demonstration, distinctly set forth under a preceding rule, is applicable to this. Gań."
+      },
+      {
+        "page": 162,
+        "mark": "3",
+        "text": "Beginning from the instance of the broken bambu (§ 147) and including what follows. Gań."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 152,
+    "pages": [
+      162
+    ],
+    "text": "Friend, the space, between the lotus [as it stood] and the spot where it is submerged, is the side. The lotus as seen [above water] is the difference between the hypotenuse and upright. The stalk is the upright: for the depth of water is measured by it. Say, what is the depth of water?",
+    "footnotes": [
+      {
+        "page": 162,
+        "mark": "4",
+        "text": "The sides, constituting the figure in the example which follows, are here set forth, to assist the apprehension of the student. Súr. and Gań."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 153,
+    "pages": [
+      162
+    ],
+    "text": "Example. In a certain lake swarming with ruddy geese and cranes, the tip of a bud of lotus was seen a span above the surface of the water. Forced by the wind, it gradually advanced, and was submerged at the distance of two cubits. Compute quickly, mathematician, the depth of water.\nStatement: Diff. of hypotenuse and upright 1/2 cubit. Side 2 cubits. Proceeding as directed, the upright and hypotenuse are found, viz. upright 15/4. It is the depth of water. Adding to it the height of the bud, the hypotenuse comes out 17/4. See [Figure: right triangle standing on its point, right angle at the upper left, its side along the top and its upright on the left, the upright continued a little above the top side; 1/2 on the left of the continued part of the upright, 2 above the top side, 15/4 on the left of the upright, 17/4 on the right of the hypotenuse]",
+    "footnotes": [
+      {
+        "page": 162,
+        "mark": "5",
+        "text": "See Arithm. of Brahm. under § 41; and Víj.-gań. § 125: where the same example is inserted."
+      },
+      {
+        "page": 162,
+        "mark": "6",
+        "text": "Anas Casarca."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 154,
+    "pages": [
+      162,
+      163
+    ],
+    "text": "Rule. The height of the tree, multiplied by its distance from the pond, is divided by twice the height of the tree added to the space between the tree and pond: the quotient will be the measure of the leap.",
+    "footnotes": [
+      {
+        "page": 162,
+        "mark": "7",
+        "text": "The sum of the hypotenuse and upper portion of the upright being given, and the lower portion being known; as also the side: to discriminate the portion of the upright from the hypotenuse.—Gań. As in several preceding instances, a reference to the example is requisite to the understanding of the rule. The same problem occurs in Brahmegupta's Arithmetic, § 39; and is repeated in the Víja-gańita, § 126."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 155,
+    "pages": [
+      163
+    ],
+    "text": "Example. From a tree a hundred cubits high, an ape descended and went to a pond two hundred cubits distant: while another ape, vaulting to some height off the tree, proceeded with velocity diagonally to the same spot. If the space travelled by them be equal, tell me, quickly, learned man, the height of the leap, if thou have diligently studied calculation.\nStatement: Tree 100 cubits. Distance of it from the pond 200. Proceeding as directed, the height of the leap comes out 50. See [Figure: right triangle, right angle at the lower left, the upper part of the upright dotted and the lower part solid, the hypotenuse dotted, the base solid, 50 beside the dotted part of the upright, 250 along the hypotenuse, 100 beside the solid part of the upright, 200 under the base]",
+    "footnotes": [
+      {
+        "page": 163,
+        "mark": "*",
+        "text": "The hypotenuse is 250: and the entire upright 150."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 156,
+    "pages": [
+      163
+    ],
+    "text": "Rule. From twice the square of the hypotenuse subtract the sum of the upright and side multiplied by itself, and extract the square-root of the remainder. Set down the sum twice, and let the root be subtracted in one place and added in the other. The moieties will be measures of the side and upright.",
+    "footnotes": [
+      {
+        "page": 163,
+        "mark": "2",
+        "text": "Hypotenuse being known, as also the sum of the side and upright, or their difference; to discriminate those sides. Gań."
+      },
+      {
+        "page": 163,
+        "mark": "3",
+        "text": "In like manner, the difference of the side and upright being given, the same rule is applicable.—Gań. Using the difference instead of the sum.\nThe principle of the rule is this: the square of the hypotenuse is the sum of the squares of the sides. But the sum of the squares, with twice the product of the sides added to it, is the square of the sum; and, with the same subtracted, is the square of the difference. Hence, cancelling equal quantities affirmative and negative, twice the square of the hypotenuse will be the sum of the squares of the sum and difference. Therefore, subtracting from twice the square of hypotenuse the square of the sum, the remainder is the square of the difference; or conversely, subtracting the square of the difference, the residue is the square of the sum. The square-root is the sum or the difference. With these, the sides are found by the rule of concurrence. Gań. and Súr."
+      }
+    ],
+    "unclear": [
+      "Note 3: a faint grey mark follows the full point in 'square of the difference. Hence'; taken as a speck."
+    ]
+  },
+  {
+    "entry": 157,
+    "pages": [
+      163
+    ],
+    "text": "Example. Where the hypotenuse is seven above ten; and the sum of the side and upright, three above twenty; tell them to me, my friend.\nStatement: Hypotenuse 17. Sum of side and upright 23. Proceeding as directed, the side and upright are found 8 and 15. See [Figure: right triangle, right angle at the lower left, 17 beside the hypotenuse, 8 beside the upright, 15 under the base]",
+    "footnotes": [],
+    "unclear": [
+      "A second dot stands above the full point after 'my friend'; taken as a speck, not a colon."
+    ]
+  },
+  {
+    "entry": 158,
+    "pages": [
+      164
+    ],
+    "text": "Example. Where the difference of the side and upright is seven and hypotenuse is thirteen, say quickly, eminent mathematician, what are the side and upright?\nStatement. Difference of side and upright 7. Hypotenuse 13. Proceeding as directed, the side and upright come out 5 and 12. See [Figure: right triangle, right angle at the lower left, 12 beside the upright, 13 beside the hypotenuse, 5 under the base]",
+    "footnotes": [
+      {
+        "page": 164,
+        "mark": "1",
+        "text": "This example of a case where the difference of the sides is given, is omitted by Súryadása, but noticed by Gańéśa. Copies of the text vary; some containing, and others omitting, the instance."
+      }
+    ],
+    "unclear": [
+      "Note 1: faint grey marks after 'omitted', 'text' and 'omitting,' are taken as specks."
+    ]
+  },
+  {
+    "entry": 159,
+    "pages": [
+      164
+    ],
+    "text": "Rule. The product of two erect bambus being divided by their sum, the quotient is the perpendicular from the junction [intersection] of threads passing reciprocally from the root [of one] to the tip [of the other.] The two bambus, multiplied by an assumed base, and divided by their sum, are the portions of the base on the respective sides of the perpendicular.",
+    "footnotes": [
+      {
+        "page": 164,
+        "mark": "2",
+        "text": "Having taught fully the method of finding the sides in a right-angled triangle, the author next propounds a special problem.—Gań. To find the perpendicular, the base being unknown.—Súr."
+      },
+      {
+        "page": 164,
+        "mark": "3",
+        "text": "Lamba, Avalamba, Valamba, Ad'hólamba, the perpendicular."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 160,
+    "pages": [
+      164,
+      165
+    ],
+    "text": "Example. Tell the perpendicular drawn from the intersection of strings stretched mutually from the roots to the summits of two bambus fifteen and ten cubits high standing upon ground of unknown extent.\nStatement: Bambus 15, 10. The perpendicular is found 6.\nNext to find the segments of the base: let the ground be assumed 5; the segments come out 3 and 2. Or putting 10, they are 6 and 4. Or taking 15, they are 9 and 6. See the figures [Figure: two uprights on one base, the left one taller, a slanted line from the top of each to the foot of the other, a perpendicular from their crossing to the base, 15 beside the left upright, 10 beside the right upright, 6 set sideways on the perpendicular, 3 under the left part of the base, 2 under the right part of the base] [Figure: two uprights on one base, the left one taller, a slanted line from the top of each to the foot of the other, a perpendicular from their crossing to the base, 15 beside the left upright, 10 beside the right upright, 6 set sideways on the perpendicular, 6 under the left part of the base, 4 under the right part of the base] [Figure: two uprights on one base, the left one taller, a slanted line from the top of each to the foot of the other, a perpendicular from their crossing to the base, 15 beside the left upright, 10 beside the right upright, 6 set sideways on the perpendicular, 9 under the left part of the base, 6 under the right part of the base]\nIn every instance the perpendicular is the same: viz. 6.\nThe proof is in every case by the rule of three: if with a side equal to the base, the bambu be the upright, then with the segment of the base what will be the upright?",
+    "footnotes": [
+      {
+        "page": 164,
+        "mark": "4",
+        "text": "See Víja-gańita, § 127."
+      },
+      {
+        "page": 164,
+        "mark": "*",
+        "text": "However the base may vary by assuming a greater or less quantity for it, the perpendicular will still be the same. Gań."
+      },
+      {
+        "page": 165,
+        "mark": "1",
+        "text": "On each side of the perpendicular, are segments of the base relative to the greater and smaller bambus, and larger or less analogously to them. Hence this proportion. \"If with the sum of the bambus, this sum of the segments equal to the entire base be obtained, then, with the smaller bambu, what is had?\" The answer gives the segment, which is relative to the least bambu. Again: \"if with a side equal to the whole base, the higher bambu be the upright, then with a side equal to the segment found as above, what is had?\" The answer gives the perpendicular let fall from the intersection of the threads. Here a multiplicator and a divisor equal to the entire base are both cancelled as equal and contrary: and there remain the product of the two bambus for numerator and their sum for denominator. Hence the rule. Gań."
+      }
+    ],
+    "unclear": [
+      "In the figures the digit on each perpendicular lies on its side and is crossed by the line; read as 6.",
+      "In the first two figures a dot follows the 10 (faint in the first); taken as a speck and left out.",
+      "Note 1 on page 165: the full point after 'the least bambu' stands below the line, away from the word."
+    ]
+  },
+  {
+    "entry": 161,
+    "pages": [
+      165
+    ],
+    "text": "Aphorism. That figure, though rectilinear, of which sides are proposed by some presumptuous person, wherein one side exceeds or equals the sum of the other sides, may be known to be no figure.",
+    "footnotes": [
+      {
+        "page": 165,
+        "mark": "2",
+        "text": "The aphorism explains the nature of impossible figures proposed by dunces.—Súr. It serves as a definition of plane figure (cshétra).—Gań. In a triangle or other plane rectilinear figure, one side is always less than the sum of the rest. If equal, the perpendicular is nought, and there is no complete figure. If greater, the sides do not meet.—Súr. Containing no area, it is no figure.—Caum. Rang."
+      },
+      {
+        "page": 165,
+        "mark": "3",
+        "text": "The principal or greatest side.—Gań. Caum. Rang."
+      }
+    ],
+    "unclear": [
+      "The comma after 'the other sides' has a dot above it, like a semicolon; taken as a comma with a speck.",
+      "Note 3: a second, fainter dot follows 'Rang.'; taken as a speck."
+    ]
+  },
+  {
+    "entry": 162,
+    "pages": [
+      165
+    ],
+    "text": "Example: Where sides are proposed two, three, six and twelve in a quadrilateral, or three, six and nine in a triangle, by some presumptuous dunce, know it to be no figure.\nStatement: The figures are both incongruous. Let strait rods exactly of the length of the proposed sides be placed on the ground, the incongruity will be apparent.",
+    "footnotes": [
+      {
+        "page": 165,
+        "mark": "4",
+        "text": "The rods will not meet.—Súr."
+      }
+    ],
+    "unclear": [
+      "A dot stands close after 'incongruity' at the end of its line; taken as a speck."
+    ]
+  },
+  {
+    "entry": 163,
+    "pages": [
+      165,
+      166
+    ],
+    "text": "Rule in two couplets: In a triangle, the sum of two sides, being multiplied by their difference, is divided by their base: the quotient is subtracted from, and added to, the base which is twice set down: and being halved, the results are segments corresponding to those sides.",
+    "footnotes": [
+      {
+        "page": 165,
+        "mark": "5",
+        "text": "In any triangle to find the perpendicular, segments and area. This is introductory to a fuller consideration of areas.—Gań. and Súr. It is taken from Brahmegupta, 12, § 22."
+      },
+      {
+        "page": 165,
+        "mark": "6",
+        "text": "Bhúmi, bhú, cu, mahí, or any other term signifying earth; the ground or base of a triangle or other plane figure. Any one of the sides is taken for the base; and the rest are termed simply sides. Gańéśa restricts the term to the greatest side. See note § 168.\nLamba, &c. the perpendicular. See note on §. 159.\nÁbád'há, abad'há, avabad'há, segment of the base. These are terms introduced by earlier writers. From the point, where a perpendicular falling from the apex (mastaca) meets the base, the two portions or divisions of the ground on their respective sides [or, if the perpendicular fall without the figure in an obtuse-angled one, on the same side] are distinguished by this name.\nPhala, Gańita, Cshétra-phala, Sama-cósht́a-miti; the measure of like compartments, or number of equal squares of the same denomination (as cubit, fathom, finger, &c.) in which the dimension of the side is given: the area or superficial content. It is the product of multiplication of length by breadth. Gań. and Súr."
+      },
+      {
+        "page": 166,
+        "mark": "1",
+        "text": "The relative, dependent, or corresponding segments. The smaller segment answers to the less side; the larger segment to the greater side. Gań."
+      }
+    ],
+    "unclear": [
+      "The number is printed as the range 163—164, and 164 then follows with its own number.",
+      "Note 6: the dot after § in 'See note on §. 159' is a little smaller and paler than the other points; it may be a speck.",
+      "Note 6: a grey mark hangs under the full point after 'simply sides'; taken as a full point with a speck."
+    ]
+  },
+  {
+    "entry": 164,
+    "pages": [
+      166
+    ],
+    "text": "The square-root of the difference of squares of the side and its own segment of the base becomes the perpendicular. Half the base, multiplied by the perpendicular, is in a triangle the exact area.",
+    "footnotes": [
+      {
+        "page": 166,
+        "mark": "2",
+        "text": "Or half the perpendicular taken into the base. Gań."
+      },
+      {
+        "page": 166,
+        "mark": "3",
+        "text": "Sphut́a-phala distinct or precise area; opposed to asphut́a—or st'hula-phala indistinct or gross area. See § 167—and Arithm. of Brahm. § 21."
+      },
+      {
+        "page": 166,
+        "mark": "4",
+        "text": "Demonstration: In both the right-angled triangles formed in the proposed triangular figure, one on each side of the perpendicular, this line is the upright; the side is hypotenuse, and the correspondent segment is side. Hence, subtracting the square of the perpendicular from the square of the side, the remainder is square of the segment. So, subtracting the square of the other side, there remains the square of the segment answering to it. Their difference is the difference of the squares of the segments and is equal to the difference of the squares of the sides; since an equal quantity has been taken from each: for any two quantities, less an equal quantity, have the same difference. It is equal to the product of the sum and difference of the simple quantities. Therefore the sum of the sides, multiplied by their difference, is the difference of the squares of the segments. But the base is the sum of the segments. The difference of the squares, divided by that, is the difference of the segments. From which, by the rule of concurrence (§ 55) the segments are found.\nThe square-root of the difference between the squares of the side and segment (taken as hypotenuse and side) is the upright. It is the perpendicular.\nDividing the triangle by a line across the middle, and placing the two halves [or parts] of the upper portion disjoined by the perpendicular, on the two sides of the lower portion, an oblong is formed; in which the half of the perpendicular is one side, and the base is the other. See [Figure: triangle with a perpendicular from the top to the base, and a dotted oblong of half its height on the same base, 15 beside the left side, 13 beside the right side, 6 beside the left end of the oblong, 6 beside the lower half of the perpendicular, 6 beside the right end of the oblong, 9 above the left part of the base, 5 above the right part of the base, 14 under the left part of the base, 12 set sideways under the foot of the perpendicular] Wherefore half the perpendicular, multiplied by the base, is the area or number of equal compartments. Or half the base, multiplied by the perpendicular, is just so much.—Gań.\nIf with the sum of the sides, this difference be had, then with this sum of the segments, that is, with the base which is their sum, what is obtained? Here, as the demand increases, the fruit decreases: wherefore, by the inverse rule of three § 74, the difference of the sides, multiplied by their sum, and divided by the base, gives the difference of the segments. With that and the base, which is their sum, the segments are found by the rule of concurrence § 55.\nIn an acute-angled triangle, two right-angled triangles are formed by the perpendicular within it. The side becomes an hypotenuse, the segment a side, and the unknown perpendicular an upright alike in both. Hence (§ 134) the square-root of the difference of the squares of the side and segment is the perpendicular.\nThe perpendicular is the breadth; and the base is the length. It is exactly so in the lower part; but not so in the upper part: for there the figure terminates in a sharp point. Wherefore half the length is the length to be multiplied. If two triangles be placed within a quadrilateral, it is readily perceived, that the triangle is half the quadrilateral. Or if an acute-angled triangle be figured, two right-angled triangles are formed by the perpendicular; and their bases are the segments. The moieties of the segments, multiplied by the perpendicular, are the areas of the two rectangular triangles. Their sum is the area of the proposed triangle.—Súr.\nIn an obtuse-angled triangle also, the base multiplied by half the perpendicular is the area. Gań."
+      }
+    ],
+    "unclear": [
+      "Note 4, figure: the 2 of the sideways 12 under the perpendicular is blotted; read as 2 from its shape."
+    ]
+  },
+  {
+    "entry": 165,
+    "pages": [
+      167
+    ],
+    "text": "Example. In a triangular figure, in which the base is fourteen and its sides thirteen and fifteen, tell quickly the length of the perpendicular, the segments, and the dimensions by like compartments termed area.\nStatement: Base 14. Sides 13 and 15. Proceeding as directed, the segments are found, 5 and 9; and the perpendicular, 12: the area, 84. See [Figure: triangle with a perpendicular from the top to the base, 15 beside the left side, 13 beside the right side, 9 under the left part of the base, 12 set sideways under the foot of the perpendicular, 5 under the right part of the base]",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 166,
+    "pages": [
+      167,
+      168
+    ],
+    "text": "Example. In a triangle, wherein the sides measure ten and seventeen, and the base nine, tell me promptly, expert mathematician, the segments, perpendicular and area.\nStatement: Sides 10 and 17. Base 9. By the rule § 163, the quotient found is 21. This cannot be subtracted from the base. Wherefore the base is subtracted from it. Half the remainder is the segment, 6; and is negative: that is to say, is in the contrary direction. Thus the two segments are found 6 and 15. From which, both ways too, the perpendicular comes out 8. The area, 36. See [Figure: right triangle, right angle at the lower left, a slanted line from the top of the upright to a point on the base, 10 beside the slanted line on its left, 17 beside the hypotenuse, 6 under the left part of the base, 9 under the right part of the base]",
+    "footnotes": [
+      {
+        "page": 167,
+        "mark": "1",
+        "text": "When the perpendicular falls without the base, as overpassing the angle in consequence of the side exceeding the base, the quotient found by the rule § 163 cannot be taken from the base: for both origins of sides are situated in the same quarter from the fall of the perpendicular. Therefore subtracting the base from the quotient, half the residue is the segment and situated on the contrary side, being negative. Wherefore, as both segments stand on the same side, the smaller is comprehended in the greater; and, in respect of it, is negative. Thus all is congruous and unexceptionable.—Gań. When the sum of the segments is to be taken, as they have contrary signs, affirmative and negative, the difference of the quantities is that sum.—Súr. See Víj.-gań. § 5."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 167,
+    "pages": [
+      168
+    ],
+    "text": "Rule. Half the sum of all the sides is set down in four places; and the sides are severally subtracted. The remainders being multiplied together, the square-root of the product is the area, inexact in the quadrilateral, but pronounced exact in the triangle.",
+    "footnotes": [
+      {
+        "page": 168,
+        "mark": "1",
+        "text": "For finding the gross area of a quadrilateral; and, by extension of the rule, the exact area of a triangle.—Gań. For finding the area by a method delivered by Śríd'hara, as a general one common to all figures.—Rang. Excepting an equidiagonal quadrilateral.—Caum. Śríd'hara's rule, which is here censured, occurs in his compendium of Arithmetic.—Gań. sár. § 126. See likewise Arithm. of Brahmegupta, § 21."
+      },
+      {
+        "page": 168,
+        "mark": "2",
+        "text": "In the case of a triangle, half the sum of the three sides is four times set down; the three sides are subtracted severally in three instances: in the fourth, it remains unchanged. The square-root of the product of such four quantities is the exact area.—Gań.\nIf the three remainders be added together, their sum is equal to half the sum of all the sides. The product of the continual multiplication of the three remainders being taken into the sum of those remainders, the product so obtained is equal to the product of the square of the perpendicular taken into the square of half the base. It is a square quantity: for a square, multiplied by a square, gives a square. The square-root being extracted, the product of the perpendicular by half the base is the result: and that is the area of the triangle. Therefore the true area is thus found. In a quadrilateral, the product of the multiplication does not give a square quantity: but an irrational one. Its approximate root is the area of the figure; not, however, the true one: for, when divided by the perpendicular, it should give half the sum of the base and summit.—Súr."
+      }
+    ],
+    "unclear": [
+      "Note 2: in the first 'Gań.' there is also a faint mark over the a, taken as a speck.",
+      "Note 2: 'square-root' in 'The square-root of the product of such four quantities' is split at the line end after the hyphen; the hyphen is kept because the word is printed 'square-root' elsewhere."
+    ]
+  },
+  {
+    "entry": 168,
+    "pages": [
+      168,
+      169
+    ],
+    "text": "Example. In a quadrilateral figure, of which the base is fourteen, the summit nine, the flanks thirteen and twelve, and the perpendicular twelve, tell the area as it was taught by the ancients.\nStatement: Base 14. Summit 9. Sides 13 and 12. Perp. 12. [Figure: quadrilateral with parallel summit and base, the left side upright and the right side slanting outwards to the base, a dotted perpendicular from the right end of the summit to the base, 9 above the summit, 12 on the left side, 12 beside the dotted perpendicular, on its left, 13 on the right side, 14 below the base]\nBy the method directed, the result obtained is the surd 19800, of which the approximated root is somewhat less than a hundred and forty-one: 141. That, however, is not in this figure the true area. But, found by the method which will be set forth (§ 175), the true area is 138.\nStatement of the triangle before instanced [Figure: triangle, a dotted perpendicular from the top to the base, 15 on the left side, 13 on the right side, 12 beside the dotted perpendicular, on its left, 14 below the base]\nBy this method the area comes out the same: viz. 84.",
+    "footnotes": [
+      {
+        "page": 168,
+        "mark": "3",
+        "text": "The greatest of the four sides is called the base.—Gań. This definition is, however, too restricted. See § 185 and 178. The notion of it is taken from Brahmegupta. Arithm. § 38."
+      },
+      {
+        "page": 168,
+        "mark": "4",
+        "text": "Muc'ha, vadana, or other term expressing mouth: the side opposite to the base; the summit."
+      }
+    ],
+    "unclear": [
+      "Note 3: a faint short mark after 'Arithm.' at the line end, taken as a speck, not a dash.",
+      "Note 3: the 3 of '§ 38' is a little worn on the left; best reading 38.",
+      "Note 4: the first letter of 'vadana' is an italic v that looks somewhat like an r."
+    ]
+  },
+  {
+    "entry": 169,
+    "through": 170,
+    "pages": [
+      169
+    ],
+    "text": "Aphorism comprised in a stanza and a half: Since the diagonals of the quadrilateral are indeterminate, how should the area be in this case determinate? The diagonals, found as assumed by the ancients, do not answer in another case. With the same sides, there are other diagonals; and the area of the figure is accordingly manifold.\nFor, in a quadrilateral, opposite angles, being made to approach, contract their diagonal as they advance inwards: while the other angles, receding outwards, lengthen their diagonal. Therefore it is said, \"with the same sides, there are other diagonals.\"",
+    "footnotes": [
+      {
+        "page": 169,
+        "mark": "1",
+        "text": "By Śríd'hara and the rest. Gań."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 171,
+    "pages": [
+      169
+    ],
+    "text": "How can a person, neither specifying one of the perpendiculars, nor either of the diagonals, ask the rest? or how can he demand a determinate area, while they are indefinite?",
+    "footnotes": [
+      {
+        "page": 169,
+        "mark": "2",
+        "text": "The perpendiculars, diagonals, &c. Gań."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 172,
+    "pages": [
+      169
+    ],
+    "text": "Such a questioner is a blundering devil. Still more so is he, who answers the question. For he considers not the indefinite nature of the lines in a quadrilateral figure.",
+    "footnotes": [
+      {
+        "page": 169,
+        "mark": "3",
+        "text": "Piśácha (a demon or vampire). So termed, because he blunders. Súr."
+      },
+      {
+        "page": 169,
+        "mark": "4",
+        "text": "Of the diagonal and perpendicular lines. Súr."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 173,
+    "pages": [
+      170
+    ],
+    "text": "Rule in two and a half stanzas: Let one diagonal of an equilateral tetragon be put as it is given. Then subtract its square from four times the square of the side. The square-root of the remainder is the measure of the second diagonal.",
+    "footnotes": [
+      {
+        "page": 170,
+        "mark": "1",
+        "text": "In an equilateral tetragon, one diagonal being given, to find the second diagonal and the area: also in an equi-perpendicular tetragon [trapezoid] to find the area.—Gań. Equilateral tetragons are twofold: with equal, and with unequal, diagonals. The first rule regards the equilateral tetragon with unequal diagonals [the rhomb.] Súr."
+      }
+    ],
+    "unclear": [
+      "The number is printed as the range 173—175; 174 and 175 follow with their own numbers."
+    ]
+  },
+  {
+    "entry": 174,
+    "pages": [
+      170
+    ],
+    "text": "The product of unequal diagonals multiplied together, being divided by two, will be the precise area in an equilateral tetragon. But in a regular one with equal diagonals, as also in an oblong, the product of the side and upright will be so.",
+    "footnotes": [
+      {
+        "page": 170,
+        "mark": "2",
+        "text": "Áyata: a long quadrilateral which has pairs of equal sides. Gań."
+      }
+    ],
+    "unclear": [
+      "Note 2: a small extra dot stands after the accent of 'Gań.', taken as a speck."
+    ]
+  },
+  {
+    "entry": 175,
+    "pages": [
+      170
+    ],
+    "text": "In any other quadrilateral with equal perpendiculars, the moiety of the sum of the base and summit, multiplied by the perpendicular, [is the area.]",
+    "footnotes": [
+      {
+        "page": 170,
+        "mark": "3",
+        "text": "In an unequal quadrilateral figure, to find the area.—Súr. In any quadrilateral with two, or with three, equal sides, or with all unequal, but having equal perpendiculars. Rang."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 176,
+    "pages": [
+      170,
+      171
+    ],
+    "text": "Mathematician, tell both diagonals and the area of an equilateral quadrangular figure, whose side is the square of five: and the area of it, the diagonals being equal: also [the area] of an oblong, the breadth of which is six and the length eight.\nStatement of first figure [Figure: square, a dotted diagonal from the upper left corner to the lower right corner, 25 on the left side, √1250 along the diagonal, below it, 25 below the base] Here, taking the square-root of the sum of the squares (§ 134), the diagonal comes out the surd 1250, alike both ways. The area 625.\nAssume one diagonal thirty; the other is found 40; and the area 600. See [Figure: rhombus, two dotted diagonals, one upright and one level, 25 on the upper left side, 30 beside the upper half of the upright diagonal, on its left, 40 below the left half of the level diagonal, 25 on the lower left side]\nPut one diagonal fourteen: the other is found 48; and area 336. See [Figure: rhombus, wider than it is high, two dotted diagonals, one upright and one level, 25 on the upper left side, 48 above the left half of the level diagonal, 14 beside the lower half of the upright diagonal, on its left, 25 on the lower left side]\nStatement of the oblong [Figure: oblong, 6 on the left side, 8 below the base] Area 48.",
+    "footnotes": [],
+    "unclear": [
+      "First figure: the root sign before 1250 is printed as a plain slanted tick with no bar over the number."
+    ]
+  },
+  {
+    "entry": 177,
+    "pages": [
+      171
+    ],
+    "text": "Example. Where the summit is eleven; the base twice as much as the summit; and the flanks thirteen and twenty; and the perpendicular twelve; say what will be the area?\nStatement: [Figure: quadrilateral with parallel summit and base, the left side leaning in toward the base and the right side sloping out to the base; a dotted perpendicular from the right end of the summit to the base; 11 above the summit, 13 beside the left side, 12 on the left of the perpendicular, 20 beside the right side, 22 under the base] The gross area (§ 167) is 250. The true area (§ 175) is 198.\nOr making three portions of the figure, and severally finding their areas, and summing them, the principle may be shown. [Figure: the same quadrilateral with two dotted perpendiculars, one from the left end of the base up to the summit and one from the right end of the summit down to the base; 11 above the summit, 5 and 6 under the two parts of the summit, 13 beside the left side, 12 on the left of the right perpendicular, 20 beside the right side, 6 and 16 above the two parts of the base, 22 under the base]",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 178,
+    "pages": [
+      171
+    ],
+    "text": "Example. Declare the diagonal, perpendicular and dimensions of the area, in a figure of which the summit is fifty-one, the base seventy-five, the left side sixty-eight, and the other side twice twenty.",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 179,
+    "pages": [
+      171,
+      172
+    ],
+    "text": "Aphorism showing the connexion of area, perpendicular and diagonal:\nIf the perpendicular be known, the diagonal is so: if the diagonal be known, the perpendicular is so: if they be definite, the area is determinate.\nFor, if the diagonal be indefinite, so is the perpendicular. Such is the meaning.\n179 continued. Rule for finding the perpendicular: In the triangle within the quadrilateral, the perpendicular is found as before taught: the diagonal and side being sides, and the base a base.\nHere, to find the perpendicular, a diagonal, proceeding from the extremity of the left side to the origin of the right one, is assumed, put at seventy-seven. See [Figure: quadrilateral with an upright right side, its highest point at the upper left; a perpendicular from that point to the base, and a diagonal from the same point to the lower right corner; 51 above the summit, 68 beside the left side, 77 along the diagonal, above it, 308/5 on the right of the perpendicular, 40 beside the right side, 144/5 and 231/5 above the two parts of the base, 75 under the base]\nBy this a triangle is constituted within the quadrilateral. In it that diagonal is one side, 77; the left side is another, 68; the base continues such, 75. Then, proceeding by the rule (§ 163—164), the segments are found 144/5 and 231/5; and the perpendicular, 308/3. See figure.",
+    "footnotes": [
+      {
+        "page": 171,
+        "mark": "1",
+        "text": "The diagonal being either given or assumed. Gań."
+      },
+      {
+        "page": 171,
+        "mark": "2",
+        "text": "See § 163 and 164."
+      },
+      {
+        "page": 171,
+        "mark": "3",
+        "text": "The summit becomes base of the second triangle; the diagonal is one leg; and the remaining side of the quadrilateral, the other. Rang."
+      }
+    ],
+    "unclear": [
+      "Page 172, 'the perpendicular, 308/3': the small lower figure looks like a 3, the same shape as the 3 above it, but it could be a badly printed 5. The figure above has 308/5.",
+      "Page 172, 'and 231/5': the small lower 5 is blotted at the top and could be taken for a 3."
+    ]
+  },
+  {
+    "entry": 180,
+    "pages": [
+      172
+    ],
+    "text": "Rule to find the diagonal, when the perpendicular is known:\nThe square-root of the difference of the squares of the perpendicular and its adjoining side is pronounced the segment. The square of the base less that segment being added to the square of the perpendicular, the square-root of the sum is the diagonal.\nIn that quadrilateral, the perpendicular from the extremity of the left side is put 308/5. Hence the segment is found 144/5; and by the rule (§ 180) the diagonal comes out 77.",
+    "footnotes": [],
+    "unclear": [
+      "'is put 308/5': the small lower 5 is blotted at the top.",
+      "'is found 144/5': the last 4 is partly broken."
+    ]
+  },
+  {
+    "entry": 181,
+    "through": 182,
+    "pages": [
+      172,
+      173
+    ],
+    "text": "Rule to find the second diagonal [two stanzas]:\nIn this figure, first a diagonal is assumed. In the two triangles situated one on either side of the diagonal, this diagonal is made the base of each; and the other sides are given: the perpendiculars and segments must be found. Then the square of the difference of two segments on the same side being added to the square of the sum of the perpendiculars, the square-root of the sum of those squares will be the second diagonal in all tetragons.\nIn the same quadrilateral, the length of the diagonal passing from the extremity of the left side to the origin of the right one, is put 77. Within the figure cut by that diagonal line, two triangles are formed, one on each side of the diagonal. Taking the diagonal for the base of each, and the two other sides as given, the two perpendiculars and the several segments must be found by the method before taught. See figure [Figure: quadrilateral with an upright right side, its highest point at the upper left; a perpendicular from that point to the base; a diagonal from the same point to the lower right corner; a second diagonal from the lower left corner to the upper right corner; a perpendicular to the first diagonal from the lower left corner, and another from the upper right corner; 51 above the summit, 32 along the upper part of the first diagonal, below it, 45 along the same diagonal, above it, 61 3/5 along the perpendicular to the base, on its left, 68 beside the left side, 60 along the perpendicular from the lower left corner, 24 along the perpendicular from the upper right corner, 85 along the second diagonal, below it, 32 along the lower part of the first diagonal, 40 beside the right side, 75 under the base] viz. Perpendiculars 24 and 60. Segment of the base of the one part 45 and 32; of the other 32 and 45. Difference of the segments on the same side (that is, so much of the base as is intercepted between the perpendiculars) 13. Its square 169. Sum of the perpendiculars 84. Its square 7056. Sum of the squares 7225. Square-root of the sum 85. It is the length of the second diagonal. So in every like instance.",
+    "footnotes": [
+      {
+        "page": 172,
+        "mark": "1",
+        "text": "Either arbitrarily [see § 183] or as given by the conditions of the question. Gań."
+      },
+      {
+        "page": 172,
+        "mark": "2",
+        "text": "The two perpendiculars and the four segments. Gang."
+      },
+      {
+        "page": 172,
+        "mark": "3",
+        "text": "Square of the interval of two segments measured from the same extremity."
+      },
+      {
+        "page": 172,
+        "mark": "4",
+        "text": "In the figure, which is divided by the diagonal line, two triangles are contained: one on each side of that line; and their perpendiculars, which fall one on each side of the diagonal, are thence found. The difference between two segments on the same side will be the interval between the perpendiculars. It is taken as the upright of a triangle. Producing one perpendicular by the addition of the other, the sum is made the side of the triangle. The second diagonal is hypotenuse. A triangle is thus formed. See [Figure: the same quadrilateral, with the perpendicular to the base, both diagonals and both perpendiculars to the first diagonal; the perpendicular from the upper right corner is continued beyond the base, and a short line joins its end to the lower left corner; 51 above the summit, 32 along the upper part of the first diagonal, above it, 77 along the same part, below it, 61 3/5 along the perpendicular to the base, on its left, 68 beside the left side, 60 along the perpendicular from the lower left corner, 13 along the middle part of the first diagonal, 24 along the perpendicular from the upper right corner, 32 along the lower part of the first diagonal, 40 beside the right side, 85 along the second diagonal, below it, 75 under the base, 13 along the short line, 84 along the continued perpendicular]\nFrom this is deduced, that the square-root of the sum of the squares of the upright and side will be the second diagonal: and the rule is demonstrated. Gań.\nIn an equilateral tetragon, and in a trapezium of which the greatest side is the base and the least is the summit, there is no interval between the perpendiculars; and the second diagonal is the sum of the perpendiculars. Ibid."
+      }
+    ],
+    "unclear": [
+      "Page 173, figure in note 4: the 4 in 24 and in 84 is broken and looks like a 1.",
+      "Page 173, figure in note 4: the 77 is faint and touches the diagonal."
+    ]
+  },
+  {
+    "entry": 183,
+    "pages": [
+      173,
+      174
+    ],
+    "text": "Rule restricting the arbitrary assumption of a diagonal [a stánza and a half:] The sum of the shortest pair of sides containing the diagonal being taken as a base, and the remaining two as the legs [of a triangle,] the perpendicular is to be found: and, in like manner, with the other diagonal. The diagonal cannot by any means be longer than the corresponding base, nor shorter than the perpendicular answering to the other. Adverting to these limits an intelligent person may assume a diagonal.\nFor a quadrilateral, contracting as the opposite angles approach, becomes a triangle; wherein the sum of the least pair of sides about one angle is the base; and the other two are taken as the legs. The perpendicular is found in the manner before taught. Hence the shrinking diagonal cannot by any means be less than the perpendicular; nor the other be greater than the base. It is so both ways. This, even though it were not mentioned, would be readily perceived by the intelligent student.",
+    "footnotes": [],
+    "unclear": [
+      "Printed under the number 183—184, but 184 is printed again as its own part, so this item covers only 183.",
+      "'stánza': there is a clear slanting stroke over the first a, which may be a stray mark rather than an accent."
+    ]
+  },
+  {
+    "entry": 184,
+    "pages": [
+      174
+    ],
+    "text": "Rule to find the area [half a stanza:] The sum of the areas of the two triangles on either side of the diagonal is assuredly the area in this figure.\nIn the figure last specified, the areas of the two triangles are 924 and 2310. The sum of which is 3234; the area of the tetragon.",
+    "footnotes": [
+      {
+        "page": 174,
+        "mark": "1",
+        "text": "It is the true and correct area, contrasted with the gross or inexact area of former writers. Gań. and Súr."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 185,
+    "through": 186,
+    "pages": [
+      174
+    ],
+    "text": "Rule [two stanzas:] Making the difference between the base and summit of a [trapezoid, or] quadrilateral that has equal perpendiculars, the base [of a triangle], and the sides [its] legs, the segments of it and the length of the perpendicular are to be found as for a triangle. From the base of the trapezoid subtracting the segment; and adding the square of the remainder to the square of the perpendicular, the square-root of the sum will be the diagonal.\nIn a [trapezoid, or] quadrangle that has equal perpendiculars, the sum of the base and least flank is greater than the aggregate of the summit and other flank.",
+    "footnotes": [
+      {
+        "page": 174,
+        "mark": "2",
+        "text": "To find definite diagonals, when neither is given; nor the perpendicular; but the condition that the perpendiculars be equal; which is a sufficient limitation of the problem."
+      },
+      {
+        "page": 174,
+        "mark": "3",
+        "text": "In a quadrilateral figure having equal perpendiculars, the intermediate portion between the extreme perpendiculars being taken away, there remain two rectangular triangles on the outer side. Uniting them together, a triangle is formed, in which the flanks are legs, and the base less the summit is the base. Hence the perpendicular in this triangle, found by the rule before taught (§ 164), is precisely the perpendicular of the tetragon; and the segments, which are found (§ 163), lie between the perpendicular and the corresponding sides. The base of the tetragon, less either of the segments, is the side of a rectangular triangle within the same tetragon; and the perpendicular is its upright: wherefore the square-root of the sum of their squares is the correspondent diagonal: and, in like manner, with the other segment, the diagonal resting on the other perpendicular is found. Gań."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 187,
+    "through": 189,
+    "pages": [
+      175,
+      176
+    ],
+    "text": "The sides measuring fifty-two and one less than forty; the summit equal to twenty-five, and the base sixty: this was given as an example by former writers for a figure having unequal perpendiculars; and definite measures of the diagonals were stated, fifty-six and sixty-three. Assign to it other diagonals; and those particularly which appertain to it as a figure with equal perpendiculars.\nStatement: [Figure: quadrilateral with its highest point at the upper right; both diagonals; 25 above the summit, 63 along the diagonal from the upper left corner to the lower right corner, above it, 39 beside the left side, 52 beside the right side, 56 along the diagonal from the lower left corner to the upper right corner, below it, 60 under the base] [Figure: quadrilateral with its highest point at the upper left and a long sloping right side; both diagonals; 25 along the summit, above it, 52 along the right side, above it, 39 beside the left side, 32 along the diagonal from the lower left corner, 76 22/25 along the diagonal from the upper left corner to the lower right corner, below it, 60 under the base]\nHere assuming one diagonal sixty-three, 63, the other is found as before, 56. Or, putting thirty-two instead of fifty-six for a diagonal, the other, found by the process before shown, comes out in two portions, both surds, 621 and 2700. The sum of the roots [as extracted by approximation] is the second diagonal 76 22/25. See figure of a triangle put to find the perpendicular: [Figure: triangle with a perpendicular from the top to the base, close to the left side; 38 622/625 along the perpendicular, on its right, 39 beside the left side, 52 beside the right side, 3/5 and 34 2/5 above the two parts of the base, 35 under the base]\nHere the segments are found 3/5 and 172/5; and the perpendicular, the surd 38016/25; of which the root found by approximation is 38 622/625. It is the equal perpendicular of that tetragon.\nNext the sum of the squares of the perpendicular and difference between base and segment: Base of the tetragon, 60: least segment 3/5; difference 297/5. Square of the difference 88209/25. Square of the perpendicular, which was a surd root, 38016/25. Sum 126225/25; or, dividing by the denominator, 5049. It is the square of one diagonal. So base 60; greater segment 172/5; difference 128/5. Its square 16384/25. Square of the surd perpendicular 38016/25. Sum 54400/25; or, dividing by the denominator, 2176. It is the sum of the squares of the perpendicular and difference between base and greater segment; and is the square of the second diagonal. Extracting the roots of these squares by approximation, the two diagonals come out 71 1/25 and 46 16/25. See [Figure: quadrilateral with parallel summit and base; perpendiculars from both ends of the summit to the base, the left one close to the left side; both diagonals; 25 above the summit, 38 622/625 along the left perpendicular, on its right, 39 beside the left side, 52 beside the right side, 46 16/25 along the diagonal from the lower left corner, below it, 71 1/25 along the diagonal to the lower right corner, above it, 38 622/625 along the right perpendicular, on its left, 3/5, 25 and 34 2/5 above the three parts of the base, 60 under the base]\nIn this tetragon with equal perpendiculars the short side 39 added to the base 60, makes 99: which is greater than the aggregate of the summit and other flank, 77. Such is the limitation.\nThus, with the same sides, may be many various diagonals in the tetragon. Yet though indeterminate, diagonals have been sought as determinate, by Brahmegupta and others. Their rule is as follows.",
+    "footnotes": [],
+    "unclear": [
+      "Page 175, 'difference 297/5': the tail of the small 9 is broken.",
+      "Page 176, '46 16/25': the small fraction is faint and its line is broken."
+    ]
+  },
+  {
+    "entry": 190,
+    "pages": [
+      176
+    ],
+    "text": "Rule: The sums of the products of the sides about both the diagonals being divided by each other, multiply the quotients by the sum of the products of opposite sides; the square-roots of the results are the diagonals in a trapezium.\nThe objection to this mode of finding the diagonals is its operoseness, as I shall show by proposing a shorter method.",
+    "footnotes": [
+      {
+        "page": 176,
+        "mark": "1",
+        "text": "A couplet cited from Brahmegupta. 12. § 28."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 191,
+    "through": 192,
+    "pages": [
+      176,
+      177,
+      178,
+      179
+    ],
+    "text": "Rule [two stanzas]: The uprights and sides of two assumed rectangular triangles, being multiplied by the reciprocal hypotenuses, become sides [of a quadrilateral]: and in this manner is constituted a trapezium, in which the diagonals are deducible from the two triangles. The product of the uprights, added to the product of the sides, is one diagonal; the sum of the products of uprights and sides reciprocally multiplied, is the other. When this short method presented, why an operose one was practised by former writers, we know not.\nAssuming two rectangular triangles, [Figure: right triangle, right angle at the lower left, 4 on the upright, 5 on the hypotenuse, 3 on the base] [Figure: right triangle, right angle at the lower left, 12 on the upright, 13 on the hypotenuse, 5 on the base] Multiply the upright and side of one by the hypotenuse of the other: the greatest of the products is taken for the base; the least for the summit; and the other two for the flanks. See [Figure: quadrilateral, with its upper right corner higher than its upper left, both diagonals drawn, 25 on the summit, 39 on the left flank, 52 on the right flank, 56 along the diagonal from the upper right to the lower left, 63 along the diagonal from the upper left to the lower right, 60 on the base]\nHere, with much labor [by the former method] the diagonals are found 63 and 56.\nWith the same pair of rectangular triangles, the products of uprights and sides reciprocally multiplied are 36 and 20: the sum of which is one diagonal, 56. The products of uprights multiplied together, and sides taken into each other, are 48 and 15: their sum is the other diagonal, 63. Thus they are found with ease.\nBut if the summit and flank change places, and the figure be stated accordingly, the second diagonal will be the product of the hypotenuses of the two rectangular triangles: viz. 65. See [Figure: quadrilateral, with its upper right corner higher than its upper left, both diagonals drawn, 39 on the summit, 25 on the left flank, 52 on the right flank, 56 along the diagonal from the upper right to the lower left, 65 along the diagonal from the upper left to the lower right, 60 on the base]",
+    "footnotes": [
+      {
+        "page": 176,
+        "mark": "2",
+        "text": "Assumed conformably with the rule contained in § 145. An objection, to which the commentator Gańéśa adverts, and which he endeavours to obviate, is that this shorter method requires sagacity in the selection of assumed triangles; and that the longer method is adapted to all capacities."
+      },
+      {
+        "page": 176,
+        "mark": "3",
+        "text": "This method of constructing a trapezium is taken from Brahmegupta. 12. § 38."
+      },
+      {
+        "page": 177,
+        "mark": "1",
+        "text": "A trapezium is divided into four triangles by its intersecting diagonals; and conversely, by the junction of four triangles, a trapezium is constituted. For that purpose, four triangles are assumed in this manner. Two triangles are first put in the mode directed (§ 145), the sides of which are all rational. Such sides, multiplied by any assumed number, will constitute other rectangular triangles, of which also the sides will be rational. By the twofold multiplication of hypotenuse, upright and side of one assumed triangle by the upright and side of the other, four triangles are formed, such that turning and adapting them and placing the multiples of the hypotenuses for sides, this trapezium is composed. [Figure: right triangle, right angle at the lower left, 4 on the upright, 5 on the hypotenuse, 3 on the base] [Figure: right triangle, right angle at the lower left, 12 on the upright, 13 on the hypotenuse, 5 on the base] [Figure: right triangle, right angle at the lower left, 36 on the upright, 39 on the hypotenuse, 15 on the base] [Figure: right triangle, right angle at the lower left, 48 on the upright, 52 on the hypotenuse, 20 on the base] [Figure: right triangle, right angle at the lower left, 20 on the upright, 25 on the hypotenuse, 15 on the base] [Figure: right triangle, right angle at the lower left, 48 on the upright, 60 on the hypotenuse, 36 on the base] [Figure: quadrilateral, with its upper left corner higher than its upper right, both diagonals drawn, 25 on the summit, 52 on the left flank, 39 on the right flank, 20 and 36 along the upper and lower parts of the diagonal from the upper left to the lower right, 15 and 48 along the upper and lower parts of the diagonal from the upper right to the lower left, 60 on the base] Here the uprights and sides of the arbitrary triangles, reciprocally multiplied by the hypotenuses, become sides of the quadrilateral: and hence the directions of the rule (§ 191).\nIn a trapezium so constituted, it is apparent, that the one diagonal is composed of two parts; one the product of the uprights, the other the product of the sides of the arbitrary triangles. The other diagonal consists of two parts, the products of the reciprocal multiplication of uprights and sides. These two portions are the perpendiculars: for there is no interval between the points of intersection. This holds, provided the shortest side be the summit; the longest, the base; and the rest, the flanks. But, if the component triangles be otherwise adapted, the summit and a flank change places. See [Figure: quadrilateral, with its upper left corner higher than its upper right, the diagonal from the upper left to the lower right drawn, a line from the lower left corner to the upper part of this diagonal, and a line from the upper right corner to a lower point of it, 39 on the summit, 52 on the left flank, 25 on the right flank, 20 along the diagonal above the upper meeting point, 36 along the right side of the diagonal between the two meeting points, 36 along the left side of the diagonal below the upper meeting point, 15 along the line from the upper right corner, 20 along the diagonal below the lower meeting point, 48 along the line from the lower left corner, 60 on the base]\nHere the two portions of the first diagonal, as above found (viz. 48 and 13) do not face; but are separated by an interval, which is equal to the difference between the two portions of the other diagonal (36 and 20) viz. 16. It is the difference of two segments on the same side, found by a preceding rule (§ 181—182); and is the interval between the intersections of the perpendiculars; and is taken for the upright of a triangle, as already explained (§ 181, note): the sum of the two portions of diagonal equal to the two perpendiculars is made the side. The square-root of the sum of the squares of such upright and side is equal to the product of the hypotenuses (13 and 5): wherefore the author adds \"if the summit and flank change places, the first diagonal will be the product of the hypotenuses.\"\nFrom the demonstration of Brahmegupta's rule (Arithm. of Brahm. § 28) may be deduced grounds of a succinct proof, that the diagonal is found by multiplication of the hypotenuses, when the summit is not the least side. For, if the two derivative triangles be fitted together by bringing the hypotenuses in contact, the trapezium is such as is produced by the transposition of the summit and a flank, and the diagonal is the product of the hypotenuses of the generating triangles. Gań. [Figure: quadrilateral, with its upper left corner higher than its upper right, the diagonal from the upper right to the lower left drawn, a dotted upright line from the upper left corner down to this diagonal, and a dotted line from there to the lower right corner, 39 on the summit, 52 on the left flank, 25 on the right flank, 60 on the base] [Figure: rectangle, divided by an upright line into a wide left part and a narrow right part, a level line across the left part, a level line lower down across the right part, lines from the left end of the first level line to the top and the bottom of the upright line, lines from the right end of the second level line to the top and the bottom of the upright line, 48 and 15 above the top side, 20 and 36 on the left side, 52 along the upper slanted line and 60 along the lower slanted line of the left part, 39 along the upper slanted line and 25 along the lower slanted line of the right part, 36 and 20 on the right side, 48 and 15 below the base]"
+      },
+      {
+        "page": 177,
+        "mark": "*",
+        "text": "So the MSS. But Bháscara's text exhibits second."
+      },
+      {
+        "page": 178,
+        "mark": "2",
+        "text": "In like manner, for the tetragon before instanced (§ 178), to find the diagonals, a pair of rectangular triangles is put [Figure: right triangle, right angle at the lower left, 4 on the upright, 5 on the hypotenuse, 3 on the base] [Figure: right triangle, right angle at the lower left, 15 on the upright, 17 on the hypotenuse, 8 on the base] Proceeding as directed, the diagonals come out 77 and 84. In the figure instanced, a transposition of the flank and summit takes place [Figure: quadrilateral, with its upper left corner higher than its upper right, both diagonals drawn, 40 on the summit, 68 on the left flank, 51 on the right flank, 77 along the diagonal from the upper left to the lower right, 84 along the diagonal from the upper right to the lower left, 75 on the base] [Figure: quadrilateral, with its upper left corner higher than its upper right, both diagonals drawn, 51 on the summit, 68 on the left flank, 40 on the right flank, 77 along the diagonal from the upper left to the lower right, 85 along the diagonal from the upper right to the lower left, 75 on the base] wherefore the product of the hypotenuse of the two rectangular triangles will be the second diagonal: and they thus come out 77 and 85. Gań."
+      }
+    ],
+    "unclear": [
+      "Note 2 on page 176, Gańéśa: the three accents are printed after the N, over the E and after the S.",
+      "Note 1 on page 177, the row of triangles: the 5 of 52 in the fourth triangle is broken.",
+      "Note 1 on page 177, '(viz. 48 and 13)': the second number is clearly printed 13.",
+      "Note 1 on page 177, '(§ 181—182)': the 8 of 182 is broken and looks like an S.",
+      "Note 2: its sign is on page 177, and the note is printed on page 178."
+    ]
+  },
+  {
+    "entry": 193,
+    "through": 194,
+    "pages": [
+      179
+    ],
+    "text": "Example. In a figure, in which the base is three hundred, the summit a hundred and twenty-five, the flanks two hundred and sixty and one hundred and ninety-five, one diagonal two hundred and eighty and the other three hundred and fifteen, and the perpendiculars a hundred and eighty-nine and two hundred and twenty-four; what are the portions of the perpendiculars and diagonals below the intersections of them? and the perpendicular let fall from the intersection of the diagonals; with the segments answering to it? and the perpendicular of the needle formed by the prolongation of the flanks until they meet? as well as the segments corresponding to it; and the measure of both the needle's sides? All this declare, mathematician, if thou be thoroughly skilled in this [science of] plane figure.\nStatement: [Figure: quadrilateral, with its upper right corner higher than its upper left, both diagonals drawn, perpendiculars from both upper corners to the base, the flanks continued in dotted lines until they meet above, a dotted perpendicular from their meeting point to the base, 125 on the summit, 195 on the left flank, 189 along the upper part of the left perpendicular, 224 along the upper part of the right perpendicular, 260 on the right flank, 80 along the lower part of the diagonal from the lower left corner, 64 along the lower part of the left perpendicular, 99 along the lower part of the right perpendicular, 165 along the lower part of the diagonal from the lower right corner, 280 slanted outside the lower left corner, 48 below the base left of the left perpendicular, 189 below the foot of the left perpendicular, 300 below the middle of the base, 224 below the foot of the right perpendicular, 132 below the base right of the right perpendicular, 315 slanted outside the lower right corner] Length of the base 300. Summit 125. Flanks 260 and 195. Diagonals 280 and 315. Perpendiculars 189 and 224.",
+    "footnotes": [
+      {
+        "page": 179,
+        "mark": "1",
+        "text": "Having thus, from § 173 to this place, shown the method of finding the area, &c. in the fourteen sorts of quadrilaterals, the author now exhibits another trapezium, proposing questions concerning segments produced by intersections.—Gań. The author proposes a question in the form of an example.—Gang. For the instruction of the pupil, he exhibits the figure called (suchí) a needle. Manór.\nThe problem is taken from Brahmegupta with a slight variation; and this example differs from his only in the scale, his numbers being here reduced to fifths. Arithm. of Brahm. § 32."
+      },
+      {
+        "page": 179,
+        "mark": "2",
+        "text": "Manóranjana."
+      }
+    ],
+    "unclear": [
+      "Note 1, 'suchí': no accent can be seen on the u here."
+    ]
+  },
+  {
+    "entry": 195,
+    "through": 196,
+    "pages": [
+      180
+    ],
+    "text": "Rule (two stanzas): The interval between the perpendicular and its correspondent flank is termed the sand'hi or link of that perpendicular. The base, less the link or segment, is called the pít́'ha or complement of the same. The link or segment contiguous to that portion [of perpendicular or diagonal] which is sought, is twice set down. Multiplied by the other perpendicular in one instance, and by the diagonal in the other, and divided [in both instances] by the complement belonging to the other [perpendicular], the quotients will be the lower portions of the perpendicular and diagonal below the intersection.\nStatement: Perpendicular 189. Flank contiguous to it 195. Segment intercepted between them (found by § 134) 48. It is the link. The second segment (found by § 195) is 252, and is called the complement.\nIn like manner the second perpendicular 224. The flank contiguous to it 260. Interval between them, being the segment called link, 132. Complement 168.\nNow to find the lower portion of the first perpendicular 189. Its link, separately multiplied by the other perpendicular 224 and by the diagonal 280, and divided by the other complement 168, gives quotients 64 the lower portion of the perpendicular, and 80 the lower portion of the diagonal.\nSo for the second perpendicular 224, its link 132, severally multiplied by the other perpendicular 189 and by the diagonal 315, and divided by the other complement 252, gives 99 for the lower portion of the perpendicular and 165 for that of the diagonal.",
+    "footnotes": [
+      {
+        "page": 180,
+        "mark": "1",
+        "text": "Sand'hi union, alliance; intervention, connecting link.\nPít́'ha lit. stool. Here the complement of the segment."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 197,
+    "pages": [
+      180,
+      181
+    ],
+    "text": "Rule to find the perpendicular below the intersection of the diagonals: The perpendiculars, multiplied by the base and divided by the respective complements, are the erect poles: from which the perpendicular let fall from the intersection of the diagonals, as also the segments of the base, are to be found as before.\nStatement: Proceeding as directed, the erect poles are found 225 and 400. Whence, by a former rule (§ 159), the perpendicular below the intersection of the diagonals is deduced, 144; and the segments of the base 108 and 192. See figure [Figure: quadrilateral, with its upper right corner higher than its upper left, both diagonals drawn, a perpendicular from their intersection to the base, dotted perpendiculars from both upper corners to the base, the flanks continued in dotted lines until they meet above, a dotted upright at each end of the base, the diagonals continued in dotted lines to the tops of these uprights, 125 on the summit, 225 on the left dotted upright, 195 along the left flank, 260 along the right flank, 400 on the right dotted upright, 144 along the perpendicular from the intersection, 108 above the base left of that perpendicular, 192 above the base right of it, 280 slanted outside the lower left corner, 300 below the base, 315 slanted outside the lower right corner]",
+    "footnotes": [
+      {
+        "page": 180,
+        "mark": "2",
+        "text": "By the rule § 159."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 198,
+    "through": 200,
+    "pages": [
+      181,
+      182
+    ],
+    "text": "Rule to find the perpendicular of the needle, its legs and the segments of its base [three stanzas]: The proper link, multiplied by the other perpendicular and divided by its own, is termed the mean; and the sum of this and the opposite link is called the divisor. Those two quantities, namely, the mean and the opposite link, being multiplied by the base and divided by that divisor, will be the respective segments of the needle's base. The other perpendicular, multiplied by the base and divided by the divisor, will be the perpendicular of the needle. The flanks, multiplied by the perpendicular of the needle and divided by their respective perpendiculars, will be the legs of the needle. Thus may the subdivision of a plane figure be conducted by the intelligent, by means of the rule of three.\nHere the perpendicular being 224, its link is 132. This, multiplied by the other perpendicular, viz. 189, and divided by its own, viz. 224, gives the mean as it is named; 891/8. The sum of this and the other link 48 is the divisor, as it is called, 1275/8. The mean and other link taken into the base, being divided by this divisor, give the segments of the needle's base 1336/17 and 3564/17. The other perpendicular 189, multiplied by the base and divided by the same divisor, yields the perpendicular of the needle 6048/17. The sides 195 and 260, multiplied by the needle's perpendicular and divided by their own perpendiculars respectively, viz. 189 and 224, give the legs of the needle, which are the sides of the trapezium produced: 6240/17 and 7020/17. See [Figure: triangle, a perpendicular from the top to the base, a slanted line across the triangle from the left side up to the right side, 125 on the slanted line, 1536/17 above the base at the left, 3564/17 above the base at the right, 6240/17 slanted outside the lower left corner, 6048/17 below the foot of the perpendicular, 7020/17 slanted outside the lower right corner]\nThus, in all instances, under this head, taking the divisor for the argument, and making the multiplicand or multiplicator, as the case may be, the fruit or requisition, the rule of three is to be inferred by the intelligent mathematician.",
+    "footnotes": [
+      {
+        "page": 181,
+        "mark": "1",
+        "text": "Súchí, needle; the triangle formed by the flanks of the trapezium produced until they meet.\nSand'hi. See preceding note.\nSama, mean; a fourth proportional to the two perpendiculars and the link or segment.\nHara, divisor; the sum of such fourth proportional and the other link or segment."
+      },
+      {
+        "page": 181,
+        "mark": "2",
+        "text": "The needle, or figure resulting from the prolongation of the flanks of the trapezium, is a triangle, of which the sides are those prolonged flanks; and the base, the same with the base of the trapezium; and the perpendicular, the perpendicular of the needle: to find which, another similar and interior triangle is formed, in which the flank of the trapezium is one side, and a line drawn from its extremity parallel to the other leg of the needle is the second side: the perpendicular [of the trapezium] is perpendicular [of this interior triangle]; the link is one segment of the base; and the mean, as it is called, is the other. See [Figure: triangle, a perpendicular from the top to the base, a slanted line across the triangle from the left side up to the right side, perpendiculars from both ends of this line to the base, a line from the right end of the slanted line down to the base just right of the middle perpendicular, 125 on the slanted line, 195 on the left side, 260 on the right side, 48 above the base at the left, 132 above the base at the right, 189 below the foot of the left perpendicular, 300 below the middle of the base, 224 below the foot of the right perpendicular] or this [Figure: triangle, a perpendicular from the top to the base, a slanted line across the triangle from the left side up to the right side, perpendiculars from both ends of this line to the base, a line from the left end of the slanted line down to the foot of the right perpendicular, 125 on the slanted line, 195 on the left side, 260 on the right side, 48 above the base at the left, 132 above the base at the right, 189 below the foot of the left perpendicular, 300 below the middle of the base, 224 below the foot of the right perpendicular] Here to find the segment denominated the mean. In proportion as the opposite perpendicular is less or greater than the proper perpendicular, so is the segment termed the mean less or greater than that called link: for, according as the side contiguous to the perpendicular is greater or less, so is the parallel side also greater or less; and so likewise is the segment contiguous thereto. Hence this proportion with the opposite perpendicular: 'If the proper perpendicular have this its segment, what has the opposite perpendicular?' The proportional resulting is the other segment termed the mean in the constructed triangle: and the sum of that and of the other segment called the opposite link will be the base of the constituted triangle. It is denominated the divisor. To find the perpendicular of the needle and the corresponding segments of its base accordingly, the proportion is this: 'If for this base these be the segments, what are they for the needle's base, which is equal to the entire base?' And, 'for that base, if this be the perpendicular, what is the perpendicular for the needle's base, which is equal to the whole base?' and to find the legs of the needle, 'if the hypotenuse answering to an upright equal to the perpendicular be the side contiguous to it, what is the hypotenuse answering to an upright equal to the perpendicular of the needle?' In like manner, the other leg is deduced from the other perpendicular. Gań."
+      },
+      {
+        "page": 182,
+        "mark": "1",
+        "text": "From one part of a figure given, another member of it is deduced by the intelligent, through the rule of proportion. Súr."
+      }
+    ],
+    "unclear": [
+      "Page 182, '1336/17' in the text: the second digit is small and looks like a 3, unlike the 5 in 3564 beside it. The figure below has 1536/17, with a clear 5.",
+      "Page 182, figure: the first digit of 7020 is thin and could be taken for a 1.",
+      "Page 181: the sign 1 is printed twice in the text, after 'needle' and after 'mean;', for the one note.",
+      "Page 182, '6240/17' in the text: a small dot stands before the fraction. It looks like a speck, not a minus sign."
+    ]
+  },
+  {
+    "entry": 201,
+    "pages": [
+      183
+    ],
+    "text": "Rule: When the diameter of a circle is multiplied by three thousand nine hundred and twenty-seven and divided by twelve hundred and fifty, the quotient is the near circumference: or multiplied by twenty-two and divided by seven, it is the gross circumference adapted to practice.",
+    "footnotes": [
+      {
+        "page": 183,
+        "mark": "1",
+        "text": "To deduce the circumference of a circle from its diameter, and the diameter from the circumference. Gań."
+      },
+      {
+        "page": 183,
+        "mark": "2",
+        "text": "Vrĭtta, vartula, a circle.\nVyása, vishcambha, vistrĭti, vistára, the breadth or diameter of a circle.\nParĭd'hi, parińáha, vrĭtti, némi (and other synonyma of the felloe of a wheel), the circumference or compass of a circle."
+      },
+      {
+        "page": 183,
+        "mark": "3",
+        "text": "Súcshma, delicate or fine; nearly precise; contrasted with st'húla, gross, or somewhat less exact, but sufficient for common purposes.—Gang. Súr.\nBrahmegupta puts the ratio of the circumference to the diameter as three to one for the gross value, and takes the root of ten times the square of the diameter for the neat value of the circumference. See Arithm. of Brahm. § 40. Also Śríd'hara's Gań. sár."
+      },
+      {
+        "page": 183,
+        "mark": "4",
+        "text": "As the diameter increases or diminishes, so does the circumference increase or diminish: therefore to find the one from the other, make proportion, as the diameter of a known circle to the known circumference, so is the given diameter to the circumference sought: and conversely, as the circumference to the diameter, so is the given circumference to the diameter sought.\nFurther: the semidiameter is equal to the side of an equilateral hexagon within the circle: as will be shown. From this the side of an equilateral dodecagon may be found in this manner: the semidiameter being hypotenuse, and half the side of the hexagon, the side; the square-root of the difference of their squares is the upright: subtracting which from the semidiameter the remainder is the arrow [or versed sine]. Again, this arrow being the upright, and the half side of the hexagon, a side; the square-root of the sum of their squares is the side of the dodecagon. See [Figure: circle, a horizontal diameter, two lines from the centre to the circumference at the upper left and upper right, a horizontal chord joining their ends, an upright line from the centre to the top of the circle, two short chords from the top of the circle to the ends of the horizontal chord, √673 slanted outside the circle above the right short chord, 100 under the left half of the diameter] From which, in like manner, may be found the side of a polygon with twenty-four sides: and so on, doubling the number of sides in the polygon, until the side be near to the arc. The sum of such sides will be the circumference of the circle nearly. Thus, the diameter being a hundred, the side of the dodecagon is the surd 673; and that of a polygon of three hundred and eighty-four sides is nearly equal to the arc. By computation it comes out the surd 98683. Now the proportion, if to the square of the diameter put at a hundred, viz. 10000, this be the circumference, viz. the surd, 98683, then to the square of the assumed diameter twelve hundred and fifty, viz. 1562500, what will be the circumference? Answer: the root 3927 without remainder. Gań."
+      }
+    ],
+    "unclear": [
+      "Note 3, 'Śríd'hara's': a small dot stands over the first r, taken as a speck.",
+      "Note 3: 'neat value' is clearly 'neat', not 'near'.",
+      "Note 4, figure: the sign before 673 is a slanted V without a bar, taken as a root sign."
+    ]
+  },
+  {
+    "entry": 202,
+    "pages": [
+      183,
+      184
+    ],
+    "text": "Example. Where the measure of the diameter is seven, friend, tell the measure of the circumference: and where the circumference is twenty-two, find the diameter.\nStatement: [Figure: circle, a horizontal diameter, 7 above the diameter] Answer: Circumference 21 1239/1250, or gross circumference 22.\nStatement: [Figure: circle, a horizontal diameter, 22 above the circle] Reversing multiplier and divisor, the diameter comes out 7 11/3927; or gross diameter 7.",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 203,
+    "pages": [
+      184
+    ],
+    "text": "Rule: In a circle, a quarter of the diameter multiplied by the circumference is the area. That multiplied by four is the net all around the ball. This content of the surface of the sphere, multiplied by the diameter and divided by six is the precise solid, termed cubic, content within the sphere.",
+    "footnotes": [
+      {
+        "page": 184,
+        "mark": "1",
+        "text": "Or rejecting equal multiplier and divisor, the circumference multiplied by the diameter is the surface. Gań."
+      },
+      {
+        "page": 184,
+        "mark": "2",
+        "text": "Prĭsht́a-phala, superficial content: compared to the net formed by the string, with which cloth is tied to make a playing ball.\nG'hana-phala, solid content: compared to a cube, and denominated from it cubic."
+      },
+      {
+        "page": 184,
+        "mark": "3",
+        "text": "Dividing the circle into two equal parts, cut the content of each into any number of equal angular spaces, and expand it so that the circumference become a straight line. See [Figure: two half circles, one above the other, the upper with its diameter below, the lower with its diameter above, 22 above the upper, 14 between the two diameters, 22 below the lower] [Figure: two rows of eight narrow pointed triangles, one above the other, the upper hanging point downwards from a horizontal line, the lower standing point upwards on a horizontal line, 22 above the upper row, 7 to the right of the upper row, 7 to the left of the lower row, 22 below the lower row] Then let the two portions approach so as the sharp angular spaces of the one may enter into the similar intermediate vacant spaces of the other: thus constituting an oblong, of which the semi-diameter is one side and half the circumference the other. See [Figure: oblong, divided by alternate upright and slanted lines into narrow pointed triangles, 7 to the left, 22 or 21 1239/1250 below] The product of their multiplication is the area. Half by half is a quarter. Therefore a quarter of the diameter by the circumference is equal to the area.\nSee in the Gólád'hyáya (spherics) of the Sidd'hánta-śirómańi, a demonstration of the rule, that the surface of the sphere is four times the area of the great circle, or equal to the circumference multiplied by the diameter.\nTo demonstrate the rule for the solid content of the sphere: suppose the sphere divided into as many little pyramids, or long needles with an acute tip and square base, as is the number by which the surface is measured; and in length [height] equal to half the diameter of the sphere: the base of each pyramid is an unit of the scale by which the dimensions of the surface are reckoned: and, the altitude being a semidiameter, one-third of the product of their multiplication is the content: for a needle-shaped excavation is one-third of a regular equilateral excavation, as will be shown [§ 221]. Therefore [unit taken into] a sixth part of the diameter is the content of one such pyramidical portion: and that multiplied by the surface gives the solid content of the sphere. Gań."
+      },
+      {
+        "page": 185,
+        "mark": "*",
+        "text": "Múrd'han, base: lit. head or skull. Agra, tip or point: sharp summit."
+      }
+    ],
+    "unclear": [
+      "Note 3, figure of the oblong: the fraction 1239/1250 is very small and blurred; the first 1 above and the first 1 below run together."
+    ]
+  },
+  {
+    "entry": 204,
+    "pages": [
+      184,
+      185
+    ],
+    "text": "Example. Intelligent friend, if thou know well the spotless Lílávatí, say what is the area of a circle, the diameter of which is measured by seven? and the surface of a globe, or area like a net upon a ball, the diameter being seven? and the solid content within the same sphere?\nStatement: [Figure: circle, a horizontal diameter, 7 above the diameter] Answer: Area of the circle 38 2423/5000. Superficial content of the sphere 153 1173/1250. Solid content of the sphere 179 1487/2500.",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 205,
+    "pages": [
+      185
+    ],
+    "text": "Rule: a stanza and a half. The square of the diameter being multiplied by three thousand nine hundred and twenty-seven, and divided by five thousand, the quotient is the nearly precise area; or multiplied by eleven and divided by fourteen, it is the gross area adapted to common practice. Half the cube of the diameter, with its twenty-first part added to it, is the solid content of the sphere.\nThe area of the circle, nearly precise, comes out as before 38 2423/50, or gross area 38 1/2. Gross solid content 179 2/3.",
+    "footnotes": [
+      {
+        "page": 185,
+        "mark": "1",
+        "text": "Multiplied by 22, and divided by (7×4) 28; or abridged by reduction to least terms, 11/14. See Gań. &c."
+      },
+      {
+        "page": 185,
+        "mark": "2",
+        "text": "Multiplied by 22, and divided by (7×6) 42; or multiplied by 11 and divided by 21. Then 21:11::2:22/21 or 1+1/21. See Gań. &c."
+      }
+    ],
+    "unclear": [
+      "The heading is printed 205—206, and the next one 206—207.",
+      "The fraction after the second 38 is printed 2423/50, with only two figures below the line."
+    ]
+  },
+  {
+    "entry": 206,
+    "through": 207,
+    "pages": [
+      185,
+      186
+    ],
+    "text": "Rule: a stanza and a half. The sum and difference of the chord and diameter being multiplied together, and the square-root of the product being subtracted from the diameter, half the remainder is the arrow. The diameter, less the arrow, being multiplied by the arrow, twice the square-root of the product is the chord. The square of half the chord being divided by the arrow, the quotient added to the arrow is pronounced to be the diameter of the circle.",
+    "footnotes": [
+      {
+        "page": 185,
+        "mark": "3",
+        "text": "In a circle cut by a right line, to find the chord, arrow, &c. That is, either the chord, the arrow, or the diameter, being unknown, and the other two given, to find the one from the others. Gań. Súr."
+      },
+      {
+        "page": 185,
+        "mark": "4",
+        "text": "A portion of the circumference is a bow. The right line between its extremities, like the string of a bow, is its chord. The line between them is the arrow, as resembling one set on a bow. Gań. Súr.\nDhanush, chápa and other synonyma of bow; an arc or portion of the circumference of a circle.\nJívá, jyá, jyacá, guńa, maurví and other synonyma of bow-string; the chord of an arc.\nŚara, ishu and other synonyma of arrow; the versed sine."
+      },
+      {
+        "page": 186,
+        "mark": "1",
+        "text": "By teachers: that is, it has been so declared by the ancients. Gań.\nBrahmegupta divides the square of the chord by four times the versed sine. See Arithm. of Brahm. § 41."
+      },
+      {
+        "page": 186,
+        "mark": "2",
+        "text": "On plane ground, with an arbitrary radius, describe a circle; and through the centre draw a vertical diameter: then, on the circumference, at an arbitrary distance, make two marks; and the line between them, within the circle, across the diameter, is the chord; the portion of the circumference below the chord is the arc: and the portion of the diameter between the chord and arc is the arrow. Statement of a circle to exhibit these lines [Figure: circle, an upright diameter, a horizontal chord across its lower part, a slanted line from the left end of the chord through the centre to the circumference at the upper right, an upright line from there down to the right end of the chord] Thus, if the arrow be unknown, to find it, a triangle is constituted within the circle; where the chord is side, a thread stretched from the tip of the chord over the diameter to the circumference is [hypotenuse; and a line uniting their extremities is] the upright. That is to be first found. The square-root of the difference of the squares of the diameter and chord, which are hypotenuse and side, is the upright. But the product of their sum and difference is the difference of their squares: the root of which is the upright, and is measured on the vertical diameter. Thus the sum of the two portions of the diameter is equal to the diameter. Now, under the rule of concurrence (§ 55), the less portion only being required, the difference is subtracted from the diameter; and the remainder being halved is the arrow.\nTo deduce the chord from the arrow: another triangle is constituted within the circle; wherein the semidiameter less the arrow is the upright, the semidiameter is hypotenuse; and the square-root of the differences of these squares will be the half of the chord; and this doubled is the chord.\nNow to find the diameter. The root of the difference of the squares of hypotenuse and upright before gave half the chord: now the square of this will be the difference of the squares of hypotenuse and upright. That being divided by the arrow and added to it, the result is the diameter. Súr.\nThe following rule for finding the arc is cited by Gańéśa from Áryabhat́t́a: \"Six times the square of the arrow being added to the square of the chord, the square-root of the sum is the arc.\""
+      },
+      {
+        "page": 186,
+        "mark": "*",
+        "text": "Carcat́a; compass; lit. a crab; meaning the radius.\nCéndra; centre."
+      }
+    ],
+    "unclear": [
+      "The heading is printed 206—207, after 205—206."
+    ]
+  },
+  {
+    "entry": 208,
+    "pages": [
+      186,
+      187
+    ],
+    "text": "Example. In a circle, of which the diameter is ten, the chord being measured by six, say friend what is the arrow: and from the arrow tell the chord; and from chord and arrow, the diameter.\nStatement: Diameter 10. When the chord is 6, the length of the arrow comes out 1. See [Figure: circle, an upright diameter, an upright chord to the right of it, a short horizontal line from the middle of the chord to the circumference, 10 to the left of the diameter, 6 to the left of the chord, 1 above the short line]\nOr, arrow 1. The chord is found 6. Or from the chord and arrow the diameter is deduced 10.",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 209,
+    "through": 211,
+    "pages": [
+      187
+    ],
+    "text": "Rule: three stanzas. By 103923, 84853, 70534, 60000, 52055, 45922, or 41031, multiply the diameter of the circle, and divide the respective products by 120000; the quotients are severally, in their order, the sides of polygons, from the triangle to the enneagon, [inscribed] within the circle.",
+    "footnotes": [
+      {
+        "page": 187,
+        "mark": "1",
+        "text": "To find the sides of regular inscribed polygons. Súr. Gań."
+      },
+      {
+        "page": 187,
+        "mark": "2",
+        "text": "Divide the circumference by the number of sides of the polygon, and find the chord of the arc which is the quotient. For this purpose one commentator (Súr.) refers to the subsequent rule (§ 213) in this treatise; and another (Gań.) to the rule, in the author's astronomical work, (Sidd'hánta) for finding chords.\nOr the demonstration, says Gańéśa, may be otherwise given. Describe a circle with any radius at pleasure, divide it into three equal parts and mark the points; and from those points, with the same radius, describe three circles, which will be equal in circumference to the first circle; and it is thus manifest, that the side of the regular hexagon within the circle is half a diameter. See [Figure: four equal circles, one in the middle and three others, at the upper left, right and lower left, each passing through the centre of the middle circle] [Figure: circle, a hexagon inside it with a corner at the left and at the right, a triangle joining the upper left, right and lower left corners, a slanted diameter from the upper left corner to the lower right corner, and arcs from the centre to the left, upper right and lower right corners, two to each]\nThe side of a triangle [inscribed] within a circle is the upright; the diameter is hypotenuse and the side of the hexagon is side of the rectangular triangle. See the same figure. Therefore the square-root of the difference of the squares of the semidiameter and diameter is the side of the equilateral [inscribed] triangle: viz. for the proposed diameter (120000) 103923.\nThe side of a regular tetragon is hypotenuse, the semidiameter is upright, and side. See [Figure: circle, a square inside it with level sides, its two diagonals] Wherefore the square-root of twice the square of the semidiameter is the side of the [inscribed] tetragon: viz. for the diameter assumed, 84853.\nThe side of the regular octagon is hypotenuse, half the side of the tetragon is upright, and the difference between that and the semidiameter is the side. See [Figure: circle, an octagon inside it, a square with level sides joining four of its corners, the two diagonals of the square, an upright diameter, a horizontal diameter] Wherefore the square-root of the sum of the squares of the half the side of the tetragon and the semidiameter less the half side of the tetragon is the side of the regular [inscribed] octagon: viz. for the diameter as put, 45922.\nThe proof of the sides of the regular pentagon, heptagon and enneagon cannot be shown in a similar manner. Gań.\nFirst to find the side of a triangle inscribed within the circle, describe with a radius equal to the proposed semidiameter, a circle; and draw a vertical diameter line through its centre. Then dividing the circumference into three equal parts, draw a triangular figure and another opposite to it; let two other diameters join the summits [angles] of those triangles. Thus there are six angles within the circle; and the interval between each pair of angles is equal to a semidiameter: for the diameter, which is in contact with two sides of a quadrilateral within the hexagon, is, from the centre of the circle to the side, a quarter of a diameter above the centre and just so much below it; and the sum of two quarters is half a diameter. [Figure: circle, a hexagon inside it with a corner at the top and at the bottom, two triangles joining alternate corners, one pointing up and one pointing down, an upright diameter, two slanted diameters joining the other opposite corners] Now the length of a chord between an extremity of a diameter and an extremity of a side of the triangle, is equal to a semidiameter. It is a side of a rectangular triangle, of which the diameter is hypotenuse, and the square-root of the difference of their squares is the upright and is the measure of the side of the inscribed triangle. Ex. Diameter 120000. Side 60000. Difference of their squares 10800000000. Its square-root 103923.\nOr a hexagon being described within the circle as before, and three diameters being drawn through the centre to the six angles, three equilateral quadrangular figures are constituted, wherein the four sides are equal to semidiameters: the short diagonal too is equal to a semidiameter; and the long diagonal is equal to the side of the inscribed triangle: and that is unknown. To find it, put the less diagonal equal to the semidiameter and proceeding as directed by the rule (§ 181-2), the greater diagonal is found, and is the side of the inscribed triangle. Example: assumed diagonal 60000. Its square 3600000000, subtracted from four times the square of the side 14400000000, leaves 10800000000. Its square-root is the greater diagonal 103923; and is the side of the inscribed triangle.\nThe method of finding the side of the triangle and of the hexagon has been thus shown. That of the inscribed tetragon is next propounded. Describing a circle as before, draw through the centre a diameter east and west and one north and south: and four lines are to be then drawn in the manner of chords, uniting their extremities. [Figure: circle, a square inside it standing on a corner, an upright diameter, a horizontal diameter] Thus a tetragon is inscribed in the circle. In each quadrant, another rectangular triangle is formed; wherein a semidiameter is side, and a semidiameter also upright; and the square-root of the sum of their squares will be the side of the tetragon. For example, in the proposed instance, side 60000, upright 60000. Sum of their squares 7200000000. Its square-root 84853.\nThe side of the pentagon is the square-root of five times the square of the radius less the radius.\nOr describing a circle as before, and dividing it into five equal parts, construct a pentagon within the circle. Draw a line between the extremities of two sides at pleasure; and two figures are thus formed; one of which is a trapezium, and the other a triangle: and the line drawn is the common base of both. [Figure: circle, a pentagon inside it with a corner at the top, a horizontal line joining its left and right corners, an upright line from the top corner to the middle of that line] Assume that chord arbitrarily: its arrow, found as directed, will be the perpendicular. Thus, in the same triangle, two rectangular triangles are constituted; in which half the base is the side, the perpendicular is upright, and the square-root of the sum of their squares is hypotenuse, and is the side of the pentagon. Example: putting the length of the arbitrary chord which is the base of the two figures, at a value near to the diameter, viz. 114140, the arrow comes out by the rule (§ 206) 41435; and the side of the pentagon is thence deduced 70534.\nThe side of the hexagon is half the diameter, as before shown.\nFor the heptagon, describe a circle as before, and within it a heptagon; draw a line between the extremities of two sides at pleasure, and three lines through the centre to the angles indicated by those sides: an unequal quadrilateral is thus formed: of which the two greater sides, as well as the least diagonal, are equal to a semidiameter. Assume the value of the greater diagonal arbitrarily: it is the chord of the arc encompassing two sides. Hence finding the arrow in the manner directed, it is the side of a small rectangular triangle, in which half the base or chord is the upright; whence the hypotenuse or side of the heptagon is deducible. [Figure: circle, a heptagon inside it with a corner at the top, a horizontal line joining the two corners next to the top one, lines from the centre to those two corners and to the top corner] Ex. Putting 93804 for the chord; the arrow inferred from it is 22579; and the side of the heptagon 52055.\nOr by a preceding rule (§ 181) the short diagonal, equal to a semidiameter, is the base of the two triangles on either side of it. The perpendicular thence deduced (§ 163—164) being doubled is the greater diagonal.\nTo demonstrate the side of the octagon: describe a circle as before and two diameter lines, dividing the circle into four parts. Then draw two sides in each of those parts; and eight angles are thus delineated. The line between the extremities of two sides, in form of a chord, is the side of an inscribed tetragon. The line from the center of the circle to the corner of the side is equal to half the diameter. Thus an unequal quadrilateral is constituted; which is divided by the line across it, forming two triangles, in which one side is a semidiameter and the base also is equal to a semidiameter; and half the side of the inscribed tetragon is the perpendicular: whence the other side is to be inferred. [Figure: circle, an octagon inside it with a corner at the top, an upright diameter, a horizontal diameter, a horizontal line joining the two corners next to the top one, lines from the centre to those two corners] It comes out 45922.\nNext the proof of the side of the nonagon is shown. A circle being described as before, inscribe a triangle in it. Thus the circle is divided into three parts. Three equal chords being drawn in each of those portions, an enneagon is thus inscribed in the circle: and three oblongs are formed within the same; of which the base is equal to the side of the inscribed triangle. Two perpendiculars being drawn in the oblong, it is divided into three portions, the first and last of which are triangles; and the intermediate one is a tetragon. The base in each of them is a third part of the side of the inscribed triangle. It is the upright of a rectangular triangle; the perpendicular is its side; and the square-root of the sum of their squares is hypotenuse, and is the side of the enneagon. [Figure: circle, an enneagon inside it with a side at the top and a corner at the bottom, a triangle pointing down joining three of its corners, two short upright lines from the ends of the top side down to the horizontal side of the triangle] To find the perpendicular, put an assumed chord equal to half the chord of the [inscribed] tetragon; find its arrow in the manner directed; and subtract that from the arrow of the chord of the [inscribed] triangle: the remainder is the perpendicular. Thus the perpendicular comes out 21989: it is the side of a rectangular triangle. The third part of the inscribed triangle is 34641: it is the upright. The square-root of the sum of their squares is 41031: and is the side of the inscribed enneagon. Thus all is congruous. Súr."
+      },
+      {
+        "page": 187,
+        "mark": "*",
+        "text": "Carcat́a. See above."
+      },
+      {
+        "page": 188,
+        "mark": "*",
+        "text": "Carcat́a; opening of the compasses. See above."
+      },
+      {
+        "page": 188,
+        "mark": "†",
+        "text": "Trijyá; sine of three signs."
+      }
+    ],
+    "unclear": [
+      "Note 2 runs from page 187 through 188 and 189 to 190."
+    ]
+  },
+  {
+    "entry": 212,
+    "pages": [
+      188,
+      189,
+      190
+    ],
+    "text": "Example. Within a circle, of which the diameter is two thousand, tell me severally the sides of the inscribed equilateral triangle and other polygons.\nStatement: [Figure: circle, a horizontal diameter, 2000 above the diameter]\nAnswer: Side of the triangle 1732 1/20; of the tetragon 1414 13/60; of the pentagon 1175 17/30; of the hexagon 1000; of the heptagon 867 7/12; of the octagon 765 11/30; of the nonagon 683 17/20. See [Figure: seven circles in a row, each with a regular polygon inside it and a number inside the polygon under its top side: a triangle pointing down, 1732 1/20; a square, 1414 13/60; a pentagon with a corner at the bottom, 1175 17/30; a hexagon with level top and bottom sides, 1000; a heptagon with a corner at the bottom, 867 7/12; an octagon with level top and bottom sides, 765 11/30; a nonagon with a corner at the bottom, 683 17/20]\nFrom variously assumed diameters, other chords are deducible; as will be shown by us under the head of construction of sines, in the treatise on spherics.\nThe following rule teaches a short method of finding the gross chords.",
+    "footnotes": [],
+    "unclear": []
+  },
+  {
+    "entry": 213,
+    "pages": [
+      190
+    ],
+    "text": "Rule: The circumference less the arc being multiplied by the arc, the product is termed first. From the quarter of the square of the circumference multiplied by five, subtract that first product: by the remainder divide the first product taken into four times the diameter: the quotient will be the chord.",
+    "footnotes": [
+      {
+        "page": 190,
+        "mark": "1",
+        "text": "Prat'hama, ádya, first [product]."
+      },
+      {
+        "page": 190,
+        "mark": "2",
+        "text": "This, according to the remark of the commentators, is merely a rough mode of calculation, giving the gross, not the near, nor precise, chords. The rule appears from their explanations of the principle of it, to be grounded on considering the circle as converted into a rectangular triangle, in which the proposed arc is a side, its complement to the semicircle is the upright, and the other semicircle is hypotenuse. The difference between the squares of such upright and hypotenuse is the square of the arc and is the first product in the rule. When the proposed arc is a semicircle, the chord is a maximum: and so is the first product; and this is equal to the square of the semicircumference or quarter of the square of the circumference. Then, as this maximum is to the greatest chord, or four times the one to four times the other, so is the first product for the proposed arc to the chord of that arc. This proportion, however, is modified, by adding to the first term of it the square of the complement of the proposed arc to the semicircle."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 214,
+    "pages": [
+      191
+    ],
+    "text": "Example. Where the semidiameter is a hundred and twenty, and the arc of the circle is measured by an eighteenth multiplied by one and so forth [up to nine,] tell quickly the chords of those arcs.\nStatement: Diameter 240. Here the circumference is 754 [nearly].\nArcs being taken, multiples of an eighteenth thereof, the chords are to be sought.\nOr for the sake of facility, abridging both circumference and arcs by the eighteenth part of the circumference, the same chords are found. Thus, circumference 18. Arcs 1. 2. 3. 4. 5. 6. 7. 8. 9. Proceeding as directed, the chords come out 42. 82. 120. 154. 184. 208. 226. 236. 240. See [Figure: circle, a horizontal diameter, eight horizontal chords above it, an upright line from the middle of the diameter to the top of the circle, 42, 82, 120, 154, 184, 208, 226, 236 and 240 down the left outside the circle, at the left ends of the chords and of the diameter, 120, 118, 113, 104, 92, 77, 60, 41 and 21 turned on their side down the right outside the circle, from the top of the upright line to just above the right end of the diameter]\nIn like manner, with other diameters [chords of assigned arcs may be found.]",
+    "footnotes": [
+      {
+        "page": 191,
+        "mark": "1",
+        "text": "Up to nine, or half the number of arcs: for the chords of the eighth and tenth will be the same; and so will those of the seventh and eleventh: and so forth. Gań."
+      },
+      {
+        "page": 191,
+        "mark": "2",
+        "text": "Gang. &c."
+      }
+    ],
+    "unclear": [
+      "Figure: the topmost chord lies very close to the circle and is hard to see."
+    ]
+  },
+  {
+    "entry": 215,
+    "pages": [
+      191
+    ],
+    "text": "Rule: The square of the circumference is multiplied by a quarter of the chord and by five, and divided by the chord added to four times the diameter; the quotient being subtracted from a quarter of the square of the circumference, the square-root of the remainder, taken from the half of the circumference, will leave the arc.",
+    "footnotes": [
+      {
+        "page": 191,
+        "mark": "3",
+        "text": "To find the arc from the chord given."
+      },
+      {
+        "page": 191,
+        "mark": "4",
+        "text": "This is analogous to the preceding rule. The complement of the arc is found by a rough approximation."
+      }
+    ],
+    "unclear": []
+  },
+  {
+    "entry": 216,
+    "pages": [
+      192
+    ],
+    "text": "Example. From the chords, which have been here found, now tell the length of the arcs, if, mathematician, thou have skill in computing the relation of arc and chord.\nStatement: Chords 42. 82. 120. 154. 184. 208. 226. 236. 240.\nCircumference abridged 18. Arcs thence found 1. 2. 3. 4. 5. 6. 7. 8. 9. They must be multiplied by the eighteenth part of the circumference.",
+    "footnotes": [
+      {
+        "page": 192,
+        "mark": "1",
+        "text": "To find the area of the bow or segment of a circle, the following rule is given in Vishńu's Gańita-sára, as cited by Gangádhara; and the like rule is taught by Céśava quoted by his son Gańéśa: 'The arrow being multiplied by half the sum of the chord and arrow, and a twentieth part of the product being added, the sum is the area of the segment.' Śríd'hara's rule, as cited by Gańéśa, is 'the square of the arrow multiplied by half the sum of the chord and arrow, being multiplied by ten and divided by nine, the square-root of the product is the area of the bow.' Gańéśa adds: 'the chord and arrow being given, find the diameter; and from this the circumference; and thence the arc. Then from the extremities of the arc draw lines to the centre of the circle. Find the area of the sector by multiplying half the arc by the semidiameter; and the area of the triangle by taking half the chord into the semidiameter less the arrow. Subtracting the area of the triangle from the area of the sector, the difference is the area of the segment.' The Manóranjana gives a similar rule: but finds the area of the sector by the proportion 'as the whole circumference is to the whole area, so is the proposed arc to the area of the sector.'"
+      },
+      {
+        "page": 192,
+        "mark": "2",
+        "text": "The commentator Súryadása notices other figures omitted, as he thinks, by the author; and Gangádhara quotes from the Gańita-sára of Vishńu an enumeration of them; the most material of which are specified in Śríd'hara's Gańita-sára. They are reducible, however, according to these authors, to the simple figures which have been treated of: and the principal ones are, the Gaja-danta or elephant's tusk, which may be treated as a triangle.—Śrí. Báléndu, or crescent, [a lunule or meniscus,] which may be considered as composed of two triangles.—Śrí. Yava or barley-corn, [a convex lens,] treated as consisting either of two triangles or two bows,—Gang. Némi or felloe, considered as a quadrilateral.—Śrí. and Súr. Vajra or thunderbolt, treated as comprising two triangles.—Súr. Or a quadrilateral with two bows or two trapezia.—Gang. Or two quadrilaterals.—Śrí. Panchacóna or pentagon, composed of a triangle and a trapezium.—Gang. Shad̀bhuja or hexagon, a quadrilateral and two triangles, or two quadrilaterals.—Gang. Saptásra or heptagon, five triangles.—Gang. Besides Sanc'ha or conch; Mrĭdanga or great drum; and several others."
+      },
+      {
+        "page": 192,
+        "mark": "*",
+        "text": "Vrĭtta-c'hand̀a, portion of a circle,"
+      }
+    ],
+    "unclear": [
+      "Main text: the stop after the last arc, 9, is set high, like a short dash; taken as a full stop.",
+      "Note 2, 'Shad̀bhuja': the grave accent is printed about halfway between a and d; put on the d.",
+      "Note 2: a comma, not a full stop, is printed before the dash in 'two bows,—Gang.'",
+      "Note *, 'c'hand̀a': the grave accent is printed between n and d, nearer to the d.",
+      "Note *: it ends with what looks like a comma, not a full stop."
+    ]
+  }
+]

@@ -1,0 +1,60 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Leaves from '../scenes/Leaves.astro';
+import SumAndDifference from '../pieces/SumAndDifference.astro';
+import { mul } from '../maths/fraction.ts';
+import { concurrence, dissimilar } from '../maths/sum-and-difference.ts';
+import { link } from '../data/link.ts';
+import { text } from '../pieces/show.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const a = concurrence(101, 25)!, b = dissimilar(8, 400)!;
+---
+<Page theme="leaf" heading="Two hidden numbers" title="Two hidden numbers · Līlāvatī" description="You know what two numbers add up to and how far apart they are. Cut a strip in two to find both.">
+  <Leaves slot="scene" />
+  <div class="problem">
+    <p>Two numbers add up to 101. One is 25 more than the other. What are they?</p>
+  </div>
+  <SumAndDifference part="strip" />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 56, retold from Colebrooke’s 1817 translation.</p>
+
+  <p><strong>The rule</strong> is entry 55. Add the difference to the sum and halve it: that is the larger number. Take the difference from the sum and halve it: that is the smaller.</p>
+  <p><strong>Why it works.</strong> Add the difference to the shorter part and the two are level, so the new total is twice the longer. Cut it off the longer part instead, and the new total is twice the shorter. The entry gives no reason, and nor do the notes of the 1817 edition. The editor of the 1893 edition writes it as algebra. This picture of it is ours.</p>
+  <p>If the sum and the difference are both odd, or both even, the answers are whole numbers. If one is odd and the other even, both answers end in a half.</p>
+
+  <h2>When the squares are given</h2>
+  <div class="problem">
+    <p>Two numbers are 8 apart. Their squares are 400 apart. What are they?</p>
+  </div>
+  <p class="credit">Entry 58, retold from the same translation.</p>
+
+  <SumAndDifference part="corner" />
+
+  <p><strong>The rule</strong> is entry 57. Divide the difference of the squares by the difference of the numbers. That gives their sum, and the first rule does the rest.</p>
+  <p><strong>Why it works.</strong> The <cite>Līlāvatī</cite> states the fact behind it, that the sum times the difference is the difference of the squares (entry 135), but the verse gives no reason. The reason is in Bhāskara’s algebra book, the <cite>Vīja-gaṇita</cite> (entry 148). It draws a square of 7 in tiles and takes a square of 5 out of it. The 24 tiles left over make an L-shape, and the same 24 make a rectangle, 12 long and 2 wide: the sum by the difference.</p>
+  <p>The commentator Gaṇeśa adds that it works the other way too: divide by the sum, and you get the difference. That is how the <a href={link('/broken-bamboo')}>broken bamboo</a> is solved. The <a href={link('/lotus')}>lotus in the lake</a> divides by the difference, as here.</p>
+
+  <details>
+    <summary>The solutions in words</summary>
+    <p>For the first pair, 101 and 25 make {text(a.more)}, and half of that is {text(a.larger)}. Take 25 from 101 to get {text(a.less)}, and half of that is {text(a.smaller)}. The numbers are {text(a.smaller)} and {text(a.larger)}.</p>
+    <p>For the second, 400 divided by 8 is {text(b.sum)}, the sum. Add 8 to get {text(b.more)}, and half is {text(b.larger)}. Take 8 away to get {text(b.less)}, and half is {text(b.smaller)}. To check, the squares of {text(b.larger)} and {text(b.smaller)} are {text(mul(b.larger, b.larger))} and {text(mul(b.smaller, b.smaller))}, which are 400 apart.</p>
+    <p>In modern notation, with x the larger number and y the smaller:</p>
+    <div class="scroll" set:html={tex('\\begin{gathered}x = \\frac{(x+y)+(x-y)}{2}\\\\[4pt]y = \\frac{(x+y)-(x-y)}{2}\\end{gathered}')} />
+    <div class="scroll" set:html={tex('x + y = \\frac{x^2 - y^2}{x - y}')} />
+  </details>
+  <details>
+    <summary>When there is no answer</summary>
+    <p>The difference can’t be more than the sum. If it were, the smaller number would have to be less than nothing. If the two are equal, the smaller is 0.</p>
+    <p>For the squares, the two numbers must be different, because nothing can be divided by 0. And the squares must be at least as far apart as the square of the difference. Numbers 8 apart have squares at least 64 apart, and at exactly 64 the smaller number is 0.</p>
+  </details>
+  <Source entries={[55, 56, 57, { entry: 58, first: 3 }]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 55 to 58, page 26. Entry 135 is on page 59. That the rule also works with the sum is note 4 to entry 57, signed Gaṇeśa.</p>
+    <p>Colebrooke calls the two rules “concurrence” and “dissimilar operation”. One more line is printed before entry 59, “A certain problem relative to squares”. It opens the next section, so we leave it out here.</p>
+    <p>The L-shape comes from the <cite>Vīja-gaṇita</cite> in the same volume, entry 148, page 223. It is in the main text, not in a commentator’s note, with drawings of the square of 7, the L-shape and the rectangle. Note 3 to entry 57 points there. A note to entry 135 says that Gaṇeśa also proves it, in algebra and in a figure, and that “the latter demonstration” is borrowed from there. We take that to be the figure.</p>
+    <p>A note to entry 55 says that both rules are in Brahmagupta’s chapter on algebra too. They are, in his rule 25 (page 340 of the same volume), without a reason.</p>
+    <p>The strip to cut, the levelling, the colours and the way the L-shape is cut in two are ours. The <cite>Vīja-gaṇita</cite> shows the L-shape and the rectangle, but not the step between. So are the other numbers to try, except 2 and 24, which are the <cite>Vīja-gaṇita</cite>’s example.</p>
+  </Source>
+</Page>

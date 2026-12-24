@@ -1,0 +1,111 @@
+---
+import LeapingApe from './animals/LeapingApe.astro';
+import WalkingApe from './animals/WalkingApe.astro';
+import DragPoint from './controls/DragPoint.astro';
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { MOST, places } from './ape-and-tree.ts';
+---
+<section class="piece" id="apes" aria-label="Guess the height of the leap">
+  {/* The sky and the ground are drawn wider than the box, so they reach both edges of a wide card. */}
+  <svg class="scene" viewBox="0 0 400 312" aria-hidden="true">
+    <rect x="-600" width="1600" height="222" fill="#d9ebe9" />
+    <path d="M-600 190Q-460 160-320 182T-60 176 130 184 330 168 560 182 1000 170V222H-600Z" fill="#c3d6a6" />
+    <path d="M-600 208Q-200 194 100 206T500 200 1000 206V222H-600Z" fill="#dccb7c" />
+    <rect x="-600" y="222" width="1600" height="28" fill="#ecdcae" /><path d="M-600 222H1000" stroke="#8a7a44" stroke-width="2" />
+    <rect x="-600" y="250" width="1600" height="62" fill="#fff" />
+    <g font-size="15" font-weight="600" fill="#262a17" text-anchor="end"><text x="390" y="24">How high must the leap be,</text><text x="390" y="43">so that both go equally far?</text></g>
+    <g data-pond>
+      <path d="M0 222H92Q86 236 46 236T0 222Z" fill="#6fb1c4" stroke="#3f7f93" stroke-width="1.5" />
+      <path d="M26 228h16M56 230h13" stroke="#d6eef2" stroke-width="1.6" stroke-linecap="round" />
+      <path d="M78 222q2-14-2-24M82 222q3-10 8-18M74 222q-3-9-6-14" fill="none" stroke="#5f8a3a" stroke-width="2" stroke-linecap="round" />
+    </g>
+    <path data-trunk stroke="#a97b4c" stroke-width="13" /><path data-rings stroke="#8a6038" stroke-width="13" stroke-dasharray="1.5 8" />
+    <g data-crown stroke="#3f6b2a" stroke-width="1">
+      <path d="M0 2C-14-8-34-2-42 18-30 8-16 8 0 6ZM0 2C14-8 34-2 42 18 30 8 16 8 0 6Z" fill="#6d9a45" />
+      <path d="M0 2C-12 0-26 12-28 32-20 18-10 12 0 8ZM0 2C12 0 26 12 28 32 20 18 10 12 0 8Z" fill="#86b056" />
+      <circle cx="-6" cy="11" r="4.5" fill="#8a5a2c" /><circle cx="6" cy="11" r="4.5" fill="#8a5a2c" />
+    </g>
+    <g data-paths></g>
+    <g data-walker stroke-linecap="round" stroke-linejoin="round">
+      <WalkingApe />
+    </g>
+    <g data-leaper stroke-linecap="round" stroke-linejoin="round">
+      <LeapingApe />
+    </g>
+    <g data-bars></g>
+    <DragPoint name="leap" fill="#17728c" />
+  </svg>
+  <div class="controls">
+    <Slider id="apes-leap" min={0} max={MOST} value={places[0]!.first} less="Leap 5 cubits lower" more="Leap 5 cubits higher">Drag the top of the leap until both apes go equally far. The leap: <output data-leap></output></Slider>
+    <Verdict />
+    <fieldset class="choice">
+      <legend>Tree and distance to the pond, in cubits:</legend>
+      {places.map((p, i) => <label><input type="radio" name="apes-place" value={i} checked={i === 0} />{p.tree} and {p.pond}</label>)}
+    </fieldset>
+    <Reveal panel="apes-how" nudge />
+  </div>
+  <div id="apes-how" hidden>
+    <ol class="steps" data-steps></ol>
+    <h2>Why is one division enough?</h2>
+    <svg class="why" viewBox="0 0 360 246" role="img" aria-labelledby="apes-caption" data-reason></svg>
+    <StepThrough captionId="apes-caption" room="6.5rem" />
+  </div>
+</section>
+
+<style is:global>
+  #apes svg.scene { max-height: 420px; }
+  #apes svg.why { max-height: 340px; }
+  #apes output { white-space: nowrap; }
+  @media (max-width: 30rem) { #apes .verdict { min-height: 5.7rem; } #apes .caption { min-height: 11.5rem !important; } }
+</style>
+
+<script>
+  import { dragPoint, reveal, slider, stepThrough, verdict } from './controls/controls.ts';
+  import { GROUND, PICTURES, X, cubits, drawing, guess, heightOf, method, places, reason, stepAt } from './ape-and-tree.ts';
+
+  const root = document.querySelector<HTMLElement>('#apes')!;
+  const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+  const say = verdict(root);
+  let place = places[0]!;
+
+  function update() {
+    const step = height.input.valueAsNumber, d = drawing(step, place), words = cubits(heightOf(step));
+    $('[data-paths]').innerHTML = d.paths;
+    $('[data-bars]').innerHTML = d.bars;
+    $('[data-leaper]').setAttribute('transform', `translate(${d.up})`);
+    top.place(...d.up);
+    $('[data-leap]').textContent = words;
+    height.input.setAttribute('aria-valuetext', words);
+    say(guess(step, place));
+  }
+
+  /** A new tree and pond are a new puzzle: the leap goes back to a wrong height and the method closes. */
+  function begin() {
+    place = places[Number($<HTMLInputElement>('input[name=apes-place]:checked').value)]!;
+    height.input.valueAsNumber = place.first;
+    const d = drawing(place.first, place), trunk = `M${X} ${GROUND}V${d.top[1]}`;
+    $('[data-trunk]').setAttribute('d', trunk);
+    $('[data-rings]').setAttribute('d', trunk);
+    $('[data-crown]').setAttribute('transform', `translate(${d.top})`);
+    $('[data-pond]').setAttribute('transform', `translate(${d.water[0]},0)`);
+    $('[data-walker]').setAttribute('transform', `translate(${d.walker})`);
+    if (!$<HTMLElement>('#apes-how').hidden) $<HTMLButtonElement>('[data-reveal]').click();
+    $('[data-steps]').innerHTML = method(place).map((x) => `<li>${x}</li>`).join('');
+    pictures.start(PICTURES);
+    update();
+  }
+
+  const height = slider(root, 'apes-leap', update);
+  const top = dragPoint(root, 'leap', (_, y) => { height.input.valueAsNumber = stepAt(y, place.tree); update(); });
+  const pictures = stepThrough(root, (at) => {
+    const r = reason(place, at);
+    $('[data-reason]').innerHTML = r.art;
+    return r.caption;
+  });
+  root.querySelectorAll('input[type=radio]').forEach((r) => r.addEventListener('change', begin));
+  reveal(root);
+  begin();
+</script>

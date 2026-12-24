@@ -1,0 +1,92 @@
+---
+import DragPoint from './controls/DragPoint.astro';
+import Reveal from './controls/Reveal.astro';
+import Slider from './controls/Slider.astro';
+import StepThrough from './controls/StepThrough.astro';
+import Verdict from './controls/Verdict.astro';
+import { ROOM, SIZE, goal, name, questions, reading } from './chord-and-arrow.ts';
+const first = questions[0]!, tiles = Array.from({ length: 20 }, (_, i) => i);
+---
+<section class="piece" id="bow" aria-label="Make the bow fit the circle">
+  <p class="ask goal" data-goal aria-live="polite">{goal(first)}</p>
+  <svg class="scene" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true">
+    <rect width="400" height={SIZE.h} fill="#f2e2c4" />
+    {tiles.map((i) => <><rect x={i * 20} width="20" height="9" fill={i % 2 ? '#8fb0d6' : '#f7f1e2'} /><rect x={i * 20} y={SIZE.h - 9} width="20" height="9" fill={i % 2 ? '#f7f1e2' : '#8fb0d6'} /></>)}
+    <g data-art></g>
+    <path data-hint d="M-15 -6L-22 0 -15 6M15 -6L22 0 15 6" fill="none" stroke="var(--mark)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <DragPoint name="bow" fill="var(--mark)" />
+  </svg>
+  <div class="controls">
+    <Slider id="bow-guess" min={first.low} max={first.high} value={first.start} less="Make the guess smaller" more="Make the guess larger"><span data-name>{reading(first.start, first).label}</span> <output data-out></output></Slider>
+    <Verdict />
+    <div>
+      <p class="ask" id="bow-other">Any two give the third</p>
+      <div class="choices" role="group" aria-labelledby="bow-other">
+        {questions.map((q, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}><span>{name(q)[0]}</span><small>{name(q)[1]}</small></button>)}
+      </div>
+    </div>
+    <Reveal panel="bow-how" nudge />
+  </div>
+  <div class="how" id="bow-how" hidden>
+    <svg viewBox={`0 0 ${ROOM.w} ${ROOM.h}`} data-method aria-hidden="true"></svg>
+    <StepThrough room="13.6rem" counted />
+  </div>
+</section>
+
+<style is:global>
+  #bow .ask { margin: 0 0 0.5rem; font-weight: 600; }
+  #bow .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+  #bow .choices button { padding: 0.35rem 0.3rem; font-size: 0.95rem; line-height: 1.25; }
+  #bow .choices button > * { display: block; }
+  #bow .choices small { font-weight: 400; font-size: 0.85rem; }
+  #bow .choices [aria-pressed='true'] { background: var(--good); border-width: 2px; }
+  #bow .how { max-width: 30rem; margin: 1rem auto 0; }
+  #bow .verdict { min-height: 4.6rem; }
+  @media (max-width: 36rem) { #bow .verdict { min-height: 7.9rem; } #bow .goal { min-height: 6rem; } }
+</style>
+
+<script>
+  import { dragPoint, reveal, slider, stepThrough, verdict } from './controls/controls.ts';
+  import { STEPS, drawing, goal, guess, guessAt, method, questions, reading } from './chord-and-arrow.ts';
+
+  const root = document.querySelector<HTMLElement>('#bow')!;
+  const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+  const say = verdict(root);
+  let q = questions[0]!;
+
+  function update() {
+    const at = bar.input.valueAsNumber, d = drawing(at, q), r = reading(at, q);
+    $('[data-art]').innerHTML = d.art;
+    $('[data-hint]').setAttribute('transform', `translate(${d.handle}) rotate(${d.turn})`);
+    point.place(...d.handle);
+    $('[data-name]').textContent = r.label;
+    $('[data-out]').textContent = r.words;
+    bar.input.setAttribute('aria-valuetext', r.spoken);
+    say(guess(at, q));
+  }
+
+  function begin() {
+    bar.input.min = String(q.low);
+    bar.input.max = String(q.high);
+    bar.input.valueAsNumber = q.start;
+    // A new question is a new guess, so the method closes again.
+    if (!$<HTMLElement>('#bow-how').hidden) $<HTMLButtonElement>('[data-reveal]').click();
+    steps.start(STEPS);
+    update();
+  }
+
+  const bar = slider(root, 'bow-guess', update);
+  const point = dragPoint(root, 'bow', (x, y) => { bar.input.valueAsNumber = guessAt(x, y, q); update(); });
+  const steps = stepThrough(root, (i) => { const m = method(q, i); $('[data-method]').innerHTML = m.art; return m.caption; });
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-choice]')];
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const next = questions[Number(b.dataset.choice)]!;
+    if (next === q) return;
+    q = next;
+    buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    $('[data-goal]').textContent = goal(q);
+    begin();
+  }));
+  reveal(root);
+  begin();
+</script>

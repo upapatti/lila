@@ -1,0 +1,204 @@
+[
+  {
+    "entry": 267,
+    "kind": "rule",
+    "plain": "To count the numbers that a given set of digits can make, multiply 1, 2, 3 and so on up to the number of places. For the sum of all those numbers, divide the count by the number of digits and multiply by the sum of the digits. Write the result once in each place, each time one place further along, and add.",
+    "speaker": "The rule; the page does not say that it is in verse. Note 1 is on the chapter title and cites Ganesa and Suryadasa. Its second paragraph names no commentator. Note 2 is from Ganesa and Suryadasa.",
+    "sums": [],
+    "noSums": "States a method, with no numbers. Entry 268 has the numbers.",
+    "editions": [
+      {
+        "colebrooke": "Rule The product",
+        "banerji": "Rule.² The product",
+        "verdict": "1817 leaves a gap after \"Rule\", with no stop and no sign for note 2. 1893 has both."
+      },
+      {
+        "colebrooke": "note 1: The subject is more fully treated in the Gańita-caumudí of Náráyańa Pańdita.",
+        "banerji": "",
+        "verdict": "1893 leaves this sentence out."
+      }
+    ],
+    "rulings": [],
+    "settled": "Checked at 300 dpi. The gap after \"Rule\" is empty, so no stop or sign is written in. Note 2 has no sign in 1817; in 1893 its sign is on this \"Rule\". The two apostrophes in \"Anca-páśá'd'hyáya\" are printed."
+  },
+  {
+    "entry": 268,
+    "kind": "example",
+    "plain": "How many numbers can be made with 2 and 8, with 3, 9 and 8, and with all the digits from 2 to 9? What does each set add up to? With 2 and 8 there are 2 numbers, and they add up to 110. With 3, 9 and 8 there are 6, and they add up to 4440. With 2 to 9 there are 40320, and they add up to 2463999975360.",
+    "speaker": "The question is the example. Worked solution; the page does not name its author. The words and numbers in square brackets are set apart on the page as additions.",
+    "sums": [
+      "1 * 2 = 2",
+      "2 + 8 = 10",
+      "2 * 10 = 20",
+      "20 / 2 = 10",
+      "10 * 10 + 10 = 110",
+      "28 + 82 = 110",
+      "1 * 2 * 3 = 6",
+      "3 + 9 + 8 = 20",
+      "6 * 20 = 120",
+      "120 / 3 = 40",
+      "40 * 100 + 40 * 10 + 40 = 4440",
+      "398 + 389 + 938 + 983 + 839 + 893 = 4440",
+      "1 * 2 * 3 * 4 * 5 * 6 * 7 * 8 = 40320",
+      "2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 = 44",
+      "40320 * 44 = 1774080",
+      "1774080 / 8 = 221760",
+      "221760 * 11111111 = 2463999975360"
+    ],
+    "editions": [
+      {
+        "colebrooke": "the sum of the numbers 2463999935360",
+        "banerji": "the sum of the numbers, 2463999975360",
+        "verdict": "1817 is wrong in one digit, 3 for 7. 221760 written in eight places and added gives 2463999975360, and so does adding up all 40320 numbers. The 3 is clear in our scan at 300 dpi."
+      }
+    ],
+    "rulings": [],
+    "settled": "Checked at 300 dpi and above. Both columns have their brackets printed. They are stepped, each number one place to the right of the one above, because each stands for ten times less: 10 and 10 make 110. In the third statement the worn digits are 3 and 8."
+  },
+  {
+    "entry": 269,
+    "kind": "example",
+    "plain": "Sambhu holds ten things in his ten hands: a rope, an elephant hook, a serpent, a tabor, a skull, a trident, a bedstead, a dagger, an arrow and a bow. In how many ways can they be exchanged among his hands? And Hari's four: the mace, the discus, the lotus and the conch? The answers are 3628800 and 24.",
+    "speaker": "The question is the example. Worked solution; the page does not name its author. Note 1 names no commentator.",
+    "sums": [
+      "1 * 2 * 3 * 4 * 5 * 6 * 7 * 8 * 9 * 10 = 3628800",
+      "1 * 2 * 3 * 4 = 24"
+    ],
+    "editions": [
+      {
+        "colebrooke": "note 1: 3d, a serpent; 5th, a human skull; 6th, a trident; 8th, a dagger; 9th, an arrow; 10th, a bow",
+        "banerji": "3rd, ahi, a serpent; 5th, kapála, a human skull; 6th, trisúla, a trident; 8th, sakti, a dagger; 9th, sara, an arrow; 10th, chápa, a bow",
+        "verdict": "1893 adds the Sanskrit names that 1817 leaves out."
+      }
+    ],
+    "rulings": [],
+    "settled": "Checked at 300 dpi and above. The stroke before \"damaru\" is printed at the upper left of the d. \"Sambhu\" has no accent, and \"Śiva\" has one."
+  },
+  {
+    "entry": 270,
+    "kind": "rule",
+    "plain": "When some digits are alike, count the arrangements as before. Then, for each group of like digits, count the arrangements of that many places, and divide by those counts. What is left is how many different numbers there are. Their sum is found as before.",
+    "speaker": "The rule; the page does not say that it is in verse. Note 1 names no commentator.",
+    "sums": [],
+    "noSums": "States a method, with no numbers. Entry 271 has the numbers.",
+    "editions": [
+      {
+        "colebrooke": "divided by the combinations separately computed",
+        "banerji": "divided by the permutations separately computed",
+        "verdict": "1893 is clearer. What is counted is the arrangements of the like digits, as entry 271 shows. 1893 makes the same change in the solution of 271 and in note 2 to 274."
+      }
+    ],
+    "rulings": []
+  },
+  {
+    "entry": 271,
+    "kind": "example",
+    "plain": "How many numbers can be made with 2, 2, 1 and 1, and what do they add up to? And with 4, 8, 5, 5 and 5? The first set gives 6 numbers, which add up to 9999. The second gives 20, which add up to 1199988.",
+    "speaker": "The question is the example, put to a \"mathematician\". Worked solution; the page does not name its author. Notes 2, 3 and 4 name no commentator.",
+    "sums": [
+      "1 * 2 * 3 * 4 = 24",
+      "1 * 2 = 2",
+      "2 * 2 = 4",
+      "24 / 4 = 6",
+      "2 + 2 + 1 + 1 = 6",
+      "6 * 6 / 4 = 9",
+      "9 * 1111 = 9999",
+      "2211 + 2121 + 2112 + 1212 + 1221 + 1122 = 9999",
+      "1 * 2 * 3 * 4 * 5 = 120",
+      "1 * 2 * 3 = 6",
+      "120 / 6 = 20",
+      "4 + 8 + 5 + 5 + 5 = 27",
+      "20 * 27 = 540",
+      "540 / 5 = 108",
+      "108 * 11111 = 1199988",
+      "48555 + 84555 + 54855 + 58455 + 55485 + 55845 + 55548 + 55584 + 45855 + 45585 + 45558 + 85455 + 85545 + 85554 + 54585 + 58545 + 55458 + 55854 + 54558 + 58554 = 1199988"
+    ],
+    "editions": [],
+    "rulings": [],
+    "settled": "Checked at 300 dpi and above. After 58455 stands a comma that has lost its tail, as in the rest of the list. In note 4 the first 8 of 1199988 is broken on the left; the text and the sum 108 * 11111 both have 8."
+  },
+  {
+    "entry": 272,
+    "kind": "rule",
+    "plain": "If the digits are all different but not named, start from the last digit, 9, and go down by one for as many numbers as there are places. Multiply them together. The result is how many numbers there are.",
+    "speaker": "The rule is a verse (\"half a stanza\"). Note 5 is Ganesa's. Note 6, that \"the last\" is nine, is from Ganesa and others (\"&c.\").",
+    "sums": [],
+    "noSums": "States a method. Entry 273 has the numbers.",
+    "editions": [],
+    "rulings": [],
+    "settled": "Checked at 300 dpi. The second dot after \"&c.\" is a speck."
+  },
+  {
+    "entry": 273,
+    "kind": "example",
+    "plain": "How many six-place numbers can be made from any digits except zero, all different? Multiply 9, 8, 7, 6, 5 and 4: there are 60480.",
+    "speaker": "The question is the example. Worked solution; the page does not name its author. The question does not say that the digits must differ; the rule before it (272) and note 1 do. Note 1 names no commentator.",
+    "sums": [
+      "9 * 8 = 72",
+      "9 * 8 * 7 = 504",
+      "9 * 8 * 7 * 6 = 3024",
+      "9 * 8 * 7 * 6 * 5 = 15120",
+      "9 * 8 * 7 * 6 * 5 * 4 = 60480"
+    ],
+    "editions": [
+      {
+        "colebrooke": "note 1: with two different digits there are 72, with three 504, with four 3024, with five 15120, with six 60480",
+        "banerji": "",
+        "verdict": "1893 leaves this note out. Its numbers are right."
+      }
+    ],
+    "rulings": []
+  },
+  {
+    "entry": 274,
+    "kind": "rule",
+    "plain": "If the sum of the digits is given, start from one less than that sum and go down by one, for one number fewer than there are places. Divide the first by 1, the second by 2 and so on, and multiply the results. This is how many numbers there are with no zeros in them. It holds only if the sum of the digits is less than the number of places plus 9. Only a summary is given here, for fear of being too long, since calculation is an ocean without bounds.",
+    "speaker": "The rule is a verse (\"a stanza and a half\"). The two paragraphs after it are its second stanza in the Sanskrit printed in 1893. Note 2 is Ganesa's. The page does not say that zeros are left out. The count is right only without them, and note 3 to the example after it (275) lists none.",
+    "sums": [],
+    "noSums": "States a method. Entry 275 has the numbers.",
+    "editions": [
+      {
+        "colebrooke": "Rule: a stanza and a half",
+        "banerji": "Rule: two stanzas",
+        "verdict": "The two editions count the verse differently. The Sanskrit in the 1893 edition is headed as two stanzas and prints two: the second has the limit and the closing words about the ocean."
+      }
+    ],
+    "rulings": []
+  },
+  {
+    "entry": 275,
+    "kind": "example",
+    "plain": "How many five-place numbers, with no zeros, have digits that add up to 13? Take 12, 11, 10 and 9, divide them by 1, 2, 3 and 4, and multiply: there are 495.",
+    "speaker": "The question is the example. Worked solution; the page does not name its author. The fraction in square brackets is set apart on the page as an addition. Note 3 lists the 18 sets of digits and how many ways each can be arranged. It names no commentator. The question does not say that zeros are left out; note 3 lists only sets without them.",
+    "sums": [
+      "13 - 1 = 12",
+      "5 - 1 = 4",
+      "12 * 11 * 10 * 9 = 11880",
+      "1 * 2 * 3 * 4 = 24",
+      "12/1 * 11/2 * 10/3 * 9/4 = 11880/24 = 495",
+      "3 * 5 + 2 * 10 + 5 * 20 + 4 * 30 + 4 * 60 = 495"
+    ],
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 276,
+    "kind": "note",
+    "plain": "Nothing is asked here about multipliers, divisors, squares or cubes. Even so, conceited scholars with no skill in arithmetic are sure to fail at problems on these combinations of numbers.",
+    "speaker": "The page names no speaker and does not call this a verse. \"[problems on]\" is in square brackets, as an addition.",
+    "sums": [],
+    "noSums": "A closing remark, with no numbers.",
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 277,
+    "kind": "note",
+    "plain": "Joy and happiness always grow in this world for those who have the Līlāvatī clasped to their throats. Its parts are adorned with neat reduction of fractions, multiplication and powers. Its solutions are pure and perfect, and the language of its examples is tasteful.",
+    "speaker": "Called a stanza in note 1, which explains its double meaning: the words also describe a charming woman held in a close embrace. The note cites Ganesa (\"See Gań.\"). 1893 adds another stanza in square brackets, praising Bháskara's learning. Its editor took it from another edition and thinks a pupil wrote it, so it is left out here.",
+    "sums": [],
+    "noSums": "A closing verse, with no numbers.",
+    "editions": [],
+    "rulings": []
+  }
+]

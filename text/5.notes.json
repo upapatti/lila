@@ -1,0 +1,316 @@
+[
+  {
+    "entry": 115,
+    "kind": "rule",
+    "plain": "To add up 1, 2, 3 and so on, multiply half the last number by the last number plus one. To add up all those sums in turn, multiply the result by the last number plus two, and divide by three.",
+    "speaker": "The rule is the author's, marked \"Rule\". The notes name Ganesa, Suryadasa and the Manoranjana. In note 5 Ganesa explains the first rule by the middle figure, but says the rule for the sum of sums rests only on acceptance. Camalacara's proof, quoted by Ranganatha, adds the series to itself in reverse order.",
+    "sums": [],
+    "editions": [],
+    "rulings": [],
+    "noSums": "States a method. Entry 116 has the numbers.",
+    "settled": "Checked at 300 dpi. The marks above the commas after \"additions\" and \"maxim\", and above the n of \"Manó\", are grey show-through from the other side of the page, not ink. Note 1 belongs to the chapter title."
+  },
+  {
+    "entry": 116,
+    "kind": "example",
+    "plain": "Find the sum of 1, 2, 3 and so on for each number up to 9, and the sums of those sums. The last two answers are 45 and 165.",
+    "speaker": "The question is the example. Worked answer; the page does not name its author. The square brackets mark an addition.",
+    "sums": [
+      "1 + 2 = 3",
+      "3 + 3 = 6",
+      "6 + 4 = 10",
+      "10 + 5 = 15",
+      "15 + 6 = 21",
+      "21 + 7 = 28",
+      "28 + 8 = 36",
+      "36 + 9 = 45",
+      "9 / 2 * (9 + 1) = 45",
+      "1 + 3 = 4",
+      "4 + 6 = 10",
+      "10 + 10 = 20",
+      "20 + 15 = 35",
+      "35 + 21 = 56",
+      "56 + 28 = 84",
+      "84 + 36 = 120",
+      "120 + 45 = 165",
+      "45 * (9 + 2) / 3 = 165"
+    ],
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 117,
+    "kind": "rule",
+    "plain": "To add up the squares of 1, 2, 3 and so on, double the last number, add one, divide by three, and multiply by the sum of the numbers. The sum of the cubes is the square of the sum of the numbers.",
+    "speaker": "The rule is the author's, and it credits the rule for cubes to \"the ancients\". The note is from Suryadasa and Ganesa.",
+    "sums": [],
+    "editions": [],
+    "rulings": [],
+    "noSums": "States a method. Entry 118 has the numbers."
+  },
+  {
+    "entry": 118,
+    "kind": "example",
+    "plain": "Find the sum of the squares, and the sum of the cubes, of the numbers 1 to 9. The answers are 285 and 2025.",
+    "speaker": "The question is the example. Worked answer; the page does not name its author. The note with the running sums is unsigned.",
+    "sums": [
+      "(2 * 9 + 1) / 3 * 45 = 285",
+      "45^2 = 2025",
+      "1 + 2^2 = 5",
+      "5 + 3^2 = 14",
+      "14 + 4^2 = 30",
+      "30 + 5^2 = 55",
+      "55 + 6^2 = 91",
+      "91 + 7^2 = 140",
+      "140 + 8^2 = 204",
+      "204 + 9^2 = 285",
+      "1 + 2^3 = 9",
+      "9 + 3^3 = 36",
+      "36 + 4^3 = 100",
+      "100 + 5^3 = 225",
+      "225 + 6^3 = 441",
+      "441 + 7^3 = 784",
+      "784 + 8^3 = 1296",
+      "1296 + 9^3 = 2025"
+    ],
+    "editions": [
+      {
+        "colebrooke": "Sums of the squares, 1 5 14 30 55 91 140 204 285. Sums of the cubes, 1 9 36 100 225 441 784 1296 2025.",
+        "banerji": "",
+        "verdict": "1893 leaves out this note. All its numbers are right."
+      }
+    ],
+    "rulings": [],
+    "settled": "Checked at 300 dpi. The first number is a 1, set with a letter I. It is also the first running sum."
+  },
+  {
+    "entry": 119,
+    "kind": "rule",
+    "plain": "For a series that goes up by the same amount each time: multiply the increase by the number of terms less one, and add the first term. That is the last term. Add the first term and halve, which gives the mean. Multiply the mean by the number of terms, which gives the whole sum.",
+    "speaker": "The rule is the author's. The notes name Gangadhara, Suryadasa and Ganesa. Note 4 on page 148 lists the Sanskrit names for the first term, increase, last term, middle, number of terms and sum. Its frame is unsigned, and its last sentence is Ganesa's.",
+    "sums": [],
+    "editions": [],
+    "rulings": [],
+    "noSums": "States a method. Entries 120 and 121 have the numbers.",
+    "settled": "Checked at 300 dpi. A comma follows \"period\"; the mark above it is a speck. The mark on \"vrĭdd'hi\" is a breve, as in other words with the same vowel."
+  },
+  {
+    "entry": 120,
+    "kind": "example",
+    "plain": "A person gave priests 4 drammas on the first day, and 5 more each day than the day before. How many in half a month, taken as 15 days? The last day is 74, the middle day 39, and the sum 585.",
+    "speaker": "The question is the example. Worked answer; the page does not name its author.",
+    "sums": [
+      "4 + 5 * (15 - 1) = 74",
+      "(74 + 4) / 2 = 39",
+      "39 * 15 = 585"
+    ],
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 121,
+    "kind": "example",
+    "plain": "The first term is 7, the increase 5, and there are 8 terms. The mean is 49/2, the last term 42 and the sum 196. With an even number of days there is no middle day, so the mean is half the sum of the two days on either side of the middle.",
+    "speaker": "The question is the example. The answer and the remark after it are the worked solution, whose author the page does not name. The note is Ganesa's.",
+    "sums": [
+      "7 + 5 * (8 - 1) = 42",
+      "(42 + 7) / 2 = 49/2",
+      "49/2 * 8 = 196",
+      "7 + 5 * 3 = 22",
+      "7 + 5 * 4 = 27",
+      "(22 + 27) / 2 = 49/2"
+    ],
+    "editions": [
+      {
+        "colebrooke": "nnmbers",
+        "banerji": "magnitudes",
+        "verdict": "Misprint in 1817 for \"numbers\". 1893 rewords the sentence."
+      }
+    ],
+    "rulings": [],
+    "settled": "Checked at 300 dpi. \"nnmbers\" is what is printed, with a turned u."
+  },
+  {
+    "entry": 122,
+    "kind": "rule",
+    "plain": "To find the first term: divide the sum by the number of terms, then take away half the increase multiplied by one less than the number of terms.",
+    "speaker": "The rule is half a verse (\"half a stanza\"). The notes are from Ganesa and Suryadasa.",
+    "sums": [],
+    "editions": [],
+    "rulings": [],
+    "noSums": "States a method. Entry 123 has the numbers."
+  },
+  {
+    "entry": 123,
+    "kind": "example",
+    "plain": "The sum is 105, there are 7 terms, and the increase is 3. The first term is 6. An unnumbered rule follows, for finding the increase: divide the sum by the number of terms, take away the first term, and divide by half of one less than the number of terms.",
+    "speaker": "The question is the example, though 1817 does not head it so. Worked answer; the page does not name its author. The unnumbered rule after it is half a verse (\"half a stanza\"). Notes 1 and 3 are Ganesa's; note 2 is unsigned.",
+    "sums": [
+      "105 / 7 - 3 / 2 * (7 - 1) = 6"
+    ],
+    "editions": [
+      {
+        "colebrooke": "123. We know the sum",
+        "banerji": "123. Example. We know the sum",
+        "verdict": "1893 adds the heading. The entry is an example either way."
+      },
+      {
+        "colebrooke": "the preceding rule. § 22.",
+        "banerji": "the preceding rule, § 122",
+        "verdict": "Misprint in 1817. The preceding rule is entry 122."
+      }
+    ],
+    "rulings": []
+  },
+  {
+    "entry": 124,
+    "kind": "example",
+    "plain": "A king marches 2 yojanas on the first day to seize his enemy's elephants, and goes further by the same amount each day. He reaches the enemy's city, 80 yojanas away, in a week. The daily increase is 22/7.",
+    "speaker": "The question is the example. Worked answer; the page does not name its author.",
+    "sums": [
+      "(80 / 7 - 2) / ((7 - 1) / 2) = 22/7",
+      "7 / 2 * (2 * 2 + 22/7 * 6) = 80"
+    ],
+    "editions": [],
+    "rulings": [],
+    "settled": "Checked at 300 dpi. A comma follows \"city\"; the grey mark above it is show-through. The fraction is 22/7."
+  },
+  {
+    "entry": 125,
+    "kind": "rule",
+    "plain": "To find the number of terms: multiply the sum by twice the increase, and add the square of the difference between the first term and half the increase. Take the square root. Subtract the first term, add half the increase, and divide by the increase.",
+    "speaker": "The rule is the author's. \"[above-mentioned]\" is an addition in square brackets. Note 4 is Ganesa's. Note 5 opens with Ganesa, who credits Brahmegupta and the rest; the references after his name are unsigned.",
+    "sums": [],
+    "editions": [
+      {
+        "colebrooke": "See Brahm. c. 12, § 18. and Gań. sár. of Śríd'h. § 123.",
+        "banerji": "",
+        "verdict": "1893 leaves out these references, and also \"c. 8. § 32-33\" at the end of the note."
+      },
+      {
+        "colebrooke": "by Brahmegupta c. 8. § 32—33.",
+        "banerji": "",
+        "verdict": "Misprint in 1817 for c. 18. Brahmagupta's quadratic-equation rule (§ 32—33, numbered 48 on page 346 of the same volume) is in chapter 18 (algebra), not chapter 8. 1893 leaves the citation out."
+      }
+    ],
+    "rulings": [],
+    "noSums": "States a method. Entry 126 has the numbers.",
+    "settled": "Checked at 300 dpi. The mark on \"Gań. sár.\" is a short acute, as on \"Víja-gańita\" in the same note."
+  },
+  {
+    "entry": 126,
+    "kind": "example",
+    "plain": "A person gave priests 3 drammas on the first day, and 2 more each day than the day before, 360 in all. It took 18 days.",
+    "speaker": "The question is the example. Worked answer; the page does not name its author. \"[a day]\" is an addition in square brackets.",
+    "sums": [
+      "360 * 2 * 2 + (3 - 2 / 2)^2 = 1444",
+      "sqrt(1444) = 38",
+      "(38 - 3 + 2 / 2) / 2 = 18",
+      "18 / 2 * (2 * 3 + 2 * 17) = 360"
+    ],
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 127,
+    "kind": "rule",
+    "plain": "To add up a series that is multiplied by the same number each time, start with the number of terms. If it is odd, subtract one and note \"multiply\". If it is even, halve it and note \"square\". Go on until nothing is left. Then follow the notes from the last back to the first, multiplying by the common multiplier and squaring. Subtract one, divide by the common multiplier less one, and multiply by the first term.",
+    "speaker": "The rule is a verse (\"a couplet and a half\"). Square brackets mark additions. Notes 2 and 3 are Ganesa's, and note 1 opens with him; the rest of note 1 is unsigned.",
+    "sums": [],
+    "editions": [
+      {
+        "colebrooke": "The rule agrees with Prĭt'húdaca's. (See Com. on Brahmegupta, c. 12, § 17.) It is borrowed from prosody (ibid).",
+        "banerji": "",
+        "verdict": "1893 leaves this out, and with it the statement that the rule came from prosody."
+      },
+      {
+        "colebrooke": "in exhausting the number of the period, you arrive at last, at unity an uneven number",
+        "banerji": "in exhausting the number of the period (when odd) you arrive at last at unity, an uneven number",
+        "verdict": "\"(when odd)\" is not in 1817, and is not needed: an even number also comes down to 1."
+      }
+    ],
+    "rulings": [],
+    "noSums": "States a method. Entries 128 and 129 have the numbers.",
+    "settled": "Checked at 300 dpi. The first figure of \"§ 17\" is damaged and looks like a small t, but can only be a 1."
+  },
+  {
+    "entry": 128,
+    "kind": "example",
+    "plain": "A person gives a beggar 2 cowry shells on the first day, and doubles the gift every day. In a month of 30 days that makes 2147483646 cowries, or 104857 nishcas, 9 drammas, 9 panas, 2 cacinis and 6 shells.",
+    "speaker": "The question is the example. Worked answer; the page does not name its author.",
+    "sums": [
+      "2^2 * 2 = 8",
+      "8^2 * 2 = 128",
+      "128^2 * 2 = 32768",
+      "32768^2 = 1073741824",
+      "2 * (1073741824 - 1) / (2 - 1) = 2147483646",
+      "20 * 4 = 80",
+      "80 * 16 = 1280",
+      "1280 * 16 = 20480",
+      "104857 * 20480 + 9 * 1280 + 9 * 80 + 2 * 20 + 6 = 2147483646"
+    ],
+    "editions": [],
+    "rulings": [],
+    "settled": "Checked at 600 dpi. The fifth and ninth figures of 2147483646 are broken 4s, and the number agrees with the sum. A comma follows \"Period\"; the mark above it is a speck."
+  },
+  {
+    "entry": 129,
+    "kind": "example",
+    "plain": "The first term is 2, each term is three times the one before, and there are 7 terms. The sum is 2186.",
+    "speaker": "The question is the example. Worked answer; the page does not name its author.",
+    "sums": [
+      "3^2 * 3 = 27",
+      "27^2 * 3 = 2187",
+      "3^7 = 2187",
+      "2 * (3^7 - 1) / (3 - 1) = 2186"
+    ],
+    "editions": [],
+    "rulings": []
+  },
+  {
+    "entry": 130,
+    "kind": "rule",
+    "plain": "To count the forms of a stanza of four verses, take the number of syllables in a verse as the number of terms, and 2 as the common multiplier. Multiplying and squaring as in 127 gives the number with all four verses alike. Square it, and square that square. Each less its own root gives the number with alternate verses alike, and the number with unlike verses.",
+    "speaker": "The rule is a verse (\"a couplet and an half\"). Square brackets mark additions. Note 1 names Suryadasa, the Manoranjana and Ganesa. Note 2 is unsigned. Note 3 is by Ganesa and others, and its last paragraph is unsigned.",
+    "sums": [],
+    "editions": [
+      {
+        "colebrooke": "The varieties of alternately similar verse, are the same with those of an uniform verse containing twice as many syllables",
+        "banerji": "The varieties of similar verses are the same as those of one verse containing twice as many syllables",
+        "verdict": "1817 is right: twice as many syllables goes with alternate lines alike. 1893 drops \"alternately\"."
+      }
+    ],
+    "rulings": [],
+    "noSums": "States a method. Entry 132 has the numbers.",
+    "settled": "Checked at 300 dpi. No punctuation follows \"embracing\"; the marks are specks. The sign for note 2 is printed before \"Its square\". For the name \"Rang.\", see entry 132."
+  },
+  {
+    "entry": 132,
+    "kind": "example",
+    "plain": "Count the forms of a stanza in the anushtubh metre, which has 8 syllables to a verse. With all verses alike there are 256, with alternate verses alike 65280, and with unlike verses 4294901760.",
+    "speaker": "The question is the example. Worked answer; the page does not name its author. The note on page 153 is from the Manoranjana and others. Note 4 on page 152 only cites the Asiatic Researches, but has \"Rang.\" (Ranganatha) at the end of its line. The page does not make clear what he is credited with.",
+    "sums": [
+      "((2^2)^2)^2 = 256",
+      "2^8 = 256",
+      "256^2 = 65536",
+      "65536 - 256 = 65280",
+      "2^16 = 65536",
+      "65536^2 = 4294967296",
+      "(2^16)^2 = 4294967296",
+      "4294967296 - 65536 = 4294901760",
+      "8 * 4 = 32"
+    ],
+    "editions": [
+      {
+        "colebrooke": "Possible varieties of the four verses of a tetrastic containing 32 syllables (8 to a verse) are 4294967296 ... wholly alike.",
+        "banerji": "",
+        "verdict": "1893 leaves out this note and gives the same numbers in a note of its own. All the numbers in 1817 are right."
+      }
+    ],
+    "rulings": [],
+    "settled": "Checked at 300 dpi. \"anushtubh\" has no accent; the mark above it is a speck.",
+    "open": [
+      "\"Rang.\" is clearly printed at the right of the line of note 4 on page 152. It may belong to the last paragraph of note 3 just above (entry 130), which has no name. It is kept in note 4, where it is printed. 1893 leaves out both the paragraph and the name."
+    ]
+  }
+]

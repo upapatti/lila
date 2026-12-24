@@ -1,0 +1,196 @@
+---
+// The small picture on each page's card on the home page. The backgrounds are drawn wider than the box, so they reach both edges of any card.
+// The drawings show what a page is about. They never show an answer.
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import LeapingApe from '../pieces/animals/LeapingApe.astro';
+import Peacock from '../pieces/animals/Peacock.astro';
+import Snake from '../pieces/animals/Snake.astro';
+import WalkingApe from '../pieces/animals/WalkingApe.astro';
+
+interface Props { slug: string }
+const { slug } = Astro.props;
+const drawn = ['bees', 'triangle', 'pulveriser', 'working-backwards', 'sum-and-difference', 'square-pairs', 'geese-and-arrows', 'broken-bamboo', 'peacock-and-snake', 'lotus', 'ape-and-tree', 'sum-of-legs', 'crossing-strings', 'triangle-height',
+  'whole-triangles', 'four-rods', 'circle-and-ball', 'chord-and-arrow', 'polygons', 'quick-chords',
+  'cut-the-field', 'two-diagonals', 'needle'];
+// Newer pages keep their picture in a file of their own, cards/<slug>.astro, so that pages can be built side by side.
+const own = import.meta.glob<{ default: AstroComponentFactory }>('./cards/*.astro', { eager: true });
+const Own = own[`./cards/${slug}.astro`]?.default;
+if (!Own && !drawn.includes(slug)) throw new Error(`Draw a card for ${slug} in src/scenes/cards/${slug}.astro`);
+
+const times = (n: number) => Array.from({ length: n }, (_, i) => i);
+const grid = (x: number, y: number, k: number, n: number) => times(n + 1).map((i) => `M${x + i * k} ${y}v${n * k}M${x} ${y + i * k}h${n * k}`).join('');
+const INK = '#1a2436';
+// A triangle of 3 and 4 with a square on each side.
+const k = 11.5, bx = 100, by = 91;
+// Two sizes of triangle in the corners of a square, as on its page.
+const s = 36, l = 76, t = s + l, qx = 34, qy = 14;
+const at = (x: number, y: number, r: number, turn: number) => [x + r * Math.sin(turn * 2 * Math.PI), y - r * Math.cos(turn * 2 * Math.PI)] as const;
+// Four rods of 14, 13, 9 and 12 on hinges, with the left one leaning this far.
+const rods = (lean: number) => {
+  const u = 7.6, a = [62, 122] as const, b = [62 + 14 * u, 122] as const, d = [62 + lean * u, 122 - Math.sqrt(169 - lean ** 2) * u] as const;
+  const gap = Math.hypot(b[0] - d[0], b[1] - d[1]), along = (gap ** 2 + (9 * u) ** 2 - (12 * u) ** 2) / (2 * gap), off = Math.sqrt((9 * u) ** 2 - along ** 2), ex = (b[0] - d[0]) / gap, ey = (b[1] - d[1]) / gap;
+  return [a, b, [d[0] + ex * along + ey * off, d[1] + ey * along - ex * off] as const, d];
+};
+// A circle in slices, and the same slices pointing down and up in turn.
+const slices = 12, rim = 44, wide = (rim * Math.PI) / slices;
+const flower = 'M0 4C-26 2-32-12-30-20-18-18-6-10 0 4ZM0 4C26 2 32-12 30-20 18-18 6-10 0 4Z', inner = 'M0 4C-16-4-18-22-13-32-3-24 1-10 0 4ZM0 4C16-4 18-22 13-32 3-24-1-10 0 4Z', heart = 'M0 4C-8-8-8-28 0-38 8-28 8-8 0 4Z';
+---
+<svg viewBox="0 0 240 140" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  {slug === 'bees' && <>
+    <rect x="-400" y="-60" width="1040" height="200" fill="#cbe7e6" />
+    <path d="M-400 96Q-160 70 0 92T240 82 640 92V140H-400Z" fill="#b4d8b0" /><path d="M-400 118Q-120 104 60 116T300 112 640 116V140H-400Z" fill="#8cc08a" />
+    {([[52, 78, '#fff'], [190, 86, '#b57dca']] as const).map(([x, y, fill]) => <g transform={`translate(${x} ${y})`}>
+      <path d={`M0 0V${132 - Number(y)}M0 30C-10 26-14 20-16 14M0 38C10 34 14 28 16 22`} fill="none" stroke="#2d6b45" stroke-width="3" stroke-linecap="round" />
+      {times(6).map((i) => <ellipse cy="-14" rx="8" ry="13" fill={fill} stroke="#8a9a86" stroke-width=".6" transform={`rotate(${i * 60})`} />)}<circle r="7" fill="#f4cf52" />
+    </g>)}
+    <path d="M78 58C96 24 116 74 132 44" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round" />
+    {[[36, 56, 1.3], [74, 88, 1.3], [58, 72, 1.3], [178, 66, 1.3], [208, 92, 1.3], [138, 36, 1.7]].map(([x, y, z]) => <g transform={`translate(${x} ${y}) scale(${z})`}><use href="#bee" /></g>)}
+  </>}
+  {slug === 'triangle' && <>
+    <rect x="-400" y="-60" width="1040" height="200" fill="#dcebf7" />
+    <g stroke={INK} stroke-width="1.5" stroke-linejoin="round">
+      <path d={`M${bx} ${by}h${-4 * k}v${-4 * k}h${4 * k}Z`} fill="#bcd3ee" /><path d={`M${bx} ${by}v${3 * k}h${3 * k}v${-3 * k}Z`} fill="#f0b27e" />
+      <path d={`M${bx} ${by - 4 * k}l${4 * k} ${-3 * k}l${3 * k} ${4 * k}L${bx + 3 * k} ${by}Z`} fill="#fbe7a8" /><path d={`M${bx} ${by}v${-4 * k}l${3 * k} ${4 * k}Z`} fill="#fff" />
+    </g>
+    <path d={grid(bx - 4 * k, by - 4 * k, k, 4) + grid(bx, by, k, 3)} stroke={INK} stroke-width=".6" opacity=".4" />
+    <path d={`M${bx} ${by - 8}h8v8`} fill="none" stroke={INK} stroke-width="1.2" />
+  </>}
+  {slug === 'pulveriser' && <>
+    <rect x="-400" y="-60" width="1040" height="200" fill="#f0d7b2" /><rect x="-400" y="118" width="1040" height="22" fill="#c99a6c" /><path d="M-400 118H640" stroke="#a87648" stroke-width="2" />
+    <g transform="translate(-1058 -78)">
+      <path d="M1082 208C1110 190 1250 190 1272 208Z" fill="#fbf1da" />
+      <path d="M1106 178V196C1106 208 1250 208 1250 196V178Z" fill="#8f7a6a" /><ellipse cx="1178" cy="178" rx="72" ry="14" fill="#a8937f" />
+      <path d="M1118 150V172C1118 184 1238 184 1238 172V150Z" fill="#a38c78" /><ellipse cx="1178" cy="150" rx="60" ry="13" fill="#c4b09a" />
+      <path d="M1132 158l10 8M1160 165l4 10M1196 165l-4 10M1224 158l-10 8" stroke="#7d6858" stroke-width="2" />
+      <ellipse cx="1178" cy="149" rx="15" ry="5" fill="#5d4a3d" /><path d="M1164 148C1170 136 1186 136 1192 148Z" fill="#d99a35" /><path d="M1222 150V108" stroke="#6b4326" stroke-width="8" stroke-linecap="round" />
+      {[[1176, 128], [1184, 118], [1171, 112], [1180, 100], [1174, 90]].map(([x, y]) => <ellipse cx={x} cy={y} rx="3" ry="4.6" fill="#d99a35" />)}
+    </g>
+  </>}
+  {slug === 'working-backwards' && <>
+    <rect x="-400" y="-60" width="1040" height="200" fill="#f6e4c8" />
+    <path d="M58 66h16M108 66h16M158 66h16" stroke="#85500a" stroke-width="3" /><path d="M70 60l8 6-8 6M120 60l8 6-8 6M170 60l8 6-8 6" fill="none" stroke="#85500a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    {['?', '', '', '2'].map((w, i) => <><rect x={20 + i * 53} y="46" width="40" height="40" rx="8" fill={w === '?' ? '#fff' : ['', '#dcb184', '#dcb184', '#f3c14b'][i]} stroke="#7a5a44" stroke-width="2" stroke-dasharray={w === '?' ? '5 4' : undefined} />
+      {w && <text x={40 + i * 53} y="74" text-anchor="middle" font-size="23" font-weight="700" fill="#33221a">{w}</text>}</>)}
+    <path d="M198 96C180 124 62 124 42 99" fill="none" stroke="#8a3a1c" stroke-width="4" stroke-linecap="round" /><path d="M39 111l1-15 13 6" fill="none" stroke="#8a3a1c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  </>}
+  {slug === 'sum-and-difference' && <>
+    <rect x="-400" y="-60" width="1040" height="200" fill="#f3e3bd" />
+    <g stroke="#2d2216" stroke-width="1.5"><rect x="26" y="24" width="188" height="26" rx="3" fill="#e8b75c" /><path d="M146 18V56" stroke="#8c3320" stroke-width="3" stroke-dasharray="5 4" />
+      <rect x="26" y="74" width="120" height="22" rx="3" fill="#a9bf6b" /><rect x="26" y="104" width="68" height="22" rx="3" fill="#d98a5b" /><rect x="98" y="104" width="48" height="22" rx="3" fill="none" stroke="#8a7146" stroke-dasharray="4 4" /></g>
+    {[[176, 92], [176, 122]].map(([x, y]) => <text x={x} y={y} text-anchor="middle" font-size="20" font-weight="700" fill="#2d2216">?</text>)}
+  </>}
+  {slug === 'square-pairs' && <>
+    <rect x="-400" y="-60" width="1040" height="200" fill="#f3e3bd" />
+    {[[30, 22, 6, 0], [150, 58, 4, 1]].map(([x, y, n]) => <>{times(n! * n!).map((i) => <rect x={x! + (i % n!) * 15 + 0.8} y={y! + Math.floor(i / n!) * 15 + 0.8} width="13.4" height="13.4" rx="2" fill="#e8b75c" />)}<rect x={x} y={y} width={n! * 15} height={n! * 15} fill="none" stroke="#2d2216" stroke-width="2" />
+      <rect x={x! + n! * 15 + 5} y={y! - 13} width="13.4" height="13.4" rx="2" fill="#d98a5b" stroke="#2d2216" stroke-width="1.2" transform={`rotate(14 ${x! + n! * 15 + 11} ${y! - 6})`} /></>)}
+  </>}
+  {slug === 'geese-and-arrows' && <>
+    <rect x="-400" y="-60" width="1040" height="200" fill="#b5dce2" /><path d="M640-60H150V0C132 34 168 62 146 96 138 112 142 126 134 140H640Z" fill="#f0dbae" /><path d="M150 0C132 34 168 62 146 96 138 112 142 126 134 140" fill="none" stroke="#fff" stroke-width="3" opacity=".7" />
+    <path d="M16 24h26M98 112h22M20 122h16" stroke="#7fb9c4" stroke-width="2" stroke-linecap="round" />
+    {[[22, 42], [76, 56]].map(([x, y]) => <use href="#swim" x={x} y={y} width="48" height="48" />)}{[[160, 8], [194, 34], [158, 54], [192, 84], [150, 94]].map(([x, y]) => <use href="#walk" x={x} y={y} width="38" height="38" />)}
+  </>}
+  {slug === 'broken-bamboo' && <>
+    <rect x="-400" y="-60" width="1040" height="200" fill="#d9ebe9" /><path d="M-400 96Q-100 78 80 92T330 84 640 92V140H-400Z" fill="#c3d6a6" /><path d="M-400 118H640V140H-400Z" fill="#dcc36a" /><path d="M-400 118H640" stroke="#8a7a44" stroke-width="2" />
+    <path d="M20 26h44q12-1 10-9M12 40h34M34 54h30q9 0 9 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" />
+    <g fill="none" stroke-linecap="round"><path d="M96 118V50" stroke="#6f8f3a" stroke-width="9" /><path d="M96 50L190 116" stroke="#86a648" stroke-width="7.5" /><path d="M91 96h10M91 74h10M116 59l-5 8M141 76l-5 8M165 93l-5 8" stroke="#4d6a26" stroke-width="2.2" /></g>
+    <path d="M96 84q-16-12-32-2 16 8 32 2ZM148 86q4-18 22-20-4 18-22 20ZM172 103q10-14 26-10-8 14-26 10Z" fill="#5f9140" />
+  </>}
+  {slug === 'peacock-and-snake' && <>
+    <rect x="-400" y="-60" width="1040" height="200" fill="#dcebf7" /><path d="M-400 78H640V120H-400Z" fill="#f3e3c6" /><path d="M-400 118H640V140H-400Z" fill="#e3cba0" /><path d="M-400 118H640" stroke="#8a6a44" stroke-width="2" />
+    <path d="M62 44L128 114" stroke="#983f10" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round" />
+    <rect x="40" y="58" width="16" height="60" fill="#d9b48a" stroke="#8a6a44" /><path d="M34 50h28v8H34Z" fill="#b98a5c" /><path d="M36 118a12 10 0 0 1 24 0Z" fill="#3a2a1c" />
+    <g transform="translate(48 51) scale(.95)"><Peacock /></g>
+    <g transform="translate(168 118) scale(1.25)" fill="none" stroke-linecap="round" stroke-linejoin="round"><Snake /></g>
+  </>}
+  {slug === 'lotus' && <>
+    <rect x="-400" y="-60" width="1040" height="200" fill="#f6cfa2" /><path d="M-400 48Q-100 28 100 44T400 36 640 44V70H-400Z" fill="#c98f86" opacity=".6" /><rect x="-400" y="62" width="1040" height="78" fill="#4a90a4" /><path d="M-400 62H640" stroke="#cfe9ee" stroke-width="2" />
+    <path d="M86 134V46" stroke="#7fb06a" stroke-width="4" /><path d="M86 134L136.6 62" stroke="#7fb06a" stroke-width="4" opacity=".55" />
+    <path d="M104 34C118 36 130 42 138 50" fill="none" stroke="#8d2f4f" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round" />
+    <g opacity=".6" transform="translate(136.6 62) rotate(35) scale(.9)"><path d={flower} fill="#e58aa8" /><path d={inner} fill="#f2a9bf" /><path d={heart} fill="#fbd3dd" /></g>
+    <g transform="translate(86 46) scale(.9)"><path d={flower} fill="#e58aa8" /><path d={inner} fill="#f2a9bf" /><path d={heart} fill="#fbd3dd" /></g>
+    <path d="M14 24h26q10-1 8-8M8 38h30" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" />
+  </>}
+  {slug === 'ape-and-tree' && <>
+    <rect x="-400" y="-60" width="1040" height="200" fill="#d9ebe9" /><path d="M-400 92Q-100 74 80 88T330 80 640 88V140H-400Z" fill="#c3d6a6" /><path d="M-400 116H640V140H-400Z" fill="#ecdcae" /><path d="M-400 116H640" stroke="#8a7a44" stroke-width="2" />
+    <path d="M168 116H232Q228 130 200 130T168 116Z" fill="#6fb1c4" stroke="#3f7f93" stroke-width="1.5" />
+    <path d="M50 116V62" stroke="#a97b4c" stroke-width="11" /><path d="M50 116V62" stroke="#8a6038" stroke-width="11" stroke-dasharray="1.5 7" />
+    <path d="M56 32L170 114" stroke="#17728c" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round" />
+    <g transform="translate(50 58) scale(.85)" stroke="#3f6b2a"><path d="M0 2C-14-8-34-2-42 18-30 8-16 8 0 6ZM0 2C14-8 34-2 42 18 30 8 16 8 0 6Z" fill="#6d9a45" /><path d="M0 2C-12 0-26 12-28 32-20 18-10 12 0 8ZM0 2C12 0 26 12 28 32 20 18 10 12 0 8Z" fill="#86b056" /></g>
+    <g transform="translate(50 46)" stroke-linecap="round" stroke-linejoin="round"><LeapingApe /></g>
+    <g transform="translate(94 117)" stroke-linecap="round" stroke-linejoin="round"><WalkingApe /></g>
+  </>}
+  {slug === 'sum-of-legs' && <>
+    <rect x="-400" y="-60" width="1040" height="200" fill="#dcebf7" />
+    <g stroke={INK} stroke-width="1.4" stroke-linejoin="round">
+      <rect x={qx} y={qy} width={t} height={t} fill="#f0b27e" /><path d={`M${qx + s} ${qy + t}L${qx + t} ${qy + t - s}L${qx + l} ${qy}L${qx} ${qy + s}Z`} fill="#bcd3ee" />
+      <path d={`M${qx + s} ${qy + t}V${qy + s}M${qx + t} ${qy + t - s}H${qx + s}M${qx + l} ${qy}V${qy + l}M${qx} ${qy + s}H${qx + l}`} /><rect x={qx + s} y={qy + s} width={l - s} height={l - s} fill="#fbe7a8" />
+    </g>
+    <path d={`M182 ${qy + t}v${-l}`} stroke="#84469c" stroke-width="14" /><path d={`M182 ${qy + s}v${-s}`} stroke="#17728c" stroke-width="14" />
+    <path d={`M200 ${qy + 2}h7v${t - 4}h-7`} fill="none" stroke={INK} stroke-width="2" />
+  </>}
+  {slug === 'crossing-strings' && <>
+    <rect x="-400" y="-60" width="1040" height="200" fill="#dcebe6" /><path d="M-400 96Q-100 80 80 94T330 84 640 92V140H-400Z" fill="#c9dcae" /><path d="M-400 120H640V140H-400Z" fill="#d9bd66" /><path d="M-400 120H640" stroke="#8a7a44" stroke-width="2" />
+    <path d="M64 18V120M176 52V120" stroke="#7a9a3e" stroke-width="9" /><path d="M59 44h10M59 70h10M59 96h10M171 74h10M171 98h10" stroke="#4d6a26" stroke-width="2.2" />
+    <path d="M64 56q-16-12-32-2 16 8 32 2ZM176 86q16-12 32-2-16 8-32 2Z" fill="#5f9140" />
+    <path d="M64 20L176 120" stroke="#a8432a" stroke-width="3" /><path d="M176 54L64 120" stroke="#1b6480" stroke-width="3" />
+    <circle cx={64 + 112 * (100 / 166)} cy={20 + 100 * (100 / 166)} r="6.5" fill="#c4570f" stroke="#fff" stroke-width="2" />
+  </>}
+  {slug === 'triangle-height' && <>
+    <rect x="-400" y="-60" width="1040" height="200" fill="#dcebf7" /><path d="M-400 120H640V140H-400Z" fill="#f0dcb8" /><path d="M-400 120H640" stroke="#8a6a44" stroke-width="2" />
+    <path d="M56 120H182L137 12Z" fill="#fff" fill-opacity=".75" stroke="#234f8e" stroke-width="4" stroke-linejoin="round" />
+    <path d="M137 16V116" stroke="#b8501a" stroke-width="3" stroke-dasharray="6 5" /><path d="M137 109h11v11" fill="none" stroke={INK} stroke-width="1.5" /><circle cx="137" cy="120" r="6" fill="#b8501a" stroke="#fff" stroke-width="2" />
+  </>}
+  {slug === 'whole-triangles' && <>
+    <rect x="-400" y="-60" width="1040" height="200" fill="#dcebf7" />
+    <path d="M62 118V28L182 118Z" fill="#bcd3ee" stroke="#234f8e" stroke-width="3" stroke-linejoin="round" /><path d="M62 118V73L122 118Z" fill="#fbe7a8" stroke="#234f8e" stroke-width="2" stroke-linejoin="round" /><path d="M62 107h11v11" fill="none" stroke={INK} stroke-width="1.4" />
+    {[...times(7).map((i) => [62, 118 - i * 15]), ...times(9).map((i) => [62 + i * 15, 118]), ...times(11).map((i) => [62 + i * 12, 28 + i * 9])].map(([x, y]) => <circle cx={x} cy={y} r="3.4" fill="#b8501a" stroke="#fff" stroke-width="1" />)}
+  </>}
+  {slug === 'four-rods' && <>
+    <rect x="-400" y="-60" width="1040" height="200" fill="#f0d7b2" />
+    <polygon points={rods(8.6).join(' ')} fill="none" stroke="#a87648" stroke-width="3" stroke-dasharray="7 6" /><polygon points={rods(3.4).join(' ')} fill="#fbf1da" fill-opacity=".8" stroke="#8a3a1c" stroke-width="8" stroke-linejoin="round" />
+    {rods(3.4).map(([x, y]) => <circle cx={x} cy={y} r="6.5" fill="#d99a35" stroke="#33221a" stroke-width="2" />)}
+    <path d="M30 48h22m-7-7l7 7-7 7" fill="none" stroke="#33221a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+  </>}
+  {slug === 'circle-and-ball' && <>
+    <rect x="-400" y="-60" width="1040" height="200" fill="#f0d7b2" />
+    <g stroke="#5d3a22" stroke-width="1.2" stroke-linejoin="round">
+      {times(slices).map((i) => <path d={`M62 70L${at(62, 70, rim, i / slices - 0.25)}A${rim} ${rim} 0 0 1 ${at(62, 70, rim, (i + 1) / slices - 0.25)}Z`} fill={i < slices / 2 ? '#d98a5b' : '#f0cf7a'} />)}
+      {times(slices).map((i) => { const x = 120 + (i * wide) / 1, down = i % 2 === 0; return <path d={down ? `M${x} 50q${wide} -5 ${wide * 2} 0L${x + wide} 93Z` : `M${x} 93q${wide} 5 ${wide * 2} 0L${x + wide} 50Z`} fill={down ? '#d98a5b' : '#f0cf7a'} transform="translate(120 0) scale(.72 1) translate(-116 0)" />; })}
+    </g>
+  </>}
+  {slug === 'chord-and-arrow' && <>
+    <rect x="-400" y="-60" width="1040" height="200" fill="#dcebf7" />
+    <circle cx="112" cy="70" r="56" fill="#fff" fill-opacity=".7" stroke="#234f8e" stroke-width="2" stroke-dasharray="6 5" />
+    <path d="M144 24A56 56 0 0 1 144 116" fill="none" stroke="#7a4a26" stroke-width="8" stroke-linecap="round" /><path d="M144 24V116" stroke="#2f6e49" stroke-width="3" />
+    <path d="M144 70H190" stroke="#983f10" stroke-width="4" /><path d="M202 70l-16-8v16Z" fill="#983f10" />
+  </>}
+  {slug === 'polygons' && <>
+    <rect x="-400" y="-60" width="1040" height="200" fill="#dcebf7" />
+    {([[46, 50, 30, 3, '#f0b27e'], [120, 88, 38, 5, '#bcd3ee'], [194, 50, 30, 9, '#fbe7a8']] as const).map(([x, y, r, n, fill]) => <><circle cx={x} cy={y} r={r} fill="#fff" stroke="#8aa0c0" stroke-width="2" /><polygon points={times(n).map((i) => at(x, y, r, i / n)).join(' ')} fill={fill} stroke={INK} stroke-width="2.2" stroke-linejoin="round" /></>)}
+  </>}
+  {slug === 'quick-chords' && <>
+    <rect x="-400" y="-60" width="1040" height="200" fill="#dcebf7" />
+    <circle cx="120" cy="71" r="57" fill="#fffaf0" stroke="#8b7a63" stroke-width="2.5" />
+    {times(9).map((i) => <path d={`M63 71L${at(120, 71, 57, -0.25 + (i + 1) / 18)}`} stroke={i === 4 ? '#b8501a' : '#7ea3d6'} stroke-width={i === 4 ? 4.5 : 2} stroke-linecap="round" />)}
+    <path d={`M63 71A57 57 0 0 1 ${at(120, 71, 57, -0.25 + 5 / 18)}`} fill="none" stroke="#2f7f57" stroke-width="6" stroke-linecap="round" />
+  </>}
+  {slug === 'cut-the-field' && <>
+    <rect x="-400" y="-60" width="1040" height="200" fill="#cfe0a8" /><path d="M-400 24Q-200 14 0 24T400 24 640 20M-400 60Q-200 50 0 60T400 60 640 56M-400 96Q-200 86 0 96T400 96 640 92M-400 128Q-200 118 0 128T400 128 640 124" fill="none" stroke="#b4cc88" stroke-width="4" />
+    <g stroke="#6b4a2f" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M48 70L108 25V70Z" fill="#ecc659" /><path d="M48 70L108 115V70Z" fill="#f4dc8e" /><path d="M126 25V70H186Z" fill="#a9c97c" /><path d="M126 115V70H186Z" fill="#8fb562" />
+    </g>
+    <path d="M216 70h-18m7-7l-7 7 7 7" fill="none" stroke="#262a17" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+  </>}
+  {slug === 'two-diagonals' && <>
+    <rect x="-400" y="-60" width="1040" height="200" fill="#e4ecf7" />
+    <path d="M56 122H173V60L98 26Z" fill="#c9dcef" /><path d="M56 122H173L98 26Z" fill="#f6d58c" /><path d="M56 122H173V60L98 26Z" fill="none" stroke="#6b4a2f" stroke-width="5" stroke-linejoin="round" />
+    <path d="M98 26L173 122" stroke="#8a2f6b" stroke-width="5" stroke-linecap="round" /><path d="M56 122L142 76" stroke="#17697a" stroke-width="5" stroke-linecap="round" /><path d="M146 74L173 60" stroke="#17697a" stroke-width="3" stroke-dasharray="4 5" />
+  </>}
+  {slug === 'needle' && <>
+    <rect x="-400" y="-60" width="1040" height="200" fill="#dcebf7" /><path d="M-400 124H640V140H-400Z" fill="#f0dcb8" />
+    <path d="M56 124H176L107 12Z" fill="none" stroke="#b8501a" stroke-width="3" stroke-dasharray="6 6" stroke-linejoin="round" />
+    <path d={`M56 124H176L${176 - 69 * 0.58} ${124 - 112 * 0.58}H${56 + 51 * 0.58}Z`} fill="#fff" stroke="#234f8e" stroke-width="4.5" stroke-linejoin="round" />
+    <path d={`M56 124L${176 - 69 * 0.58} ${124 - 112 * 0.58}M176 124L${56 + 51 * 0.58} ${124 - 112 * 0.58}`} stroke="#7ea3d6" stroke-width="2.5" /><circle cx="107" cy="12" r="5.5" fill="#b8501a" stroke="#fff" stroke-width="2" />
+  </>}
+  {Own && <Own />}
+</svg>

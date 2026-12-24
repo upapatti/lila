@@ -1,0 +1,62 @@
+---
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import Page from '../layouts/Page.astro';
+import Source from '../layouts/Source.astro';
+import Lake from '../scenes/Lake.astro';
+import GeeseAndArrows from '../pieces/GeeseAndArrows.astro';
+import { link } from '../data/link.ts';
+import { div, sqrt } from '../maths/fraction.ts';
+import { solve, trial } from '../maths/geese-and-arrows.ts';
+import { solve68, swarm68 } from '../maths/root.ts';
+import { supposition } from '../maths/supposition.ts';
+import { over, problems } from '../pieces/geese-and-arrows.ts';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true });
+const of = (entry: number) => { const { rule } = problems.find((p) => p.entry === entry)!, s = solve(rule); return { ...s, back: trial(rule, s.root) }; };
+const geese = of(64), nine = of(65), cloud = of(66), arrows = of(67), third = of(69);
+const bees = solve68(2)!, beesCheck = swarm68(bees.root);
+const wrong = supposition(2, 162, (x) => swarm68(sqrt(div(x, 2))!).left);
+---
+<Page theme="lake" heading="Geese, arrows and roots" title="Geese, arrows and roots · Līlāvatī" description="Geese, arrows and bees counted by square roots, from Bhāskara's Līlāvatī. Find each whole, and see the square behind the rule.">
+  <Lake slot="scene" compact />
+  <div class="problem">
+    <p>A flock of geese is playing in the water. Three and a half times the square root of the flock grow tired of it and walk to the shore. One pair stays in the water. How many geese are in the flock?</p>
+  </div>
+  <GeeseAndArrows />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 64, retold from Colebrooke’s 1817 translation.</p>
+
+  <p><strong>The rule</strong> (entries 62 and 63). Halve the number of roots, square it, and add it to the number given. Take the square root. If the roots were taken away, add the half. If they were put on, subtract it. The square of the result is the answer. When a fraction of the number is taken away or put on as well, first divide both the number given and the number of roots by 1 less the fraction, or by 1 plus the fraction. When the root is of half the quantity, as with the bees of entry 68, halve the number of roots and the number given first, find half the quantity, and double it.</p>
+  <p><strong>Why it works.</strong> In a square flock, one row is the square root. So taking roots away is taking rows away. Take them as two equal strips, one from each side. The strips overlap in a corner, so what is left is a smaller square: the number given and that corner. When roots are added, the strips go on instead, and the corner has to be filled.</p>
+  <p>The commentator Raṅganātha gives this reason in words, for roots taken away. The number given is a square less some of its roots, and those roots are twice the product of the root and half the multiplier. So adding the square of the half makes a whole square again. The editor of the 1893 edition writes the same thing as algebra, for both cases. The picture with strips is ours.</p>
+
+  <details>
+    <summary>All six solutions in words</summary>
+    <p><strong>The geese</strong> (entry 64). Half of 7/2 is {over(geese.half)}, and its square is {over(geese.halfSquared)}. Add 2 to get {over(geese.sum)}. Its square root is {over(geese.rootOfSum)}. Add {over(geese.half)} to get {over(geese.root)}, whose square is {over(geese.answer)}. Of {over(geese.answer)} geese, {over(geese.back.roots)} walk ashore and {over(geese.back.result)} stay.</p>
+    <p><strong>A root added</strong> (entry 65). A number and nine times its root make 1240. Half of 9 is {over(nine.half)}, and its square is {over(nine.halfSquared)}. Add 1240 to get {over(nine.sum)}, whose root is {over(nine.rootOfSum)}. The roots were added, so subtract {over(nine.half)} to get {over(nine.root)}. The number is {over(nine.answer)}, and {over(nine.answer)} + {over(nine.back.roots)} = {over(nine.back.result)}.</p>
+    <p><strong>The geese and the cloud</strong> (entry 66). Ten times the root and an eighth of the flock leave, and 6 stay. Divide 10 and 6 by 1 − 1/8 = {over(cloud.unity)} to get {over(cloud.dividedCoefficient)} and {over(cloud.dividedGiven)}. Half of {over(cloud.dividedCoefficient)} is {over(cloud.half)}, and its square is {over(cloud.halfSquared)}. Add {over(cloud.dividedGiven)} to get {over(cloud.sum)}, whose root is {over(cloud.rootOfSum)}. Add {over(cloud.half)} to get {over(cloud.root)}. The flock is {over(cloud.answer)}: {over(cloud.back.roots)} leave for the lake, {over(cloud.back.share)} go to the forest and {over(cloud.back.result)} stay.</p>
+    <p><strong>The arrows</strong> (entry 67). Half the arrows and four times the root are used, then 6, 3 and 1, which make 10. Divide 4 and 10 by 1 − 1/2 = {over(arrows.unity)} to get {over(arrows.dividedCoefficient)} and {over(arrows.dividedGiven)}. Half of {over(arrows.dividedCoefficient)} is {over(arrows.half)}, and its square is {over(arrows.halfSquared)}. Add {over(arrows.dividedGiven)} to get {over(arrows.sum)}, whose root is {over(arrows.rootOfSum)}. Add {over(arrows.half)} to get {over(arrows.root)}. There were {over(arrows.answer)} arrows: {over(arrows.back.share)}, then {over(arrows.back.roots)}, then {over(arrows.back.result)}.</p>
+    <p><strong>The bees at night</strong> (entry 68). Work with half the swarm. Halving the one root gives {over(bees.coefficient)}, and halving the two bees left gives {over(bees.given)}. Divide both by 1 − 8/9 = {over(bees.unity)} to get {over(bees.dividedCoefficient)} and {over(bees.dividedGiven)}. Half of {over(bees.dividedCoefficient)} is {over(bees.half)}, and its square is {over(bees.halfSquared)}. Add {over(bees.dividedGiven)} to get {over(bees.sum)}, whose root is {over(bees.rootOfSum)}. Add {over(bees.half)} to get {over(bees.root)}. Its square, {over(bees.halfSwarm)}, is half the swarm, so there are {over(bees.swarm)} bees: {over(beesCheck.root)} and {over(beesCheck.eightNinths)} at the jasmine, and {over(beesCheck.left)} at the lotus.</p>
+    <p><strong>A root and a third</strong> (entry 69). A number, its third and eighteen times its root make 1200. Divide 18 and 1200 by 1 + 1/3 = {over(third.unity)} to get {over(third.dividedCoefficient)} and {over(third.dividedGiven)}. Half of {over(third.dividedCoefficient)} is {over(third.half)}, and its square is {over(third.halfSquared)}. Add {over(third.dividedGiven)} to get {over(third.sum)}, whose root is {over(third.rootOfSum)}. Subtract {over(third.half)} to get {over(third.root)}. The number is {over(third.answer)}, and {over(third.answer)} + {over(third.back.share)} + {over(third.back.roots)} = {over(third.back.result)}.</p>
+    <p>In modern notation, with <i>x</i> the number, <i>a</i> the multiplier of its root and <i>b</i> the number given (and for entry 68, <i>y</i> = <i>x</i>/2):</p>
+    <div class="scroll" set:html={tex('\\begin{gathered}x \\mp a\\sqrt{x} = b,\\qquad x = \\left(\\sqrt{b + \\left(\\tfrac{a}{2}\\right)^2} \\pm \\tfrac{a}{2}\\right)^2\\\\[4pt]y - \\tfrac{8}{9}y - \\tfrac12\\sqrt{y} = 1,\\qquad y = 36,\\quad 2y = 72\\end{gathered}')} />
+  </details>
+  <details>
+    <summary>Why not just suppose a number?</summary>
+    <p>Try <a href={link('/bees')}>supposition</a> (entry 50) on the bees of entry 68: suppose 162 bees. That leaves {over(wrong.result)} instead of 2, so scaling gives 2 × 162 ÷ {over(wrong.result)} = {over(wrong.answer)}, half the true swarm of {over(bees.swarm)}. Supposition works only when every part grows in step with the whole, and a square root doesn’t: four times the bees has only twice the root.</p>
+  </details>
+  <details>
+    <summary>When there is no answer</summary>
+    <p>The numbers must be chosen so that the last square root comes out exactly. If 3 geese stayed instead of 2, the sum would be 97/16. No fraction has that as its square, and no flock fits.</p>
+    <p>The part taken away must also be less than the whole. If all the geese left for the forest, there would be nothing to divide by.</p>
+  </details>
+  <Source entries={[62, 64, 65, 66, 67, 68, 69]}>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 62 to 69, pages 29 to 32. Raṅganātha’s reason is note 3 to the rule, signed “Rang.”. It speaks only of roots taken away.</p>
+    <p>In the rule and in entry 66, the 1817 edition says “the numerator” where it means the fraction: its own working has 1 less 1/8, which is 7/8. The 1893 edition says “the fraction”. Its editor’s algebra is on pages 34 and 35 there, in square brackets.</p>
+    <p>For entry 65 the 1817 edition prints only the answer, for 66, 67 and 69 only some of the steps, and for 68 the halved numbers then 36 and 72. We worked out the rest by the rule.</p>
+    <p>Both the arrows (entry 67) and the bees (entry 68) are also in Bhāskara’s <cite>Vīja-gaṇita</cite>, entries 133 and 132, pages 212 and 211 of the same volume. The working of the arrows there puts the number of arrows as a square, adds 16 to both sides, and takes the root of each side.</p>
+    <p>That Śalya was the charioteer is from a note. The forest in entry 66 is of “St’halapadminís”, and a note says it is not certain which plant that is. Another note says that wild geese leave the plains when the rains come, and gather on Lake Mānasa.</p>
+    <p>For entry 68 the slider stops only at swarms whose half has a whole square root (2, 8, 18, …, 288), and the other remainders on offer (9 and 20) are ours, chosen because they give whole swarms. Following the text, both the root of half and the eight ninths go to the jasmine shrub, and the remaining pair stays at the lotus.</p>
+    <p>The flock in rows, the tiles, the strips, the night garden, the colours and the first guesses are ours. Our retellings leave out “dear girl” and “lovely woman”, and that Arjuna was angry. They shorten the lines about the lotus, and say “three and a half” for “seven times the half”.</p>
+  </Source>
+</Page>
