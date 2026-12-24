@@ -14,7 +14,7 @@ const tex = (s: string) => katex.renderToString(s, { displayMode: true });
 const one = quickChord(1, ROUND, ACROSS), seven = quickChord(7, ROUND, ACROSS);
 const back = quickArc(PRINTED[0], ROUND, ACROSS), exact = quickArc(one.chord, ROUND, ACROSS), top = quickArc(frac(479, 2), ROUND, ACROSS);
 ---
-<Page theme="court" heading="Quick chords" title="Quick chords · Līlāvatī" description="Three chords of a circle are known without any rule. Bend one curve through them, and see what it gives for the rest.">
+<Page theme="court" heading="Quick chords" title="Quick chords · Līlāvatī" description="Bhaskara's rational sine and chord approximation from the Lilavati: bend one curve through three known chords and test how closely it fits a circle.">
   <Court slot="scene" />
   <div class="problem">
     <p>A circle has a radius of 120. Cut the way round into 18 equal parts. An arc is a piece of the way round. How long is the chord, the straight line across an arc, for 1 part, 2 parts, and so on up to 9? Tell me quickly.</p>

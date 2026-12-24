@@ -17,7 +17,7 @@ const heap = scaled(6, 1, (x) => lotuses(x).left), offered = lotuses(1);
 const money = scaled(63, 1, (x) => purse(x).left), stops = purse(1).stops, spent = purse(money.answer).stops;
 const three = number51(3), plain = scaled(68, 3, (x) => number51(x).result);
 ---
-<Page theme="garden" heading="The swarm of bees" title="The swarm of bees · Līlāvatī" description="Guess a swarm of bees, a heap of lotuses and a pilgrim's purse from Bhāskara's Līlāvatī, then scale any trial to the true number.">
+<Page theme="garden" heading="The swarm of bees" title="The swarm of bees · Līlāvatī" description="The swarm of bees problem from Bhaskara's Lilavati: guess and scale by false position (supposition) across bees, lotuses, and a pilgrim's purse.">
   <Garden slot="scene" />
   <div class="problem">
     <p>A fifth of a swarm settles on a Kadamba blossom, and a third on a Silindhri flower. Three times the difference between those two groups flies to a Kutaja. One bee is left, hovering in the air, drawn by jasmine and pandanus at once. How many bees are there?</p>

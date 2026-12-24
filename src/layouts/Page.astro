@@ -14,6 +14,30 @@ const here = !noindex && Astro.site ? new URL(Astro.url.pathname, Astro.site).hr
 const licenses = link('/third-party-licenses.txt').replace(/\/$/, '');
 /** A page to play ends with group position and links to the previous and next pages. */
 const slug = Astro.url.pathname.replace(/\/+$/, '').split('/').pop()!, prev = prevPage(slug), next = nextPage(slug), pos = positionOf(slug), play = pages.some((p) => p.slug === slug);
+const schema = !noindex && here ? (home ? {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Līlāvatī',
+  alternateName: 'Lilavati',
+  url: here,
+  description,
+  inLanguage: 'en',
+  author: { '@type': 'Person', name: 'Pravir Kumar' },
+  license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+} : {
+  '@context': 'https://schema.org',
+  '@type': 'LearningResource',
+  name: heading,
+  headline: title,
+  url: here,
+  description,
+  inLanguage: 'en',
+  educationalUse: 'interactive mathematics',
+  isAccessibleForFree: true,
+  author: { '@type': 'Person', name: 'Pravir Kumar' },
+  license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  isPartOf: { '@type': 'WebSite', name: 'Līlāvatī', url: new URL(link('/'), Astro.site).href },
+}) : undefined;
 ---
 <!doctype html>
 <html lang="en">
@@ -38,6 +62,7 @@ const slug = Astro.url.pathname.replace(/\/+$/, '').split('/').pop()!, prev = pr
       <meta property="og:image:alt" content="A lake at dusk with lotuses, a broken bamboo and a peacock on a pillar" />
       <meta name="twitter:card" content="summary_large_image" />
     </Fragment>}
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />}
   </head>
   <body data-theme={theme}>
     <a class="sr skip" href="#main">Skip to content</a>
@@ -61,6 +86,7 @@ const slug = Astro.url.pathname.replace(/\/+$/, '').split('/').pop()!, prev = pr
     </main>
     <footer class="sitefoot">
       <a href={link('/about/')}>About</a>
+      <a href="https://github.com/upapatti/lila">GitHub</a>
       <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
       <a href={licenses}>Third-party licenses</a>
     </footer>

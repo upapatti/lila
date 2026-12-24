@@ -15,7 +15,7 @@ const both = pulveriser(10, 7, 1) as Solved;
 const odd = pulveriser(60, 13, 16) as Solved;
 const col = (r: Solved) => [...r.divisions.map((d) => d.quotient), r.additive, 0].join(', ');
 ---
-<Page theme="mill" heading="The pulveriser" title="The pulveriser · Līlāvatī" description="Find the whole number that makes a division come out exactly, with Bhāskara's pulveriser.">
+<Page theme="mill" heading="The pulveriser" title="The pulveriser · Līlāvatī" description="Interactive kuttaka (pulveriser) from Bhaskara II's Lilavati: solve linear Diophantine equations step by step alongside Euclid's algorithm.">
   <Mill slot="scene" numbered={true} />
   <div class="problem">
     <p>Multiply 221 by some whole number, then add 65. The total has to divide by 195 with nothing left over. What is the number?</p>
