@@ -6,7 +6,7 @@
 interface Props { panel: string; what?: keyof typeof words; show?: string; hide?: string; locked?: string; nudge?: string | boolean }
 const words = {
   method: { show: 'Show the method', hide: 'Hide the method', locked: 'Make a guess to see the method' },
-  why: { show: 'Show why it works', hide: 'Hide the reason', locked: 'Make a guess to see why it works' },
+  why: { show: 'Show why it works', hide: 'Hide why it works', locked: 'Make a guess to see why it works' },
   working: { show: 'Show the working', hide: 'Hide the working', locked: 'Make a guess to see the working' },
 } as const;
 const { panel, what = 'method', nudge } = Astro.props;
@@ -16,7 +16,7 @@ const cue = nudge === true ? 'Try moving it first.' : nudge || '';
 {cue ? (
   <div class="reveal-wrap">
     <p class="reveal-nudge">{cue}</p>
-    <button type="button" class="main" data-reveal data-show={show} data-hide={hide} data-locked={locked} aria-expanded="false" aria-controls={panel}>{show}</button>
+    <button type="button" data-reveal data-show={show} data-hide={hide} data-locked={locked} aria-expanded="false" aria-controls={panel}>{show}</button>
   </div>
 ) : (
   <button type="button" class="main" data-reveal data-show={show} data-hide={hide} data-locked={locked} aria-expanded="false" aria-controls={panel}>{show}</button>

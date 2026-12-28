@@ -8,8 +8,8 @@ import { TALL, X, Y, choices, last, roomFor, setting } from './broken-bamboo.ts'
 const first = choices[0]!;
 const label = { 'font-size': 15, 'font-weight': 700, stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' };
 ---
-<section class="piece" id="bamboo" aria-label="Find the break">
-  <p class="ask" data-setting>{setting(first)}</p>
+<section class="piece split" id="bamboo" aria-label="Find the break">
+  <p class="ask split-top" data-setting hidden>{setting(first)}</p>
   <svg class="scene" viewBox="0 0 400 296" aria-hidden="true">
     <rect width="400" height="296" fill="#dcebe6" />
     <path d="M0 214Q110 186 220 208T400 196V262H0Z" fill="#c3d6a4" />
@@ -28,23 +28,26 @@ const label = { 'font-size': 15, 'font-weight': 700, stroke: '#fff', 'stroke-wid
     <text data-standing-label text-anchor="end" fill="#3f5a1c" {...label}></text>
     <text data-fallen-label text-anchor="middle" fill="#3f5a1c" {...label}></text>
     <text data-air fill="var(--mark-ink)" {...label} font-size="14">in the air</text>
-    <path data-hint d="M-6 -16L0 -23 6 -16M-6 16L0 23 6 16" fill="none" stroke="var(--mark)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-    <DragPoint name="break" fill="var(--mark)" />
+    <DragPoint name="break" fill="var(--mark)" arrows="y" />
   </svg>
+  <p class="sr" data-bamboo-spoken></p>
   <div class="controls">
-    <Slider id="bamboo-break" min={1} max={last(first)} value={first.start} less="Break it lower" more="Break it higher">Break it here: <output data-out></output> <span data-unit>cubits</span> from the root</Slider>
+    <Slider id="bamboo-break" min={1} max={last(first)} value={first.start} less="Lower the break" more="Raise the break">Height of the break: <output data-out></output> <span data-unit>cubits</span></Slider>
     <Verdict />
-    <div>
-      <p class="ask" id="bamboo-other">Try another bamboo</p>
-      <div class="choices" role="group" aria-labelledby="bamboo-other">
-        {choices.map((c, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}>{c.bamboo} long, {c.ground} away</button>)}
+    <Reveal panel="bamboo-how" nudge="Try landing the tip on the mark first." />
+    <details class="puzzle-edit">
+      <summary>Change the puzzle</summary>
+      <div class="controls">
+        <p class="ask" id="bamboo-other">Try another bamboo</p>
+        <div class="choices" role="group" aria-labelledby="bamboo-other">
+          {choices.map((c, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}>{c.bamboo} cubits tall, mark at {c.ground}</button>)}
+        </div>
       </div>
-    </div>
-    <Reveal panel="bamboo-how" nudge />
+    </details>
   </div>
   <div id="bamboo-how" hidden>
     <svg viewBox={`0 0 320 ${roomFor(first)}`} data-squares aria-hidden="true"></svg>
-    <StepThrough room="9.5rem" counted />
+    <StepThrough room="6.75rem" counted />
   </div>
 </section>
 
@@ -59,13 +62,13 @@ const label = { 'font-size': 15, 'font-weight': 700, stroke: '#fff', 'stroke-wid
 
 <script>
   import { dragPoint, reveal, slider, stepThrough, verdict } from './controls/controls.ts';
-  import { STEPS, X, Y, breakAt, choices, drawing, guess, last, roomFor, setting, spoken, squares } from './broken-bamboo.ts';
+  import { STEPS, X, Y, breakAt, choices, drawing, guess, last, roomFor, sceneSpoken, setting, spoken, squares } from './broken-bamboo.ts';
 
   const root = document.querySelector<HTMLElement>('#bamboo')!;
   const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
   const at = (sel: string, a: Record<string, number | string>) => { const e = $(sel); for (const k in a) e.setAttribute(k, String(a[k])); };
   const say = verdict(root), panel = $<HTMLElement>('#bamboo-how');
-  let c = choices[0]!;
+  let c = choices[0]!, touched = false;
 
   function update() {
     const t = bar.input.valueAsNumber, d = drawing(t, c);
@@ -80,19 +83,19 @@ const label = { 'font-size': 15, 'font-weight': 700, stroke: '#fff', 'stroke-wid
     at('[data-standing-label]', { x: d.standingLabel[0], y: d.standingLabel[1] });
     at('[data-fallen-label]', { x: d.fallenLabel[0], y: d.fallenLabel[1] });
     at('[data-air]', { x: d.airLabel[0], y: d.airLabel[1], visibility: d.air ? 'visible' : 'hidden' });
-    at('[data-hint]', { transform: `translate(${d.top})` });
     point.place(...d.top);
     $('[data-bamboo]').textContent = String(c.bamboo);
     $('[data-ground-label]').textContent = String(c.ground);
     $('[data-standing-label]').textContent = $('[data-out]').textContent = d.standing;
     $('[data-unit]').textContent = d.unit;
     $('[data-fallen-label]').textContent = d.fallen;
+    $('[data-bamboo-spoken]').textContent = sceneSpoken(t, c);
     bar.input.setAttribute('aria-valuetext', spoken(t, c));
-    say(guess(t, c));
+    say(guess(t, c, !touched));
   }
 
-  const bar = slider(root, 'bamboo-break', update);
-  const point = dragPoint(root, 'break', (_, y) => { bar.input.valueAsNumber = breakAt(y, c); update(); });
+  const bar = slider(root, 'bamboo-break', () => { touched = true; update(); });
+  const point = dragPoint(root, 'break', (_, y) => { touched = true; bar.input.valueAsNumber = breakAt(y, c); bar.sync(); update(); });
   const steps = stepThrough(root, (i) => {
     const s = squares(c, i);
     $('[data-squares]').innerHTML = s.art;
@@ -104,7 +107,10 @@ const label = { 'font-size': 15, 'font-weight': 700, stroke: '#fff', 'stroke-wid
     buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
     bar.input.max = String(last(c));
     bar.input.valueAsNumber = c.start;
+    bar.sync();
+    touched = false;
     $('[data-setting]').textContent = setting(c);
+    $<HTMLElement>('[data-setting]').hidden = c === choices[0];
     at('[data-squares]', { viewBox: `0 0 320 ${roomFor(c)}` });
     // A new bamboo is a new guess, so the method closes again.
     if (!panel.hidden) $<HTMLButtonElement>('[data-reveal]').click();

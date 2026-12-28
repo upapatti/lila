@@ -21,8 +21,13 @@ h2 { font-size: 1.6rem; line-height: 1.2; margin: 4rem 0 0.75rem; text-wrap: bal
 h3 { font-size: 1.15rem; margin: 2rem 0 0.5rem; }
 p { margin: 0 0 1rem; }
 a { color: var(--leaf); }
-.problem { border-left: 4px solid var(--leaf); padding-left: 1rem; margin: 1.25rem 0; font-size: 1.2rem; }
+.problem { border-left: 4px solid var(--leaf); padding-left: 1rem; margin: 1rem 0 0.75rem; font-size: 1.15rem; }
 .problem p:last-child { margin: 0; }
+.goal { margin: 0 0 1rem; font: 600 1.05rem/1.45 var(--ui); color: var(--ink); }
+ol.rule-steps { margin: 0 0 1rem; padding-left: 1.4rem; }
+ol.rule-steps li { margin: 0.35rem 0; }
+.rule-box { margin: 1.5rem 0 1rem; }
+.rule-box h2 { margin-top: 0; }
 .credit, details { font: 0.95rem/1.55 var(--ui); color: var(--soft); }
 details { border-top: 1px solid var(--line); padding: 0; }
 details[open] { padding-bottom: 0.75rem; }
@@ -37,7 +42,7 @@ details blockquote { margin: 0.75rem 0; font: 1.05rem/1.6 var(--read); color: va
 :focus-visible { outline: 3px solid var(--leaf); outline-offset: 3px; border-radius: 4px; }
 main:focus { outline: none; }
 
-.piece { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1rem; margin: 1.5rem 0; font-family: var(--ui); font-size: 1rem; line-height: 1.5; }
+.piece { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1rem; margin: 1rem 0 1.25rem; font-family: var(--ui); font-size: 1rem; line-height: 1.5; }
 .piece h2 { font-size: 1.15rem; line-height: 1.5; margin: 2rem 0 0.5rem; }
 .piece svg { display: block; width: 100%; height: auto; }
 .piece output { font-variant-numeric: tabular-nums; }
@@ -64,7 +69,11 @@ button.main { background: var(--leaf); color: #fff; }
 .choice label { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; padding-right: 0.4rem; cursor: pointer; }
 .choice input { width: 1.2rem; height: 1.2rem; accent-color: var(--leaf); }
 .verdict { margin: 0; padding: 0.6rem 0.8rem; border-radius: 9px; background: var(--well); min-height: 4.2rem; }
-.verdict[data-right='true'] { background: var(--good); }
+.verdict[data-right='true'], .verdict[data-state='right'] { background: var(--good); border-left: 4px solid var(--leaf); }
+.piece .puzzle-edit { margin-top: 0.25rem; border-bottom: 0; }
+.piece .puzzle-edit[open] > .controls { margin-top: 0.5rem; }
+.piece .mode-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.45rem 0.75rem; border-radius: 9px; background: var(--well); font-size: 0.92rem; }
+.piece .mode-bar button { min-height: 2.75rem; padding: 0 0.75rem; font-size: 0.9rem; }
 .steps { padding-left: 1.4rem; margin: 1rem 0 0; }
 .steps li { margin: 0.35rem 0; }
 .steps b { font-variant-numeric: tabular-nums; }
@@ -88,7 +97,7 @@ button:disabled { opacity: 0.4; cursor: default; }
 @media (max-width: 19.5em) {
   .piece * { min-width: 0; }
   .piece :is(button, label, output, p, span, th, td) { overflow-wrap: anywhere; white-space: normal !important; }
-  .piece :is([role='group'], .choices, .row) { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; }
+  .piece :is([role='group'], .choices, .row, .suppose-odd, .taps, #pulv .sum, #tri .legs) { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; }
   /* The slider gets a line of its own under its two buttons. */
   .piece .guess { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .piece .guess input[type='range'] { grid-area: 3 / 1 / auto / -1; }

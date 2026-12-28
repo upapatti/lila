@@ -15,20 +15,29 @@ const b = breakOf(32, 16)!;
 ---
 <Page theme="field" heading="The broken bamboo" title="The broken bamboo · Līlāvatī" description="Bhaskara's broken bamboo problem from the Lilavati: snap the bamboo so its tip hits the ground and see the right-triangle proof.">
   <Field slot="scene" broken />
-  <div class="problem">
-    <p>A bamboo 32 cubits long stands on level ground. The wind breaks it in one place, and its tip comes down 16 cubits from the root. How many cubits from the root did it break?</p>
+  <div class="problem" id="entry-148">
+    <p>A bamboo 32 cubits tall stands straight up on flat ground (a cubit is a forearm’s length, about 45 cm). The wind snaps it in one place, and the top hinges down until its tip touches the ground 16 cubits from the root. How high up did it break?</p>
   </div>
+  <p class="goal">Your goal: Drag the break up or down until the tip hits the 16-cubit mark.</p>
   <BrokenBamboo />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 148, retold from Colebrooke’s 1817 translation.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 148. Retold from Colebrooke (1817). · <a href={link('/book/6#entry-148')}>From the book: Chapter 6, entry 148 →</a></p>
 
-  <p><strong>The rule</strong> is entry 147. Square the distance from the root to the tip, and divide by the length of the bamboo. Add the result to the length and halve: that is the fallen part. Take it from the length and halve: that is the part still standing.</p>
+  <h2>Bhāskara’s rule (entry 147)</h2>
+  <ol class="rule-steps">
+    <li><strong>Find the difference:</strong> multiply the ground distance by itself (16 × 16 = {text(b.square)}), then divide by the bamboo’s full length ({text(b.square)} ÷ 32 = {text(b.difference)}).</li>
+    <li><strong>Fallen part:</strong> add that difference to the full length, then divide by 2 ((32 + {text(b.difference)}) ÷ 2 = {text(b.fallen)}).</li>
+    <li><strong>Standing part:</strong> subtract that same difference from the full length, then divide by 2 ((32 − {text(b.difference)}) ÷ 2 = {text(b.standing)}).</li>
+  </ol>
 
-  <p><strong>Why it works.</strong> The reason is in a note by the commentator Gaṇeśa. The standing part, the ground and the fallen part are the three sides of a <a href={link('/triangle/')}>right triangle</a>, so the square of the ground is the difference of the squares of the two parts. That is the same as their sum times their difference (entry 135). Their sum is the whole bamboo. So dividing by the bamboo leaves their difference, and a sum and a difference give both parts (entry 55).</p>
-  <p>Two other stories use the same trick—splitting the square of one side into the sum and difference of the other two: <a href={link('/peacock-and-snake/')}>The peacock and the snake</a> and <a href={link('/lotus/')}>The lotus in the lake</a>.</p>
+  <h2>Why it works</h2>
+  <p>The bamboo stands at a right angle to the flat ground. So the standing part, the ground, and the fallen part (the hypotenuse) form a <a href={link('/triangle/')}>right triangle</a>. That means the fallen square minus the standing square equals the ground’s square.</p>
+  <p>Any difference of two squares equals their sum times their difference (entry 135). Here the sum is the whole bamboo, so dividing by 32 gives the difference, {text(b.difference)}. Once you know a sum and a difference, you can find both parts (entry 55).</p>
+  <p>Two other stories use the same trick: <a href={link('/peacock-and-snake/')}>The peacock and the snake</a> and <a href={link('/lotus/')}>The lotus in the lake</a>.</p>
+  <p class="credit">Proof idea: the commentator Gaṇeśa (1545); the square diagram is ours—see Sources below.</p>
 
   <details>
     <summary>The solution in words</summary>
-    <p>The square of 16 is {text(b.square)}. Divided by 32, it is {text(b.difference)}. Add that to 32 to get {text(b.sum)}, and halve it: the fallen part is {text(b.fallen)} cubits. Take it from 32 to get {text(b.rest)}, and halve it: the bamboo broke {text(b.standing)} cubits from the root.</p>
+    <p>The square of 16 is {text(b.square)}. Divided by 32, that gives the difference: {text(b.difference)}. Add {text(b.difference)} to 32 to get {text(b.sum)}, and divide by 2: the fallen part is {text(b.fallen)} cubits. Subtract {text(b.difference)} from 32 to get {text(b.rest)}, and divide by 2: the bamboo broke {text(b.standing)} cubits from the root.</p>
     <p>To check, the squares of {text(b.standing)} and 16 are {text(mul(b.standing, b.standing))} and {text(b.square)}. Together they make {text(mul(b.fallen, b.fallen))}, the square of {text(b.fallen)}.</p>
     <p>In modern notation, with a bamboo of length L, its tip at distance d and the break at height h:</p>
     <div class="scroll" set:html={tex('h = \\frac{1}{2}\\left(L - \\frac{d^2}{L}\\right)')} />

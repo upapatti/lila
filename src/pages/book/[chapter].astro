@@ -20,7 +20,7 @@ const reach = parts.length ? last(parts.at(-1)!.entries.at(-1)!) : 0;
 <Page theme="leaf" heading={c.title} title={`${c.title} · Līlāvatī, chapter ${c.n}`} description={`Chapter ${c.n} of Bhāskara's Līlāvatī in plain words, with the 1817 translation.`}>
   <Leaves slot="scene" />
   <p class="credit">Chapter {c.n} of 13, entries {c.first} to {c.last}. Each entry starts in our own plain words. Under it you can open H. T. Colebrooke’s English translation from the Sanskrit, first printed in 1817. The titles are ours too.</p>
-  {hasVerse && <p class="notice">The Devanāgarī is an AI transcription from H. C. Banerji’s 1893 edition, checked against metre where possible, and has not yet been proofread by a human Sanskrit reader.</p>}
+  {hasVerse && <p class="credit">Devanāgarī verses are an AI transcription from Banerji (1893), checked against metre where possible, and not yet proofread by a human Sanskrit scholar.</p>}
   {have === 0 && <p>This chapter hasn’t been transcribed yet.</p>}
   {have > 0 && have < size && <p>Entries {c.first} to {reach} are here. The rest of the chapter is still being transcribed.</p>}
   {parts.length > 1 && <nav class="jump" aria-label="In this chapter"><b>In this chapter</b><ul>{parts.map((g) => <li><a href={`#entry-${g.entries[0]!.entry}`}>{upper(g.topic)}</a></li>)}</ul></nav>}

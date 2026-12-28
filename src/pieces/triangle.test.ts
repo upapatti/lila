@@ -1,14 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { X, Y, drawing, figure, frame, guess, legAt, tenths } from './triangle.ts';
+import { X, Y, drawing, figure, frame, guess, legAt, sceneSpoken, tenths } from './triangle.ts';
 import { corners, outside, words } from './drawn.ts';
 
 const legs = (max: number) => Array.from({ length: max * max }, (_, i) => [1 + (i % max), 1 + Math.floor(i / max)] as const);
 
 describe('the rope', () => {
   it('entry 136: fits 3 and 4 at 5', () => {
-    expect(guess(50, 3, 4)).toEqual({ right: true, words: 'The rope fits exactly. The diagonal is 5.' });
+    expect(guess(70, 3, 4, true)).toMatchObject({ right: false, state: 'idle' });
+    expect(guess(50, 3, 4)).toEqual({ right: true, state: 'right', words: '✓ Solved! The rope fits exactly: the hypotenuse is 5. Open Show why it works below.' });
     expect(guess(49, 3, 4).words).toContain('Too short');
     expect(guess(51, 3, 4).words).toContain('Too long');
+    expect(sceneSpoken(70, 3, 4)).toBe('Right triangle with base 3 and height 4. Rope length set to 7.');
   });
   it('has exactly one right place, within reach of the slider, for every triangle', () => {
     for (const max of [8, 20]) for (const [a, b] of legs(max)) {
@@ -50,7 +52,7 @@ describe('the figure that slides', () => {
   });
   it('Vija-ganita 146 to 147, 15 and 20: a gap of 5, and 225 and 400 make 625', () => {
     expect(words(figure(15, 20, 0).caption)).toContain('a small square, 5 wide');
-    expect(words(figure(15, 20, 1).caption)).toContain('225 and 400, together 625. So the diagonal is the square root of 625, which is 25');
+    expect(words(figure(15, 20, 1).caption)).toContain('225 and 400, together 625. So the hypotenuse is the square root of 625, which is 25');
   });
-  it('says so when the legs are equal and there is no gap', () => expect(figure(3, 3, 0).caption).toContain('no gap in the middle'));
+  it('says so when the legs are equal and there is no gap', () => expect(figure(3, 3, 0).caption).toContain('no centre square'));
 });

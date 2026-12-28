@@ -5,8 +5,8 @@ import Verdict from './controls/Verdict.astro';
 import { chains, choices } from './working-backwards.ts';
 const first = chains[0]!, initial = choices(first.steps.at(-1)!, first.steps.length);
 ---
-<section class="piece" id="backwards" aria-label="Undo the steps">
-  <p class="wb-goal" data-goal></p>
+<section class="piece split" id="backwards" aria-label="Undo the steps">
+  <p class="wb-goal split-top" data-goal hidden></p>
   <svg class="scene" data-chain aria-hidden="true"></svg>
   <p class="sr" data-words></p>
   <div class="controls">
@@ -17,14 +17,19 @@ const first = chains[0]!, initial = choices(first.steps.at(-1)!, first.steps.len
     <button type="button" class="main" data-run hidden>Send it through the steps</button>
     <Verdict />
     <svg class="wb-bar" viewBox="0 0 400 96" aria-hidden="true" data-bar style="display:none"></svg>
-    <p class="wb-ask" id="wb-chains">Try another chain:</p>
-    <div class="wb-chains" role="group" aria-labelledby="wb-chains">
-      {chains.map((c, i) => <button type="button" data-choose={i} aria-pressed={i === 0 ? 'true' : 'false'}>{c.name}</button>)}
-    </div>
-    <div data-ending hidden>
-      <Slider id="wb-end" min={3} max={20} value={5} less="Ending number down one" more="Ending number up one">Number it ends as: <output data-end>5</output></Slider>
-    </div>
     <Reveal panel="wb-how" nudge="Try undoing a step first." />
+    <details class="puzzle-edit">
+      <summary>Change the puzzle</summary>
+      <div class="controls">
+        <p class="wb-ask" id="wb-chains">Try another chain:</p>
+        <div class="wb-chains" role="group" aria-labelledby="wb-chains">
+          {chains.map((c, i) => <button type="button" data-choose={i} aria-pressed={i === 0 ? 'true' : 'false'}>{c.name}</button>)}
+        </div>
+        <div data-ending hidden>
+          <Slider id="wb-end" min={3} max={20} value={5} less="Ending number down one" more="Ending number up one">Number it ends as: <output data-end>5</output></Slider>
+        </div>
+      </div>
+    </details>
   </div>
   <div id="wb-how" hidden><ol class="steps" data-method></ol></div>
 </section>
@@ -65,7 +70,7 @@ const first = chains[0]!, initial = choices(first.steps.at(-1)!, first.steps.len
   function ask() {
     draw();
     $('[data-question]').innerHTML = question(chain, line, at);
-    $('[data-words]').innerHTML = inWords(chain, line, at);
+    $('[data-words]').textContent = inWords(chain, line, at);
     $<HTMLElement>('[data-choices]').hidden = at === 0;
     run.hidden = at > 0;
     if (at) choices(chain.steps[at - 1]!, at).forEach((c, i) => { options[i]!.innerHTML = c.words; });
@@ -76,11 +81,12 @@ const first = chains[0]!, initial = choices(first.steps.at(-1)!, first.steps.len
     line = lineOf(chain, end);
     at = chain.steps.length;
     $('[data-goal]').textContent = goal(chain, end);
+    $<HTMLElement>('[data-goal]').hidden = chain === chains[0];
     $('[data-end]').textContent = String(end);
     $('[data-method]').innerHTML = method(chain, line).map((m) => `<li>${m.words}${m.bar && `<svg class="wb-bar" viewBox="0 0 400 96" aria-hidden="true">${m.bar}</svg>`}</li>`).join('');
     // A new chain is a new guess, so the method closes.
     if (!$<HTMLElement>('#wb-how').hidden) $<HTMLButtonElement>('[data-reveal]').click();
-    say({ right: false, words: 'Pick one of the three. A wrong one tells you why it fails.' });
+    say({ right: false, state: 'idle', words: 'Pick one of the three buttons to undo the highlighted step.' });
     show('');
     ask();
   }
@@ -116,6 +122,7 @@ const first = chains[0]!, initial = choices(first.steps.at(-1)!, first.steps.len
     $<HTMLElement>('[data-ending]').hidden = !chain.ends;
     if (chain.ends) [ending.input.min, ending.input.max] = chain.ends.map(String) as [string, string];
     ending.input.valueAsNumber = end;
+    ending.sync();
     restart();
   }));
   restart();

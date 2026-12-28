@@ -50,8 +50,8 @@ describe('the words', () => {
     expect(goal(book, 2)).toBe('Nine steps turned a hidden number into 2. Undo them, last one first.');
     const line = lineOf(book, 2);
     expect(words(question(book, line, 9))).toBe('Step 9 was ÷ 10, and it gave 2. What undoes it?');
-    expect(words(checked(book, line))).toContain('28 × 3 = 84. 84 +  3/4 of 84 = 147. 147 ÷ 7 = 21. 21 −  1/3 of 21 = 14. 14 × 14 = 196. 196 − 52 = 144. The root of 144 is 12. 12 + 8 = 20. 20 ÷ 10 = 2.');
-    expect(words(checked(book, line))).toContain('It ends as 2, so 28 is right.');
+    expect(words(checked(book, line))).toBe('✓ Solved! Starting from 28 and running all 9 steps forward lands on 2. Open Show the method for every step.');
+    expect(inWords(book, line, 9)).not.toMatch(/[⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉⁄]/);
   });
   it('do not give away a number that is not found yet', () => {
     const line = lineOf(book, 2);

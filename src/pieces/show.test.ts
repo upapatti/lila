@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { frac } from '../maths/fraction.ts';
-import { bees, html, spokenOf, text } from './show.ts';
+import { bees, html, spoken, spokenOf, text } from './show.ts';
 
 describe('show formatting', () => {
   it('formats whole numbers, mixed fractions and negatives', () => {
@@ -19,6 +19,12 @@ describe('show formatting', () => {
     expect(html(5)).toBe('5');
     expect(bees(1)).toBe('1 bee');
     expect(bees(2)).toBe('2 bees');
+    expect(spoken(0)).toBe('0');
+    expect(spoken(6)).toBe('6');
+    expect(spoken(frac(20, 3))).toBe('6 and 2/3');
+    expect(spoken(frac(2, 3))).toBe('2/3');
+    expect(spoken(frac(-20, 3))).toBe('−6 and 2/3');
+    expect(spoken(frac(-2, 3))).toBe('−2/3');
   });
 
   it('formats numbers above 2^53 accurately without float precision loss (Finding #15)', () => {

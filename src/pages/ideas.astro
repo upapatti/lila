@@ -13,14 +13,17 @@ const bySlug = new Map(pages.map((p) => [p.slug, p]));
 <Page theme="leaf" heading="All pages and ideas" title="All pages and ideas · Līlāvatī" description="All 43 interactive pages of Bhāskara's Līlāvatī, organised by group with Core and Deeper labels, and by eleven recurring ideas.">
   <Leaves slot="scene" />
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><BeeSymbol /><GooseSymbols /></svg>
-  <p>All {pages.length} interactive pages appear below in two ways: first by thematic group (ordered easier to harder and marked <strong>Core</strong> or <strong>Deeper</strong>), then by eleven recurring mathematical ideas. The grouping is ours.</p>
+  <p>All {pages.length} interactive pages appear below: first by thematic group (easiest to hardest), then by eleven recurring mathematical ideas. Pages without a badge are <strong>Core</strong> puzzles (no algebra needed); pages marked <strong>Deeper</strong> go further.</p>
 
-  <nav class="jump" aria-label="Browse catalog">
-    <b>By group</b>
-    <ul>{groups.map((g) => <li><a href={`#group-${g.part}`}>{g.name} ({g.pages.length})</a></li>)}</ul>
-    <b class="jump-head">By idea</b>
-    <ul>{ideas.map((i) => <li><a href={`#${i.id}`}>{i.name}</a></li>)}</ul>
-  </nav>
+  <details class="jump-box">
+    <summary>Jump to a topic or idea</summary>
+    <nav class="jump" aria-label="Browse catalog">
+      <b>By group</b>
+      <ul>{groups.map((g) => <li><a href={`#group-${g.part}`}>{g.name} ({g.pages.length})</a></li>)}</ul>
+      <b class="jump-head">By idea</b>
+      <ul>{ideas.map((i) => <li><a href={`#${i.id}`}>{i.name}</a></li>)}</ul>
+    </nav>
+  </details>
 
   <section id="by-group">
     <h2>All {pages.length} pages by group</h2>
@@ -46,7 +49,7 @@ const bySlug = new Map(pages.map((p) => [p.slug, p]));
             const p = bySlug.get(slug)!;
             return (
               <li>
-                <a href={link(`/${slug}`)}><span><span class="idea-title">{p.title}</span> <span class:list={['tier', p.level]}>{p.level === 'deeper' ? 'Deeper' : 'Core'}</span></span></a>
+                <a href={link(`/${slug}`)}><span><span class="idea-title">{p.title}</span>{p.level === 'deeper' && <> <span class="tier deeper">Deeper</span></>}</span></a>
                 <span>{how}</span>
               </li>
             );

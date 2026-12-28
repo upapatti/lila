@@ -26,24 +26,30 @@ export const TRIES = 6;
 /** The words under the verdict, and whether the button to our big question stands beside them. */
 export function offer(q: Question, result: Result, x: number, tried: number): { words: string; button: boolean } | null {
   const ours = q.a === BIG.a && q.b === BIG.b && q.c === BIG.c;
-  if (ours) return { words: `These numbers are ours. The smallest answer is over 200, and the slider stops at ${FAR}. The method below gets there in a few steps.`, button: false };
-  if (result.kind === 'solved' && result.answer.multiplier > FAR) return { words: `The smallest answer is over ${FAR}, too far for the slider. The method below finds it.`, button: false };
+  if (ours) return { words: `Our larger puzzle: the smallest answer is over 200, and the slider stops at ${FAR}. Open Show the method below.`, button: false };
+  if (result.kind === 'solved' && result.answer.multiplier > FAR) return { words: `The smallest answer is over ${FAR}, past the slider’s range. Open Show the method below.`, button: false };
   const { right } = guess(q, x);
   if (!right && tried < TRIES) return null;
-  if (result.kind === 'impossible') return { words: 'Still something over? The method below says why.', button: false };
-  const next = `${BIG.a} × ? + ${BIG.c}, divided by ${BIG.b}. Those numbers are ours.`;
-  return { words: right ? `With small numbers, trying is enough. Now try ${next}` : `Trying is slow, and slower still with ${next}`, button: true };
+  if (result.kind === 'impossible') return { words: 'Still no remainder 0? Open Show the method below to see why.', button: false };
+  const next = `${BIG.a} × ? + ${BIG.c}, divided by ${BIG.b}.`;
+  return { words: right ? `With small numbers, trial and error works. Try our larger puzzle: ${next}` : `Trying one by one gets slow—especially with our larger puzzle: ${next}`, button: true };
 }
 
-export function guess({ a, b, c }: Question, x: number): { right: boolean; words: string } {
+/** Live screen-reader summary of the remainder plot. */
+export function plotSpoken({ a, b, c }: Question, x: number): string {
+  const t = tryMultiplier(a, b, c, x);
+  return t.total < 0
+    ? `Multiplier ${x}: ${a} × ${x} ${plus(c)} = ${n(t.total)}, below 0.`
+    : `Multiplier ${x}: ${a} × ${x} ${plus(c)} = ${n(t.total)}. Remainder when divided by ${b} is ${t.over}.`;
+}
+
+export function guess({ a, b, c }: Question, x: number, idle = false): { right: boolean; state: 'idle' | 'wrong' | 'right'; words: string } {
   const t = tryMultiplier(a, b, c, x), right = t.over === 0 && t.total >= 0;
   const sum = `${a} × ${x} ${plus(c)} = ${n(t.total)}.`;
-  return {
-    right,
-    words: t.total < 0 ? `${sum} That is below zero, so try a bigger number.`
-      : right ? `${sum} That is exactly ${t.quotient} × ${b}. ${x} works.`
-        : `${sum} Divided by ${b}, that leaves ${t.over} over.`,
-  };
+  if (right) return { right, state: 'right', words: `✓ Solved! ${a} × ${x} ${plus(c)} = ${n(t.total)} = ${t.quotient} × ${b} (remainder 0). Multiplier ${x} works. Open Show the method below.` };
+  if (t.total < 0) return { right, state: idle ? 'idle' : 'wrong', words: `${sum} That is below 0. Try a bigger multiplier.` };
+  if (idle) return { right, state: 'idle', words: `Starting at multiplier ${x}: ${sum} Divided by ${b}, the remainder is ${t.over}. Move the slider to hit remainder 0.` };
+  return { right, state: 'wrong', words: `${sum} Divided by ${b}, the remainder is ${t.over}. Try another multiplier.` };
 }
 
 /** A dot for every multiplier tried, as high as what it leaves over. */
@@ -58,61 +64,62 @@ const times = (k: number) => (k === 1 ? 'once' : k === 2 ? 'twice' : `${k} times
 /** One question, with its blanks filled in. */
 const line = (left: number, x: number, add: number, right: number, y: number) => `${left} × ${x} ${plus(add)} = ${right} × ${n(y)}`;
 
-/** The whole method. A few moves, however long the column is. */
+/** The whole method. Concise steps (<=32w each) matching Bhaskara's column and Krishna's ladder. */
 export function method({ a, b, c }: Question, result: Result): Step[] {
   if (result.kind === 'impossible') {
-    return [{ caption: `<b>No whole number works.</b> ${result.measure} divides both ${a} and ${b}, so whatever you multiply by, ${a} × ? and every multiple of ${b} are multiples of ${result.measure}. But ${Math.abs(c)} is not, so it can never make up the gap. Bhāskara calls such a question ill put.`, shown: 0, filled: 0, foot: false, top: null }];
+    return [{ caption: `<b>No whole number works.</b> ${result.measure} divides both ${a} and ${b}, so both sides are multiples of ${result.measure}. They cannot differ by ${Math.abs(c)}. Bhāskara calls this <i>ill put</i>.`, shown: 0, filled: 0, foot: false, top: null }];
   }
   const s: Solved = result, { rungs, asked, answered } = ladder(s), out: Step[] = [];
   const N = s.divisions.length, all = rungs.length, A = s.dividend, B = s.divisor, C = s.additive, turned = asked !== answered;
   const say = (caption: string, shown: number, filled = all, foot = filled < all, top: Top | null = null) => out.push({ caption, shown, filled, foot, top });
 
-  if (s.measure > 1) say(`<b>Make it smaller.</b> ${s.measure} divides ${a}, ${Math.abs(c)} and ${b}. Divide all three by it, and the number we want stays the same.`, 1);
+  if (s.measure > 1) say(`<b>Shrink all three.</b> Their greatest common factor is ${s.measure}. Divide ${a}, ${b}, and ${Math.abs(c)} by ${s.measure} to get <b>${A}, ${B}, and ${C}</b>. The multiplier stays the same.`, 1);
 
   const foot = rungs.at(-1)!, itself = line(foot.left, foot.multiplier, answered * C, foot.right, foot.quotient);
-  const column = 'The numbers down the side are Bhāskara’s column.';
-  const twin = `if ${C} is ${answered > 0 ? 'added, not taken away' : 'taken away, not added'}: ${itself}. So answer that question${s.method === 'cipher' ? '' : ' all the way up'}, and put it right at the end.`;
+  const twin = `${answered > 0 ? `adding ${C}` : `subtracting ${C}`}: ${itself}. Solve that first, then adjust at the end.`;
   if (s.method === 'cipher') {
-    say(`<b>This question answers itself${turned ? '</b>, ' : '.</b> '}${turned ? twin : `${C ? `${B} divides ${C}` : 'Nothing is added'}, so the number can be 0: ${itself}.`}`, 1, 0, false);
+    say(turned
+      ? `<b>Shortcut (entry 260).</b> ${C ? `${B} divides ${C} evenly` : 'Nothing is added'}, solving ${twin}`
+      : `<b>Shortcut (entry 260).</b> ${C ? `${B} divides ${C} evenly` : 'Nothing is added'}. Start with multiplier <b>0</b> and quotient <b>${foot.quotient}</b>: ${itself}.`, 1, 0, false);
   } else {
-    const [first, second] = s.divisions, over = (d: { long: number; short: number; quotient: number; remainder: number }) => `${d.long} is ${d.quotient} × ${d.short} and ${d.remainder} over`;
-    const spare = (d: { short: number; remainder: number }) => `The left side can give up whole ${d.short}s to match, so only the ${d.remainder} matters.`;
+    const [first, second] = s.divisions, eq = (d: { long: number; short: number; quotient: number; remainder: number }) => `${d.long} = ${d.quotient} × ${d.short} + ${d.remainder}`;
     say(first!.quotient
-      ? `<b>Go down a rung.</b> ${over(first!)}. Whole ${B}s always divide by ${B}, so only the ${first!.remainder} matters. The same question comes back, with ${first!.remainder} in place of ${A}.`
-      : `<b>Go down a rung.</b> ${B} doesn’t fit into ${A}, so nothing changes yet. Write 0 at the side.`, 2);
-    if (N === 2 && !turned) say(`<b>Down again, on the other side.</b> ${over(second!)}. ${spare(second!)} Now the question answers itself: ${itself}. ${column}`, 3, 2);
-    else {
-      if (second) say(`<b>${N > 2 ? 'Keep going down' : 'Down again'}.</b> ${over(second)}. ${spare(second)}${N > 2 ? ' Do the same on each side in turn, until a 1 is left. The question keeps its shape.' : ''}`, all);
-      say(`<b>The last question answers itself${turned ? '</b>, ' : '.</b> '}${turned ? twin : `${itself}.`} ${column}`, all, all - 1);
+      ? `<b>Go down a rung.</b> ${eq(first!)}. Whole ${B}s divide by ${B}, so replace ${A} on the left with <b>${first!.remainder}</b>. The multiplier stays the same.`
+      : `<b>Go down a rung.</b> ${B} does not fit into ${A}, so nothing changes yet. Write 0 in the column.`, 2);
+    if (N === 2 && !turned) {
+      say(`<b>Shrink the other side.</b> ${eq(second!)}. Replace ${second!.long} on the right with <b>${second!.remainder}</b>. The bottom rung solves itself: ${itself}.`, 3, 2);
+    } else {
+      if (second) say(`<b>${N > 2 ? 'Keep shrinking' : 'Shrink the other side'}.</b> ${eq(second)}. Replace ${second.long} with <b>${second.remainder}</b>.${N > 2 ? ' Repeat on each side in turn until a 1 appears.' : ''}`, all);
+      say(turned
+        ? `<b>Bottom rung solves itself.</b> This rung solves ${twin}`
+        : `<b>Bottom rung solves itself.</b> ${itself}. The quotients down the side form Bhāskara’s column.`, all, all - 1);
     }
     const [low] = s.rises, high = s.rises.at(-1)!;
     const sum = (r: typeof high) => `${r.by} × ${r.upper} + ${r.lower} = <b>${r.result}</b>`;
-    const back = (r: typeof high) => (r.by ? `Each ${r.long} gave up ${r.by} × ${r.short}, and there ${r.upper === 1 ? 'is' : 'are'} ${r.upper}: ${sum(r)}.` : `The ${r.long} gave up nothing: ${sum(r)}.`);
-    say(`<b>Climb, and put back what was left out.</b> ${back(low!)}${N === 2 ? ` ${back(high)}` : N > 2 ? ` Every rung works the same way. At the top, ${sum(high)}.` : ''}`, all, 0);
+    say(`<b>Climb back up.</b> Restore the multiples set aside: ${sum(low!)}.${N === 2 ? ` Next: ${sum(high)}.` : N > 2 ? ` Repeat up the ladder to reach ${sum(high)}.` : ''}`, all, 0);
   }
 
   const x = s.answer.multiplier, t = tryMultiplier(a, b, c, x);
-  const next = `Add ${B} for the next, ${another(s, 1).multiplier}.`;
-  const check = `<b>The number is ${x}.</b> Check: ${a} × ${x} ${plus(c)} = ${t.total} = ${b} × ${t.quotient}.`;
+  const next = `Add ${B} for the next answer: <b>${another(s, 1).multiplier}</b>.`;
+  const check = `<b>Check the answer.</b> ${a} × ${x} ${plus(c)} = ${t.total} = ${b} × ${t.quotient}. Multiplier <b>${x}</b> works. ${next}`;
   const minus = (p: Pair): [string, string] => [`${less(B, p.multiplier)} ${n(B - p.multiplier)}`, `${less(A, p.quotient)} ${n(A - p.quotient)}`];
   const end = (caption: string, top: Top) => say(caption, all, 0, N > 0, top);
   let now = s.found, notes: Top['notes'] = null;
-  const cut = s.cuts > 0 ? `<b>Cut both down.</b> Take ${B} from ${now.multiplier} and ${A} from ${now.quotient}, and both sides lose ${A} × ${B}. Do it ${times(s.cuts)}: <b>${s.abraded.multiplier}</b> and <b>${n(s.abraded.quotient)}</b>.` : '';
-  if (cut) {
+  if (s.cuts > 0) {
     notes = [`${now.multiplier} − ${s.cuts} × ${B} = ${s.abraded.multiplier}`, `${now.quotient} − ${s.cuts} × ${A} = ${n(s.abraded.quotient)}`];
+    end(`<b>Subtract together.</b> Remove ${B} from ${now.multiplier} and ${A} from ${now.quotient}, ${times(s.cuts)} each (both sides lose ${A} × ${B}): <b>${s.abraded.multiplier}</b> and <b>${n(s.abraded.quotient)}</b>.`, { pair: s.abraded, sign: answered, notes });
     now = s.abraded;
   }
-  // Entry 257: an odd number of quotients already answers for taking away. The rule still goes by way of adding.
   const twice = c < 0 && !turned;
   const shifted = (turned ? B - now.multiplier : now.multiplier) !== s.answer.multiplier || (turned ? A - now.quotient : now.quotient) !== s.answer.quotient;
-  if (cut && !turned && !twice) return end(`${cut} ${check} ${next}`, { pair: s.answer, sign: asked, notes }), out;
-  if (cut) end(cut, { pair: now, sign: answered, notes });
-  const nudge = shifted ? ` To have nothing below zero, add ${B} and ${A} equally often: ${x} and ${s.answer.quotient}.` : '';
+  const shiftNote = shifted ? ` Add ${B} and ${A} together so neither is below 0: <b>${x}</b> and <b>${s.answer.quotient}</b>.` : '';
   if (twice) {
-    const via = s.positive.multiplier >= 0 && s.positive.quotient >= 0 ? ` The book turns it round for adding, ${n(s.positive.multiplier)} and ${n(s.positive.quotient)}, and then back.` : '';
-    end(`An odd number of quotients, ${N}, gives the pair for taking ${C} away: <b>${s.abraded.multiplier}</b> and <b>${s.abraded.quotient}</b>.${via}${nudge} ${check} ${next}`, { pair: s.answer, sign: asked, notes: shifted ? null : notes });
-  } else if (turned) end(`<b>Turn it round.</b> ${c < 0 ? `That pair is for adding ${C}, and we need ${C} taken away.` : `An odd number of quotients, ${N}, gives the pair for taking ${C} away.`} Subtract both from ${B} and ${A}: ${less(B, now.multiplier)} <b>${n(B - now.multiplier)}</b> and ${less(A, now.quotient)} <b>${n(A - now.quotient)}</b>.${nudge} ${check} ${next}`, { pair: s.answer, sign: asked, notes: shifted ? null : minus(now) });
-  else end(`${check}${N ? ` ${x} is less than ${B}, so there is nothing to cut down.` : ''} ${next}`, { pair: s.answer, sign: asked, notes: null });
+    end(`<b>No turn needed.</b> ${N} quotients (odd) already solves subtracting ${C}, matching this puzzle: <b>${s.abraded.multiplier}</b> and <b>${s.abraded.quotient}</b>.${shiftNote}`, { pair: s.answer, sign: asked, notes: shifted ? null : notes });
+  } else if (turned) {
+    const why = c < 0 ? `That pair solves adding ${C}, not subtracting ${C}.` : `${N} quotients (odd) solves subtracting ${C}.`;
+    end(`<b>Turn the pair.</b> ${why} Subtract from ${B} and ${A}: ${less(B, now.multiplier)} <b>${n(B - now.multiplier)}</b> and ${less(A, now.quotient)} <b>${n(A - now.quotient)}</b>.${shiftNote}`, { pair: s.answer, sign: asked, notes: shifted ? null : minus(now) });
+  }
+  end(check, { pair: s.answer, sign: asked, notes: shifted ? null : turned ? minus(now) : notes });
   return out;
 }
 
@@ -169,7 +176,9 @@ export function drawing(q: Question, result: Result, step: Step, before: Step | 
     const big = (x: number, words: string | number, more = '') => `<text x="${x}" y="${mid + 5.5}" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)"${more}>${words}</text>`;
     // The number that a division has just made smaller stands out.
     const lit = (side: number) => (i > 0 && (i - 1) % 2 === side ? ' style="fill:var(--mark-ink)" text-decoration="underline"' : '');
-    let plank = `<rect x="10" y="${at}" width="292" height="${tall}" rx="7" fill="#fffaf0" stroke="var(--slab-line)"/>`;
+    // Highlight the active rung statically so readers see what changed even with motion off.
+    const active = step.top ? row === 0 : fresh(row) || (!before && row === 0);
+    let plank = `<rect x="10" y="${at}" width="292" height="${tall}" rx="7" fill="#fffaf0" stroke="var(--slab-line)"${active ? ' class="pv-now"' : ''}/>`;
     plank += big(36, r.left, lit(0)) + big(62, '×') + big(140, r.sign > 0 ? '+' : '−', r.sign !== l.asked ? ' style="fill:var(--mark-ink)"' : '') + big(163, r.add) + big(188, '=') + big(212, r.right, lit(1)) + big(234, '×');
     let blanks = '';
     // On the way up, the answer that changed is the orange one. At the foot both are new.

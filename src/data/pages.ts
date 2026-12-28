@@ -42,21 +42,21 @@ export const catalog: readonly PageInfo[] = [
   // Pilots
   {
     slug: 'bees', title: 'The swarm of bees', part: 0, level: 'core', type: 'share', theme: 'garden', entries: to(50, 54),
-    blurb: 'Bees scatter to the flowers, lotuses go to shrines, and a pilgrim spends on the road. Guess any number, then scale it.',
+    blurb: 'Part of a swarm lands on three flowers, and one bee stays in the air. Guess the size of the swarm, then scale your guess.',
     start: 'A guess of 30 bees, which leaves 2 where 1 should be left (54). Then the heap of lotuses (52) and the pilgrim’s purse (53).',
     why: 'Every part grows in step with the whole, so a wrong guess can be scaled. When fractions are taken from what remains, each bar shrinks with the remainder.',
     traps: ['In 53 each part is taken from what remains, not from the whole. In 52 every part is of the whole.', 'Supposition fails as soon as a root is taken.'],
   },
   {
     slug: 'triangle', title: 'The right triangle', part: 0, level: 'core', type: 'figure', theme: 'court', entries: to(133, 138),
-    blurb: 'Drag the sides, then slide four triangles to see why the rule works.',
+    blurb: 'Drag the sides, then slide two triangles—without turning them—to see why the rule works.',
     start: 'Upright 4, side 3 (136).',
     why: 'Four copies and a small square make the square on the diagonal, and slide into the squares on the legs.', reasonIn: 'Vija-ganita 146 and 147',
     traps: ['The proof is in the Vija-ganita, not here.', '1817 prints 23520000 for 13520000 in 138.', 'The root in 138 is only near.'],
   },
   {
     slug: 'pulveriser', title: 'The pulveriser', part: 0, level: 'deeper', type: 'steps', theme: 'mill', entries: [...to(248, 258), 260],
-    blurb: 'Find the whole number that makes a division come out exactly.',
+    blurb: 'Find the whole number that makes a division leave remainder 0.',
     start: '221 times what, plus 65, divides by 195 (253).',
     why: 'Each division swaps the question for the same one with smaller numbers.', reasonIn: 'Krishna’s notes to the Vija-ganita',
     traps: ['Two pages of our 1817 scan are missing, so 249 to 255 follow 1893 (O4).', '1817 prints 131 for 171 in 256.', 'With an odd number of quotients the answer must be turned round.'],
@@ -65,7 +65,7 @@ export const catalog: readonly PageInfo[] = [
   // Part 1. Puzzles
   {
     slug: 'working-backwards', title: 'Working backwards', part: 1, level: 'core', type: 'steps', theme: 'mill', entries: to(47, 49),
-    blurb: 'A number goes through nine changes and comes out as 2. Undo them one at a time.',
+    blurb: 'A number goes through nine changes and ends up as 2. Undo one change at a time to find where it started.',
     start: 'The chain of 49, ending in 2, with the first number hidden. It is 28.',
     why: 'Each step has one step that undoes it, and the last one done is the first undone.',
     traps: ['1817 says three quarters “of the quotient” in 49; it is of the product.', 'Undoing “less a third” means adding a half, not a third. This is the step people miss.', 'A square has two roots. The book takes the positive one.'],
@@ -95,7 +95,7 @@ export const catalog: readonly PageInfo[] = [
   // Part 2. Geometry
   {
     slug: 'broken-bamboo', title: 'The broken bamboo', part: 2, level: 'core', type: 'figure', theme: 'field', entries: [147, 148], uses: ['triangle'],
-    blurb: 'The wind snaps a bamboo and its tip touches the ground. Where did it break?',
+    blurb: 'The wind snaps a bamboo so its tip touches the ground. Drag the break to hit the mark, then see why a right triangle solves it.',
     start: 'A bamboo of 32 cubits, its tip 16 from the root. Drag the break. It is 12 up.',
     why: 'The two pieces add up to 32. The square of 16 is their sum times their difference, which gives the difference.', reasonIn: 'the notes to 147',
     traps: ['The tip must land nearer than the bamboo is long.', 'A note in 1817 has a slip, corrected in `editions`.'],
@@ -230,7 +230,7 @@ export const catalog: readonly PageInfo[] = [
   },
   {
     slug: 'digit-sum', title: 'Digits that make 13', part: 3, level: 'core', type: 'choose', theme: 'leaf', entries: [274, 275], uses: ['eight-doors'],
-    blurb: 'Five digits, no zeros, that add up to 13. Count them all by placing four dividers.',
+    blurb: 'How many five-digit numbers have no zeros and digits that add up to 13? Place four dividers to count them all.',
     start: 'Thirteen beads in a row with four dividers (275): 495 numbers.',
     why: 'Thirteen beads have twelve gaps, and four of them are chosen.', reasonIn: 'the 1893 edition, in square brackets after 274: a row of ones, some of them marked to start a digit. The beads and dividers are our picture of it',
     traps: ['It holds only when the sum is less than the places plus 9. For five places and 14, it gives 715 where there are 710 (ours).', 'The book doesn’t say that zeros are left out, but the count needs it, and note 3 to 275 lists none.'],
@@ -398,7 +398,7 @@ export const groups = ([1, 2, 3, 4, 5] as const)
   .filter((g) => g.pages.length);
 
 /** Where a newcomer starts: three pages of different kinds. */
-export const startHere: readonly PageInfo[] = ['working-backwards', 'triangle', 'digit-sum'].map((slug) => pages.find((p) => p.slug === slug)!);
+export const startHere: readonly PageInfo[] = ['bees', 'broken-bamboo', 'working-backwards'].map((slug) => pages.find((p) => p.slug === slug)!);
 const ordered = groups.flatMap((g) => g.pages);
 /** The page before this one, in the order of the groups. The first one has none. */
 export function prevPage(slug: string): PageInfo | undefined {

@@ -112,19 +112,23 @@ const name = (e) => e.id ? `#${e.id}` : `“${(e.getAttribute('aria-label') ?? e
 /** Goes through the page with Tab, and uses each control of a piece as it comes. */
 async function keyboard(page, say) {
   let reached = 0;
-  await page.evaluate((f) => { window.nameOf = new Function(`return ${f}`)(); }, name.toString());
+  await page.evaluate((f) => {
+    window.nameOf = new Function(`return ${f}`)();
+    for (const e of document.querySelectorAll('.piece :is(button, input, select)')) e.wasDisabled = !!e.disabled;
+  }, name.toString());
   const state = () => page.evaluate(() => { const p = document.activeElement.closest('.piece'); return p ? p.innerHTML + [...p.querySelectorAll('input')].map((i) => i.value + i.checked).join() : ''; });
   // What people see: everything except the control's own value.
   const seen = () => page.evaluate(() => document.activeElement.closest('.piece')?.innerHTML ?? '');
   for (let i = 0; i < 200; i++) {
     await page.keyboard.press('Tab');
     const at = await page.evaluate(() => {
+      for (const d of document.querySelectorAll('.piece :is(button, input, select):disabled')) d.wasDisabled = true;
       const e = document.activeElement;
       if (!e || e === document.body) return null;
       // Marked on the element itself, because labels change as the numbers do.
       const s = getComputedStyle(e), again = !!e.wasReached;
       e.wasReached = true;
-      return { again, name: nameOf(e), piece: !!e.closest('.piece'), tag: e.tagName, type: e.type, next: 'next' in e.dataset, pressed: e.getAttribute('aria-pressed') === 'true', ring: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0 };
+      return { again, name: nameOf(e), piece: !!e.closest('.piece'), tag: e.tagName, type: e.type, next: 'next' in e.dataset, pressed: e.getAttribute('aria-pressed') === 'true', open: e.tagName === 'SUMMARY' && !!e.closest('details')?.open, ring: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0 };
     });
     if (!at) break;
     if (!at.piece || at.again) continue;
@@ -138,6 +142,8 @@ async function keyboard(page, say) {
       if (!moved) { await page.keyboard.press('ArrowLeft'); await page.keyboard.press('ArrowLeft'); moved = (await seen()) !== before; }
       if (!moved) say(`${at.name} does nothing`);
       await page.evaluate((v) => { const e = document.activeElement; e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); }, start);
+    } else if (at.tag === 'SUMMARY' && !at.open) {
+      await page.keyboard.press('Enter');
     } else if (at.tag === 'BUTTON' && !at.pressed) {
       const was = await state();
       await page.keyboard.press('Enter');
@@ -151,7 +157,7 @@ async function keyboard(page, say) {
     if ((await state()) === was) say(`${await page.evaluate(() => nameOf(document.activeElement))} does nothing`);
   }
   const lost = await page.evaluate(() => [...document.querySelectorAll('.piece :is(button, input, select, a[href], summary)')]
-    .filter((e) => !e.disabled && e.getClientRects().length && !(e.type === 'radio' && !e.checked) && !e.wasReached).map(nameOf));
+    .filter((e) => !e.disabled && !e.wasDisabled && e.getClientRects().length && !(e.tagName !== 'SUMMARY' && e.closest('details:not([open])')) && !(e.type === 'radio' && !e.checked) && !e.wasReached).map(nameOf));
   // A Back button wakes up only after Next, which comes after it.
   for (const n of lost) if (n !== '“Back”') say(`${n} can’t be reached`);
   return reached;

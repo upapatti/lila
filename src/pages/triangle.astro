@@ -7,6 +7,7 @@ import Court from '../scenes/Court.astro';
 import Triangle from '../pieces/Triangle.astro';
 import { frac, toNumber } from '../maths/fraction.ts';
 import { diagonal, leg, perpendicular } from '../maths/triangle.ts';
+import { link } from '../data/link.ts';
 import { text } from '../pieces/show.ts';
 
 const tex = (s: string) => katex.renderToString(s, { displayMode: true });
@@ -15,15 +16,21 @@ const p = perpendicular(15, 20)!;
 const q = diagonal(frac(13, 4), frac(13, 4));
 const k = 12, foot = toNumber(p.bySide) * k + 20, high = 175 - toNumber(p.height) * k, end = toNumber(p.hypotenuse) * k + 20;
 ---
-<Page theme="court" heading="The right triangle" title="The right triangle · Līlāvatī" description="Interactive Pythagorean theorem proof from Bhaskara II's Lilavati and Vija-ganita: drag the right triangle and slide four copies to see why the rule works.">
+<Page theme="court" heading="The right triangle" title="The right triangle · Līlāvatī" description="Interactive Pythagorean theorem proof from Bhaskara II's Lilavati and Vija-ganita: drag the right triangle and slide two triangles without turning them to see why the rule works.">
   <Court slot="scene" />
-  <div class="problem">
-    <p>The upright is 4 and the side is 3. How long is the diagonal that joins their ends?</p>
+  <div class="problem" id="entry-136">
+    <p>A right triangle has a base (side) of 3 and a height (upright) of 4. How long is its hypotenuse—the longest side, opposite the right angle?</p>
   </div>
+  <p class="goal">Your goal: Move the rope slider until the rope reaches the top corner.</p>
   <Triangle />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 136, retold from Colebrooke’s 1817 translation.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 136. Retold from Colebrooke (1817). · <a href={link('/book/6#entry-136')}>From the book: Chapter 6, entry 136 →</a></p>
 
-  <p>The rule is in the <cite>Līlāvatī</cite>: the square root of the sum of the squares of the legs is the diagonal. The <strong>reason</strong> is not. Bhāskara gives it in his algebra book, the <cite>Vīja-gaṇita</cite>, using a triangle of 15 and 20. That is where the figure above comes from.</p>
+  <h2>Bhāskara’s rule (entries 134–135)</h2>
+  <p>In any right triangle, add the squares of the two shorter sides (the ones meeting at the right angle). The square root of that sum is the hypotenuse.</p>
+
+  <h2>Why it works</h2>
+  <p>Place four copies of the right triangle around a small centre square to form one big tilted square whose side is the hypotenuse. Slide two of those triangles—without turning them—to rearrange the exact same area into two smaller squares: one on the base and one on the height.</p>
+  <p class="credit">Proof idea: Bhāskara’s algebra book, the <cite>Vīja-gaṇita</cite> (entries 146–147); the sliding tilt is ours—see Sources below.</p>
 
   <details>
     <summary>The solution in words</summary>
@@ -59,7 +66,7 @@ const k = 12, foot = toNumber(p.bySide) * k + 20, high = 175 - toNumber(p.height
     <p>The figure is often said to have come with the single word “Behold!”. In Colebrooke’s 1817 translation the proof is explained, with numbers. The closest wording is beside the second drawing: “Placing the same portions of figure in another form, see”. We have not yet traced where the one-word version comes from.</p>
   </details>
   <Source entries={[{ entry: 134, first: 1 }, { entry: 135, first: 1 }, { entry: 136, first: 1 }]}>
-    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 133 to 138, pages 58–60. The proofs are in the <cite>Vīja-gaṇita</cite> in the same volume, entries 146 and 147, pages 220–223.</p>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 133 to 138, pages 58–60. Colebrooke calls the legs “upright” and “side” and the hypotenuse the “diagonal” or “hypothenuse”. The <cite>Līlāvatī</cite> gives the rule without proof; Bhāskara gives the proofs in the <cite>Vīja-gaṇita</cite> in the same volume, entries 146 and 147, pages 220–223, using legs 15 and 20.</p>
     <p>The commentator Kṛṣṇa adds two remarks we use: the line that splits the second drawing into two squares, and that equal legs leave no small square. The book shows the two drawings separately. The sliding, the tilt, the colours and the courtyard are ours.</p>
     <p>In entry 138 the 1817 edition prints {String(q.near.enlarged)} as 23520000. The 1893 edition has it right.</p>
   </Source>

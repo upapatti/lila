@@ -4,7 +4,7 @@ import Reveal from './controls/Reveal.astro';
 import Slider from './controls/Slider.astro';
 import Verdict from './controls/Verdict.astro';
 ---
-<section class="piece" id="tri" aria-label="Guess the diagonal">
+<section class="piece split" id="tri" aria-label="Find the hypotenuse">
   <svg class="scene" viewBox="0 0 400 296" data-tri aria-hidden="true">
     <rect width="400" height="296" fill="#dcebf7" />
     <path d="M0 196H400V266H0Z" fill="#f0dcb8" /><path d="M0 190H400V199H0Z" fill="#dfc191" />
@@ -17,52 +17,57 @@ import Verdict from './controls/Verdict.astro';
     <circle data-end r="6" fill="var(--mark)" />
     <text data-side-label text-anchor="middle" font-size="15" font-weight="700" fill="#0f5670" stroke="#fff" stroke-width="4" paint-order="stroke"></text>
     <text data-upright-label text-anchor="end" font-size="15" font-weight="700" fill="#6d3385" stroke="#fff" stroke-width="4" paint-order="stroke"></text>
-    <DragPoint name="side" fill="var(--kutaja)" />
-    <DragPoint name="upright" fill="var(--silindhri)" />
+    <DragPoint name="side" fill="var(--kutaja)" arrows="x" />
+    <DragPoint name="upright" fill="var(--silindhri)" arrows="y" />
   </svg>
+  <p class="sr" data-tri-spoken></p>
   <div class="controls">
-    <Slider id="tri-rope" min={5} max={120} value={70} less="Rope one tenth shorter" more="Rope one tenth longer">Guess the diagonal: <output data-guess>7</output> long</Slider>
+    <Slider id="tri-rope" min={5} max={120} value={70} less="Shorten rope by 0.1" more="Lengthen rope by 0.1">Rope length (hypotenuse): <output data-guess>7</output></Slider>
     <Verdict />
-    <p style="margin:0">Change the triangle: drag its corners, or use these.</p>
-    <div class="legs">
-      <label for="tri-side">Side <output data-side-out>3</output><input id="tri-side" data-side type="range" min="1" max="8" value="3" /></label>
-      <label for="tri-upright">Upright <output data-upright-out>4</output><input id="tri-upright" data-upright type="range" min="1" max="8" value="4" /></label>
-    </div>
-    <div class="row">
-      <button type="button" data-preset="3,4">3 and 4</button>
-      <button type="button" data-preset="15,20">15 and 20</button>
-    </div>
-    <Reveal panel="tri-how" what="why" nudge />
+    <Reveal panel="tri-how" what="why" nudge="Try matching the rope to the top corner first." />
+    <details class="puzzle-edit">
+      <summary>Change the triangle</summary>
+      <div class="controls">
+        <p style="margin:0">Drag the coloured corners on the drawing, or adjust the sides here:</p>
+        <div class="legs">
+          <Slider id="tri-side" min={1} max={8} value={3} less="Base down 1" more="Base up 1">Base (side): <output data-side-out>3</output></Slider>
+          <Slider id="tri-upright" min={1} max={8} value={4} less="Height down 1" more="Height up 1">Height (upright): <output data-upright-out>4</output></Slider>
+        </div>
+        <div class="row">
+          <button type="button" data-preset="3,4">3 and 4 (Līlāvatī)</button>
+          <button type="button" data-preset="15,20">15 and 20 (Vīja-gaṇita)</button>
+        </div>
+      </div>
+    </details>
   </div>
   <div id="tri-how" hidden>
     <svg viewBox="0 0 320 300" data-figure aria-hidden="true"></svg>
-    <label class="slide" for="tri-slide">Slide two of the triangles</label>
-    <input id="tri-slide" type="range" min="0" max="100" value="0" />
+    <p class="sr" data-figure-spoken></p>
+    <Slider id="tri-slide" min={0} max={100} value={0} less="Slide back" more="Slide forward">Slide two triangles: <output data-slide-out>0%</output></Slider>
     <p data-caption aria-live="polite" class="tri-caption"></p>
   </div>
 </section>
 
 <style is:global>
-  .legs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  .legs label { font-weight: 600; }
-  .legs output { font-size: 1.2rem; margin-left: 0.25rem; }
-  .slide { display: block; font-weight: 600; margin-top: 0.5rem; }
-  .tri-caption { min-height: 8rem; margin: 0.25rem 0 0; }
+  #tri .legs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  #tri .tri-caption { min-height: 7.5rem; margin: 0.5rem 0 0; }
+  @media (max-width: 34rem) { #tri .legs { grid-template-columns: 1fr; } }
 </style>
 
 <script>
   import { dragPoint, reveal, slider, verdict } from './controls/controls.ts';
-  import { drawing, figure, frame, guess, legAt, tenths } from './triangle.ts';
+  import { spokenOf } from './show.ts';
+  import { drawing, figure, frame, guess, legAt, sceneSpoken, tenths } from './triangle.ts';
 
   const root = document.querySelector<HTMLElement>('#tri')!;
   const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
-  const side = $<HTMLInputElement>('[data-side]'), upright = $<HTMLInputElement>('[data-upright]'), slide = $<HTMLInputElement>('#tri-slide');
   const say = verdict(root);
-  let { unit } = frame(side.valueAsNumber, upright.valueAsNumber);
+  let touched = false;
+  let { unit } = frame(3, 4);
   const at = (sel: string, a: Record<string, number | string>) => { const e = $(sel); for (const k in a) e.setAttribute(k, String(a[k])); };
 
   function update() {
-    const a = side.valueAsNumber, b = upright.valueAsNumber, t = rope.input.valueAsNumber;
+    const a = sideBar.input.valueAsNumber, b = uprightBar.input.valueAsNumber, t = rope.input.valueAsNumber;
     const d = drawing(t, a, b, unit);
     at('[data-shape]', { d: d.shape });
     at('[data-corner]', { d: d.corner });
@@ -75,31 +80,41 @@ import Verdict from './controls/Verdict.astro';
     $('[data-side-label]').textContent = $('[data-side-out]').textContent = String(a);
     $('[data-upright-label]').textContent = $('[data-upright-out]').textContent = String(b);
     $('[data-guess]').textContent = tenths(t);
+    $('[data-tri-spoken]').textContent = sceneSpoken(t, a, b);
     rope.input.setAttribute('aria-valuetext', tenths(t));
-    say(guess(t, a, b));
+    sideBar.input.setAttribute('aria-valuetext', `${a}`);
+    uprightBar.input.setAttribute('aria-valuetext', `${b}`);
+    say(guess(t, a, b, !touched));
     show();
   }
 
   function show() {
-    const f = figure(side.valueAsNumber, upright.valueAsNumber, slide.valueAsNumber / 100);
+    const pct = slideBar.input.valueAsNumber;
+    const f = figure(sideBar.input.valueAsNumber, uprightBar.input.valueAsNumber, pct / 100);
+    $('[data-slide-out]').textContent = `${pct}%`;
+    slideBar.input.setAttribute('aria-valuetext', `${pct}%`);
     $('[data-figure]').innerHTML = f.art;
     $('[data-caption]').innerHTML = f.caption;
+    $('[data-figure-spoken]').textContent = spokenOf(f.caption);
   }
 
-  const rope = slider(root, 'tri-rope', update);
-  const sidePoint = dragPoint(root, 'side', (x) => { side.valueAsNumber = legAt.side(x, unit); update(); });
-  const uprightPoint = dragPoint(root, 'upright', (_, y) => { upright.valueAsNumber = legAt.upright(y, unit); update(); });
-  [side, upright].forEach((e) => e.addEventListener('input', update));
-  slide.addEventListener('input', show);
+  const rope = slider(root, 'tri-rope', () => { touched = true; update(); });
+  const sideBar = slider(root, 'tri-side', () => { touched = true; update(); });
+  const uprightBar = slider(root, 'tri-upright', () => { touched = true; update(); });
+  const slideBar = slider(root, 'tri-slide', show);
+  const sidePoint = dragPoint(root, 'side', (x) => { touched = true; sideBar.input.valueAsNumber = legAt.side(x, unit); sideBar.sync(); update(); });
+  const uprightPoint = dragPoint(root, 'upright', (_, y) => { touched = true; uprightBar.input.valueAsNumber = legAt.upright(y, unit); uprightBar.sync(); update(); });
   root.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((b) => b.addEventListener('click', () => {
     const [a, c] = b.dataset.preset!.split(',').map(Number) as [number, number];
     const f = frame(a, c);
     unit = f.unit;
-    side.max = upright.max = String(f.max);
+    sideBar.input.max = uprightBar.input.max = String(f.max);
     rope.input.max = String(f.rope);
-    side.valueAsNumber = a; upright.valueAsNumber = c;
+    sideBar.input.valueAsNumber = a; uprightBar.input.valueAsNumber = c;
     rope.input.valueAsNumber = (a + c) * 10;
-    slide.value = '0';
+    slideBar.input.value = '0';
+    sideBar.sync(); uprightBar.sync(); rope.sync(); slideBar.sync();
+    touched = false;
     update();
   }));
   reveal(root);

@@ -5,6 +5,7 @@ import Page from '../layouts/Page.astro';
 import Source from '../layouts/Source.astro';
 import Mill from '../scenes/Mill.astro';
 import Pulveriser from '../pieces/Pulveriser.astro';
+import { link } from '../data/link.ts';
 import { type Solved, pulveriser } from '../maths/pulveriser.ts';
 
 const tex = (s: string) => katex.renderToString(s, { displayMode: true });
@@ -17,16 +18,31 @@ const col = (r: Solved) => [...r.divisions.map((d) => d.quotient), r.additive, 0
 ---
 <Page theme="mill" heading="The pulveriser" title="The pulveriser · Līlāvatī" description="Interactive kuttaka (pulveriser) from Bhaskara II's Lilavati: solve linear Diophantine equations step by step alongside Euclid's algorithm.">
   <Mill slot="scene" numbered={true} />
-  <div class="problem">
-    <p>Multiply 221 by some whole number, then add 65. The total has to divide by 195 with nothing left over. What is the number?</p>
+  <div class="problem" id="entry-253">
+    <p>Multiply 221 by a whole number (0, 1, 2, …), then add 65. The total must divide evenly by 195 (remainder 0). Which whole number works?</p>
   </div>
+  <p class="goal">Your goal: Move the multiplier slider until the remainder drops to 0.</p>
   <Pulveriser />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 253, retold from Colebrooke’s translation.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 253. Retold from Colebrooke’s translation (via Banerji 1893; see Sources). · <a href={link('/book/12#entry-253')}>From the book: Chapter 12, entry 253 →</a></p>
 
-  <p><strong>The rule</strong> (entries 248 to 252). First divide all three numbers by whatever divides them all. Divide the first by the last, then each by the other in turn, until 1 is left. Write the quotients in a column, then the number to add, then 0. Multiply the last but one by the number above it and add the last. Put the result in place of the number above, and drop the last. Go on until two are left. Cut them down by the first and last numbers, equally often (entry 258). If there is an odd number of quotients, subtract both from those numbers.</p>
+  <details>
+    <summary>Read Bhāskara’s rule without playing (entries 248–262)</summary>
+    <p>Call the starting number <strong>D</strong> (221), the divisor <strong>B</strong> (195), and the added or subtracted amount <strong>C</strong> (+65). We want whole numbers <em>multiplier</em> and <em>quotient</em> (0 or larger) so that D × multiplier + C = B × quotient.</p>
+    <ol class="rule-steps">
+      <li><strong>Shrink first:</strong> find the greatest common factor of D and B. If it does not divide C, no whole-number solution exists (<em>ill put</em>). Otherwise divide all three by it to get reduced numbers <strong>a</strong>, <strong>b</strong>, and <strong>c</strong> (ignoring the sign of C for now).</li>
+      <li><strong>Cipher shortcut (entry 260):</strong> if <strong>b</strong> divides <strong>c</strong> evenly, start with multiplier 0 and quotient c ÷ b, and skip to Step 6.</li>
+      <li><strong>Divide down:</strong> divide <strong>a</strong> by <strong>b</strong>, then <strong>b</strong> by the remainder, repeating until the remainder is 1. List each division’s quotient in a column, then write <strong>c</strong> and 0 underneath.</li>
+      <li><strong>Climb the column:</strong> multiply the second-to-last number by the number above it, then add the bottom number. Replace the upper number with that result and drop the bottom number. Repeat until two numbers remain: <strong>quotient</strong> on top, <strong>multiplier</strong> below.</li>
+      <li><strong>Reduce both together (entries 258–259):</strong> subtract <strong>b</strong> from the multiplier and <strong>a</strong> from the quotient the same number of times, as often as both stay 0 or larger.</li>
+      <li><strong>Count the turns (entries 252, 256):</strong> count one turn if Step 3 produced an odd number of quotients (that solves subtraction), and one turn if the puzzle subtracts C. For 0 or 2 turns, keep the pair. For 1 turn, replace multiplier with b − multiplier and quotient with a − quotient. If either number is below 0, add <strong>b</strong> to the multiplier and <strong>a</strong> to the quotient together until both are 0 or larger.</li>
+      <li><strong>More answers (entry 262):</strong> keep adding <strong>b</strong> to the multiplier (and <strong>a</strong> to the quotient) to generate every larger answer.</li>
+    </ol>
+  </details>
 
   <h2>Why it works</h2>
-  <p>Ask for 17 × ? + 5 to divide by 15. Whole 15s always do, so only the 2 left over from 17 matters. The question is the same, with a smaller number. Go on like that, one side and then the other, and it answers itself. Then every answer gives the one above it, once you put back what was left out. The commentator Kṛṣṇa gives this reason in his notes to Bhāskara’s algebra book, the <cite>Vīja-gaṇita</cite>. The ladder is our drawing of it.</p>
+  <p>Look at the reduced puzzle: 17 × ? + 5 must divide evenly by 15. Each 17 is one 15 plus 2. Whole 15s always divide evenly by 15, so only the extra 2 changes the remainder—turning the puzzle into 2 × ? + 5 divided by 15.</p>
+  <p>Keep shrinking the larger side in turn until a 1 appears, where the answer is obvious. Then climb back up, restoring the multiples set aside at each rung.</p>
+  <p class="credit">Proof idea: the commentator Kṛṣṇa in Bhāskara’s algebra book, the <cite>Vīja-gaṇita</cite>; the ladder diagram is ours—see Sources below.</p>
 
   <details>
     <summary>The solution in words</summary>

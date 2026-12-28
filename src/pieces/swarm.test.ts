@@ -13,16 +13,20 @@ const contrastEvery = contrastBoth.flatMap((which) => first.contrastProblems[whi
 
 describe('the swarm of entry 54', () => {
   it('opens on the book’s supposed 30: 6, 10, 12, and 2 left; the answer is 15', () => {
-    const g = first.guess(30, 1);
+    const g = first.guess(30, 1, true);
     expect(g.counts).toEqual({ fifth: '6', third: '10', triple: '12', left: '2' });
     expect(g.verdict.right).toBe(false);
-    expect(words(g.steps[3]!)).toContain('1 × 30 = 30, and 30 ÷ 2 = 15 bees');
+    expect(g.verdict.state).toBe('idle');
+    expect(words(g.steps[3]!)).toContain('1 × 30 = 30. Divide by what your guess left (2): 30 ÷ 2 = 15 bees');
+    expect(first.swarmSpoken(30)).toContain('6 on Kadamba, 10 on Silindhri, 12 on Kutaja, and 2 in the air');
+    expect(first.swarmSpoken(1)).not.toMatch(/[⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉⁄]/);
   });
   it('says yes only to the true swarm, and warns when bees are cut', () => {
     for (const want of [1, 2, 3, 4]) for (let n = 1; n <= first.MOST; n++) {
       const g = first.guess(n, want);
       expect(g.verdict.right).toBe(n === 15 * want);
-      expect(g.verdict.words.includes('cut into parts')).toBe(n % 15 !== 0);
+      expect(g.verdict.state).toBe(n === 15 * want ? 'right' : 'wrong');
+      expect(g.verdict.words.includes('splits some bees into parts')).toBe(n % 15 !== 0);
       [g.verdict.words, ...g.steps, ...Object.values(g.counts)].forEach(sensible);
     }
   });
@@ -32,9 +36,12 @@ describe('of the whole vs of the rest (entries 52 and 53)', () => {
   it('entry 52 is right at 120, and entry 53 at 540', () => {
     expect(first.contrastGuess('lotuses', 120, 6).right).toBe(true);
     expect(first.contrastGuess('purse', 540, 63).right).toBe(true);
-    expect(words(first.contrastGuess('lotuses', 240, 6).words)).toBe('A heap of 240 flowers leaves 12, twice the 6 there should be. One trial is enough: scale it below.');
-    expect(words(first.contrastGuess('lotuses', 1, 6).words)).toContain('A heap of 1 flower leaves  1/20, far less than 6. Silly, but this one trial is enough');
-    expect(words(first.contrastGuess('purse', 360, 63).words)).toBe('A purse of 360 nishkas brings home 42, only  2/3 of the 63 there should be. One trial is enough: scale it below.');
+    expect(first.contrastGuess('lotuses', 240, 6, true).state).toBe('idle');
+    expect(words(first.contrastGuess('lotuses', 240, 6).words)).toBe('A heap of 240 flowers leaves 12 (twice the 6 you need). Try a smaller heap, or scale it below.');
+    expect(words(first.contrastGuess('lotuses', 1, 6).words)).toContain('A heap of 1 flower leaves  1/20 (far less than 6). Even this tiny guess scales cleanly below.');
+    expect(words(first.contrastGuess('purse', 360, 63).words)).toBe('A purse of 360 nishkas brings home 42 ( 2/3 of the 63 you need). Try a bigger purse, or scale it below.');
+    expect(first.contrastSpoken('lotuses', 1)).not.toMatch(/[⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉⁄]/);
+    expect(first.contrastSpoken('purse', 1)).not.toMatch(/[⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉⁄]/);
   });
   it('has one right place on the slider for every question, never opens on it, and never gives away the answer', () => {
     for (const which of contrastBoth) for (const want of first.contrastProblems[which].wants) {

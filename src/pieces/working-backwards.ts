@@ -1,14 +1,14 @@
 /** Working backwards, entries 47 to 49: the chain of steps, the choices at each one, and the bars that show how a part is undone. */
 import { type Frac, div, frac, mul, sub } from '../maths/fraction.ts';
 import { type Step, attempt, backwards, book, undo } from '../maths/working-backwards.ts';
-import { html, text } from './show.ts';
+import { html, spoken, text } from './show.ts';
 
 export interface Chain { name: string; steps: readonly Step[]; end: number; /** Endings to choose from. Without it the ending is fixed. */ ends?: readonly [number, number] }
 /** Bhaskara's chain, then two of ours that give whole numbers for every ending. */
 export const chains: readonly Chain[] = [
   { name: 'Bhāskara’s nine steps', steps: book, end: 2 },
-  { name: 'Three steps (ours)', steps: [{ do: 'less', part: frac(1, 4) }, { do: 'plus', by: frac(6) }, { do: 'over', by: frac(3) }], end: 5, ends: [3, 20] },
-  { name: 'Three more (ours)', steps: [{ do: 'more', part: frac(2, 5) }, { do: 'over', by: frac(7) }, { do: 'plus', by: frac(4) }], end: 9, ends: [5, 20] },
+  { name: 'Three steps', steps: [{ do: 'less', part: frac(1, 4) }, { do: 'plus', by: frac(6) }, { do: 'over', by: frac(3) }], end: 5, ends: [3, 20] },
+  { name: 'Three more', steps: [{ do: 'more', part: frac(2, 5) }, { do: 'over', by: frac(7) }, { do: 'plus', by: frac(4) }], end: 9, ends: [5, 20] },
 ];
 
 type Write = (x: Frac) => string;
@@ -92,12 +92,12 @@ export const question = ({ steps }: Chain, line: readonly Frac[], at: number) =>
   const s = steps[at - 1]!, now = html(line[at]!);
   return `Step ${at} was <b>${named(s)}</b>, and it gave ${now}. What undoes it?`;
 };
-/** The chain in words, for people who can't see the drawing. */
+/** The chain in words, for people who can't see the drawing (uses spoken(), never Unicode fractions). */
 export const inWords = ({ steps }: Chain, line: readonly Frac[], at: number) =>
-  `The steps in order: ${steps.map((s, i) => `${i + 1}, ${label(s, html)}`).join('; ')}. Known so far, from the end: ${line.slice(at).reverse().map(html).join(', ')}.`;
+  `The steps in order: ${steps.map((s, i) => `${i + 1}, ${label(s, spoken)}`).join('; ')}. Known so far, from the end: ${line.slice(at).reverse().map(spoken).join(', ')}.`;
 
 export const checked = ({ steps }: Chain, line: readonly Frac[]) =>
-  `${steps.map((s, i) => capital(sum(s, line[i]!, line[i + 1]!))).join('. ')}. It ends as ${html(line.at(-1)!)}, so <b>${html(line[0]!)}</b> is right.`;
+  `✓ Solved! Starting from <b>${html(line[0]!)}</b> and running all ${steps.length} steps forward lands on <b>${html(line.at(-1)!)}</b>. Open Show the method for every step.`;
 
 export const lineOf = (chain: Chain, end: number): Frac[] => {
   const line = backwards(chain.steps, end);

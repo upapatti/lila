@@ -12,7 +12,7 @@ const Tag = level === 3 ? 'h3' : 'h4';
     <li>
       <a class="play" data-theme={p.theme} href={link(`/${p.slug}`)}>
         <div class="window"><CardArt slug={p.slug} /></div>
-        <Tag class="card-title"><span>{p.title}</span>{showTier && <span class:list={['tier', p.level]}>{p.level === 'deeper' ? 'Deeper' : 'Core'}</span>}</Tag>
+        <Tag class="card-title"><span>{p.title}</span>{showTier && p.level === 'deeper' && <span class="tier deeper">Deeper</span>}</Tag>
         <p>{p.blurb}</p>
       </a>
     </li>

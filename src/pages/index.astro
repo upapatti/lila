@@ -8,7 +8,7 @@ import { link } from '../data/link.ts';
 <Page home theme="lake" heading="Līlāvatī" title="Līlāvatī (Lilavati): Bhāskara’s arithmetic, to play with" description="Interactive edition of Bhaskara II's Lilavati (c. 1150): 43 hands-on arithmetic and geometry puzzles with proofs, plus all 277 entries in English and Sanskrit.">
   <Lake slot="scene" />
   <p slot="lead" class="lead">A book of arithmetic from about 1150, to play with.</p>
-  <p class="promise">Solve Bhāskara’s scenes—bees, snapped bamboos, lotuses, peacocks—by moving things around, then see his rule and why it works.</p>
+  <p class="promise">Solve Bhāskara’s puzzles—a swarm of bees, a bamboo snapped by the wind, a chain of pots—by moving things on screen. Then see his rule and why it works.</p>
 
   <h2 class="start-heading">Start here</h2>
   <Cards pages={startHere} level={3} />
@@ -24,8 +24,8 @@ import { link } from '../data/link.ts';
       </li>
     ))}
   </ul>
-  <p class="more-link"><a href={link('/ideas')}>See every page with Core and Deeper labels</a>, or <a href={link('/ideas#by-idea')}>browse by mathematical idea</a>.</p>
+  <p class="more-link"><a href={link('/ideas')}>Browse all {pages.length} pages</a>—Core puzzles need no algebra, Deeper challenges go further—or <a href={link('/ideas#by-idea')}>browse by mathematical idea</a>.</p>
 
   <h2>Read the book</h2>
-  <p>Every rule, example and note in order—all 277 entries in plain modern words with H. T. Colebrooke’s 1817 translation and Devanāgarī verses. <a href={link('/book')}>Browse all 13 chapters</a>, or <a href={link('/about')}>read about the book</a>.</p>
+  <p>Read all 277 entries in order across 13 chapters. Each comes in plain modern words, alongside H. T. Colebrooke’s 1817 translation and the Sanskrit verse in Devanāgarī script. <a href={link('/book')}>Browse all 13 chapters</a>, or <a href={link('/about')}>read about the book</a>.</p>
 </Page>

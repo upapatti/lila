@@ -1,7 +1,7 @@
 /** The broken bamboo, entries 147 and 148: the break to drag, and the squares that show why the rule works. */
 import { type Num, frac, sign, sub, toNumber } from '../maths/fraction.ts';
 import { breakOf, judge, landing } from '../maths/broken-bamboo.ts';
-import { html as stacked, text } from './show.ts';
+import { html as stacked, spoken as spokenNum, text } from './show.ts';
 
 type Point = readonly [number, number];
 
@@ -27,20 +27,32 @@ const together = (s: string) => `<span style="white-space:nowrap">${s}</span>`;
 const html = (x: Num) => together(stacked(x));
 const unitOf = (x: Num) => (sign(sub(x, 1)) > 0 ? 'cubits' : 'cubit');
 const cubits = (x: Num) => together(`${stacked(x)} ${unitOf(x)}`);
-export const setting = (c: Choice) => `This bamboo is ${c.bamboo} cubits long. Drag the break up or down until the tip lands on the mark, ${c.ground} cubits from the root.`;
+export const setting = (c: Choice) => `Bamboo: ${c.bamboo} cubits · Ground mark: ${c.ground} cubits from the root`;
 /** For screen readers, which stumble over small fractions. */
-export const spoken = (at: number, c: Choice) => `${at / c.parts} ${unitOf(frac(at, c.parts))}`;
+export const spoken = (at: number, c: Choice) => `${spokenNum(frac(at, c.parts))} ${unitOf(frac(at, c.parts))}`;
+/** Live screen-reader summary of both parts of the bamboo. */
+export function sceneSpoken(at: number, c: Choice): string {
+  const h = frac(at, c.parts), l = landing(c.bamboo, h);
+  return `Standing ${spokenNum(h)} ${unitOf(h)}, fallen ${spokenNum(l.fallen)} ${unitOf(l.fallen)}. Ground mark at ${c.ground} cubits.`;
+}
 
-export function guess(at: number, c: Choice): { right: boolean; words: string } {
+export function guess(at: number, c: Choice, idle = false): { right: boolean; state: 'idle' | 'wrong' | 'right'; words: string } {
   const h = frac(at, c.parts), l = landing(c.bamboo, h), j = judge(c.bamboo, c.ground, h);
+  const right = j === 'on';
+  if (idle && !right) {
+    const how = j === 'past' ? `lands past the ${c.ground}-cubit mark. Drag or slide the break higher.`
+      : `lands short of the ${c.ground}-cubit mark. Drag or slide the break lower.`;
+    return { right, state: 'idle', words: `Break at ${cubits(h)}: the tip ${how}` };
+  }
   return {
-    right: j === 'on',
+    right,
+    state: right ? 'right' : 'wrong',
     words: {
-      air: `The top part, ${cubits(l.fallen)}, is shorter than the standing part. It can’t reach the ground${l.on === 'air' ? `: its tip hangs ${cubits(l.gap)} up` : ''}.`,
-      root: 'The two parts are equal. The top folds straight down, and its tip meets the root.',
-      short: 'Not far enough. The tip lands between the root and the mark.',
-      past: 'Too far. The tip lands beyond the mark.',
-      on: `The tip is on the mark. The break is <b>${cubits(h)}</b> from the root, and the fallen part is ${cubits(l.fallen)} long.`,
+      air: `The top part (${cubits(l.fallen)}) is too short to reach the ground${l.on === 'air' ? `—its tip hangs ${cubits(l.gap)} up` : ''}. Move the break lower.`,
+      root: `Both parts are ${cubits(h)}, so the top folds straight down to the root. Move the break lower.`,
+      short: 'Not far enough—the tip lands short of the mark. Move the break lower.',
+      past: 'Too far—the tip lands past the mark. Move the break higher.',
+      on: `✓ Solved! The break is <b>${cubits(h)}</b> up, and the fallen part is ${cubits(l.fallen)} long. Open Show the method below.`,
     }[j],
   };
 }
@@ -104,7 +116,11 @@ export function squares(c: Choice, step: number): { art: string; caption: string
     art += label(x + long / 2, y - 8, 'fallen part') + label(x + up / 2, y + wide + up / 2 + 5, 'standing', 'middle', 13);
   } else {
     art += box(x, y, long, wide, strip) + box(x + long, y, up, wide, other);
-    art += step === 1 ? box(x + up, y + wide, wide, up, 'fill="none" stroke="#8d8a63" stroke-dasharray="4 4"') : '';
+    art += step === 1
+      ? box(x + up, y + wide, wide, up, 'fill="none" stroke="#8d8a63" stroke-dasharray="4 4"')
+        + `<path d="M${x + up + wide} ${y + wide + up / 2}Q${x + long + up / 2} ${y + wide + up / 2} ${x + long + up / 2} ${y + wide + 4}" fill="none" stroke="#8d8a63" stroke-width="1.5" stroke-dasharray="3 3"/>`
+        + `<polygon points="${x + long + up / 2 - 4},${y + wide + 9} ${x + long + up / 2 + 4},${y + wide + 9} ${x + long + up / 2},${y + wide + 2}" fill="#8d8a63"/>`
+      : '';
     art += label(x + long / 2, y - 8, done ? `fallen ${text(b.fallen)}` : 'fallen part') + label(x + long + up / 2, y - 8, done ? `standing ${text(b.standing)}` : 'standing');
     art += label(x + 140, y + wide / 2 + 5, step === 1 ? text(b.square) : `${c.bamboo} × ${text(b.difference)}`);
     // The short side is what the division finds, so it gets its own number.
@@ -117,10 +133,10 @@ export function squares(c: Choice, step: number): { art: string; caption: string
     }
   }
   const caption = [
-    `The fallen part, the standing part and the ground make a right triangle. So take the square of the standing part out of the square of the fallen part, and the bent strip that is left is the square of the ground: ${c.ground} × ${c.ground} = <b>${html(b.square)}</b>.`,
-    `Cut the strip in two and lay the pieces end to end. One is as long as the fallen part, the other as long as the standing part. Together they are as long as the whole bamboo, <b>${c.bamboo}</b>. The strip still covers ${html(b.square)}.`,
-    `So its short side is ${html(b.square)} ÷ ${c.bamboo} = <b>${html(b.difference)}</b>. That is how much longer the fallen part is than the standing part.`,
-    `The two parts add up to ${c.bamboo} and differ by ${html(b.difference)}. Add and halve: ${c.bamboo} + ${html(b.difference)} = ${html(b.sum)}, and half is <b>${html(b.fallen)}</b>, the fallen part. Take away and halve: ${c.bamboo} − ${html(b.difference)} = ${html(b.rest)}, and half is <b>${html(b.standing)}</b>. That is where it broke.`,
+    `<b>Compare the squares.</b> In this right triangle, removing the standing square from the fallen square leaves the ground’s square:<br>${c.ground} × ${c.ground} = <b>${html(b.square)}</b>.`,
+    `<b>Straighten the L-strip.</b> Cut and turn one arm end to end. Together the two arms match the whole bamboo, <b>${c.bamboo}</b>, with the same area (${html(b.square)}).`,
+    `<b>Find the strip’s width.</b> Divide area by length: ${html(b.square)} ÷ ${c.bamboo} = <b>${html(b.difference)}</b>. The fallen part is ${cubits(b.difference)} longer.`,
+    `<b>Find both parts.</b> Sum is ${c.bamboo}, difference is ${html(b.difference)}.<br>Fallen: (${c.bamboo} + ${html(b.difference)}) ÷ 2 = <b>${html(b.fallen)}</b>.<br>Standing: (${c.bamboo} − ${html(b.difference)}) ÷ 2 = <b>${html(b.standing)}</b>.`,
   ][step]!;
   return { art, caption };
 }

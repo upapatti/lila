@@ -19,31 +19,41 @@ const three = number51(3), plain = scaled(68, 3, (x) => number51(x).result);
 ---
 <Page theme="garden" heading="The swarm of bees" title="The swarm of bees · Līlāvatī" description="The swarm of bees problem from Bhaskara's Lilavati: guess and scale by false position (supposition) across bees, lotuses, and a pilgrim's purse.">
   <Garden slot="scene" />
-  <div class="problem">
-    <p>A fifth of a swarm settles on a Kadamba blossom, and a third on a Silindhri flower. Three times the difference between those two groups flies to a Kutaja. One bee is left, hovering in the air, drawn by jasmine and pandanus at once. How many bees are there?</p>
+  <div class="problem" id="entry-54">
+    <p>A fifth of a swarm lands on a Kadamba blossom, and a third lands on a Silindhri flower. Find the difference between those two groups: three times that many bees fly to a Kutaja flower. Just one bee stays in the air, drawn by jasmine and pandanus at once. How many bees are in the whole swarm?</p>
   </div>
+  <p class="goal">Your goal: Move the slider until exactly 1 bee stays in the air.</p>
   <Swarm />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 54, retold from Colebrooke’s 1817 translation.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 54. Retold from Colebrooke (1817). · <a href={link('/book/3#entry-54')}>From the book: Chapter 3, entry 54 →</a></p>
 
-  <p><strong>The rule</strong> is <em>supposition</em> (entry 50): take any number you like, do to it what the question says, multiply what should be left by your trial, and divide by what your trial left. For the bees the book supposes 30, as the slider does at the start. The trial need not be likely, or even possible: for the lotuses and the purse below, the book tries 1, which cuts a flower into sixtieths.</p>
-  <p><strong>Why it works.</strong> The book gives no reason for the rule, and nor do the notes of the 1817 edition. The editor of the 1893 edition explains it with algebra. The reason here, in plain words, is ours. Every step takes a fraction of something, so twice the swarm or the heap gives twice as much to every part, and leaves twice as much. What is left is always the same share: {text(first.share)} of the swarm, {text(heap.share)} of the heap, or {text(money.share)} of the purse. If a trial leaves twice what it should, the trial itself is twice too big.</p>
+  <h2>Bhāskara’s rule: Supposition (entry 50)</h2>
+  <ol class="rule-steps">
+    <li><strong>Pick any starting guess</strong> (except 0).</li>
+    <li><strong>Follow the steps</strong> in the puzzle with your guess and see what remains.</li>
+    <li><strong>Scale to the target:</strong> multiply the amount you want left by your guess, then divide by the amount your guess left.</li>
+  </ol>
+  <p>For the bees, Bhāskara tries 30. Your guess does not even need to be realistic. For the lotuses and purse below, the book tries 1—cutting a flower into sixtieths—and still gets the exact answer.</p>
+
+  <h2>Why it works</h2>
+  <p>Every step here multiplies, divides, or takes a fraction of the starting amount. So doubling the swarm doubles every group—and doubles the bees left in the air. What remains is always the same share: <strong>{text(first.share)}</strong> of the bees, <strong>{text(heap.share)}</strong> of the lotuses, or <strong>{text(money.share)}</strong> of the purse. If your guess leaves twice too much, your guess is twice too big.</p>
+  <p class="credit">This rule breaks if a step adds a fixed number or takes a square root. Our explanation; Bhāskara states only the rule—see Sources below.</p>
 
   <details>
     <summary>The solution in words: the bees</summary>
-    <p>Suppose {text(first.product)} bees. A fifth is {text(a.fifth)}, a third is {text(a.third)}, their difference is {text(a.difference)}, and three times that is {text(a.triple)}. That leaves {text(a.left)}. One should be left, so the swarm is 1 × 30 ÷ {text(a.left)} = {text(first.answer)}.</p>
+    <p>Start with a guess of {text(first.product)} bees. One fifth is {text(a.fifth)}, one third is {text(a.third)}, their difference is {text(a.difference)}, and three times that is {text(a.triple)}. That leaves {text(a.left)} bees in the air. We want 1, so the swarm is 1 × 30 ÷ {text(a.left)} = {text(first.answer)}.</p>
     <p>In modern notation:</p>
     <div class="scroll" set:html={tex('\\tfrac{x}{5}+\\tfrac{x}{3}+3\\left(\\tfrac{x}{3}-\\tfrac{x}{5}\\right)+1=x,\\qquad x=15')} />
   </details>
 
-  <h2>Of the whole, or of the rest?</h2>
+  <h2>A share of the whole, or a share of what remains?</h2>
   <div class="problem">
-    <p>From a heap of lotus flowers, a third is offered to Śiva, a fifth to Viṣṇu and a sixth to the Sun. A quarter goes to the goddess Bhavānī. The six that are left are given to the teacher. How many flowers were in the heap?</p>
-    <p>A pilgrim gives half his money at Prayāga, and two ninths of the rest at Kāśī. A quarter of what then remains goes in taxes on the road, and six tenths of what is left after that at Gayā. He comes home with 63 nishkas. How much did he set out with?</p>
+    <p id="entry-52">Every gift comes from the <strong>original heap</strong> of lotus flowers. Śiva gets 1/3, Viṣṇu gets 1/5, the Sun gets 1/6, and Bhavānī gets 1/4. The 6 flowers left over go to the teacher. How many flowers were in the heap?</p>
+    <p id="entry-53">A pilgrim spends half his money at Prayāga, then 2/9 <strong>of what remains</strong> at Kāśī. Road taxes take 1/4 <strong>of what is left</strong>, and he gives 6/10 <strong>of what remains after that</strong> at Gayā. He comes home with 63 nishkas (a gold coin). How much money did he start with?</p>
   </div>
   <Swarm part="contrast" />
-  <p class="credit">A nishka is a sum of money. Entries 52 and 53, retold from Colebrooke’s 1817 translation.</p>
+  <p class="credit">Entries 52 and 53, retold from Colebrooke (1817). · <a href={link('/book/3#entry-52')}>From the book: Chapter 3, entries 52–53 →</a></p>
 
-  <p>The lotuses are all shared from the same heap, so the four fractions can be added. The pilgrim’s fractions can’t. Each is a part of what he still has, so each bar in the drawing is only as long as what remained in the one above. If every part were of the whole purse, he would part with {text(spentOfWhole)} of it—more than one and a half times what he had.</p>
+  <p>The lotuses are all shared from the original heap, so the four fractions add up directly. The pilgrim’s fractions do not. Each fraction comes from what he still has, so each bar matches what remained in the row above. If every share came from the whole purse, he would spend {text(spentOfWhole)} of it—more than one and a half times what he started with.</p>
 
   <details>
     <summary>The solution in words: the lotuses</summary>
@@ -69,6 +79,7 @@ const three = number51(3), plain = scaled(68, 3, (x) => number51(x).result);
   </details>
   <Source entries={[50, 51, 52, 53, 54]}>
     <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 50 to 54, pages 23–25. The rule is entry 50, page 23, and Gaṇeśa’s remark is note 2 to it. Our retelling of entry 54 leaves out “charming woman”.</p>
+    <p>The book gives no reason for the rule, and nor do the notes of the 1817 edition. The editor of the 1893 edition explains it with algebra. The plain-word explanation here is ours.</p>
     <p>The 1817 spellings in entries 52 and 53 are Vishńu, Bhavání, Prayága, Cáśi, Gáyá and nishca. A nishca is 16 drammas (entry 2). The trial 30 for the bees, 3 for entry 51, and 1 for the lotuses and purse are the book’s. The other trials in the pieces, 7 among them, are ours, and so are the amounts left other than 1, 6 and 63. The lotus slider keeps to heaps in multiples of 60, so that no flower is cut. The purse of 540 still has a half in it: the taxes come to {text(spent[2]!.gave)}.</p>
     <p>The picture of 15 shares, the heap in 60 squares, the bars, the coins and the illustrative garden and flower drawings are ours.</p>
   </Source>

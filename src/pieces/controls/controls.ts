@@ -9,15 +9,25 @@ const find = <T extends Element>(root: ParentNode, selector: string): T => {
 export function slider(root: ParentNode, id: string, changed: () => void) {
   const input = find<HTMLInputElement>(root, `#${id}`);
   const buttons = [...input.parentElement!.querySelectorAll<HTMLButtonElement>('[data-step]')];
-  for (const b of buttons) b.addEventListener('click', () => { input.valueAsNumber += Number(b.dataset.step); changed(); });
-  input.addEventListener('input', changed);
-  return { input, enable: (on: boolean) => { for (const e of [input, ...buttons]) e.disabled = !on; } };
+  let enabled = true;
+  const sync = () => {
+    const v = input.valueAsNumber, lo = Number(input.min), hi = Number(input.max);
+    input.disabled = !enabled;
+    for (const b of buttons) {
+      const step = Number(b.dataset.step);
+      b.disabled = !enabled || (step < 0 && v <= lo) || (step > 0 && v >= hi);
+    }
+  };
+  for (const b of buttons) b.addEventListener('click', () => { input.valueAsNumber += Number(b.dataset.step); sync(); changed(); });
+  input.addEventListener('input', () => { sync(); changed(); });
+  sync();
+  return { input, sync, enable: (on: boolean) => { enabled = on; sync(); } };
 }
 
 /** NumberField.astro: whole numbers typed by hand. `read` marks the fields that are wrong, and gives nothing if any is. */
-export function numberFields<K extends string>(root: ParentNode, names: readonly K[], changed: () => void) {
+export function numberFields<K extends string>(root: ParentNode, names: readonly K[], changed: () => void, on: 'input' | 'change' = 'input') {
   const fields = names.map((name) => [name, find<HTMLInputElement>(root, `[data-field=${name}]`)] as const);
-  for (const [, f] of fields) f.addEventListener('input', changed);
+  for (const [, f] of fields) f.addEventListener(on, changed);
   return {
     read(): Record<K, number> | null {
       const bad = fields.filter(([, f]) => {
@@ -50,7 +60,8 @@ export function stepThrough(root: ParentNode, show: (at: number) => string) {
   const caption = find(root, '[data-caption]'), count = root.querySelector('[data-place]');
   let place = walk(1);
   const refresh = () => {
-    caption.innerHTML = show(place.at);
+    const prefix = place.first && place.last ? '' : `<span class="sr">${place.words}. </span>`;
+    caption.innerHTML = prefix + show(place.at);
     if (count) count.textContent = place.words;
     back.disabled = place.first;
     next.disabled = place.last;
@@ -76,6 +87,23 @@ export function reveal(root: ParentNode) {
   const button = find<HTMLButtonElement>(root, '[data-reveal]');
   const panel = find<HTMLElement>(root, `#${button.getAttribute('aria-controls')}`);
   const name = () => { button.textContent = (button.disabled ? button.dataset.locked : panel.hidden ? button.dataset.show : button.dataset.hide)!; };
+  const promote = () => { button.classList.add('main'); };
+  // Promote secondary unlocked reveal buttons after the first interaction with the piece.
+  if (!button.classList.contains('main')) {
+    const onInteract = (e: Event) => {
+      const t = e.target;
+      if (!(t instanceof Element) || t === button || t.closest('summary, [data-reveal]')) return;
+      promote();
+      root.removeEventListener('input', onInteract);
+      root.removeEventListener('change', onInteract);
+      root.removeEventListener('click', onInteract);
+      root.removeEventListener('pointerdown', onInteract);
+    };
+    root.addEventListener('input', onInteract);
+    root.addEventListener('change', onInteract);
+    root.addEventListener('click', onInteract);
+    root.addEventListener('pointerdown', onInteract);
+  }
   button.addEventListener('click', () => {
     panel.hidden = !panel.hidden;
     button.setAttribute('aria-expanded', String(!panel.hidden));
@@ -86,21 +114,32 @@ export function reveal(root: ParentNode) {
     enable(on: boolean, first?: string) {
       if (first) button.dataset.locked = first;
       button.disabled = !on;
+      if (on) promote();
       name();
     },
+    promote,
   };
 }
 
-/** Verdict.astro: says how the guess went. */
+/** Verdict.astro: says how the guess went, with explicit idle / wrong / right visual states. */
 export function verdict(root: ParentNode) {
   const box = find<HTMLElement>(root, '[data-verdict]');
-  return ({ right, words }: { right: boolean; words: string }) => { box.dataset.right = String(right); box.innerHTML = words; };
+  return ({ right, words, state }: { right: boolean; words: string; state?: 'idle' | 'wrong' | 'right' }) => {
+    box.dataset.right = String(right);
+    box.dataset.state = state ?? (right ? 'right' : 'wrong');
+    box.innerHTML = words;
+  };
 }
 
 /** DragPoint.astro: a point to drag. `moved` gets its place in the drawing's own units. Keyboard users need a slider for the same value. */
 export function dragPoint(root: ParentNode, name: string, moved: (x: number, y: number) => void) {
   const handle = find<SVGGElement>(root, `[data-drag=${name}]`), svg = handle.ownerSVGElement!;
-  handle.addEventListener('pointerdown', (e) => { handle.setPointerCapture(e.pointerId); e.preventDefault(); });
+  handle.addEventListener('pointerdown', (e) => {
+    handle.setPointerCapture(e.pointerId);
+    e.preventDefault();
+    handle.querySelector('[data-hint]')?.setAttribute('hidden', '');
+    root.querySelector('[data-hint]')?.setAttribute('hidden', '');
+  });
   handle.addEventListener('pointermove', (e) => {
     if (!handle.hasPointerCapture(e.pointerId)) return;
     const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM()!.inverse());

@@ -3,7 +3,7 @@ import { type Frac, div, equal, floor, frac, sign, sub, toNumber } from '../math
 import { lotuses, purse, scaled } from '../maths/suppose-a-number.ts';
 import { supposition, swarm54 } from '../maths/supposition.ts';
 import type { Place } from './scene.ts';
-import { bees, html, text } from './show.ts';
+import { html, spoken, text } from './show.ts';
 
 export const MOST = 60;
 export const SIZE = 1;
@@ -13,26 +13,34 @@ export const places: readonly Place[] = [
   { x: 95, y: 200, gap: 8, hole: 21 }, { x: 300, y: 200, gap: 14, hole: 6 },
 ];
 
-export interface Guess { counts: Record<string, string>; bees: Frac[]; verdict: { right: boolean; words: string }; steps: string[] }
+export interface Guess { counts: Record<string, string>; bees: Frac[]; verdict: { right: boolean; state: 'idle' | 'wrong' | 'right'; words: string }; steps: string[] }
 
-export function guess(n: number, want: number): Guess {
+/** Live screen-reader summary for the bees garden scene (uses spoken(), never Unicode fractions). */
+export function swarmSpoken(n: number): string {
+  const s = swarm54(n);
+  return `Swarm of ${n} ${n === 1 ? 'bee' : 'bees'}: ${spoken(s.fifth)} on Kadamba, ${spoken(s.third)} on Silindhri, ${spoken(s.triple)} on Kutaja, and ${spoken(s.left)} in the air.`;
+}
+
+export function guess(n: number, want: number, idle = false): Guess {
   const s = swarm54(n), right = equal(s.left, want);
   const broken = !equal(s.fifth, floor(s.fifth)) || !equal(s.third, floor(s.third));
   const { product, answer } = supposition(want, n, (x) => swarm54(x).left);
+  const dir = sign(sub(s.left, want)) > 0 ? 'smaller' : 'bigger';
+  const beeWord = n === 1 ? 'bee leaves' : 'bees leave';
+  const words = right
+    ? `✓ Solved! ${n} bees leave exactly ${want} in the air. Open Show the method to see Bhāskara’s shortcut.`
+    : idle
+      ? `Starting with ${n} ${beeWord} ${html(s.left)} in the air. The puzzle needs ${want}. Try a ${dir} swarm.`
+      : `${n} ${beeWord} ${html(s.left)} in the air. You need ${want}—try a ${dir} swarm.${broken ? ' This guess splits some bees into parts, so it can’t be the swarm.' : ''}`;
   return {
     counts: { fifth: text(s.fifth), third: text(s.third), triple: text(s.triple), left: text(s.left) },
     bees: [s.fifth, s.third, s.triple, s.left],
-    verdict: {
-      right,
-      words: right
-        ? `${n} bees would leave exactly ${want}. You found the swarm.`
-        : `${n} bees would leave ${html(s.left)}. There should be ${want}.${broken ? ' (Some bees get cut into parts, so this can’t be the swarm.)' : ''}`,
-    },
+    verdict: { right, state: right ? 'right' : idle ? 'idle' : 'wrong', words },
     steps: [
-      `Suppose the swarm is <b>${n}</b>.`,
-      `A fifth is ${html(s.fifth)} and a third is ${html(s.third)}. The difference is ${html(s.difference)}, and three times that is ${html(s.triple)}.`,
-      `That leaves <b>${html(s.left)}</b>, but there should be ${bees(frac(want))}.`,
-      `Multiply what should be left by your guess, and divide by what was left: ${want} × ${n} = ${text(product)}, and ${text(product)} ÷ ${html(s.left)} = <b>${html(answer)} bees</b>.`,
+      `Start with a guess of <b>${n}</b> ${n === 1 ? 'bee' : 'bees'}.`,
+      `1/5 is ${html(s.fifth)} and 1/3 is ${html(s.third)}. Their difference is ${html(s.difference)}, so 3 × ${html(s.difference)} = ${html(s.triple)} fly to the Kutaja.`,
+      `That leaves <b>${html(s.left)}</b> in the air, but we want ${want}.`,
+      `Multiply what you want (${want}) by your guess (${n}): ${want} × ${n} = ${text(product)}. Divide by what your guess left (${html(s.left)}): ${text(product)} ÷ ${html(s.left)} = <b>${html(answer)} bees</b>.`,
     ],
   };
 }
@@ -58,27 +66,31 @@ const NAMES = { lotuses: ['flower', 'flowers'], purse: ['nishka', 'nishkas'] } a
 
 const unit = (which: ContrastWhich, x: Frac) => (x.n < x.d && sign(x) > 0 ? `of a ${NAMES[which][0]}` : NAMES[which][equal(x, 1) ? 0 : 1]);
 const many = (which: ContrastWhich, x: Frac, write = html) => `${write(x)} ${unit(which, x)}`;
-export const contrastTrialWords = (which: ContrastWhich, trial: number) => many(which, frac(trial), text);
-export const contrastGoal = (which: ContrastWhich, want: number) => which === 'lotuses' ? `Leave exactly ${want} for the teacher. Try a heap of` : `He must come home with exactly ${want}. Try a purse of`;
+export const contrastTrialWords = (which: ContrastWhich, trial: number) => many(which, frac(trial), spoken);
+export const contrastGoal = (which: ContrastWhich, want: number) => which === 'lotuses' ? `Your goal: Leave exactly ${want} flowers for the teacher.` : `Your goal: Bring home exactly ${want} nishkas.`;
 
-export function contrastGuess(which: ContrastWhich, trial: number, want: number): { right: boolean; words: string } {
+export function contrastGuess(which: ContrastWhich, trial: number, want: number, idle = false): { right: boolean; state: 'idle' | 'wrong' | 'right'; words: string } {
   const { result, times } = scaled(want, trial, leftOf[which]), right = equal(result, want);
+  const thing = which === 'lotuses' ? 'heap' : 'purse';
   const start = which === 'lotuses' ? `A heap of <b>${many(which, frac(trial))}</b> leaves` : `A purse of <b>${many(which, frac(trial))}</b> brings home`;
-  if (right) return { right, words: `${start} exactly ${want}. You found it. The method below gets there from any single trial.` };
-  const off = sign(sub(times, frac(1, 9))) < 0 ? `far less than ${want}` : equal(times, 2) ? `twice the ${want} there should be`
-    : sign(sub(times, 1)) > 0 ? `${html(times)} times the ${want} there should be` : `only ${html(times)} of the ${want} there should be`;
-  const enough = trial % contrastProblems[which].notch ? ' Silly, but this one trial is enough: scale it below.' : ' One trial is enough: scale it below.';
-  return { right, words: `${start} <b>${html(result)}</b>, ${off}.${enough}` };
+  if (right) return { right, state: 'right', words: `✓ Solved! ${start} exactly ${want}. Open Show the method to see how any guess scales here.` };
+  const dir = sign(sub(result, want)) > 0 ? 'smaller' : 'bigger';
+  if (idle) return { right, state: 'idle', words: `Starting at ${many(which, frac(trial))} ${which === 'lotuses' ? 'leaves' : 'brings home'} <b>${html(result)}</b>. You need ${want}—try a ${dir} ${thing}.` };
+  const off = sign(sub(times, frac(1, 9))) < 0 ? `far less than ${want}` : equal(times, 2) ? `twice the ${want} you need`
+    : sign(sub(times, 1)) > 0 ? `${html(times)} times the ${want} you need` : `${html(times)} of the ${want} you need`;
+  const cue = trial % contrastProblems[which].notch ? ' Even this tiny guess scales cleanly below.' : ` Try a ${dir} ${thing}, or scale it below.`;
+  return { right, state: 'wrong', words: `${start} <b>${html(result)}</b> (${off}).${cue}` };
 }
 
-/** Everything in the whole-vs-rest drawing, in words. */
+/** Everything in the whole-vs-rest drawing, in words (uses spoken(), never Unicode fractions). */
 export function contrastSpoken(which: ContrastWhich, trial: number): string {
   if (which === 'lotuses') {
     const l = lotuses(trial);
-    return `Śiva gets ${text(l.siva)}, Viṣṇu ${text(l.vishnu)}, the Sun ${text(l.sun)} and Bhavānī ${text(l.bhavani)}. The teacher gets the ${text(l.left)} left. ${squareWords(trial)}`;
+    return `Śiva gets ${spoken(l.siva)}, Viṣṇu ${spoken(l.vishnu)}, the Sun ${spoken(l.sun)} and Bhavānī ${spoken(l.bhavani)}. The teacher gets the ${spoken(l.left)} left. The heap is ${trial}. Each square is 1/60 of it: ${many('lotuses', inSquare(trial), spoken)}.`;
   }
   const p = purse(trial);
-  return p.stops.map((s, i) => `${CONTRAST_STOPS[i]!.name}: ${CONTRAST_STOPS[i]!.part} of ${text(s.had)} is ${text(s.gave)}, and ${text(s.kept)} ${s.kept.n <= s.kept.d ? 'remains' : 'remain'}.`).join(' ');
+  const parts = ['1/2', '2/9', '1/4', '6/10'] as const;
+  return p.stops.map((s, i) => `${CONTRAST_STOPS[i]!.name}: ${parts[i]} of ${spoken(s.had)} is ${spoken(s.gave)}, and ${spoken(s.kept)} ${s.kept.n <= s.kept.d ? 'remains' : 'remain'}.`).join(' ');
 }
 
 const INK = '#1c2b20';
@@ -191,20 +203,20 @@ export function contrastMethod(which: ContrastWhich, trial: number, want: number
     {
       art: top,
       caption: heap
-        ? `Suppose the heap is <b>${trial}</b>. Then ${html(l.siva)}, ${html(l.vishnu)}, ${html(l.sun)} and ${html(l.bhavani)} are given, ${html(l.given)} in all. That leaves <b>${html(s.result)}</b>.`
-        : `Suppose the purse holds <b>${trial}</b>. Prayāga takes ${html(p.stops[0]!.gave)}, Kāśī ${html(p.stops[1]!.gave)}, the taxes ${html(p.stops[2]!.gave)} and Gayā ${html(p.stops[3]!.gave)}. That leaves <b>${html(s.result)}</b>.`,
+        ? `<b>Test your guess.</b> Start with <b>${trial}</b> flowers: ${html(l.siva)}, ${html(l.vishnu)}, ${html(l.sun)}, and ${html(l.bhavani)} go to shrines (${html(l.given)} total), leaving <b>${html(s.result)}</b>.`
+        : `<b>Test your guess.</b> Start with <b>${trial}</b> nishkas: ${html(p.stops[0]!.gave)} at Prayāga, ${html(p.stops[1]!.gave)} at Kāśī, ${html(p.stops[2]!.gave)} in taxes, ${html(p.stops[3]!.gave)} at Gayā, leaving <b>${html(s.result)}</b>.`,
     },
     {
       art: top + below('?', null),
-      caption: `The true ${thing} is cut in the same places, because every part is a fraction of ${heap ? 'the heap' : 'what was there'}. So what is left is always the same share: <b>${html(s.share)}</b> of any ${thing}. Here it must be ${want}.`,
+      caption: `<b>Same share every time.</b> Every step takes a fraction of ${heap ? 'the heap' : 'what remains'}, so the leftover is always <b>${html(s.share)}</b> of the ${thing}. We want ${want}.`,
     },
     {
       art: top + arrows + below(text(s.answer), null),
-      caption: `${same ? `The trial left the right number, so nothing needs to change` : `To turn ${html(s.result)} into ${want}, multiply by ${html(s.scale)}. The whole ${thing} is out by just as much, so multiply it by ${html(s.scale)} too`}. In the order of the rule: ${want} × ${trial} = ${html(s.product)}, and ${html(s.product)} ÷ ${html(s.result)} = <b>${html(s.answer)}</b>.`,
+      caption: `<b>Scale to match the goal.</b> ${same ? `Your guess already leaves ${want}.` : `Multiply ${html(s.result)} by ${html(s.scale)} to get ${want}, so scale the ${thing} by ${html(s.scale)}.`} By the rule: ${want} × ${trial} = ${html(s.product)}, and ${html(s.product)} ÷ ${html(s.result)} = <b>${html(s.answer)}</b>.`,
     },
     {
       art: top + arrows + below(text(s.answer), values(s.answer)),
-      caption: `To check, share out ${many(which, s.answer)}: ${values(s.answer).map((v) => html(v)).join(', ')}, and ${want} left. Now pick another trial above and look here again. The trial changes and the answer doesn’t.`,
+      caption: `<b>Check the answer.</b> ${many(which, s.answer)} splits into ${values(s.answer).map((v) => html(v)).join(', ')}, leaving ${want}. Try another guess above—the answer stays fixed.`,
     },
   ];
 }

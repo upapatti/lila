@@ -26,6 +26,13 @@ export function html(x: Num): string {
   return `${minus}${whole || ''}${stack(rest)}<span class="sr"> ${rest.n}/${rest.d}</span>`;
 }
 
+/** 20/3 as "6 and 2/3", for screen readers (aria-valuetext and .sr regions). Never use `text()` there. */
+export function spoken(x: Num): string {
+  const { minus, whole, rest } = parts(x);
+  if (rest.n === 0n) return `${minus}${whole}`;
+  return whole === 0n ? `${minus}${rest.n}/${rest.d}` : `${minus}${whole} and ${rest.n}/${rest.d}`;
+}
+
 /** Words made with `html`, for a screen reader: only its own version of a fraction, without tags. */
 export const spokenOf = (words: string) => words.replace(/<span class="frac".*?<\/span><\/span>/g, '').replace(/<[^>]+>/g, '');
 

@@ -5,6 +5,7 @@ import Page from '../layouts/Page.astro';
 import Source from '../layouts/Source.astro';
 import Mill from '../scenes/Mill.astro';
 import WorkingBackwards from '../pieces/WorkingBackwards.astro';
+import { link } from '../data/link.ts';
 import { mul, sub } from '../maths/fraction.ts';
 import { backwards, book, forwards } from '../maths/working-backwards.ts';
 import { text } from '../pieces/show.ts';
@@ -16,15 +17,24 @@ const other = forwards(book, mul(line[0]!, -1))!.map(text);
 ---
 <Page theme="mill" heading="Working backwards" title="Working backwards · Līlāvatī" description="A number goes through nine changes and comes out as 2. Undo them one at a time, with Bhāskara's rule of inversion.">
   <Mill slot="scene" />
-  <div class="problem">
-    <p>Take a number and multiply it by 3. Add three quarters of what you have. Divide by 7, then take away a third of what you have. Multiply the result by itself, take away 52, and find the square root. Add 8 and divide by 10. You get 2. What was the number?</p>
+  <div class="problem" id="entry-49">
+    <p>Start with a hidden number: multiply by 3, add 3/4 of the result, divide by 7, and subtract 1/3 of the result. Square that, subtract 52, take the square root, add 8, and divide by 10. You end up with 2. What was the starting number?</p>
   </div>
+  <p class="goal">Your goal: Undo the nine steps one at a time, starting from 2.</p>
   <WorkingBackwards />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 49, retold from Colebrooke’s 1817 translation. The book puts the question to a “pretty girl”. We left that out.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 49. Retold from Colebrooke (1817). · <a href={link('/book/3#entry-49')}>From the book: Chapter 3, entry 49 →</a></p>
 
-  <p>Bhāskara’s rule (entries 47 and 48) starts from the number you know and turns every step into its opposite. Divide where the question multiplied, and multiply where it divided. Add where it took away, and take away where it added. A square becomes a root, and a root becomes a square.</p>
-  <p>A part of the number itself needs more care. Keep the top of the fraction. If the part was taken away, take the top from the bottom, so a third becomes a half. If it was added, add the top to the bottom, so three quarters become three sevenths. Then undo that step like the others.</p>
-  <p><strong>Why it works.</strong> The last thing done is the first to undo, as with shoes and socks. Each step back then gives the number that was there just before. The fractions change because the part was measured on the old number, and now you only have the new one. Take a third away and two parts are left, so the missing part is half of them. Add three quarters and four parts become seven, so the added parts are three of the seven. The book gives no reason for its rule, and nor do the notes of the 1817 edition. The editor of the 1893 edition explains it with algebra. This way of saying it, with parts and bars, is ours.</p>
+  <h2>Bhāskara’s rule: Inversion (entries 47–48)</h2>
+  <ol class="rule-steps">
+    <li><strong>Reverse the order:</strong> start from the ending number and undo the last step first.</li>
+    <li><strong>Swap basic steps:</strong> multiply becomes divide, add becomes subtract, and squaring becomes taking a square root (and vice versa).</li>
+    <li><strong>Adjust fractions of the number itself:</strong> keep the top number (numerator). If the fraction was subtracted, subtract the top from the bottom (so subtracting 1/3 is undone by adding 1/2). If it was added, add the top to the bottom (so adding 3/4 is undone by subtracting 3/7).</li>
+  </ol>
+
+  <h2>Why it works</h2>
+  <p>The last step done is always the first to undo, as with shoes and socks. Each reverse step restores the number that stood right before it.</p>
+  <p>Fractions of the number change because the fraction was measured on the old number, while you only have the new one. Subtract 1/3 and 2 equal parts remain, so the missing 1 part is 1/2 of what remains. Add 3/4 and 4 parts become 7, so the 3 added parts are 3/7 of the new total.</p>
+  <p class="credit">Our explanation and part bars; Bhāskara states only the rule—see Sources below.</p>
 
   <details>
     <summary>The solution in words</summary>
@@ -40,7 +50,8 @@ const other = forwards(book, mul(line[0]!, -1))!.map(text);
     <p>Some steps can’t be undone at all. Multiply by 0, or take away the whole of a number, and nothing is left to say what it was.</p>
   </details>
   <Source entries={[47, 49]}>
-    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 47 to 49, pages 21 and 22. The steps with their numbers are in the note to entry 49, from the commentary <cite>Manorañjana</cite>. It adds the half of 14 directly. For the three sevenths it divides 147 by 7 and multiplies by 3. The words “lower” and “corrected” in the rule come from the commentator Gaṅgādhara.</p>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 47 to 49, pages 21 and 22. Our retelling of entry 49 leaves out the address to a “pretty girl”. The steps with their numbers are in the note to entry 49, from the commentary <cite>Manorañjana</cite>. It adds the half of 14 directly. For the three sevenths it divides 147 by 7 and multiplies by 3. The words “lower” and “corrected” in the rule come from the commentator Gaṅgādhara.</p>
+    <p>The book gives no reason for its rule, and nor do the notes of the 1817 edition. The editor of the 1893 edition explains it with algebra. Our plain-word explanation and part bars are ours.</p>
     <p>In entry 49 the 1817 edition says three quarters “of the quotient”. The 1893 edition has “of the product”, which is right, because nothing has been divided yet.</p>
     <p>A note to the chapter’s title says that Brahmagupta’s arithmetic has no such rule. His algebra does, in the same 1817 volume (page 333, rule 17). It swaps the same pairs, and says to put “first as converse for last”. It has nothing on parts of the number itself.</p>
     <p>The pots, the wrong choices and the two short chains are ours.</p>

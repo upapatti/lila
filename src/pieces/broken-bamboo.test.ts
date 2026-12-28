@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { STEPS, X, Y, breakAt, choices, drawing, guess, last, roomFor, setting, spoken, squares } from './broken-bamboo.ts';
+import { STEPS, X, Y, breakAt, choices, drawing, guess, last, roomFor, sceneSpoken, setting, spoken, squares } from './broken-bamboo.ts';
 import { corners, outside, words } from './drawn.ts';
 
 const all = choices.flatMap((c) => Array.from({ length: last(c) }, (_, i) => [c, i + 1] as const));
@@ -8,15 +8,15 @@ const first = choices[0]!;
 describe('the guess', () => {
   it('entry 148: opens on 32 and 16, on a wrong break, and is right at 12', () => {
     expect([first.bamboo, first.ground]).toEqual([32, 16]);
-    expect(guess(first.start, first).right).toBe(false);
-    expect(words(guess(12, first).words)).toBe('The tip is on the mark. The break is 12 cubits from the root, and the fallen part is 20 cubits long.');
+    expect(guess(first.start, first, true)).toMatchObject({ right: false, state: 'idle' });
+    expect(words(guess(12, first).words)).toBe('✓ Solved! The break is 12 cubits up, and the fallen part is 20 cubits long. Open Show the method below.');
     expect(guess(11, first).words).toContain('Too far');
     expect(guess(13, first).words).toContain('Not far enough');
   });
   it('says that the tip hangs in the air past half, and by how much', () => {
-    expect(words(guess(20, first).words)).toContain('12 cubits, is shorter than the standing part. It can’t reach the ground: its tip hangs 8 cubits up');
-    expect(guess(16, first).words).toContain('meets the root');
-    expect(words(guess(31, first).words)).toContain('The top part, 1 cubit, is');
+    expect(words(guess(20, first).words)).toContain('The top part (12 cubits) is too short to reach the ground—its tip hangs 8 cubits up');
+    expect(guess(16, first).words).toContain('folds straight down to the root');
+    expect(words(guess(31, first).words)).toContain('The top part (1 cubit) is');
   });
   it('has exactly one right place for every choice, and never starts on it', () => {
     for (const c of choices) {
@@ -29,8 +29,9 @@ describe('the guess', () => {
   });
   it('gives nothing away in the words around a wrong guess', () => {
     expect(setting(first)).not.toMatch(/\b(12|20)\b/);
-    expect(spoken(15, choices[3]!)).toBe('3.75 cubits');
-    expect([spoken(1, first), spoken(1, choices[3]!)]).toEqual(['1 cubit', '0.25 cubit']);
+    expect(spoken(15, choices[3]!)).toBe('3 and 3/4 cubits');
+    expect([spoken(1, first), spoken(1, choices[3]!)]).toEqual(['1 cubit', '1/4 cubit']);
+    expect(sceneSpoken(15, choices[3]!)).toContain('Standing 3 and 3/4 cubits, fallen 6 and 1/4 cubits');
   });
 });
 
@@ -77,7 +78,7 @@ describe('the squares', () => {
     expect(said[0]).toContain('16 × 16 = 256');
     expect(said[1]).toContain('the whole bamboo, 32');
     expect(said[2]).toContain('256 ÷ 32 = 8');
-    expect(said[3]).toContain('32 + 8 = 40, and half is 20');
-    expect(said[3]).toContain('32 − 8 = 24, and half is 12');
+    expect(said[3]).toContain('Fallen: (32 + 8) ÷ 2 = 20');
+    expect(said[3]).toContain('Standing: (32 − 8) ÷ 2 = 12');
   });
 });
