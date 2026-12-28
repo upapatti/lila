@@ -1,0 +1,403 @@
+{
+ "ape-and-tree.ts": {
+  "less a part": 1
+ },
+ "bees: open": {
+  "is left": 1
+ },
+ "bees: details": {
+  "less a part": 1,
+  "suppose": 3,
+  "is left": 1,
+  "long sentence": 2
+ },
+ "broken-bamboo: details": {
+  "long sentence": 1
+ },
+ "by-parts.ts": {
+  "leaves nothing over": 1,
+  "is left": 7
+ },
+ "chord-and-arrow: details": {
+  "leaves nothing over": 1
+ },
+ "circle-and-ball: open": {
+  "halve": 1
+ },
+ "circle-and-ball: details": {
+  "long sentence": 1
+ },
+ "circle-and-ball.ts": {
+  "halve": 1
+ },
+ "crossing-strings.ts": {
+  "is left": 1
+ },
+ "cut-the-field: open": {
+  "halve": 1
+ },
+ "cut-the-field.ts": {
+  "halve": 2,
+  "is left": 1
+ },
+ "digging: details": {
+  "slanting line": 1,
+  "long sentence": 1
+ },
+ "digit-sum: open": {
+  "is left": 1
+ },
+ "digit-sum.ts": {
+  "is left": 3
+ },
+ "doubling: open": {
+  "halve": 1
+ },
+ "doubling: details": {
+  "halve": 1
+ },
+ "doubling.ts": {
+  "halve": 2,
+  "is left": 2
+ },
+ "endless-answers: details": {
+  "leaves nothing over": 1,
+  "is left": 1,
+  "long sentence": 4
+ },
+ "far-lamp: details": {
+  "long sentence": 1
+ },
+ "four-rods: details": {
+  "halve": 1
+ },
+ "four-rods.ts": {
+  "is left": 1
+ },
+ "geese-and-arrows: open": {
+  "halve": 2
+ },
+ "geese-and-arrows: details": {
+  "suppose": 2,
+  "halve": 2,
+  "leaves nothing over": 1,
+  "long sentence": 1
+ },
+ "geese-and-arrows.ts": {
+  "halve": 1,
+  "is left": 7
+ },
+ "gems: details": {
+  "suppose": 1
+ },
+ "gems.ts": {
+  "is left": 3
+ },
+ "gold: details": {
+  "is left": 3
+ },
+ "gold.ts": {
+  "is left": 2
+ },
+ "grain: details": {
+  "long sentence": 2
+ },
+ "growing-gifts: details": {
+  "halve": 2,
+  "long sentence": 1
+ },
+ "growing-gifts.ts": {
+  "less a part": 2
+ },
+ "lamp: details": {
+  "less a part": 3,
+  "long sentence": 1
+ },
+ "long-and-short: details": {
+  "less a part": 2,
+  "halve": 1
+ },
+ "lotus: details": {
+  "long sentence": 1
+ },
+ "lotus.ts": {
+  "is left": 2
+ },
+ "needle: details": {
+  "long sentence": 2
+ },
+ "peacock-and-snake: details": {
+  "is left": 1
+ },
+ "peacock-and-snake.ts": {
+  "is left": 2
+ },
+ "polygons: details": {
+  "long sentence": 1
+ },
+ "polygons.ts": {
+  "halve": 1,
+  "is left": 1
+ },
+ "pulveriser: details": {
+  "leaves nothing over": 1,
+  "long sentence": 2
+ },
+ "quick-chords: details": {
+  "is left": 1,
+  "long sentence": 1
+ },
+ "quick-chords.ts": {
+  "less a part": 1
+ },
+ "rule-of-three: details": {
+  "suppose": 1
+ },
+ "rule-of-three.ts": {
+  "suppose": 1,
+  "in the hundred": 3
+ },
+ "square-pairs: details": {
+  "long sentence": 1
+ },
+ "square-pairs.ts": {
+  "halve": 3,
+  "is left": 7
+ },
+ "squares-and-cubes: open": {
+  "suppose": 1
+ },
+ "stacked-sums: open": {
+  "halve": 1
+ },
+ "stacked-sums: details": {
+  "is left": 1
+ },
+ "stacked-sums.ts": {
+  "halve": 1
+ },
+ "sum-and-difference: open": {
+  "halve": 2
+ },
+ "sum-of-legs: details": {
+  "is left": 2
+ },
+ "sum-of-legs.ts": {
+  "halve": 3,
+  "is left": 1
+ },
+ "triangle: details": {
+  "long sentence": 1
+ },
+ "triangle-height: details": {
+  "less a part": 1,
+  "halve": 2,
+  "leaves nothing over": 1,
+  "long sentence": 1
+ },
+ "two-shadows: open": {
+  "slanting line": 2
+ },
+ "two-shadows: details": {
+  "slanting line": 4,
+  "is left": 1,
+  "long sentence": 2
+ },
+ "two-shadows.ts": {
+  "halve": 2,
+  "slanting line": 7,
+  "is left": 2
+ },
+ "whole-triangles: details": {
+  "halve": 2,
+  "long sentence": 1
+ },
+ "whole-triangles.ts": {
+  "is left": 1
+ },
+ "working-backwards: details": {
+  "halve": 1,
+  "is left": 1
+ },
+ "working-backwards.ts": {
+  "halve": 1,
+  "is left": 2
+ },
+ "zero.ts": {
+  "suppose": 1,
+  "halve": 1,
+  "is left": 1
+ },
+ "pages.ts": {
+  "slanting line": 1
+ },
+ "entry 5: plain": {
+  "long sentence": 1
+ },
+ "entry 8: plain": {
+  "long sentence": 1
+ },
+ "entry 235: plain": {
+  "long sentence": 1
+ },
+ "entry 236: plain": {
+  "long sentence": 1
+ },
+ "entry 238: plain": {
+  "gnomon": 1
+ },
+ "entry 245: plain": {
+  "long sentence": 1
+ },
+ "entry 254: plain": {
+  "long sentence": 1
+ },
+ "entry 263: plain": {
+  "long sentence": 1
+ },
+ "entry 269: plain": {
+  "long sentence": 1
+ },
+ "entry 10: plain": {
+  "long sentence": 1
+ },
+ "entry 18: plain": {
+  "long sentence": 1
+ },
+ "entry 21: plain": {
+  "long sentence": 1
+ },
+ "entry 23: plain": {
+  "long sentence": 2
+ },
+ "entry 33: plain": {
+  "long sentence": 2
+ },
+ "entry 47: plain": {
+  "long sentence": 1
+ },
+ "entry 49: plain": {
+  "long sentence": 1
+ },
+ "entry 53: plain": {
+  "is left": 1
+ },
+ "entry 59: plain": {
+  "long sentence": 1
+ },
+ "entry 62: plain": {
+  "long sentence": 1
+ },
+ "entry 64: plain": {
+  "long sentence": 1
+ },
+ "entry 66: plain": {
+  "long sentence": 1
+ },
+ "entry 67: plain": {
+  "long sentence": 1
+ },
+ "entry 74: plain": {
+  "long sentence": 1
+ },
+ "entry 75: plain": {
+  "long sentence": 1
+ },
+ "entry 77: plain": {
+  "long sentence": 1
+ },
+ "entry 85: plain": {
+  "long sentence": 1
+ },
+ "entry 98: plain": {
+  "long sentence": 2
+ },
+ "entry 101: plain": {
+  "long sentence": 1
+ },
+ "entry 106: plain": {
+  "long sentence": 1
+ },
+ "entry 107: plain": {
+  "long sentence": 1
+ },
+ "entry 113: plain": {
+  "long sentence": 1
+ },
+ "entry 116: plain": {
+  "long sentence": 1
+ },
+ "entry 117: plain": {
+  "long sentence": 1
+ },
+ "entry 134: plain": {
+  "long sentence": 1
+ },
+ "entry 144: plain": {
+  "long sentence": 1
+ },
+ "entry 150: plain": {
+  "long sentence": 1
+ },
+ "entry 152: plain": {
+  "slanting line": 1
+ },
+ "entry 156: plain": {
+  "long sentence": 2
+ },
+ "entry 159: plain": {
+  "long sentence": 2
+ },
+ "entry 160: plain": {
+  "long sentence": 1
+ },
+ "entry 163: plain": {
+  "long sentence": 1
+ },
+ "entry 175: plain": {
+  "long sentence": 1
+ },
+ "entry 179: plain": {
+  "long sentence": 3
+ },
+ "entry 183: plain": {
+  "long sentence": 1
+ },
+ "entry 191: plain": {
+  "long sentence": 1
+ },
+ "entry 193: plain": {
+  "long sentence": 2
+ },
+ "entry 195: plain": {
+  "long sentence": 3
+ },
+ "entry 197: plain": {
+  "long sentence": 1
+ },
+ "entry 198: plain": {
+  "long sentence": 2
+ },
+ "entry 206: plain": {
+  "long sentence": 1
+ },
+ "entry 209: plain": {
+  "long sentence": 1
+ },
+ "entry 217: plain": {
+  "long sentence": 1
+ },
+ "entry 219: plain": {
+  "slanting line": 1,
+  "long sentence": 1
+ },
+ "entry 221: plain": {
+  "long sentence": 1
+ },
+ "entry 228: plain": {
+  "long sentence": 1
+ },
+ "entry 230: plain": {
+  "long sentence": 1
+ }
+}

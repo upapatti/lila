@@ -21,7 +21,6 @@ const sum = (s: string) => `<span style="white-space:nowrap">${s}</span>`;
 const html = (x: Num) => sum(stacked(x));
 const by = (o: Oblong, show = html) => `${show(o.length)} by ${show(o.breadth)}`;
 
-export const goal = 'The straight box has the average sides of the pit. Change the pit’s bottom, then choose: which holds more earth?';
 export const answers = ['The pit', 'The box', 'Both the same'] as const;
 /** Which answer is true for this bottom. The pit always holds more, unless its sides are straight. */
 export const truth = (at: number) => (equal(solve(at).short, 0) ? 2 : 0);

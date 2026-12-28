@@ -28,10 +28,6 @@ const things = (by: number, n: number) => `${by === 2 ? 'two' : 'three'}${n === 
 export const GUESS = { min: 2, max: 12, start: 4 } as const;
 const sizes = ['', ' thousand', ' million', ' billion', ' trillion'];
 export const guessWords = (g: number) => `${10 ** (g % 3)}${sizes[Math.floor(g / 3)]}`;
-const gift = '2 shells today, 4 tomorrow, and double again every day.';
-export const guessGoal = `${gift} Guess the total after 30 days.`;
-/** Above the picture once the guess has been tried. */
-export const guessDone = `${gift} Here are the 30 days.`;
 export const guessStart = 'How many shells is that in all? Move the slider, then see the thirty days.';
 
 const story = choices[0]!;

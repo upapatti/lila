@@ -15,13 +15,13 @@ const s = bySide(12, 2), t = s.found!, r = bySquare(12, 2)!, h = byHypotenuse(85
 ---
 <Page theme="court" heading="Exact triangles" title="Exact triangles · Līlāvatī" description="Pick any two numbers and get a right triangle with no roots left over. See why it never fails, then fit one to a length you are given.">
   <Court slot="scene" />
-  <div class="problem">
+  <div class="problem" id="entry-146">
     <p>Name three exact lengths for a <a href={link('/triangle')}>right triangle</a> — base (side), height (upright), and slanted hypotenuse — with no square roots left over.</p>
-    <p class="goal">Adjust the two picks until the target length matches.</p>
   </div>
+  <p class="goal">Your goal: Change the two picks until the hypotenuse is 13.</p>
 
   <WholeTriangles part="picks" />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 146, adapted from Colebrooke (1817). <a href={link('/book/6#entry-146')}>From the book: Chapter 6, entry 146 →</a></p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 146. Retold from Colebrooke (1817). · <a href={link('/book/6#entry-146')}>From the book: Chapter 6, entry 146 →</a></p>
 
   <h2>Bhāskara’s rule (entry 145)</h2>
   <ol class="rule-steps">
@@ -37,13 +37,14 @@ const s = bySide(12, 2), t = s.found!, r = bySquare(12, 2)!, h = byHypotenuse(85
   <p class="credit">Entry 145 states the rule without a proof; the four-rectangle frame comes from Bhāskara’s <cite>Vīja-gaṇita</cite>, and our tiling adapts it (see Sources).</p>
 
   <h2>When one length is given</h2>
-  <div class="problem">
+  <div class="problem" id="entry-141">
+    <span id="entry-143"></span>
     <p>The side is 12 — find exact uprights and hypotenuses. Then do the same for a hypotenuse of 85.</p>
-    <p class="goal">Slide your pick to find right triangles where all three sides are whole numbers.</p>
   </div>
+  <p class="goal">Your goal: Slide your pick until the other two sides are both whole numbers.</p>
 
   <WholeTriangles part="fit" />
-  <p class="credit">Entries 141 and 143, adapted from Colebrooke (1817). Bhāskara allows exact fractions; hunting for whole numbers is our game. <a href={link('/book/6#entry-141')}>From the book: Chapter 6, entries 141 &amp; 143 →</a></p>
+  <p class="credit">Entries 141 and 143, retold from Colebrooke (1817). Bhāskara allows exact fractions; hunting for whole numbers is our game. · <a href={link('/book/6#entry-141')}>From the book: Chapter 6, entries 141 &amp; 143 →</a></p>
 
   <h3>Bhāskara’s rules (entries 139 and 142)</h3>
   <ol class="rule-steps">

@@ -4,6 +4,7 @@
 //   SITE_BASE=/lila node scripts/look.mjs   check a build made with SITE_BASE
 //   node scripts/look.mjs --dev lotus   the same, from the dev server at localhost:4321, while a page is being made
 // It fails on script errors, missing files, sideways scrolling, labels in a drawing that are cut off or overlap,
+// drawings taller than the screen, drawings that jump when the script takes over from the built page,
 // skipped heading levels, invalid aria-level attributes, controls that the keyboard can't reach or that do nothing,
 // and answers that can't be opened. The -open pictures show every answer open, after a guess where the page asks for one.
 // Pictures go to tmp_files/look/: look at them, because nothing here can tell whether a page is clear.
@@ -15,6 +16,8 @@ import { chromium } from 'playwright-core';
 const root = join(import.meta.dirname, '..'), dist = join(root, 'dist'), out = join(root, 'tmp_files/look');
 const base = (process.env.SITE_BASE ?? '').replace(/\/+$/, '');
 const WIDTHS = [[375, 812], [1280, 800]];
+/** Just above the width where drawing and controls stand side by side. Here each page is only opened: no keyboard, sliders or answers. */
+const GLANCE = [1024, 768];
 const AT_ONCE = 2;
 
 /** A page with one of each fault. If any of them is missed, the check itself is broken. */
@@ -22,8 +25,9 @@ const BAD = `<!doctype html><title>bad</title><body style="margin:0"><h1>Bad</h1
 <section class="piece" style="width:300px;overflow:hidden"><p style="width:400px">too wide</p><svg width="200" height="60"><text x="10" y="30">one label</text><text x="14" y="32">another</text><text x="180" y="50">cut off here</text></svg>
 <input type="range" id="dead" min="0" max="5" value="2"><button id="deaf" type="button">Nothing</button><button id="lost" type="button" tabindex="-1">Out of reach</button>
 <button id="bare" type="button" style="outline:none" onclick="this.append('!')">No ring</button>
-<button id="stuck" type="button" data-reveal aria-expanded="false" aria-controls="never" disabled>Locked</button><div id="never" hidden></div></section><script>throw new Error('planted')</script>`;
-const PLANTED = ['script error', 'missing file', 'scrolls sideways', 'overlap', 'cut off', 'runs over the edge', 'heading skips', 'aria-level', '#dead does nothing', '#deaf does nothing', '#lost can’t be reached', '#bare shows no focus', '#stuck stays locked'];
+<svg width="20" height="2000"></svg><svg id="jumps" width="50" height="50"><g transform="translate(5 5)"><circle cx="5" cy="5" r="4"/></g></svg>
+<button id="stuck" type="button" data-reveal aria-expanded="false" aria-controls="never" disabled>Locked</button><div id="never" hidden></div></section><script>document.querySelector('#jumps circle').setAttribute('cx', 30);throw new Error('planted')</script>`;
+const PLANTED = ['script error', 'missing file', 'scrolls sideways', 'overlap', 'cut off', 'runs over the edge', 'heading skips', 'aria-level', '#dead does nothing', '#deaf does nothing', '#lost can’t be reached', '#bare shows no focus', '#stuck stays locked', 'taller than the screen', 'jumps when the script starts'];
 
 const types = {
   '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml',
@@ -70,6 +74,7 @@ function faults() {
   for (const svg of document.querySelectorAll('.piece svg')) {
     const frame = svg.getBoundingClientRect();
     if (!frame.width) continue;
+    if (frame.height > innerHeight) found.push(`a drawing is ${Math.round(frame.height)} px high, taller than the screen`);
     const labels = [...svg.querySelectorAll('text')].filter((t) => getComputedStyle(t).visibility === 'visible').map((t) => ({ words: t.textContent.trim(), box: t.getBoundingClientRect() })).filter((l) => l.words && l.box.width);
     labels.forEach((a, i) => {
       // A line box is taller than its letters, so a fifth of the height may touch.
@@ -81,6 +86,31 @@ function faults() {
       }
     });
   }
+  return found;
+}
+
+/** Runs in the page, before anything is touched. Compares each drawing with the built page: a shape in both must stand in the same place, or it jumps when the script starts. Drawings in a closed answer aren't seen, so they don't count. */
+function jumps(html) {
+  const PLACE = ['viewBox', 'transform', 'x', 'y', 'width', 'height', 'cx', 'cy', 'r', 'rx', 'ry', 'x1', 'y1', 'x2', 'y2', 'd', 'points', 'dx', 'dy', 'href'];
+  const built = new DOMParser().parseFromString(html, 'text/html'), found = [];
+  const numbers = (v) => (v.match(/-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?/g) ?? []).map(Number);
+  const same = (a, b) => {
+    if (a === b) return true;
+    const m = numbers(a), n = numbers(b);
+    return m.length === n.length && a.replace(/[-\d.e\s,]+/g, ' ').trim() === b.replace(/[-\d.e\s,]+/g, ' ').trim() && m.every((x, i) => Math.abs(x - n[i]) < 0.5);
+  };
+  const compare = (was, is, where) => {
+    const name = `${where} <${was.localName}${was.id ? ` id="${was.id}"` : ''}>`;
+    for (const a of PLACE) if (was.hasAttribute(a) && !same(was.getAttribute(a), is.getAttribute(a) ?? '')) return found.push(`${name} jumps when the script starts: ${a} was ${was.getAttribute(a).slice(0, 60)} and is ${is.getAttribute(a)?.slice(0, 60)}`);
+    if (was.style.transform && !same(was.style.transform, is.style.transform)) return found.push(`${name} jumps when the script starts: its transform was ${was.style.transform} and is ${is.style.transform}`);
+    const before = [...was.children], after = [...is.children];
+    // An empty group is filled by the script.
+    if (before.length && (before.length !== after.length || before.some((e, i) => e.localName !== after[i].localName))) return found.push(`${name} jumps when the script starts: it had ${before.length} shapes and has ${after.length}, or other ones`);
+    before.forEach((e, i) => compare(e, after[i], where));
+  };
+  const all = (doc) => [...doc.querySelectorAll('.piece')].map((p) => [...p.querySelectorAll('svg')].filter((s) => !s.parentElement.closest('svg')));
+  const now = all(document);
+  all(built).forEach((svgs, i) => svgs.forEach((svg, k) => { if (now[i]?.[k]?.getClientRects().length) compare(svg, now[i][k], `piece ${i + 1}, drawing ${k + 1}:`); }));
   return found;
 }
 
@@ -225,7 +255,7 @@ async function keyboard(page, say) {
   return reached;
 }
 
-async function look(browser, path, [width, height], pictures = true) {
+async function look(browser, path, [width, height], { pictures = true, glance = false } = {}) {
   const context = await browser.newContext({ viewport: { width, height } }), page = await context.newPage(), found = [];
   const say = (f) => { if (!found.includes(f)) found.push(f); };
   page.on('pageerror', (e) => say(`script error: ${e.message}`));
@@ -240,9 +270,10 @@ async function look(browser, path, [width, height], pictures = true) {
   const file = join(out, `${path.replaceAll('/', '-').replace(/\.html$/, '') || 'home'}-${width}`);
   await open();
   for (const f of await page.evaluate(faults)) say(f);
+  for (const f of await page.evaluate(jumps, await (await fetch(urlOf(path))).text())) say(f);
   if (pictures) { await page.evaluate(still); await picture(`${file}.png`); }
   let controls = 0, states = 0;
-  if (await page.locator('.piece').count()) {
+  if (!glance && await page.locator('.piece').count()) {
     controls = await keyboard(page, say);
     await open();
     const s = await page.evaluate(sweep, faults.toString());
@@ -282,10 +313,10 @@ await new Promise((done) => server.listen(0, 'localhost', done));
 let browser, failed = false;
 try {
   browser = await chromium.launch({ channel: 'chrome' });
-  const bad = (await look(browser, 'bad', WIDTHS[0], false)).found, missed = PLANTED.filter((p) => !bad.some((f) => f.includes(p)));
+  const bad = (await look(browser, 'bad', WIDTHS[0], { pictures: false })).found, missed = PLANTED.filter((p) => !bad.some((f) => f.includes(p)));
   if (missed.length) { console.error(`The check is broken. It missed: ${missed.join('; ')}\nIt found: ${bad.join('; ')}`); process.exitCode = 1; }
-  const queue = pages.flatMap((p) => WIDTHS.map((w) => [p, w])), results = [];
-  await Promise.all(Array.from({ length: AT_ONCE }, async () => { while (queue.length) { const [p, w] = queue.shift(); results.push(await look(browser, p, w)); } }));
+  const queue = pages.flatMap((p) => [...WIDTHS.map((w) => [p, w]), [p, GLANCE, { glance: true }]]), results = [];
+  await Promise.all(Array.from({ length: AT_ONCE }, async () => { while (queue.length) { results.push(await look(browser, ...queue.shift())); } }));
   results.sort((a, b) => a.path.localeCompare(b.path) || a.width - b.width);
   for (const r of results) {
     if (r.found.length) failed = true;

@@ -73,8 +73,8 @@ describe('of the whole vs of the rest (entries 52 and 53)', () => {
     for (const { which, want, trial } of contrastEvery) {
       const steps = first.contrastMethod(which, trial, want), answer = first.contrastMethod(which, 1, want)[2]!.caption.match(/<b>(\d+)<\/b>\.$/)![1]!;
       expect(steps[2]!.caption).toContain(`= <b>${answer}</b>.`);
-      for (const s of steps) {
-        expect(outside(corners(s.art), first.CONTRAST_FIGURE)).toEqual([]);
+      for (const [at, s] of steps.entries()) {
+        expect(outside(corners(s.art), { ...first.CONTRAST_FIGURE, h: first.contrastHigh(at) })).toEqual([]);
         sensible(s.art + s.caption);
       }
     }

@@ -21,19 +21,21 @@ const gross = mul(div(add(well.areas.mouth, well.areas.bottom), 2), 7), gap = su
 ---
 <Page theme="field" heading="How much earth?" title="How much earth? · Līlāvatī" description="A pit with sloping sides beside a straight box. Take the pit apart and see why its average sides are not enough.">
   <Field slot="scene" />
-  <div class="problem">
+  <div class="problem" id="entry-222">
     <p>A well is 12 cubits long and 10 wide at its mouth, half as much at the bottom, and 7 cubits deep. A cubit is about 45 cm. What volume of earth was dug out?</p>
-    <p class="goal">Compare the sloping pit to the average-sided box, then guess which holds more earth.</p>
   </div>
+  <p class="goal">Your goal: Compare the sloping pit with the average-sided box, then guess which holds more earth.</p>
   <Digging />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 222, adapted from Colebrooke (1817). <a href={link('/book/7#entry-222')}>From the book: Chapter 7, entry 222 →</a></p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 222. Retold from Colebrooke (1817). · <a href={link('/book/7#entry-222')}>From the book: Chapter 7, entry 222 →</a></p>
 
-  <h2>Bhāskara’s rule (entry 221)</h2>
-  <ol class="rule-steps">
-    <li>Find three areas: the mouth, the bottom, and (sum of lengths) × (sum of widths).</li>
-    <li>Add all three areas and divide by 6 to get the mean area.</li>
-    <li>Multiply the mean area by the depth to get the volume.</li>
-  </ol>
+  <details>
+    <summary>Read Bhāskara’s rule without playing (entry 221)</summary>
+    <ol class="rule-steps">
+      <li>Find three areas: the mouth, the bottom, and (sum of lengths) × (sum of widths).</li>
+      <li>Add all three areas and divide by 6 to get the mean area.</li>
+      <li>Multiply the mean area by the depth to get the volume.</li>
+    </ol>
+  </details>
 
   <h2>Why it works</h2>
   <p>The third area is four times the slice halfway down. So the rule weights the mouth once, the middle slice four times, and the bottom once (six slices total).</p>

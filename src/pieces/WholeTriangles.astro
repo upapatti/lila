@@ -10,7 +10,7 @@ const { part } = Astro.props;
 ---
 {part === 'picks' ? (
   <section class="piece split whole-triangles" id="whole-picks" aria-label="Make a triangle from two picks">
-    <p class="ask split-top" data-goal>{goalWords(goals[0]!)}</p>
+    <p class="ask split-top" data-goal hidden>{goalWords(goals[0]!)}</p>
     <svg class="scene" viewBox={`0 0 400 ${HIGH}`} aria-hidden="true">
       <rect width="400" height="190" fill="#dcebf7" />
       <path d="M0 130H400V190H0Z" fill="#f0dcb8" /><path d="M0 124H400V133H0Z" fill="#dfc191" />
@@ -41,7 +41,7 @@ const { part } = Astro.props;
   </section>
 ) : (
   <section class="piece split whole-triangles" id="whole-fit" aria-label="Fit a triangle to a given length">
-    <p class="ask split-top" data-goal>{fitGoal(fits[0]!)}</p>
+    <p class="ask split-top" data-goal hidden>{fitGoal(fits[0]!)}</p>
     <svg class="scene" viewBox={`0 0 400 ${FIT_HIGH}`} aria-hidden="true">
       <rect width="400" height={FIT_HIGH} fill="#faf0da" />
       <g data-art></g>
@@ -126,6 +126,7 @@ const { part } = Astro.props;
       one.sync();
       two.sync();
       $('[data-goal]').textContent = goalWords(goal);
+      $<HTMLElement>('[data-goal]').hidden = i === 0;
       steps = 0;
       update();
     });
@@ -155,9 +156,12 @@ const { part } = Astro.props;
       bar.input.valueAsNumber = fit.start;
       bar.sync();
       $('[data-goal]').textContent = fitGoal(fit);
+      $<HTMLElement>('[data-goal]').hidden = i === 0;
       update();
     });
     reveal(root);
     update();
+    // A link from the book opens on its own puzzle: entry 143 gives the hypotenuse.
+    if (location.hash === '#entry-143') root.querySelector<HTMLButtonElement>('[data-choice="1"]')!.click();
   }
 </script>

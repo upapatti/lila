@@ -29,7 +29,6 @@ const addUp = (n: number) => `1 + 2 + … + ${n}`;
 // ---- The frame ----
 
 export const SIZE = { x: 0, y: 0, w: 400, h: 350 };
-export const goal = 'The cubes in the bottom row are broken up and laid flat. Make the square frame fit: no gaps, none left over.';
 const FOOT = 26, GAP = 8, LID = 0.32;
 function plan(n: number) {
   const { min, max } = frames[n]!, tall = Math.max(max, Math.ceil(pour(n, min).total / min));

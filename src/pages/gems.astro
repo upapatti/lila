@@ -16,19 +16,21 @@ const p = prices(left, least), q = prices(left, whole);
 ---
 <Page theme="market" heading="The gift of gems" title="The gift of gems · Līlāvatī" description="Four jewellers give each other gems and end up equally rich. Find what each gem is worth, in a problem from Bhāskara's Līlāvatī.">
   <Market slot="scene" />
-  <div class="problem">
+  <div class="problem" id="entry-100">
     <p>Four jewellers hold 8 rubies, 10 sapphires, 100 pearls, and 5 diamonds. Each gives one of their gems to every other jeweller, leaving all four stocks worth the same. What is each gem’s price?</p>
-    <p class="goal">Step through the gift exchange, then set prices so all four totals match.</p>
   </div>
+  <p class="goal">Your goal: Step through the gift exchange, then set prices so all four totals match.</p>
   <Gems />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 100, adapted from Colebrooke (1817). <a href={link('/book/4#entry-100')}>From the book: Chapter 4, entry 100 →</a></p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 100. Retold from Colebrooke (1817). · <a href={link('/book/4#entry-100')}>From the book: Chapter 4, entry 100 →</a></p>
 
-  <h2>Bhāskara’s rule (entry 99)</h2>
-  <ol class="rule-steps">
-    <li>Multiply the gift size by the number of people, and subtract that from each stock.</li>
-    <li>Pick any number and divide it by each remainder to get the gem prices.</li>
-    <li>To guarantee whole numbers, pick the product (or a common multiple) of the remainders.</li>
-  </ol>
+  <details>
+    <summary>Read Bhāskara’s rule without playing (entry 99)</summary>
+    <ol class="rule-steps">
+      <li>Multiply the gift size by the number of people, and subtract that from each stock.</li>
+      <li>Pick any number and divide it by each remainder to get the gem prices.</li>
+      <li>To guarantee whole numbers, pick the product (or a common multiple) of the remainders.</li>
+    </ol>
+  </details>
 
   <h2>Why it works</h2>
   <p>Equals stay equal when you take the same amount from each. After the exchange, every jeweller holds one full set of all four gems plus leftover gems of their own kind.</p>

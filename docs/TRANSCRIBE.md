@@ -44,7 +44,7 @@ Page-number offsets:
    - `speaker`: who speaks in each part (verse, prose solution, named commentator, Colebrooke)
    - `sums`: exact mathematical checks (`+ - * / ^ ( ) sqrt( ) = < >`, exponents ≤ 20; bracket irrational roots like `"3676^2 < 13520000 < 3677^2"`), or `noSums` explaining why there is nothing to verify. For a printed misprint, put the **correct** arithmetic in `sums`, note the misprint in `editions`, and keep the transcribed text as printed.
    - `settled`, `editions`, `rulings`, and `open` as needed.
-6. **Rebuild and verify:** run `npm run text:build N -- --complete` (entries from missing 1817 pages require `"source": "banerji1893"` in both readings and an `open` note), inspect `npm run text:report N` for small differences where reading A may be wrong, and run `npm run check`.
+6. **Rebuild and verify:** run `npm run text:build N -- --complete` (entries from missing 1817 pages require `"source": "banerji1893"` in both readings and an `open` note), inspect `npm run text:report N` for small differences where reading A may be wrong, renew the locked hashes with `npm run readability:check -- --lock` if a reading changed, and run `npm run check`.
 
 ## Reading rules
 `src/text/format.ts` parses the conventions below verbatim into HTML—follow them exactly when editing readings.

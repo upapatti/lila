@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { frac } from '../maths/fraction.ts';
-import { BOTTOM, ROOM, SIZE, STEPS, answers, apart, bottomAt, bottomWords, drawing, goal, guess, method, solve, spokenScene, truth, unlocks } from './digging.ts';
+import { BOTTOM, ROOM, SIZE, STEPS, answers, apart, bottomAt, bottomWords, drawing, guess, method, solve, spokenScene, truth, unlocks } from './digging.ts';
 import { spoken } from './show.ts';
 import { corners, outside, words } from './drawn.ts';
 
@@ -22,7 +22,6 @@ describe('the guess', () => {
       expect(words(g.words)).not.toMatch(/490|472|17/);
     }
     expect(drawing(BOTTOM.start, false)).not.toMatch(/490|472/);
-    expect(goal).not.toMatch(/\d/);
   });
   it('says 490 against 472 1/2 for the right answer', () => {
     const g = guess(BOTTOM.start, 0);

@@ -11,7 +11,7 @@ const { part } = Astro.props, c = choices[0]!, own = choices[2]!, q = questions[
 ---
 {part === 'level' ? (
   <section class="piece split growing" id="growing-level" aria-label="Level the stairs of gifts">
-    <p class="ask split-top" data-goal set:html={goal(c)} />
+    <p class="ask split-top" data-goal hidden set:html={goal(c)} />
     <svg class="scene" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true"><g data-art></g><DragPoint name="line" fill="var(--leaf)" arrows="y" /></svg>
     <p class="sr" data-spoken></p>
     <div class="controls">
@@ -122,6 +122,7 @@ const { part } = Astro.props, c = choices[0]!, own = choices[2]!, q = questions[
       const at = settingAt(c, y);
       if (bar.input.disabled || at === bar.input.valueAsNumber) return;
       bar.input.valueAsNumber = at;
+      bar.sync();
       draw();
     });
     pour.addEventListener('click', () => {
@@ -142,11 +143,13 @@ const { part } = Astro.props, c = choices[0]!, own = choices[2]!, q = questions[
       c = numbers;
       bar.input.max = String(last(c.days));
       bar.input.valueAsNumber = opening(c.days);
+      bar.sync();
       bar.enable(true);
       pour.disabled = false;
       p.close();
       p.method.enable(false);
       p.$('[data-goal]').innerHTML = goal(c);
+      p.$('[data-goal]').hidden = c === choices[0];
       p.list(steps(c));
       draw();
     };
@@ -187,6 +190,7 @@ const { part } = Astro.props, c = choices[0]!, own = choices[2]!, q = questions[
       bar.input.min = String(q.min);
       bar.input.max = String(q.max);
       bar.input.valueAsNumber = q.start;
+      bar.sync();
       less!.setAttribute('aria-label', q.less);
       more!.setAttribute('aria-label', q.more);
       p.$('[data-goal]').textContent = q.goal;

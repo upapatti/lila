@@ -122,6 +122,7 @@ const first = pairs[0]!;
     }));
     // The guess comes first: the bamboo stands still until there is one.
     bar.input.valueAsNumber = NEAR;
+    bar.sync();
     bar.enable(false);
     $('[data-knob]').setAttribute('data-off', '');
     stepThrough(root, (i) => { const s = why(i); $('[data-why]').innerHTML = s.art; return s.caption; }).start(WHY);

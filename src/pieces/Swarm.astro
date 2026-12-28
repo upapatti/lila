@@ -6,7 +6,7 @@ import StepThrough from './controls/StepThrough.astro';
 import Verdict from './controls/Verdict.astro';
 import {
   CONTRAST_FIGURE, CONTRAST_NOTCHES, CONTRAST_SIZE, MOST,
-  contrastDrawing, contrastGoal, contrastOdd, contrastProblems, contrastSpoken, contrastTrialWords, guess, swarmSpoken,
+  contrastDrawing, contrastGoal, contrastHigh, contrastOdd, contrastProblems, contrastSpoken, contrastTrialWords, guess, swarmSpoken,
 } from './swarm.ts';
 import { swarm54 } from '../maths/supposition.ts';
 import { toNumber } from '../maths/fraction.ts';
@@ -135,13 +135,15 @@ const { first, notch, wants } = contrastProblems.lotuses;
     </details>
   </div>
   <div id="suppose-how" hidden>
-    <svg data-figure viewBox={`0 0 ${CONTRAST_FIGURE.w} ${CONTRAST_FIGURE.h}`} aria-hidden="true"></svg>
-    <StepThrough room="7.25rem" counted />
+    <svg data-figure viewBox={`0 0 ${CONTRAST_FIGURE.w} ${contrastHigh(0)}`} aria-hidden="true"></svg>
+    <StepThrough room="var(--room)" counted />
   </div>
 </section>
 )}
 
 <style is:global>
+  #suppose { --room: 7.25rem; }
+  @media (min-width: 60rem) { #suppose { --room: 3.5rem; } }
   #suppose .suppose-goal { margin: 0; font-weight: 600; }
   #suppose .verdict { min-height: 5.2rem; }
   #suppose .suppose-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
@@ -155,7 +157,7 @@ const { first, notch, wants } = contrastProblems.lotuses;
   import { reveal, slider, stepThrough, verdict } from './controls/controls.ts';
   import { beeScene } from './scene.ts';
   import {
-    type ContrastWhich, MOST, SIZE, contrastDrawing, contrastGoal, contrastGuess,
+    CONTRAST_FIGURE, type ContrastWhich, MOST, SIZE, contrastDrawing, contrastGoal, contrastGuess, contrastHigh,
     contrastMethod, contrastProblems, contrastSpoken, contrastTrialWords, guess, places, swarmSpoken,
   } from './swarm.ts';
 
@@ -227,6 +229,7 @@ const { first, notch, wants } = contrastProblems.lotuses;
     const size = slider(supposeRoot, 'suppose-trial', () => { silly = null; touched = true; update(); });
     const steps = stepThrough(supposeRoot, (at) => {
       const step = contrastMethod(which, trial(), want())[at]!;
+      $('[data-figure]').setAttribute('viewBox', `0 0 ${CONTRAST_FIGURE.w} ${contrastHigh(at)}`);
       $('[data-figure]').innerHTML = step.art;
       return step.caption;
     });
@@ -257,6 +260,7 @@ const { first, notch, wants } = contrastProblems.lotuses;
     odd$.forEach((b) => b.addEventListener('click', () => { const n = Number(b.dataset.odd); silly = silly === n ? null : n; touched = true; update(); }));
     want$.forEach((r) => r.addEventListener('change', open));
     $<HTMLButtonElement>('[data-reset]').addEventListener('click', () => { want$[0]!.checked = true; open(); });
-    choose('lotuses');
+    // A link from the book opens on its own problem.
+    choose(location.hash === '#entry-53' ? 'purse' : 'lotuses');
   }
 </script>

@@ -24,20 +24,22 @@ const rows = [
 ---
 <Page theme="leaf" heading="What zero does" title="What zero does · Līlāvatī" description="Division by zero in Bhaskara II's Lilavati: explore zero arithmetic, khahara (10/0), and why Bhaskara's puzzle giving 14 nearly matches modern limits.">
   <Leaves slot="scene" />
-  <div class="problem">
+  <div class="problem" id="entry-46">
     <p>A number is multiplied by 0. Half of what you have is added. That is multiplied by 3, and divided by 0. The end is 63. What was the number?</p>
-    <p class="goal">Send a starting number through the chain to reach 63, then replace both zeros with a tiny number z to see what stays constant.</p>
   </div>
+  <p class="goal">Your goal: Send a starting number through the chain so that it ends at 63.</p>
   <Zero part="puzzle" />
   <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 46. Retold from Colebrooke (1817). · <a href={link('/book/2#entry-46')}>From the book: Chapter 2, entry 46 →</a></p>
 
-  <h2>Bhāskara’s rule (entries 44–45)</h2>
-  <ol class="rule-steps">
-    <li>A number times 0 is 0.</li>
-    <li>If more steps follow, do not evaluate it yet: keep × 0 beside the number.</li>
-    <li>If ÷ 0 appears later, strike out both zeros and leave the number unchanged.</li>
-  </ol>
-  <p>The worked solution adds that astronomers often reckon this way. Modern arithmetic forbids this: a number times 0 is always 0, and <span class="sum">0 ÷ 0</span> has no value.</p>
+  <details>
+    <summary>Read Bhāskara’s rule without playing (entries 44–45)</summary>
+    <ol class="rule-steps">
+      <li>A number times 0 is 0.</li>
+      <li>If more steps follow, do not evaluate it yet: keep × 0 beside the number.</li>
+      <li>If ÷ 0 appears later, strike out both zeros and leave the number unchanged.</li>
+    </ol>
+    <p>The worked solution adds that astronomers often reckon this way. Modern arithmetic forbids this: a number times 0 is always 0, and <span class="sum">0 ÷ 0</span> has no value.</p>
+  </details>
 
   <h2>Shrink the zero</h2>
   <p>Put a small number, z, where the two zeros were, starting from {kept(4)[0]!.number.n}. Below it is a plain division, <span class="sum">10 ÷ z</span>.</p>

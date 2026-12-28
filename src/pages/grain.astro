@@ -27,13 +27,15 @@ const barley = heap(30, 'coarse'), rice = heap(36, 'bearded'), riceWall = leanin
   <Grain />
   <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entries 234 and 236–237. Retold from Colebrooke (1817). · <a href={link('/book/10#entry-234')}>From the book: Chapter 10, entry 234 →</a></p>
 
-  <h2>Bhāskara’s rule (entries 233 &amp; 235)</h2>
-  <ol class="rule-steps">
-    <li><strong>Find the height:</strong> for coarse grain, divide the distance around the base by 10 (60 ÷ 10 = {text(coarse.height)} cubits).</li>
-    <li><strong>Square one sixth of the base:</strong> divide 60 by 6 to get {text(coarse.sixth)}, then square it ({text(coarse.square)}).</li>
-    <li><strong>Multiply by the height:</strong> {text(coarse.square)} × {text(coarse.height)} = {text(coarse.content)} solid (cubic) cubits.</li>
-    <li><strong>Leaning heaps (entry 235):</strong> scale the curved edge to a full circle (× 2 wall, × 4 inner corner, × 4/3 outer corner). Find that volume, then divide back.</li>
-  </ol>
+  <details>
+    <summary>Read Bhāskara’s rule without playing (entries 233 &amp; 235)</summary>
+    <ol class="rule-steps">
+      <li><strong>Find the height:</strong> for coarse grain, divide the distance around the base by 10 (60 ÷ 10 = {text(coarse.height)} cubits).</li>
+      <li><strong>Square one sixth of the base:</strong> divide 60 by 6 to get {text(coarse.sixth)}, then square it ({text(coarse.square)}).</li>
+      <li><strong>Multiply by the height:</strong> {text(coarse.square)} × {text(coarse.height)} = {text(coarse.content)} solid (cubic) cubits.</li>
+      <li><strong>Leaning heaps (entry 235):</strong> scale the curved edge to a full circle (× 2 wall, × 4 inner corner, × 4/3 outer corner). Find that volume, then divide back.</li>
+    </ol>
+  </details>
 
   <h2>Why it works</h2>
   <p>A cone holds one third of a cylinder with the same floor and height (entry 221, <a href={link('/digging')}>How much earth?</a>). Using 3 as a rough value for π, the floor area equals three squares of side (circumference ÷ 6). One third of that stack leaves one square times the height. Because 3 is slightly smaller than π, this rough rule overestimates a true cone by about 4.7%.</p>

@@ -6,7 +6,7 @@ import Verdict from './controls/Verdict.astro';
 import { FIRST, HIGHEST, ROOM, SIZE, START, allShut, choice, door, doorName, goal, palace, place, questions } from './eight-doors.ts';
 ---
 <section class="piece split" id="doors" aria-label="Open the doors of the palace and count the ways">
-  <p class="ask split-top" data-goal>{goal(FIRST)}</p>
+  <p class="ask split-top" data-goal hidden>{goal(FIRST)}</p>
   <div class="doors-visual">
     <div class="palace" role="group" aria-label="The eight doors, from the north clockwise">
       <svg viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true">
@@ -101,6 +101,7 @@ import { FIRST, HIGHEST, ROOM, SIZE, START, allShut, choice, door, doorName, goa
   function ask() {
     now = allShut;
     $('[data-goal]').textContent = goal(q);
+    $<HTMLElement>('[data-goal]').hidden = q === FIRST;
     field.write({ guess: START });
     field.read();
     lead(false);

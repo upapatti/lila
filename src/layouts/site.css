@@ -93,6 +93,7 @@ button:disabled { opacity: 0.4; cursor: default; }
 :is([data-reveal], [data-first]):disabled { opacity: 1; border-style: dashed; background: none; color: var(--soft); }
 .reveal-wrap { display: grid; gap: 0.25rem; }
 .reveal-nudge { margin: 0; font-size: 0.9rem; color: var(--soft); }
+.reveal-wrap:has([aria-expanded='true']) .reveal-nudge { display: none; }
 /* A phone set to large text: rows of buttons go under each other, and words may break. An em here follows the reader's own text size, so a phone at its usual size never gets this. */
 @media (max-width: 19.5em) {
   .piece * { min-width: 0; }

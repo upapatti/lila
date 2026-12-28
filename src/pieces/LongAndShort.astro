@@ -15,7 +15,7 @@ interface Props { stanza?: boolean }
   </section>
 ) : (
   <section class="piece split" id="rhythms" aria-label="Tap out rhythms of six syllables and count them">
-    <p class="ask split-top" data-goal>{goal(FIRST)}</p>
+    <p class="ask split-top" data-goal hidden>{goal(FIRST)}</p>
     <div class="rhythm-visual">
       <div class="line" role="group" aria-label="The six syllables of the line">
         {Array.from({ length: SYLLABLES }, (_, i) => syllable(opening.now, i)).map((word, i) => <button type="button" data-syllable={i} class:list={[{ long: word === 'long' }]} aria-label={`Syllable ${i + 1}: ${word}`}><span class="mark" /><span data-word>{word}</span></button>)}
@@ -128,6 +128,7 @@ interface Props { stanza?: boolean }
     function ask() {
       made = { ...made, fresh: false };
       $('[data-goal]').textContent = goal(q);
+      $<HTMLElement>('[data-goal]').hidden = q === FIRST;
       field.write({ guess: START });
       field.read();
       lead(false);

@@ -15,21 +15,23 @@ const m = mix(LUMPS102)!, f = unknownFineness(KNOWN105, WEIGHT105, MIX105)!, w =
 ---
 <Page theme="mill" heading="Mixing gold" title="Mixing gold · Līlāvatī" description="Melt four lumps of gold together. Guess how fine the mix is, and test it on a balance, with a problem from Bhāskara's Līlāvatī.">
   <Mill slot="scene" numbered={false} />
-  <div class="problem">
+  <div class="problem" id="entry-102">
     <p>Lumps of gold weigh 10, 4, 2, and 4 māṣas (a small weight). Their fineness is 13, 12, 11, and 10 (higher means finer gold). Melted together, how fine is the mix?</p>
-    <p class="goal">Place the support where the beam will balance, then press Let go of the beam.</p>
   </div>
+  <p class="goal">Your goal: Place the support where the beam will balance, then press Let go of the beam.</p>
 
   <Gold />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 102, adapted from Colebrooke (1817). <a href={link('/book/4#entry-102')}>From the book: Chapter 4, entry 102 →</a></p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 102. Retold from Colebrooke (1817). · <a href={link('/book/4#entry-102')}>From the book: Chapter 4, entry 102 →</a></p>
 
-  <h2>Bhāskara’s rule (entry 101)</h2>
-  <ol class="rule-steps">
-    <li>Multiply each lump’s weight by its fineness, and add the products.</li>
-    <li>Divide by the total weight to get the fineness of the mix.</li>
-    <li>After refining, divide that same sum by the remaining weight (or new fineness) to find the other value.</li>
-  </ol>
-  <p>Three reverse rules handle hidden values. Subtract known products to find one hidden fineness (104), or divide the shortfall by the fineness gap for one hidden weight (106). For two hidden weights, swap the two gaps from the mix (108).</p>
+  <details>
+    <summary>Read Bhāskara’s rule without playing (entry 101)</summary>
+    <ol class="rule-steps">
+      <li>Multiply each lump’s weight by its fineness, and add the products.</li>
+      <li>Divide by the total weight to get the fineness of the mix.</li>
+      <li>After refining, divide that same sum by the remaining weight (or new fineness) to find the other value.</li>
+    </ol>
+    <p>Three reverse rules handle hidden values. Subtract known products to find one hidden fineness (104), or divide the shortfall by the fineness gap for one hidden weight (106). For two hidden weights, swap the two gaps from the mix (108).</p>
+  </details>
 
   <h2>Why it works</h2>
   <p>Weight times fineness measures the pure gold in each lump. Melting neither creates nor loses gold, so the products add up — and refining keeps the same gold in less weight.</p>

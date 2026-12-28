@@ -12,7 +12,7 @@ const tiles = Array.from({ length: 60 }, (_, i) => i - 20);
 ---
 {part === 'bend' ? (
   <section class="piece split chords" id="chords" aria-label="Bend a curve through the three chords we know">
-    <p class="ask split-top">Each post is a chord stood upright. Bend the curve until it touches all three tops.</p>
+    <p class="ask split-top">Each post is a chord stood upright.</p>
     <svg class="scene" viewBox={`0 0 400 ${HIGH}`} aria-hidden="true">
       <rect x="-400" width="1200" height={HIGH} fill="#f3e3c6" />
       <g data-art set:html={bending(0, null)} />

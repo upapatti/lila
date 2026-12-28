@@ -6,7 +6,7 @@ import { FIG, HIGH, QUESTION, REACH, START, WIDE, dividerName, drawing, gapX, go
 const first = START[13];
 ---
 <section class="piece split" id="digit-sum" aria-label="Move dividers in a row of beads to make numbers, and count the numbers">
-  <p class="ds-goal split-top" data-goal aria-live="polite">{goal('guess', 13)}</p>
+  <p class="ds-goal split-top" data-goal aria-live="polite" hidden>{goal('guess', 13)}</p>
   <div class="ds-stage">
     <div role="group" aria-label="Dividers">
       {first.map((gap, i) => <input type="range" class="sr" id={`ds-divider-${i + 1}`} data-divider={i} min="1" max="12" value={gap} aria-label={`${dividerName[i]} divider`} aria-valuetext={spoken(first, i, 13)} />)}
@@ -82,9 +82,16 @@ const first = START[13];
   let sum: Sum = 13, gaps = START[sum], stage: Stage = 'guess', steps = method(sum);
   const walk = stepThrough(root, (at) => { $('[data-figure]').innerHTML = steps[at]!.art; return steps[at]!.caption; });
 
+  /** The page itself gives the first goal, so the line inside the piece waits for the next one. */
+  function tell() {
+    const line = $<HTMLElement>('[data-goal]');
+    line.textContent = goal(stage, sum);
+    line.hidden = stage === 'guess';
+  }
+
   /** `stopped` is the divider that ran into something, if one did. */
   function draw(stopped = -1) {
-    $('[data-goal]').textContent = goal(stage, sum);
+    tell();
     $('[data-art]').innerHTML = drawing(gaps, sum, stopped >= 0);
     $('[data-words]').textContent = inWords(gaps, sum, stopped >= 0);
     inputs.forEach((e, i) => {
@@ -149,7 +156,7 @@ const first = START[13];
     const told = judge(i);
     stage = told.right ? 'done' : 'guess';
     say(told);
-    $('[data-goal]').textContent = goal(stage, sum);
+    tell();
     open.enable(true);
     for (const c of choices) { c.disabled = false; c.textContent = c.dataset.sum!; }
     $<HTMLElement>('[data-sum-hint]').hidden = true;

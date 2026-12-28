@@ -16,19 +16,21 @@ const each = all.quotients.map((q) => text(q));
 ---
 <Page theme="lake" heading="Four fountains" title="Four fountains · Līlāvatī" description="Four fountains fill a cistern at four speeds. Open them, and guess how long all four take together.">
   <Lake slot="scene" compact />
-  <div class="problem">
+  <div class="problem" id="entry-95">
     <p>Four fountains run into a cistern. Alone, they fill it in 1 day, ½ day, ⅓ day, and ⅙ day. Opened together, in what part of a day is it full?</p>
-    <p class="goal">Open fountains to test their speeds, then guess the time for all four together.</p>
   </div>
+  <p class="goal">Your goal: Open fountains to test their speeds, then guess the time for all four together.</p>
   <Cistern />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 95, adapted from Colebrooke (1817). <a href={link('/book/4#entry-95')}>From the book: Chapter 4, entry 95 →</a></p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 95. Retold from Colebrooke (1817). · <a href={link('/book/4#entry-95')}>From the book: Chapter 4, entry 95 →</a></p>
 
-  <h2>Bhāskara’s rule (entry 94)</h2>
-  <ol class="rule-steps">
-    <li>Write each fill time as a fraction of a day.</li>
-    <li>Divide each denominator by its numerator to get cisterns filled per day.</li>
-    <li>Add those speeds, then divide 1 by the sum.</li>
-  </ol>
+  <details>
+    <summary>Read Bhāskara’s rule without playing (entry 94)</summary>
+    <ol class="rule-steps">
+      <li>Write each fill time as a fraction of a day.</li>
+      <li>Divide each denominator by its numerator to get cisterns filled per day.</li>
+      <li>Add those speeds, then divide 1 by the sum.</li>
+    </ol>
+  </details>
 
   <h2>Why it works</h2>
   <p>Times don’t add, but speeds do. Flipping a time turns it into a speed: a fountain taking ⅓ day fills 3 cisterns in a full day.</p>

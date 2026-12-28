@@ -4,12 +4,12 @@ import Reveal from './controls/Reveal.astro';
 import Slider from './controls/Slider.astro';
 import StepThrough from './controls/StepThrough.astro';
 import Verdict from './controls/Verdict.astro';
-import { FAR, FIRST, MOST, OVER, ROOM, SCENE, SIZE, START, blockGoal, goal, sizes } from './stacked-sums.ts';
+import { FAR, FIRST, MOST, OVER, ROOM, SCENE, SIZE, START, blockGoal, sizes } from './stacked-sums.ts';
 interface Props { part: 'stairs' | 'pile' }
 const { part } = Astro.props, id = `stacked-${part}`;
 ---
 <section class="piece split stacked" id={id} aria-label={part === 'stairs' ? 'Push two staircases together into a rectangle' : 'Fill a block with piles of staircases'}>
-  <p class="ask split-top">{part === 'stairs' ? goal : blockGoal}</p>
+  {part === 'pile' && <p class="ask split-top">{blockGoal}</p>}
   {part === 'stairs'
     ? <svg class="scene" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true"><rect width="400" height={SIZE.h} fill="#fbf0d3" /><g data-art></g><DragPoint name="stairs" fill="var(--leaf)" arrows="x" /></svg>
     : <svg class="scene" viewBox={`0 0 ${SCENE.w} ${SCENE.h}`} aria-hidden="true"><rect width="400" height={SCENE.h} fill="#fbf0d3" /><g data-art></g></svg>}

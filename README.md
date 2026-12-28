@@ -19,7 +19,7 @@ npm run dev              # start local dev server at http://localhost:4321/
 npm run check            # verify English & Sanskrit corpora, type-check .ts/.astro, run tests, and build
 npm run build            # build static site into dist/
 npm run preview          # preview the built site locally
-npm run look             # Playwright check in local Chrome at 375 px and 1280 px
+npm run look             # Playwright check in local Chrome at 375, 1024 and 1280 px
 npm run text:build       # rebuild text/*.json from English readings and notes
 npm run sanskrit:build   # rebuild text/sanskrit/*.json from Sanskrit readings and notes
 ```
@@ -40,7 +40,7 @@ SITE_URL=https://upapatti.github.io SITE_BASE=/lila npm run build
 - `src/text/` — corpus compilers, formatting helpers, and Sanskrit metre checker
 - `text/` — compiled English (`text/*.json`) and Sanskrit (`text/sanskrit/*.json`) corpora, dual readings, notes, and `metre.csv`
 - `docs/` — architecture/editorial decisions (`DECISIONS.md`) and guides (`BUILD.md`, `TRANSCRIBE.md`, `SANSKRIT.md`)
-- `scripts/` — Playwright visual/a11y checker (`look.mjs`), scan setup (`setup.sh`), page renderer (`page.sh`), and `SHA256SUMS`
+- `scripts/` — Playwright visual/a11y checker (`look.mjs`), readability and corpus-hash check (`readability-check.mjs`, with its baseline and hashes), scan setup (`setup.sh`), page renderer (`page.sh`), and `SHA256SUMS`
 
 ## Source editions and optional PDF scans
 

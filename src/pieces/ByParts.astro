@@ -13,7 +13,7 @@ const product = products[0]!, square = squares[0]!;
 ---
 {part === 'rectangle' && (
   <section class="piece split by-parts" id="by-rectangle" aria-label="Multiply by cutting a rectangle in two">
-    <p class="ask split-top" data-goal>{productGoal(product)}</p>
+    <p class="ask split-top" data-goal hidden>{productGoal(product)}</p>
     <svg class="scene" viewBox={`0 0 400 ${RECT_HIGH}`} aria-hidden="true">
       <rect width="400" height={RECT_HIGH} fill="#f3e3bd" />
       <g data-art></g>
@@ -44,7 +44,7 @@ const product = products[0]!, square = squares[0]!;
 )}
 {part === 'square' && (
   <section class="piece split by-parts" id="by-square" aria-label="Square a number by moving a strip">
-    <p class="ask split-top" data-goal>{squareGoal(square)}</p>
+    <p class="ask split-top" data-goal hidden>{squareGoal(square)}</p>
     <div class="square-visual">
       <svg class="scene" viewBox={`0 0 400 ${SQUARE_HIGH}`} aria-hidden="true">
         <rect x="-400" width="1200" height={SQUARE_HIGH} fill="#f3e3bd" />
@@ -165,6 +165,7 @@ const product = products[0]!, square = squares[0]!;
       bar.input.valueAsNumber = c.start;
       bar.sync();
       $('[data-goal]').textContent = productGoal(c);
+      $<HTMLElement>('[data-goal]').hidden = c === products[0];
       clear();
       update();
     });
@@ -194,6 +195,7 @@ const product = products[0]!, square = squares[0]!;
       bar.input.valueAsNumber = c.start;
       bar.sync();
       $('[data-goal]').textContent = squareGoal(c);
+      $<HTMLElement>('[data-goal]').hidden = c === squares[0];
       update();
     });
     reveal(root);

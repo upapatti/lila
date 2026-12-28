@@ -2,14 +2,13 @@
 import Reveal from './controls/Reveal.astro';
 import Slider from './controls/Slider.astro';
 import Verdict from './controls/Verdict.astro';
-import { LARGEST, SIZE, TRY, VIEW, bars, drawing, goal, guesses, method, question } from './zero.ts';
+import { LARGEST, SIZE, TRY, VIEW, bars, drawing, guesses, method, question } from './zero.ts';
 // The page has two pieces: the puzzle with its zeros, and the same chain with a small number. The script connects both, so both must be on the page.
 interface Props { part: 'puzzle' | 'small' }
 const { part } = Astro.props;
 ---
 {part === 'puzzle' ? (
   <section class="piece split zero" id="zero-puzzle" aria-label="Find the number that ends as 63">
-    <p class="ask split-top">{goal}</p>
     <svg class="scene" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true" data-art set:html={drawing(TRY.start, 0)} />
     <p class="sr" data-spoken></p>
     <div class="controls">
@@ -112,6 +111,7 @@ const { part } = Astro.props;
       buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
       z.enable(true);
       z.input.valueAsNumber = LARGEST;
+      z.sync();
       draw();
     }));
     z.enable(false);

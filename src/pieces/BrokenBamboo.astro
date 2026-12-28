@@ -47,7 +47,7 @@ const label = { 'font-size': 15, 'font-weight': 700, stroke: '#fff', 'stroke-wid
   </div>
   <div id="bamboo-how" hidden>
     <svg viewBox={`0 0 320 ${roomFor(first)}`} data-squares aria-hidden="true"></svg>
-    <StepThrough room="6.75rem" counted />
+    <StepThrough room="var(--bb-room)" counted />
   </div>
 </section>
 
@@ -57,6 +57,8 @@ const label = { 'font-size': 15, 'font-weight': 700, stroke: '#fff', 'stroke-wid
   #bamboo .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
   #bamboo .choices button { padding: 0 0.4rem; font-size: 0.95rem; }
   #bamboo .choices [aria-pressed='true'] { background: var(--good); border-width: 2px; }
+  #bamboo { --bb-room: 7rem; }
+  @media (max-width: 36rem) { #bamboo { --bb-room: 10rem; } }
   #bamboo-how { max-width: 30rem; margin: 1rem auto 0; }
 </style>
 

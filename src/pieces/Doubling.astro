@@ -3,10 +3,10 @@ import Reveal from './controls/Reveal.astro';
 import Slider from './controls/Slider.astro';
 import StepThrough from './controls/StepThrough.astro';
 import Verdict from './controls/Verdict.astro';
-import { DAYS, GUESS, ROOM, SIZE, choices, guessGoal, guessWords, guessing } from './doubling.ts';
+import { DAYS, GUESS, ROOM, SIZE, choices, guessWords, guessing } from './doubling.ts';
 ---
 <section class="piece split" id="doubling" aria-label="Guess the total, then reach the last day by squaring">
-  <p class="ask split-top" data-goal>{guessGoal}</p>
+  <p class="ask split-top" data-goal hidden></p>
   <svg class="scene" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true" data-art set:html={guessing(GUESS.start)} />
   <p class="sr" data-words></p>
   <div class="controls">
@@ -63,7 +63,7 @@ import { DAYS, GUESS, ROOM, SIZE, choices, guessGoal, guessWords, guessing } fro
 
 <script>
   import { reveal, slider, stepThrough, verdict } from './controls/controls.ts';
-  import { type Choice, type Press, choices, climbGoal, climbWords, climbed, climbing, guessDone, guessGoal, guessStart, guessWords, guessing, judge, method, press, presses, thirty } from './doubling.ts';
+  import { type Choice, type Press, choices, climbGoal, climbWords, climbed, climbing, guessStart, guessWords, guessing, judge, method, press, presses, thirty } from './doubling.ts';
 
   const root = document.querySelector<HTMLElement>('#doubling')!;
   const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
@@ -91,7 +91,7 @@ import { DAYS, GUESS, ROOM, SIZE, choices, guessGoal, guessWords, guessing } fro
     bar.enable(true);
     give.disabled = false;
     give.textContent = 'See the thirty days';
-    $('[data-goal]').textContent = guessGoal;
+    $('[data-goal]').hidden = true;
     $('[data-words]').textContent = 'Day 1, 2 shells. Day 2, 4 shells. Day 3, 8 shells. Day 4, 16 shells.';
     say({ right: false, state: 'idle', words: guessStart });
     guess();
@@ -104,7 +104,6 @@ import { DAYS, GUESS, ROOM, SIZE, choices, guessGoal, guessWords, guessing } fro
     bar.enable(false);
     const finish = () => {
       art.innerHTML = thirty(g, 30);
-      $('[data-goal]').textContent = guessDone;
       say(judge(g));
       give.disabled = false;
       give.textContent = 'Now find it quickly';
@@ -139,6 +138,7 @@ import { DAYS, GUESS, ROOM, SIZE, choices, guessGoal, guessWords, guessing } fro
     if (!panel.hidden) show.click();
     times.textContent = `× ${c.by}`;
     $('[data-goal]').textContent = climbGoal(c);
+    $('[data-goal]').hidden = false;
     walk.start(steps.length);
     climb();
   }

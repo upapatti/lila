@@ -93,6 +93,8 @@ export function reveal(root: ParentNode) {
     const onInteract = (e: Event) => {
       const t = e.target;
       if (!(t instanceof Element) || t === button || t.closest('summary, [data-reveal]')) return;
+      // A click on the card or its picture is not a move.
+      if (!t.closest('input, button, select, [data-drag], [data-reach], [data-spout]')) return;
       promote();
       root.removeEventListener('input', onInteract);
       root.removeEventListener('change', onInteract);
@@ -137,8 +139,8 @@ export function dragPoint(root: ParentNode, name: string, moved: (x: number, y: 
   handle.addEventListener('pointerdown', (e) => {
     handle.setPointerCapture(e.pointerId);
     e.preventDefault();
-    handle.querySelector('[data-hint]')?.setAttribute('hidden', '');
-    root.querySelector('[data-hint]')?.setAttribute('hidden', '');
+    // A handle has its own arrows, or the piece draws one hint beside it. Another handle keeps its arrows.
+    (handle.querySelector('[data-hint]') ?? root.querySelector('[data-hint]'))?.setAttribute('hidden', '');
   });
   handle.addEventListener('pointermove', (e) => {
     if (!handle.hasPointerCapture(e.pointerId)) return;

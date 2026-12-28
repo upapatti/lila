@@ -4,13 +4,12 @@ import Reveal from './controls/Reveal.astro';
 import Slider from './controls/Slider.astro';
 import StepThrough from './controls/StepThrough.astro';
 import Verdict from './controls/Verdict.astro';
-import { BOARD, FIRST, ROOM, SIZE, frames, goal, sizes } from './squares-and-cubes.ts';
+import { BOARD, FIRST, ROOM, SIZE, frames, sizes } from './squares-and-cubes.ts';
 interface Props { part: 'cubes' | 'squares' }
 const { part } = Astro.props, { min, max, start } = frames[FIRST]!;
 ---
 {part === 'cubes' ? (
   <section class="piece split cubes" id="cubes" aria-label="Fit the cubes into a square frame">
-    <p class="ask split-top">{goal}</p>
     <svg class="scene" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true"><rect width={SIZE.w} height={SIZE.h} fill="#fbf0d3" /><g data-art></g><DragPoint name="side" fill="var(--leaf)" arrows="x" /></svg>
     <p class="sr" data-spoken></p>
     <div class="controls">

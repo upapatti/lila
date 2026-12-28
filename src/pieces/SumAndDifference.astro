@@ -12,7 +12,7 @@ const strip = strips[0]!, corner = corners[0]!;
 ---
 {part === 'strip' ? (
   <section class="piece split hidden-pair" id="strip" aria-label="Find two numbers from their sum and difference">
-    <p class="ask split-top" data-goal>{stripGoal(strip)}</p>
+    <p class="ask split-top" data-goal hidden>{stripGoal(strip)}</p>
     <svg class="scene" viewBox={`0 0 400 ${STRIP_HIGH}`} aria-hidden="true">
       <rect width="400" height={STRIP_HIGH} fill="#f3e3bd" /><path d={`M0 94H400M0 ${STRIP_HIGH - 6}H400`} stroke="#dcc28c" stroke-width="2" />
       <g data-art></g>
@@ -39,7 +39,7 @@ const strip = strips[0]!, corner = corners[0]!;
   </section>
 ) : (
   <section class="piece split hidden-pair" id="corner" aria-label="Find two numbers from their difference and the difference of their squares">
-    <p class="ask split-top" data-goal>{cornerGoal(corner)}</p>
+    <p class="ask split-top" data-goal hidden>{cornerGoal(corner)}</p>
     <svg class="scene" viewBox={`0 0 400 ${CORNER_HIGH}`} aria-hidden="true">
       <rect width="400" height={CORNER_HIGH} fill="#f3e3bd" /><path d={`M252 0V${CORNER_HIGH}`} stroke="#dcc28c" stroke-width="2" />
       <g data-art></g>
@@ -128,6 +128,7 @@ const strip = strips[0]!, corner = corners[0]!;
       bar.input.valueAsNumber = p.start(c);
       bar.sync();
       $('[data-goal]').textContent = p.goal(c);
+      $<HTMLElement>('[data-goal]').hidden = c === p.choices[0];
       $('[data-method]').setAttribute('viewBox', `0 0 320 ${p.high(c)}`);
       // New numbers are a new guess, so the method closes again.
       if (!panel.hidden) $<HTMLButtonElement>('[data-reveal]').click();

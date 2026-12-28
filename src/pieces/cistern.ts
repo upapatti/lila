@@ -34,7 +34,6 @@ const plus = (all: readonly Num[]) => all.map((x) => html(x)).join(' + ');
 /** Keeps a sum on one line. */
 const sum = (s: string) => `<span class="sum">${s}</span>`;
 
-export const goal = 'Tap the fountains to open them. How long will all four together take to fill the cistern?';
 export const opening = 'Open one, two or three, and see how long they take. The cistern is covered for all four until you try a guess.';
 
 const chosen = (times: readonly Frac[], open: readonly boolean[]) => times.filter((_, i) => open[i]);

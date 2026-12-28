@@ -19,25 +19,27 @@ const notes = power(2, 8).notes, up = [...notes].reverse().map((s) => s.value.n)
 ---
 <Page theme="leaf" heading="Long and short" title="Long and short · Līlāvatī" description="Tap six syllables between long and short, guess how many rhythms a line of verse can have, and see why each syllable doubles the number.">
   <Leaves slot="scene" />
-  <div class="problem">
+  <div class="problem" id="entry-113">
     <p>In Sanskrit verse, every syllable is long or short. A line in the gāyatrī metre has six syllables — how many rhythms can it form, in total and with 1, 2, … long syllables?</p>
-    <p class="goal">Tap syllables to test rhythms, then type your guess for the total and press Check.</p>
   </div>
+  <p class="goal">Your goal: Tap syllables to test rhythms, then type your guess for the total and press Check.</p>
   <LongAndShort />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 113, adapted from Colebrooke (1817). <a href={link('/book/4#entry-113')}>From the book: Chapter 4, entry 113 →</a></p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 113. Retold from Colebrooke (1817). · <a href={link('/book/4#entry-113')}>From the book: Chapter 4, entry 113 →</a></p>
 
-  <h2>Bhāskara’s rule (entries 113 &amp; 130–131)</h2>
-  <ol class="rule-steps">
-    <li><strong>By long syllables (113):</strong> apply the running row from <a href={link('/eight-doors')}>Eight doors</a> to pick which syllables are long.</li>
-    <li><strong>All rhythms at once (130–131):</strong> multiply 2 by itself for every syllable using the <a href={link('/doubling')}>squaring shortcut</a>.</li>
-  </ol>
+  <details>
+    <summary>Read Bhāskara’s rule without playing (entries 113 &amp; 130–131)</summary>
+    <ol class="rule-steps">
+      <li><strong>By long syllables (113):</strong> apply the running row from <a href={link('/eight-doors')}>Eight doors</a> to pick which syllables are long.</li>
+      <li><strong>All rhythms at once (130–131):</strong> multiply 2 by itself for every syllable using the <a href={link('/doubling')}>squaring shortcut</a>.</li>
+    </ol>
+  </details>
 
   <h2>Why it works</h2>
   <p>Each syllable has two choices (long or short), so every added syllable doubles the count — matching the sum across all long-syllable counts. This counts every possible pattern, not which rhythms poets actually use.</p>
   <p class="credit">Doubling reason from Gaṇeśa and others; rhythm columns and doubling diagrams are ours (see Sources).</p>
 
   <h2>A stanza of four lines</h2>
-  <p>An anuṣṭubh stanza has four 8-syllable lines (entry 132). How many stanzas have all four lines alike, only alternate lines alike, or unlike?</p>
+  <p id="entry-132">An anuṣṭubh stanza has four 8-syllable lines (entry 132). How many stanzas have all four lines alike, only alternate lines alike, or unlike?</p>
 
   <LongAndShort stanza />
 

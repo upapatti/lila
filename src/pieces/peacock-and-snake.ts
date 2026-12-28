@@ -1,5 +1,5 @@
 /** The peacock and the snake, entries 149 and 150: the drawing, the two paths, and the L that becomes a strip. */
-import { type Frac, type Num, div, equal, frac, toNumber } from '../maths/fraction.ts';
+import { type Frac, type Num, add, div, equal, frac, toNumber } from '../maths/fraction.ts';
 import { meeting, paths } from '../maths/peacock-and-snake.ts';
 import type { Point } from '../maths/triangle.ts';
 import { html as stacked, spoken, text } from './show.ts';
@@ -28,10 +28,14 @@ export function steps(pillar: number, snake: number) {
 export const stepAt = (x: number, parts: number) => Math.round(((x - X) / CUBIT) * parts);
 
 export const cubits = (x: Num) => `${text(x)} ${equal(x, 1) ? 'cubit' : 'cubits'}`;
+/** For words in HTML: a stacked fraction that doesn’t break, or a plain whole number. */
+const mixed = (x: Num) => (add(x, 0).d === 1n ? text(x) : html(x));
+const cubitsHtml = (x: Num) => `${mixed(x)} ${equal(x, 1) ? 'cubit' : 'cubits'}`;
 export const cubitsSpoken = (x: Num) => `${spoken(x)} ${equal(x, 1) ? 'cubit' : 'cubits'}`;
 export const setting = (pillar: number, snake: number) => `Pillar ${pillar} cubits high; snake ${snake} cubits from its hole. Drag the meeting point until both paths match.`;
 /** The peacock's path, as "15" or "about 20.1". */
 const flight = (p: { exact: Frac | null; tenths: bigint }) => (p.exact ? text(p.exact) : `about ${p.tenths / 10n}.${p.tenths % 10n}`);
+const flightHtml = (p: { exact: Frac | null; tenths: bigint }) => (p.exact ? mixed(p.exact) : flight(p));
 const flightSpoken = (p: { exact: Frac | null; tenths: bigint }) => (p.exact ? spoken(p.exact) : `about ${p.tenths / 10n}.${p.tenths % 10n}`);
 
 export function sceneSpoken(pillar: number, snake: number, at: Num): string {
@@ -41,9 +45,9 @@ export function sceneSpoken(pillar: number, snake: number, at: Num): string {
 
 export function guess(pillar: number, snake: number, at: Num, idle = false): { right: boolean; words: string; state: 'idle' | 'wrong' | 'right' } {
   const p = paths(pillar, snake, at);
-  if (p.longer === 'neither') return { right: true, state: 'right', words: `✓ They meet! The snake and the peacock each go ${cubits(p.snake)}. Open Show the method below.` };
-  if (idle) return { right: false, state: 'idle', words: `Starting at ${cubits(at)}: snake goes ${text(p.snake)}, peacock ${flight(p.peacock)}. Drag the point to make them equal.` };
-  const both = `The snake goes ${text(p.snake)} and the peacock ${flight(p.peacock)}.`;
+  if (p.longer === 'neither') return { right: true, state: 'right', words: `✓ They meet! The snake and the peacock each go ${cubitsHtml(p.snake)}. Open Show the method below.` };
+  if (idle) return { right: false, state: 'idle', words: `Starting at ${cubitsHtml(at)}: snake goes ${mixed(p.snake)}, peacock ${flightHtml(p.peacock)}. Drag the point to make them equal.` };
+  const both = `The snake goes ${mixed(p.snake)} and the peacock ${flightHtml(p.peacock)}.`;
   return { right: false, state: 'wrong', words: `${both} ${p.longer === 'peacock' ? 'The snake’s path is shorter, so it slips past before the peacock lands. Try nearer the hole.' : 'The peacock’s path is shorter, so it lands before the snake arrives. Try farther from the hole.'}` };
 }
 

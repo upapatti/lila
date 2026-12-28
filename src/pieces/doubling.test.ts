@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { daily, fewest, progression } from '../maths/doubling.ts';
 import { corners, outside, words } from './drawn.ts';
-import { DAYS, GUESS, ROOM, SIZE, type Choice, type Press, choices, climbGoal, climbWords, climbed, climbing, gifts, guessGoal, guessStart, guessWords, guessing, judge, method, moneyWords, now, passed, press, presses, thirty } from './doubling.ts';
+import { DAYS, GUESS, ROOM, SIZE, type Choice, type Press, choices, climbGoal, climbWords, climbed, climbing, gifts, guessStart, guessWords, guessing, judge, method, moneyWords, now, passed, press, presses, thirty } from './doubling.ts';
 
 const [book, triple, own] = choices as [Choice, Choice, Choice];
 const guesses = Array.from({ length: GUESS.max - GUESS.min + 1 }, (_, i) => GUESS.min + i);
@@ -21,7 +21,7 @@ describe('the guess', () => {
   it('entry 128: the printed total and money, only after the guess', () => {
     expect(moneyWords).toBe('104857 nishkas, 9 drammas, 9 paṇas, 2 kākiṇīs and 6 shells');
     expect(words(judge(4).words)).toBe('Far too low. The total passed your guess on day 13. In all he gives 2147483646 shells. As money that is 104857 nishkas, 9 drammas, 9 paṇas, 2 kākiṇīs and 6 shells.');
-    for (const g of guesses) expect(guessing(g) + guessGoal + guessStart).not.toMatch(/21474|104857|nishka/);
+    for (const g of guesses) expect(guessing(g) + guessStart).not.toMatch(/21474|104857|nishka/);
     expect(thirty(4, 30)).toContain('104857 nishkas,');
   });
   it('finds the day each guess was passed', () => {

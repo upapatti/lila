@@ -3,10 +3,9 @@ import Reveal from './controls/Reveal.astro';
 import Slider from './controls/Slider.astro';
 import StepThrough from './controls/StepThrough.astro';
 import Verdict from './controls/Verdict.astro';
-import { BOTTOM, GROUND, ROOM, SIZE, answers, goal } from './digging.ts';
+import { BOTTOM, GROUND, ROOM, SIZE, answers } from './digging.ts';
 ---
 <section class="piece split" id="digging" aria-label="A pit with sloping sides beside a straight box">
-  <p class="ask split-top">{goal}</p>
   <svg class="scene" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true">
     <rect width="400" height={SIZE.h} fill="#c9a877" /><rect width="400" height={GROUND} fill="#c3d293" />
     <path d="M0 8q20-4 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#adc27a" stroke-width="3" />
@@ -21,7 +20,7 @@ import { BOTTOM, GROUND, ROOM, SIZE, answers, goal } from './digging.ts';
       {answers.map((a, i) => <button type="button" data-answer={i} aria-pressed="false">{a}</button>)}
     </div>
     <Verdict />
-    <Reveal panel="digging-how" show="Take the pit apart" hide="Put it back together" locked="Guess a sloping pit to take it apart" />
+    <Reveal panel="digging-how" show="Take the pit apart" hide="Put it back together" locked="Pick an answer for a sloping pit to take it apart" />
   </div>
   <div class="how" id="digging-how" hidden>
     <svg viewBox={`0 0 ${ROOM.w} ${ROOM.h}`} data-method aria-hidden="true"></svg>
@@ -30,7 +29,6 @@ import { BOTTOM, GROUND, ROOM, SIZE, answers, goal } from './digging.ts';
 </section>
 
 <style is:global>
-  #digging .ask { margin: 0 0 0.5rem; font-weight: 600; }
   #digging .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
   #digging .choices button { padding: 0.35rem 0.3rem; line-height: 1.25; }
   #digging .choices [aria-pressed='true'] { background: var(--good); border-width: 2px; }

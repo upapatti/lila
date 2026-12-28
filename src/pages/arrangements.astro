@@ -14,19 +14,21 @@ const Column = (t: typeof two, places: number) => `${t.numbers} × ${t.digits} �
 ---
 <Page theme="leaf" heading="Every arrangement" title="Every arrangement · Līlāvatī" description="Swap digit tiles to make every number they can, then find the sum of all the numbers without adding them one by one.">
   <Leaves slot="scene" />
-  <div class="problem">
+  <div class="problem" id="entry-268">
     <p>Take the digits 3, 9, and 8. How many different numbers can you make by reordering all three — and what do all those numbers add up to?</p>
-    <p class="goal">Swap tiles to find every arrangement, then type their sum and press Check.</p>
   </div>
+  <p class="goal">Your goal: Tap two tiles to swap them. Find every arrangement, then type their sum and press Check.</p>
   <Arrangements />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 268, adapted from Colebrooke (1817). <a href={link('/book/13#entry-268')}>From the book: Chapter 13, entry 268 →</a></p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 268. Retold from Colebrooke (1817). · <a href={link('/book/13#entry-268')}>From the book: Chapter 13, entry 268 →</a></p>
 
-  <h2>Bhāskara’s rule (entries 267 &amp; 270)</h2>
-  <ol class="rule-steps">
-    <li><strong>Count the numbers:</strong> multiply 1 × 2 × 3 … up to the number of places. With repeated digits (entry 270), divide by the orderings of each repeated group.</li>
-    <li><strong>Find one column’s sum:</strong> multiply the count by the sum of the digits, then divide by the number of places.</li>
-    <li><strong>Add across places:</strong> write that column total once in each place — shifted one column each time — and add.</li>
-  </ol>
+  <details>
+    <summary>Read Bhāskara’s rule without playing (entries 267 &amp; 270)</summary>
+    <ol class="rule-steps">
+      <li><strong>Count the numbers:</strong> multiply 1 × 2 × 3 … up to the number of places. With repeated digits (entry 270), divide by the orderings of each repeated group.</li>
+      <li><strong>Find one column’s sum:</strong> multiply the count by the sum of the digits, then divide by the number of places.</li>
+      <li><strong>Add across places:</strong> write that column total once in each place — shifted one column each time — and add.</li>
+    </ol>
+  </details>
 
   <h2>Why it works</h2>
   <p>Every digit visits every column equally often. Fix 3 in the hundreds place, and 9 and 8 still have 2 orders — the same holds for every digit in every place.</p>

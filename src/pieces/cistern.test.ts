@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { equal, frac, sign, sub, toNumber } from '../maths/fraction.ts';
 import { together } from '../maths/cistern.ts';
 import { corners, outside, words } from './drawn.ts';
-import { BOOK, GUESS, ROOM, SIZE, STEPS, TANK, TIMES, averageAt, drawing, goal, guessAt, heightOf, inDays, inHours, isRight, judge, levelOf, method, opening, plain, said, spokenScene, startFor, timeOf } from './cistern.ts';
+import { BOOK, GUESS, ROOM, SIZE, STEPS, TANK, TIMES, averageAt, drawing, guessAt, heightOf, inDays, inHours, isRight, judge, levelOf, method, opening, plain, said, spokenScene, startFor, timeOf } from './cistern.ts';
 
 const settings = Array.from({ length: GUESS.max - GUESS.min + 1 }, (_, i) => GUESS.min + i);
 const position = (n: number, d: number) => settings.find((at) => equal(guessAt(at), frac(n, d)))!;
@@ -38,7 +38,7 @@ describe('the guess', () => {
   });
   it('gives nothing away while it is wrong', () => {
     for (const at of settings) if (!isRight(guessAt(at), BOOK)) expect(told(Number(guessAt(at).n), Number(guessAt(at).d))).not.toMatch(/\b12\b/);
-    expect(goal + opening + said(BOOK, [true, true, true, true], false)).not.toMatch(/\d/);
+    expect(opening + said(BOOK, [true, true, true, true], false)).not.toMatch(/\d/);
   });
 });
 

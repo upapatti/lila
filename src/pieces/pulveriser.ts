@@ -167,7 +167,7 @@ export function drawing(q: Question, result: Result, step: Step, before: Step | 
   };
   // The two sums that cut the answers down, or turn them round, stand right beside the top rung.
   if (notes && !extra) art += pairOfSums(notes, 20);
-  else art += text(FIRST, 20, 'the number') + text(SECOND - 8, 20, `how many ${q.b}s`);
+  else art += text(FIRST, 20, 'multiplier') + text(SECOND - 8, 20, `how many ${q.b}s`);
   if (extra) art += notes ? pairOfSums(notes, y(0) + tall + 17) : text((FIRST + SECOND) / 2, y(0) + tall + 17, `all three ÷ ${s.measure}`);
 
   list.forEach((r, row) => {

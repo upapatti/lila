@@ -14,7 +14,6 @@ const sum = (s: string) => `<span class="sum">${s}</span>`;
 
 /** The slider. It opens on the number that the commentary in Taylor's book tries. */
 export const TRY = { min: 1, max: 30, start: 4 } as const;
-export const goal = `Which number ends as ${GIVEN}? Try one.`;
 export const SIZE = { x: 0, y: 0, w: 400, h: 210 };
 /** How far a number has gone: 0 not sent, 1 to 4 the steps, 5 the zeros struck out. */
 export const DONE = 5;

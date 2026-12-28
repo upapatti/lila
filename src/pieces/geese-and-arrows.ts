@@ -118,11 +118,11 @@ export function guess(p: Problem, root: number, want = 2, idle = false): { right
   if (p.halfSwarm) {
     const s = swarm68(root), n = over(s.swarm), short = sign(s.left) < 0, right = equal(s.left, want);
     const cut = s.eightNinths.d === 1n ? '' : ' And no bee can be cut up.';
-    if (right) return { right, state: 'right', words: `✓ Solved! <b>${n} bees</b>. ${text(s.root)} and ${text(s.eightNinths)} go to the jasmine, and exactly ${want} stay at the lotus.` };
+    if (right) return { right, state: 'right', words: `✓ Solved! <b>${n} bees</b>. ${mixed(s.root)} and ${mixed(s.eightNinths)} go to the jasmine, and exactly ${want} stay at the lotus.` };
     if (idle) return { right, state: 'idle', words: `With ${n} bees, ${mixed(s.root)} and ${mixed(s.eightNinths)} go to the jasmine. That leaves ${short ? 'none' : mixed(s.left)} at the lotus. The goal is ${want}.` };
     if (short) return { right, state: 'wrong', words: `Too few bees. ${n} is not enough: the jasmine calls for ${mixed(sub(0, s.left))} more than there are.${cut}` };
     const way = sign(sub(s.left, want)) > 0 ? 'Too many' : 'Too few';
-    return { right, state: 'wrong', words: `${way} bees. ${text(s.root)} and ${text(s.eightNinths)} go to the jasmine, and ${over(s.left) === '0' ? 'none' : mixed(s.left)} stay at the lotus, not ${want}.${cut}` };
+    return { right, state: 'wrong', words: `${way} bees. ${mixed(s.root)} and ${mixed(s.eightNinths)} go to the jasmine, and ${over(s.left) === '0' ? 'none' : mixed(s.left)} stay at the lotus, not ${want}.${cut}` };
   }
   const t = trial(p.rule, root), right = t.close === 'on', wantText = over(p.rule.given), n = `${over(t.number)} ${p.unit}`;
   const roots = mixed(t.roots), share = mixed(t.share), left = mixed(t.result);

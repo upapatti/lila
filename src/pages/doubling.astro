@@ -17,19 +17,21 @@ const money = coins(book.sum.n), gifts = daily(2, 2, 30), same = daily(2, 1, 30)
 ---
 <Page theme="market" heading="Doubling every day" title="Doubling every day · Līlāvatī" description="Two shells today, four tomorrow, and double again for thirty days. Guess the total, then get there in a handful of steps by squaring.">
   <Market slot="scene" />
-  <div class="problem">
+  <div class="problem" id="entry-128">
     <p>A donor gives 2 cowry shells (the smallest unit of money) on day 1, and doubles the gift every day for 30 days. How many shells does he give in all?</p>
-    <p class="goal">Estimate the 30-day total, watch it grow, then reach day 30 in the fewest button presses.</p>
   </div>
+  <p class="goal">Your goal: Estimate the 30-day total, watch it grow, then reach day 30 in the fewest button presses.</p>
   <Doubling />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 128, adapted from Colebrooke (1817). <a href={link('/book/5#entry-128')}>From the book: Chapter 5, entry 128 →</a></p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 128. Retold from Colebrooke (1817). · <a href={link('/book/5#entry-128')}>From the book: Chapter 5, entry 128 →</a></p>
 
-  <h2>Bhāskara’s rule (entry 127)</h2>
-  <ol class="rule-steps">
-    <li>Start with the number of days. While above 0: if odd, subtract 1 and note <strong>multiply</strong>; if even, halve it and note <strong>square</strong>.</li>
-    <li>Read the notes from bottom to top, starting with the daily multiplier on the last note.</li>
-    <li>Subtract 1, divide by (multiplier − 1), and multiply by the first gift.</li>
-  </ol>
+  <details>
+    <summary>Read Bhāskara’s rule without playing (entry 127)</summary>
+    <ol class="rule-steps">
+      <li>Start with the number of days. While above 0: if odd, subtract 1 and note <strong>multiply</strong>; if even, halve it and note <strong>square</strong>.</li>
+      <li>Read the notes from bottom to top, starting with the daily multiplier on the last note.</li>
+      <li>Subtract 1, divide by (multiplier − 1), and multiply by the first gift.</li>
+    </ol>
+  </details>
 
   <h2>Why it works</h2>
   <p><strong>Squaring:</strong> six twos multiplied together, times itself, makes twelve twos. Squaring doubles the count and multiplying adds one, undoing the halving and subtracting on the way down.</p>

@@ -9,7 +9,7 @@ import { HIDES, NAMES, RANGE, ROOM, SIZE, drawing, goalOf, heldOf, puzzles, sett
 const first = puzzles.mix[0]!, setting = settingOf(first, first.start);
 ---
 <section class="piece split" id="gold" aria-label="Balance lumps of gold on a beam">
-  <p class="ask split-top" aria-live="polite" data-goal>{goalOf(first)}</p>
+  <p class="ask split-top" aria-live="polite" data-goal hidden>{goalOf(first)}</p>
   <svg class="scene" viewBox={`${SIZE.x} ${SIZE.y} ${SIZE.w} ${SIZE.h}`} aria-hidden="true">
     <g aria-hidden="true">
       <rect x="-600" width="1600" height="208" fill="#faecd6" />
@@ -142,6 +142,7 @@ const first = puzzles.mix[0]!, setting = settingOf(first, first.start);
       $(`[data-name="${i}"]`).textContent = names[i] ?? '';
     });
     $('[data-goal]').textContent = goalOf(p);
+    $<HTMLElement>('[data-goal]').hidden = p === puzzles.mix[0];
     $('[data-whose]').textContent = turn[hide] ? 'Now: our numbers' : `Now: the book’s numbers (${NAMES[hide].entry})`;
     steps.start(method(p).length);
     hold();

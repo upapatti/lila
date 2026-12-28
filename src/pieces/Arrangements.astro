@@ -7,7 +7,7 @@ import { FIELDS, FIG, HIGH, WIDE, drawing, goal, numbersOf, placeNames, read, se
 const { tiles } = sets[0]!, fallback = sets[1]!.tiles;
 ---
 <section class="piece split" id="arrangements" aria-label="Swap tiles to make numbers, and add the numbers up">
-  <p class="ar-goal split-top" data-goal>{goal('find', numbersOf(tiles).length)}</p>
+  <p class="ar-goal split-top" data-goal hidden>{goal('find', numbersOf(tiles).length)}</p>
   <div class="ar-stage" data-stage>
     <svg viewBox={`0 0 ${WIDE} ${HIGH}`} aria-hidden="true">
       <rect width={WIDE} height={HIGH} fill="#f6e6c0" /><path d={`M0 0H${WIDE}V70H0Z`} fill="#b07a4e" /><path d={`M0 64H${WIDE}V70H0Z`} fill="#8f5c36" />
@@ -95,6 +95,7 @@ const { tiles } = sets[0]!, fallback = sets[1]!.tiles;
   function draw() {
     const count = numbersOf(tiles).length, stageNow: Stage = solved ? 'done' : found.size === count ? 'add' : 'find';
     $('[data-goal]').textContent = goal(stageNow, count);
+    $<HTMLElement>('[data-goal]').hidden = stageNow === 'find';
     $('[data-art]').innerHTML = drawing(tiles, found, solved);
     $('[data-words]').textContent = inWords(tiles, found, solved);
     buttons.forEach((b, i) => {

@@ -165,12 +165,14 @@ const { part } = Astro.props;
       press(buttons, b);
       close();
       bar.input.valueAsNumber = OLD;
+      bar.sync();
       bar.enable(true);
       $('[data-knob]').removeAttribute('data-off');
       update();
     }));
     // The guess comes first: the wall stands still until there is one.
     bar.input.valueAsNumber = OLD;
+    bar.sync();
     bar.enable(false);
     $('[data-knob]').setAttribute('data-off', '');
     update();
@@ -224,5 +226,7 @@ const { part } = Astro.props;
     sharesBar.input.valueAsNumber = SHARES_SLIDER.first;
     loanBar.sync(); sharesBar.sync();
     update();
+    // A link from the book opens on its own trap.
+    if (location.hash === '#entry-93') tabs.find((b) => b.dataset.tab === 'shares')!.click();
   }
 </script>

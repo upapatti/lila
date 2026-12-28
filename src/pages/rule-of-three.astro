@@ -53,14 +53,17 @@ const list = (x: readonly Parameters<typeof text>[0][]) => `${x.slice(0, -1).map
   <RuleOfThree part="grain" />
   <p class="credit">Entry 78, retold from Colebrooke (1817). · <a href={link('/book/3#entry-78')}>From the book: Chapter 3, entry 78 →</a></p>
 
-  <h3>Bhāskara’s inverse rule (entry 74)</h3>
-  <p>First check which way the answer moves. When a smaller input makes the answer larger, reverse the rule. Multiply the middle by the <strong>first</strong> (100 × 7 = {text(h.product)}), then divide by the <strong>last</strong> ({text(h.product)} ÷ 5 = {text(h.answer)}).</p>
+  <details>
+    <summary>Read Bhāskara’s rule without playing (entry 74)</summary>
+    <p>First check which way the answer moves. When a smaller input makes the answer larger, reverse the rule. Multiply the middle by the <strong>first</strong> (100 × 7 = {text(h.product)}), then divide by the <strong>last</strong> ({text(h.product)} ÷ 5 = {text(h.answer)}).</p>
+  </details>
+
   <h3>Why it turns round</h3>
   <p>Here the total heap of grain never changes. Doubling the scoop size cuts the count in half, so the product (scoop size × count) stays fixed at 700 āḍhakas. Entry 75 lists three inverse cases—including prices by age (scene adapted from the original; see Sources), gold weight vs. purity, and re-measuring grain.</p>
   <p class="credit">Inverse wording: Sūryadāsa; the sliding-wall picture is ours—see Sources below.</p>
 
   <h2>Two traps in proportion</h2>
-  <p>Two trade puzzles still trip people up. One takes a percentage off the final total instead of the loan. The other splits joint profit equally instead of by stake.</p>
+  <p><span id="entry-89"></span><span id="entry-93"></span>Two trade puzzles still trip people up. One takes a percentage off the final total instead of the loan. The other splits joint profit equally instead of by stake.</p>
 
   <RuleOfThree part="traps" />
   <p class="credit">Entries 89 and 93, retold from Colebrooke (1817). Rules: <a href={link('/book/4#entry-87')}>entry 87</a> and <a href={link('/book/4#entry-92')}>entry 92</a>.</p>

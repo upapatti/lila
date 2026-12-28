@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { frac } from '../maths/fraction.ts';
 import { corners, outside, words } from './drawn.ts';
-import { DONE, LARGEST, SIZE, STAYS, TRY, VIEW, barWords, bars, decimal, drawing, goal, guesses, inWords, judge, method, sizes, told, waiting } from './zero.ts';
+import { DONE, LARGEST, SIZE, STAYS, TRY, VIEW, barWords, bars, decimal, drawing, guesses, inWords, judge, method, sizes, told, waiting } from './zero.ts';
 
 const broken = /NaN|undefined|Infinity|null/, tries = Array.from({ length: TRY.max }, (_, i) => i + 1), settings = sizes.map((_, i) => i);
 const seen = (svg: string) => [...svg.matchAll(/<text[^>]*>([^<]*)</g)].map((m) => m[1]);
@@ -26,7 +26,7 @@ describe('the puzzle', () => {
   });
   it('shows no end and no answer before the number is sent', () => {
     for (const n of tries) expect(seen(drawing(n, 0)).filter((s) => s === '?')).toHaveLength(4);
-    expect(`${goal} ${waiting(4)} ${seen(drawing(4, DONE)).join(' ')} ${judge(4).words}`).not.toMatch(/\b14\b/);
+    expect(`${waiting(4)} ${seen(drawing(4, DONE)).join(' ')} ${judge(4).words}`).not.toMatch(/\b14\b/);
   });
   it('writes the kept zero on each leaf, and strikes both out only at the end', () => {
     expect(seen(drawing(14, DONE))).toEqual(['start', '14', '× 0', '14', '×', '0', 'kept beside it', '+ its half', '21', '×', '0', '× 3', '63', '×', '0', '÷ 0', '63', '×', '0', '÷', '0', 'is 63']);

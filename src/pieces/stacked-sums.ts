@@ -30,7 +30,6 @@ function plan(n: number) {
   const u = Math.min(25, 360 / (n + FAR - OVER)), left = (400 - (n + FAR - OVER) * u) / 2 + FAR * u, floor = 139 + ((n + 1) * u) / 2 - 2;
   return { u, left, floor };
 }
-export const goal = 'Push the turned staircase to the right. Stop when the two make a rectangle with no gap.';
 
 export function drawing(n: number, gap: number) {
   const { u, left, floor } = plan(n), m = meeting(n, gap), top = floor - (n + 1) * u;

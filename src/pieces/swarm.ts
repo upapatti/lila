@@ -175,6 +175,8 @@ export const contrastDrawing = (which: ContrastWhich, trial: number, want: numbe
 
 /** The method: one bar for the trial, and one for the true number, cut in the same places. */
 export const CONTRAST_FIGURE = { x: 0, y: 0, w: 360, h: 178 };
+/** How high the figure is at a step. The first step has only the bar of the trial. */
+export const contrastHigh = (at: number) => (at === 0 ? 76 : CONTRAST_FIGURE.h);
 export function contrastMethod(which: ContrastWhich, trial: number, want: number): { art: string; caption: string }[] {
   const s = scaled(want, trial, leftOf[which]), heap = which === 'lotuses', thing = heap ? 'heap' : 'purse';
   const partsOf = (x: Frac) => {

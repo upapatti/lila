@@ -72,9 +72,10 @@ const hunt = hunts[0]!;
         <span>Pick</span>
         {picks.map((p, i) => <button type="button" data-pick={i} aria-pressed={i === OPENING ? 'true' : 'false'} aria-label={`${p.n}${p.d === 1n ? '' : `/${p.d}`}`}>{text(p)}</button>)}
       </div>
-      <div class="own">
-        <NumberField name="top" min={1} max={MOST} value={Number(picks[OPENING]!.n)}>Or use 1 to {MOST}:</NumberField>
-        <NumberField name="bottom" min={1} max={MOST} value={Number(picks[OPENING]!.d)}>over</NumberField>
+      <div class="own" role="group" aria-labelledby="pair-own">
+        <span id="pair-own">Or make a fraction from 1 to {MOST}:</span>
+        <NumberField name="top" min={1} max={MOST} value={Number(picks[OPENING]!.n)}>Top</NumberField>
+        <NumberField name="bottom" min={1} max={MOST} value={Number(picks[OPENING]!.d)}>Bottom</NumberField>
       </div>
       <dl class="work" data-work></dl>
       <dl class="checks" data-checks></dl>
@@ -124,7 +125,8 @@ const hunt = hunts[0]!;
   #pair-recipes .picks { grid-template-columns: 3.2rem repeat(5, 1fr); }
   #pair-recipes .recipes button { padding: 0; }
   #pair-recipes .picks button { padding: 0; font-size: 1.15rem; }
-  #pair-recipes .own { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  #pair-recipes .own { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+  #pair-recipes .own > span { flex-basis: 100%; }
   #pair-recipes .own input { width: 4rem; }
   /* Room for the longest working, so that what is under it stays where it is. */
   #pair-recipes .work > div { border-bottom: 1px solid var(--line); padding: 0.4rem 0; min-height: 7.9rem; }

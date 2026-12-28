@@ -29,7 +29,7 @@ const beesWants = problems.find((p) => p.entry === 68)!.wants!;
       </g>
     </symbol>
   </svg>
-  <p class="ask split-top" data-goal>{first.goal}</p>
+  <p class="ask split-top" data-goal hidden>{first.goal}</p>
   <svg class="scene" viewBox={`0 0 ${WIDE} ${HIGH}`} data-art aria-hidden="true" set:html={drawing(first, first.start)} />
   <p class="sr" data-spoken></p>
   <div class="controls">
@@ -107,6 +107,7 @@ const beesWants = problems.find((p) => p.entry === 68)!.wants!;
     $<HTMLElement>('[data-mode-bar]').hidden = !p.halfSwarm || w === Number(radios[0]!.value);
     $('[data-mode-want]').textContent = String(w);
     $('[data-goal]').textContent = goalText(p, w);
+    $<HTMLElement>('[data-goal]').hidden = p === problems[0];
     $('[data-whole]').textContent = p.whole;
     if (!panel.hidden) $<HTMLButtonElement>('[data-reveal]').click();
     steps.start(how.length);
@@ -129,5 +130,6 @@ const beesWants = problems.find((p) => p.entry === 68)!.wants!;
     const anchor = storyBox?.closest('.problem') ?? root;
     if (anchor.getBoundingClientRect().top < 0) anchor.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }));
-  choose(0);
+  // A link from the book opens on its own problem.
+  choose(Math.max(0, problems.findIndex((q) => location.hash === `#entry-${q.entry}`)));
 </script>

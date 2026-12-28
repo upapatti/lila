@@ -42,7 +42,6 @@ import Verdict from './controls/Verdict.astro';
   </div>
   <div id="tri-how" hidden>
     <svg viewBox="0 0 320 300" data-figure aria-hidden="true"></svg>
-    <p class="sr" data-figure-spoken></p>
     <Slider id="tri-slide" min={0} max={100} value={0} less="Slide back" more="Slide forward">Slide two triangles: <output data-slide-out>0%</output></Slider>
     <p data-caption aria-live="polite" class="tri-caption"></p>
   </div>
@@ -57,14 +56,13 @@ import Verdict from './controls/Verdict.astro';
 
 <script>
   import { dragPoint, reveal, slider, verdict } from './controls/controls.ts';
-  import { spokenOf } from './show.ts';
   import { drawing, figure, frame, guess, legAt, sceneSpoken, tenths } from './triangle.ts';
 
   const root = document.querySelector<HTMLElement>('#tri')!;
   const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
   const say = verdict(root);
   let touched = false;
-  let { unit } = frame(3, 4);
+  let { unit } = frame(3, 4), caption = '';
   const at = (sel: string, a: Record<string, number | string>) => { const e = $(sel); for (const k in a) e.setAttribute(k, String(a[k])); };
 
   function update() {
@@ -95,8 +93,8 @@ import Verdict from './controls/Verdict.astro';
     $('[data-slide-out]').textContent = `${pct}%`;
     slideBar.input.setAttribute('aria-valuetext', `${pct}%`);
     $('[data-figure]').innerHTML = f.art;
-    $('[data-caption]').innerHTML = f.caption;
-    $('[data-figure-spoken]').textContent = spokenOf(f.caption);
+    // Written only when it changes, because every write is read out.
+    if (f.caption !== caption) $('[data-caption]').innerHTML = caption = f.caption;
   }
 
   const rope = slider(root, 'tri-rope', () => { touched = true; update(); });

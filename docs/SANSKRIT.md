@@ -34,7 +34,7 @@ Never edit `text/sanskrit/F.json` by hand. Each file `F` is built from `readings
 1. **Dual independent readings:** two separate readers transcribe from 300 dpi page crops into `readings/F.a.json` and `readings/F.b.json` without seeing each other's output or the English text.
 2. **Build and rule:** run `npm run sanskrit:build F` to list word differences, unresolved doubts, and metre breaks. Inspect 300 dpi crops yourself and add rulings to `F.notes.json`. Any `*` (damaged/lost akṣara) requires a ruling: if traces, metre, and the English settle it, explain how in `why` and disclose it in `open`; otherwise leave it unresolved and note it explicitly.
 3. **Metre check and letter-by-letter audit:** `src/text/sanskrit.ts` flags metre failures, which helps catch shared reader errors, though it cannot detect look-alike consonants, `ला`/`लो`, or verses placed in `after`. Inspect every verse letter by letter against the scan and cross-check numbers/names against `text/N.json` only to locate places to re-inspect (never to alter printed letters).
-4. **Rebuild and verify:** run `npm run sanskrit:build F` and `npm run check`.
+4. **Rebuild and verify:** run `npm run sanskrit:build F`, renew the locked hashes with `npm run readability:check -- --lock`, and run `npm run check`.
 
 ### Notes (`text/sanskrit/F.notes.json`)
 - `rulings`: `{ "a": "…", "b": "…", "take": "…", "why": "…" }` matching the exact strings reported by the build.

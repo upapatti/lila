@@ -15,20 +15,22 @@ const line = doors.slice(0, 4).map((s, i) => `${i ? `${doors[i - 1]!.ways} \\tim
 ---
 <Page theme="court" heading="Eight doors, six tastes" title="Eight doors, six tastes · Līlāvatī" description="Open the doors of Bhāskara’s palace, guess how many ways there are, then count them with one running rule instead of a list.">
   <Court slot="scene" />
-  <div class="problem">
+  <div class="problem" id="entry-114">
     <p>A king’s octagonal palace has eight doors. In how many ways can 1, 2, 3, … or all 8 doors stand open?</p>
-    <p class="goal">Tap doors to test combinations, then guess how many ways exist and press Check.</p>
   </div>
+  <p class="goal">Your goal: Tap doors to test combinations, then guess how many ways exist and press Check.</p>
   <EightDoors />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 114, adapted from Colebrooke (1817). <a href={link('/book/4#entry-114')}>From the book: Chapter 4, entry 114 →</a></p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 114. Retold from Colebrooke (1817). · <a href={link('/book/4#entry-114')}>From the book: Chapter 4, entry 114 →</a></p>
 
-  <h2>Bhāskara’s rule (entries 110–112)</h2>
-  <ol class="rule-steps">
-    <li>Write the numbers from 8 down to 1 in the top row, and from 1 up to 8 underneath.</li>
-    <li>Step across: multiply by the top number and divide by the bottom number to get the running count for 1, 2, 3, … doors.</li>
-    <li>For the six tastes of entry 114 (sweet, pungent, astringent, sour, salt, bitter), start from 6 instead of 8.</li>
-  </ol>
-  <p>Bhāskara divides first and then multiplies; multiplying first gives the same counts without fractions. He applies this general rule to verse metres, building openings, music, and medical tastes.</p>
+  <details>
+    <summary>Read Bhāskara’s rule without playing (entries 110–112)</summary>
+    <ol class="rule-steps">
+      <li>Write the numbers from 8 down to 1 in the top row, and from 1 up to 8 underneath.</li>
+      <li>Step across: multiply by the top number and divide by the bottom number to get the running count for 1, 2, 3, … doors.</li>
+      <li>For the six tastes of entry 114 (sweet, pungent, astringent, sour, salt, bitter), start from 6 instead of 8.</li>
+    </ol>
+    <p>Bhāskara divides first and then multiplies; multiplying first gives the same counts without fractions. He applies this general rule to verse metres, building openings, music, and medical tastes.</p>
+  </details>
 
   <h2>Why it works</h2>
   <p>Opening doors one by one leaves one fewer choice each step — that gives the top row. Adding a third door to every pair hits each trio three times, since any of the three could come last.</p>

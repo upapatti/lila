@@ -91,7 +91,7 @@ export function judge(p: Puzzle, at: readonly number[], found: readonly string[]
     const both = `Weight times distance is ${html(left)} on each side.`;
     if (p.hide === 'mix') return { right: true, state: 'right', words: `✓ Solved! It balances, so the mix has fineness <b>${html(s.support)}</b>. ${both} Extra fineness on the right cancels what is under on the left.` };
     if (p.hide === 'fineness') return { right: true, state: 'right', words: `✓ Solved! It balances, so the ${p.weight} māṣas have fineness <b>${value}</b>. ${both}${equal(plainAverage(s.lumps)!, p.mixed) ? ` The plain average gives ${value} here too, but only by luck.` : ''}` };
-    const [low, high] = answerOf(p) as [Frac, Frac], ratio = keep(`${text(low)} to ${text(high)}`);
+    const [low, high] = answerOf(p) as [Frac, Frac], ratio = keep(`${html(low)} to ${html(high)}`);
     const pairs = found.includes(pair(at)) ? found : [...found, pair(at)];
     return { right: true, state: 'right', words: `✓ Solved! It balances with <b>${mashas(value)}</b> of fineness ${p.low} and <b>${html(at[1]!)}</b> of ${p.high}. ${pairs.length > 1 ? `There is no end to the right pairs, all in the ratio ${ratio}. Found so far: ${pairs.join('; ')}.` : `${both} Only the ratio is fixed, ${ratio}. Find another right pair.`}` };
   }
