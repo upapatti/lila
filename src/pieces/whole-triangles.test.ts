@@ -23,6 +23,8 @@ describe('two picks', () => {
   it('entry 146: opens on 1 and 2, wrong for every goal, and 2 and 3 give 13', () => {
     for (const g of goals) expect(guess(...FIRST, g, none).right).toBe(false);
     expect(words(guess(1, 2, goals[0]!, none).words)).toBe('The hypotenuse is 5, and you want 13. It is too short. Try larger picks.');
+    expect(words(guess(...FIRST, goals[0]!, none, true).words)).toBe('Picks 1 and 2 make the hypotenuse 5. The goal is 13.');
+    for (const g of goals) { const t = guess(...FIRST, g, none, true); expect(t.state).toBe('idle'); expect(words(t.words)).not.toMatch(/\b(too|not|try)\b/i); }
     for (const [p, q] of [[2, 3], [3, 2]] as const) expect(words(guess(p, q, goals[0]!, new Set([pairName(p, q)])).words)).toBe(`✓ Solved! Picks ${p} and ${q} give sides of 5, 12 and 13, all whole.`);
   });
   it('is right exactly for the pairs that reach the goal, in either order', () => {

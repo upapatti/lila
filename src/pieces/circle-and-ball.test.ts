@@ -42,6 +42,8 @@ describe('the wheel', () => {
       const d = rollDrawing(f, 1, w);
       expect(Math.abs(d.end - d.flag) < 1).toBe(rollGuess(f, 'done', w).right);
       expect(flagAt(d.handle[0])).toBe(f);
+      // The number stands clear of the handle's arrows, which reach 25 to each side.
+      expect(Math.abs(Number(new RegExp(`<text x="([\\d.]+)"[^>]*font-size="17"[^>]*>${f}<`).exec(d.art)![1]) - d.handle[0])).toBeGreaterThan(25);
     }
     expect([flagAt(-99), flagAt(999)]).toEqual([FLAG.min, FLAG.max]);
   });

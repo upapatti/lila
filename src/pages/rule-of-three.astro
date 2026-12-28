@@ -26,7 +26,7 @@ const list = (x: readonly Parameters<typeof text>[0][]) => `${x.slice(0, -1).map
 <Page theme="market" heading="The rule of three" title="The rule of three · Līlāvatī" description="Buy saffron, measure grain, and test two trade traps on loans and shared profit with Bhāskara's Līlāvatī.">
   <Market slot="scene" />
   <div class="problem" id="entry-71">
-    <p>Two and a half palas of saffron (a pala is a weight, about 40 g) cost 3/7 of a nishka (a gold coin). Say quickly, best of merchants: how much saffron do you get for 9 nishkas?</p>
+    <p>Two and a half palas of saffron (a pala is a small unit of weight) cost 3/7 of a nishka (a large unit of money). Say quickly, best of merchants: how much saffron do you get for 9 nishkas?</p>
   </div>
   <p class="goal">Your goal: Drag the handle or slide until you spend all 9 nishkas.</p>
 
@@ -56,7 +56,7 @@ const list = (x: readonly Parameters<typeof text>[0][]) => `${x.slice(0, -1).map
   <h3>Bhāskara’s inverse rule (entry 74)</h3>
   <p>First check which way the answer moves. When a smaller input makes the answer larger, reverse the rule. Multiply the middle by the <strong>first</strong> (100 × 7 = {text(h.product)}), then divide by the <strong>last</strong> ({text(h.product)} ÷ 5 = {text(h.answer)}).</p>
   <h3>Why it turns round</h3>
-  <p>Here the total heap of grain never changes. Doubling the scoop size cuts the count in half, so the product (scoop size × count) stays fixed at 700 āḍhakas. Entry 75 lists three inverse cases: working animals by age, gold weight vs. purity, and re-measuring grain (see Sources).</p>
+  <p>Here the total heap of grain never changes. Doubling the scoop size cuts the count in half, so the product (scoop size × count) stays fixed at 700 āḍhakas. Entry 75 lists three inverse cases—including prices by age (scene adapted from the original; see Sources), gold weight vs. purity, and re-measuring grain.</p>
   <p class="credit">Inverse wording: Sūryadāsa; the sliding-wall picture is ours—see Sources below.</p>
 
   <h2>Two traps in proportion</h2>

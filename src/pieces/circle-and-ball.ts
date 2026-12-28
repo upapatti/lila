@@ -73,8 +73,9 @@ export function rollDrawing(flag: number, turn: number, across: Frac) {
   const f = X0 + flag * UNIT;
   art += label(X0, ROAD + 32, 'start', 'middle', 13);
   art += line([f, ROAD], [f, ROAD + 46], `stroke="${INK}" stroke-width="2"`) + shape([[f, ROAD + 18], [f - 24, ROAD + 25], [f, ROAD + 32]], 'fill="var(--mark)"');
+  // Beside the handle, clear of its arrows.
   const near = flag > 24 ? -1 : 1;
-  art += label(f + near * 15, ROAD + 52, String(flag), near < 0 ? 'end' : 'start', 17);
+  art += label(f + near * 27, ROAD + 52, String(flag), near < 0 ? 'end' : 'start', 17);
   return { art, handle: [f, ROAD + 46] as const, end: x, flag: f };
 }
 

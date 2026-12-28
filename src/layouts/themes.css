@@ -58,6 +58,8 @@
   .piece.split > .how,
   .piece.split > [id$='-how'] { grid-column: 1 / -1; }
 }
+/* An opened panel spans both columns, so its figure needs a limit. This is the widest that any piece asks for, and a piece's own limit wins. */
+:where(.piece.split) :where(.how, [id$='-how']) :where(svg) { max-inline-size: 34rem; margin-inline: auto; }
 .tag { fill: #fff; fill-opacity: 0.92; }
 
 [data-theme='lake'] {
@@ -77,6 +79,9 @@
 .hero .lead { position: relative; max-width: 44rem; margin: 0 auto; padding: 0.2rem 1rem 0; font-size: 1.15rem; }
 /* On a phone, scale and frame the home scene so the kadamba tree, bees, broken bamboo and lotuses stay in view while keeping Start here cards above the fold. */
 @media (max-width: 44rem) {
-  .hero.tall { min-height: 14rem; }
-  .hero.tall svg { width: 93.33rem; height: 14rem; transform: translateX(calc(-50% + 11.5rem)); }
+  /* The treetop is 8rem above the bottom of the scene. Padding, not a fixed height, keeps the words above it however they wrap. */
+  .hero.tall { min-height: 0; padding-bottom: 8.6rem; }
+  .hero.tall svg { width: 80rem; height: 12rem; transform: translateX(calc(-50% + 9.85rem)); }
+  .hero.tall h1 { padding-top: 0.5rem; }
+  .hero.tall .lead { font-size: 1.05rem; line-height: 1.35; text-wrap: balance; }
 }

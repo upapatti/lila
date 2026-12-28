@@ -39,6 +39,18 @@ describe('the guess', () => {
     expect(guess(12, circle).words).toContain('stops short');
     expect(guess(14, circle).words).toContain('pokes past');
   });
+  it('sends the circle the right way: bigger from 12, smaller from 17', () => {
+    expect(guess(12, circle).words).toBe('The arrow stops short of the circle. Try a bigger circle.');
+    expect(guess(17, circle).words).toBe('The arrow pokes past the circle. Try a smaller circle.');
+  });
+  it('points towards the answer from every wrong setting, whatever is asked for', () => {
+    const more = { arrow: 'Try a larger arrow.', string: 'Make the string longer.', circle: 'Try a bigger circle.' };
+    const less = { arrow: 'Try a smaller arrow.', string: 'Make the string shorter.', circle: 'Try a smaller circle.' };
+    for (const q of questions) {
+      const places = range(q.low, q.high), answer = places.find((i) => guess(i, q).right)!;
+      for (const i of places) if (i !== answer) expect(guess(i, q).words, `${q.find} ${i}`).toContain((i < answer ? more : less)[q.find]);
+    }
+  });
   it('names the triangle when it is right', () => {
     expect(words(guess(2, arrow).words)).toContain('The arrow is 1 long. Shaded right triangle: half string 3, radius minus arrow 4, radius 5.');
     expect(words(guess(13, circle).words)).toContain('half string 6, radius minus arrow 2 1/2, radius 6 1/2.');

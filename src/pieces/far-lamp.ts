@@ -129,9 +129,11 @@ export function verdict(s: State, idle = false): { right: boolean; state: 'idle'
     const miss = a ? 1 : 0, names = ['first', 'second'] as const;
     return { right: false, state: 'wrong', words: `The ${names[1 - miss]} shadow fits — as it would for any flame along its dashed line. But the ${names[miss]} is ${html(long[miss]!)}, not ${marks[miss]}.` };
   }
+  const now = `This lamp makes shadows of <b>${html(long[0])}</b> and <b>${fingersHtml(long[1])}</b>. The measured ones are ${marks[0]} and ${marks[1]}.`;
+  if (idle) return { right: false, state: 'idle', words: `${now} Move the lamp to match them both.` };
   const [p, q] = long.map((x, i) => sign(sub(x, marks[i]!)));
   const why = p === q ? (p! > 0 ? 'Both are too long: the light comes in too flat.' : 'Both are too short: the light comes down too steeply.') : `The first is too ${p! > 0 ? 'long' : 'short'} and the second too ${q! > 0 ? 'long' : 'short'}.`;
-  return { right: false, state: idle ? 'idle' : 'wrong', words: `This lamp makes shadows of <b>${html(long[0])}</b> and <b>${fingersHtml(long[1])}</b>. The measured ones are ${marks[0]} and ${marks[1]}. ${why}` };
+  return { right: false, state: 'wrong', words: `${now} ${why}` };
 }
 /** For screen readers, which stumble over small fractions. */
 export const spokenUp = (up: number) => `${up / 2} cubits up`;

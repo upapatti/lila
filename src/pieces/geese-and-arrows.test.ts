@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { corners, outside, words } from './drawn.ts';
-import { FIGURE, HIGH, WIDE, drawing, goalText, guess, method, over, problems, size, spoken, spokenScene } from './geese-and-arrows.ts';
+import { FIGURE, HIGH, WIDE, drawing, goalText, guess, method, over, problems, size, spoken, spokenScene, startFor } from './geese-and-arrows.ts';
 
 const settings = problems.flatMap((p) => Array.from({ length: p.high - p.low + 1 }, (_, i) => [p, p.low + i] as const));
 const of = (entry: number) => problems.find((p) => p.entry === entry)!;
@@ -42,6 +42,19 @@ describe('the guess', () => {
     expect(said(68, 9, 2)).toBe('Too many bees. 9 and 144 go to the jasmine, and 9 stay at the lotus, not 2.');
     expect(said(68, 1, 2)).toContain('2 is not enough');
     expect(said(68, 2, 2)).toContain('And no bee can be cut up');
+  });
+  it('entry 68: every remainder opens on a guess that is not its answer', () => {
+    const p = of(68);
+    for (const want of p.wants!) expect(guess(p, startFor(p, want), want, true)).toMatchObject({ right: false, state: 'idle' });
+    expect(p.wants!.map((want) => startFor(p, want))).toEqual([9, 12, 9]);
+    for (const q of problems) if (q !== p) expect(startFor(q)).toBe(q.start);
+  });
+  it('opens calmly: what is there, and the goal', () => {
+    const opens = (entry: number, want?: number) => { const p = of(entry), g = guess(p, startFor(p, want), want, true); expect(g.state).toBe('idle'); return words(g.words); };
+    expect(opens(64)).toBe('With 36 geese, 21 walk ashore. That leaves 15. The goal is 2.');
+    expect(opens(68)).toBe('With 162 bees, 9 and 144 go to the jasmine. That leaves 9 at the lotus. The goal is 2.');
+    expect(opens(65)).toBe('676 + 234 = 910 tiles. The goal is 1240.');
+    for (const p of problems) for (const want of p.wants ?? [2]) expect(opens(p.entry, want)).not.toMatch(/\b(too|not|try)\b/i);
   });
   it('the others', () => {
     expect(said(66, 12)).toBe('✓ Solved! 144 geese. 120 leave for the lake and 18 go to the forest, and exactly 6 stay in the water.');

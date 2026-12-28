@@ -60,8 +60,9 @@ export function guess(at: number, best: number, c: Choice, idle = false): { righ
   const now = !equalRods && at === 0 ? `The figure is now 12 high, as in the book, and the area is exactly <b>${area.number}</b>.` : `The area is ${about(area, 'exactly ')}.`;
   const end = at !== c.low && at !== c.high ? '' : equalRods ? ' The rods are almost folded flat.' : at === c.low ? ' The 9 and the 13 are almost in one line, so this is as far as they go.' : ' The 12 and the 9 are almost in one line. Any further and that corner caves in.';
   const so = best === at ? 'That is the most so far.' : `The most so far is ${about(areaOf(shape(best, c))).replace(/<\/?b>/g, '')}.`;
-  if (isLargest(best, c)) return { right: false, state: 'wrong', words: `${now}${end} The most these rods can hold is ${about(areaOf(shape(best, c)), 'exactly ').replace(/<\/?b>/g, '')}.` };
-  return { right: false, state: 'wrong', words: `${now}${end} ${at === c.start && best === at ? 'No rod can stretch or shrink. Can the area?' : `${so} Can it hold more?`}` };
+  // Every shape is worth a look, so none of them counts as wrong.
+  if (isLargest(best, c)) return { right: false, state: 'idle', words: `${now}${end} The most these rods can hold is ${about(areaOf(shape(best, c)), 'exactly ').replace(/<\/?b>/g, '')}.` };
+  return { right: false, state: 'idle', words: `${now}${end} ${at === c.start && best === at ? 'No rod can stretch or shrink. Can the area?' : `${so} Can it hold more?`}` };
 }
 
 const INK = '#33221a', BASE = '#5b4030', RIGHT = '#2f6e49', TOP = '#2458a0', LEFT = '#a13d14', FIRST = '#8a2f6b', SECOND = '#17697a', GRAIN = '#f2bf55';

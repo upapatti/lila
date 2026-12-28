@@ -29,7 +29,7 @@ const rows = [
     <p class="goal">Send a starting number through the chain to reach 63, then replace both zeros with a tiny number z to see what stays constant.</p>
   </div>
   <Zero part="puzzle" />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, c. 1150, entry 46 (<a href={link('/book/2#entry-46')}>read the original</a>).</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 46. Retold from Colebrooke (1817). · <a href={link('/book/2#entry-46')}>From the book: Chapter 2, entry 46 →</a></p>
 
   <h2>Bhāskara’s rule (entries 44–45)</h2>
   <ol class="rule-steps">
@@ -45,8 +45,9 @@ const rows = [
   <Zero part="small" />
 
   <h2>Why it works — and where it stops</h2>
-  <p><strong><span class="sum">10 ÷ 0</span> on its own.</strong> Bhāskara leaves it as a fraction with zero below, 10/0. In his <cite>Vīja-gaṇita</cite>, <span class="sum">3 ÷ 0</span> is called infinite, and Gaṇeśa and Raṅganātha agree. As the divisor shrinks, the quotient grows without bound. Today we say <span class="sum">10 ÷ z</span> grows past every limit, while <span class="sum">10 ÷ 0</span> itself is undefined.</p>
+  <p><strong><span class="sum">10 ÷ 0</span> on its own.</strong> Bhāskara leaves it as a fraction with zero below, 10/0. In his <cite>Vīja-gaṇita</cite>, <span class="sum">3 ÷ 0</span> is called infinite. As the divisor shrinks, the quotient grows without bound. Today we say <span class="sum">10 ÷ z</span> grows past every limit, while <span class="sum">10 ÷ 0</span> itself is undefined.</p>
   <p><strong>Why the chain nearly works.</strong> Multiplying by z and dividing by z undo each other for every nonzero z. So the red bar stays at 18 no matter how small z gets. Bhāskara’s answer matches the modern limit as z approaches 0. At z = 0 itself, modern arithmetic leaves <span class="sum">0 ÷ 0</span> undefined because it cannot settle on one number.</p>
+  <p class="credit">Shrinking-divisor idea: the commentator Raṅganātha; the small number z and the modern limit are ours—see Sources below.</p>
 
   <h2>Bhāskara’s zero and ours</h2>
   <div class="scroll">
@@ -70,7 +71,7 @@ const rows = [
   </details>
   <Source entries={[44, 46]}>
     <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 44 to 46, pages 19 and 20. The solution to entry 46 says that 14 is found by inversion or by supposition. It gives the supposed number, 1, but not the steps in between. The {text(suppose(GIVEN).ends)} is ours.</p>
-    <p>What Gaṇeśa and Raṅganātha say about dividing by zero is in note 5 to entry 44. Gaṇeśa adds that the fraction doesn’t change when an ordinary number is added to it or taken away. He is also credited with note 6, which says that the zero is written beside the number.</p>
+    <p>What Gaṇeśa and Raṅganātha say about dividing by zero is in note 5 to entry 44. Both call the result infinite, and Raṅganātha’s reason is that the quotient grows as the divisor shrinks. Gaṇeśa adds that the fraction doesn’t change when an ordinary number is added to it or taken away. He is also credited with note 6, which says that the zero is written beside the number.</p>
     <p>Entry 46 also asks about ten. The 1817 and 1893 translations have “subtracting cipher” in that question, but their solution divides. John Taylor’s translation (Bombay, 1816, page 29) divides in the question too, and so does the Sanskrit printed in the 1893 edition. So we read it as ten divided by zero.</p>
     <p>Taylor’s pages 29 and 30 also give notes from commentaries. They strike out the two zeros, try 4, which ends as 18, and work backwards from {GIVEN}. A book of examples that he calls the “Udaharna” says that the quotient grows as the divisor shrinks.</p>
     <p>The <cite>Līlāvatī</cite> and its 1817 notes give no proof for striking out the zeros. The solution to <cite>Vīja-gaṇita</cite> entry 136 (page 214) says briefly that the multiplier and divisor are equal, so both vanish. The 1893 edition (pages 22 and 23) adds remarks in square brackets saying that striking out is not accurate because 0 ÷ 0 is indeterminate, that the half must be multiplied by 0 as well, and that Bhāskara introduces infinity in the <cite>Vīja-gaṇita</cite> (entry 15, page 137, with a shrinking-divisor note by Kṛṣṇa) rather than here.</p>

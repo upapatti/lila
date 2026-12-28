@@ -2,7 +2,7 @@
 import Reveal from './controls/Reveal.astro';
 import StepThrough from './controls/StepThrough.astro';
 import Verdict from './controls/Verdict.astro';
-import { FIG, HIGH, QUESTION, REACH, START, WIDE, dividerName, drawing, goal, options, spoken } from './digit-sum.ts';
+import { FIG, HIGH, QUESTION, REACH, START, WIDE, dividerName, drawing, gapX, goal, options, spoken } from './digit-sum.ts';
 const first = START[13];
 ---
 <section class="piece split" id="digit-sum" aria-label="Move dividers in a row of beads to make numbers, and count the numbers">
@@ -14,7 +14,7 @@ const first = START[13];
     <svg viewBox={`0 0 ${WIDE} ${HIGH}`} aria-hidden="true">
       <rect width={WIDE} height={HIGH} fill="#f6e6c0" />
       <g data-art set:html={drawing(first, 13)} />
-      {first.map((_, i) => <g class="ds-divider" data-post={i}><circle class="ds-ring" cy="20" r="14" /><path d="M0 20V84" stroke="#fff6dc" stroke-width="7" stroke-linecap="round" /><path d="M0 20V84" stroke="#8c3320" stroke-width="4" stroke-linecap="round" /><circle cy="20" r="10" fill="#8c3320" stroke="#fff" stroke-width="2" /><path d="M-4 16.5 -7.5 20-4 23.5M4 16.5 7.5 20 4 23.5" fill="none" stroke="#fff" stroke-width="1.6" /></g>)}
+      {first.map((gap, i) => <g class="ds-divider" data-post={i} style={`transform: translateX(${gapX(gap, 13)}px)`}><circle class="ds-ring" cy="20" r="14" /><path d="M0 20V84" stroke="#fff6dc" stroke-width="7" stroke-linecap="round" /><path d="M0 20V84" stroke="#8c3320" stroke-width="4" stroke-linecap="round" /><circle cy="20" r="10" fill="#8c3320" stroke="#fff" stroke-width="2" /><path d="M-4 16.5 -7.5 20-4 23.5M4 16.5 7.5 20 4 23.5" fill="none" stroke="#fff" stroke-width="1.6" /></g>)}
       <rect class="ds-reach" data-reach width={WIDE} height={REACH} fill="transparent" />
     </svg>
   </div>
@@ -44,7 +44,8 @@ const first = START[13];
   #digit-sum .ds-goal { margin: 0 0 0.75rem; font-weight: 600; min-height: 1.5rem; }
   #digit-sum .ds-stage { position: relative; width: calc(100% + 2rem); margin: 0 -1rem 0.75rem; }
   #digit-sum .ds-reach { cursor: ew-resize; touch-action: pan-y; display: block; } /* inline, it would ignore touch-action */
-  #digit-sum .ds-divider { transition: transform 0.12s ease-out; }
+  /* The dividers are drawn in their places, and glide only once the piece is running. */
+  #digit-sum.ready .ds-divider { transition: transform 0.12s ease-out; }
   #digit-sum .ds-ring { fill: none; stroke: none; }
   #digit-sum .ds-divider[data-focus='true'] .ds-ring { stroke: var(--leaf); stroke-width: 4; }
   #digit-sum .ds-ask { margin: 0 0 0.4rem; font-weight: 600; }
@@ -65,7 +66,7 @@ const first = START[13];
     #digit-sum .ds-how { --ds-room: 10.5rem; }
   }
   @media (max-width: 22rem) { #digit-sum .ds-goal { min-height: 4.5rem; } #digit-sum .ds-how { --ds-room: 12rem; } }
-  @media (prefers-reduced-motion: reduce) { #digit-sum .ds-divider { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { #digit-sum.ready .ds-divider { transition: none; } }
 </style>
 
 <script>
@@ -159,4 +160,5 @@ const first = START[13];
     start(Number(b.dataset.sum) as Sum);
   }));
   start(sum);
+  root.classList.add('ready');
 </script>

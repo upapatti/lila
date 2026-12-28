@@ -4,7 +4,8 @@
 //   SITE_BASE=/lila node scripts/look.mjs   check a build made with SITE_BASE
 //   node scripts/look.mjs --dev lotus   the same, from the dev server at localhost:4321, while a page is being made
 // It fails on script errors, missing files, sideways scrolling, labels in a drawing that are cut off or overlap,
-// skipped heading levels, invalid aria-level attributes, and controls that the keyboard can't reach or that do nothing.
+// skipped heading levels, invalid aria-level attributes, controls that the keyboard can't reach or that do nothing,
+// and answers that can't be opened. The -open pictures show every answer open, after a guess where the page asks for one.
 // Pictures go to tmp_files/look/: look at them, because nothing here can tell whether a page is clear.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -20,8 +21,9 @@ const AT_ONCE = 2;
 const BAD = `<!doctype html><title>bad</title><body style="margin:0"><h1>Bad</h1><h3 aria-level="2">Skip</h3><img src="/missing.png" alt=""><div style="width:3000px">wide</div>
 <section class="piece" style="width:300px;overflow:hidden"><p style="width:400px">too wide</p><svg width="200" height="60"><text x="10" y="30">one label</text><text x="14" y="32">another</text><text x="180" y="50">cut off here</text></svg>
 <input type="range" id="dead" min="0" max="5" value="2"><button id="deaf" type="button">Nothing</button><button id="lost" type="button" tabindex="-1">Out of reach</button>
-<button id="bare" type="button" style="outline:none" onclick="this.append('!')">No ring</button></section><script>throw new Error('planted')</script>`;
-const PLANTED = ['script error', 'missing file', 'scrolls sideways', 'overlap', 'cut off', 'runs over the edge', 'heading skips', 'aria-level', '#dead does nothing', '#deaf does nothing', '#lost can’t be reached', '#bare shows no focus'];
+<button id="bare" type="button" style="outline:none" onclick="this.append('!')">No ring</button>
+<button id="stuck" type="button" data-reveal aria-expanded="false" aria-controls="never" disabled>Locked</button><div id="never" hidden></div></section><script>throw new Error('planted')</script>`;
+const PLANTED = ['script error', 'missing file', 'scrolls sideways', 'overlap', 'cut off', 'runs over the edge', 'heading skips', 'aria-level', '#dead does nothing', '#deaf does nothing', '#lost can’t be reached', '#bare shows no focus', '#stuck stays locked'];
 
 const types = {
   '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml',
@@ -107,6 +109,66 @@ function sweep(source) {
   return { states, found: [...found] };
 }
 
+/** Runs in the page. Waits until nothing has moved for `quiet` ms: no transition that ends is running, and no script is still changing a piece. */
+async function still(quiet = 100) {
+  const now = () => [...document.querySelectorAll('.piece')].map((p) => p.innerHTML).join();
+  const moving = () => document.getAnimations().some((a) => a.playState === 'running' && Number.isFinite(a.effect?.getComputedTiming().endTime));
+  const began = performance.now();
+  for (let was = now(), since = began; performance.now() - began < 9000;) {
+    await new Promise((done) => setTimeout(done, 50));
+    const is = now(), at = performance.now();
+    if (is !== was || moving()) { was = is; since = at; } else if (at - since >= quiet) return true;
+  }
+  return false;
+}
+
+/** Runs in the page. Opens every answer, and returns what went wrong. A locked one is unlocked first, by using the piece's own controls as a visitor would. */
+async function openAnswers(source) {
+  const still = new Function(`return (${source})`)(), wrong = [];
+  for (const button of document.querySelectorAll('.piece [data-reveal]')) {
+    const piece = button.closest('.piece'), panel = document.getElementById(button.getAttribute('aria-controls')), who = `#${button.id || panel?.id}`;
+    // Not the drawer that changes the puzzle, which would only start it again.
+    const usable = (s) => [...piece.querySelectorAll(s)].filter((e) => !e.disabled && e.getClientRects().length && !e.closest('details, .mode-bar') && !panel.contains(e));
+    const used = new Set(), fresh = () => usable('button:not([data-reveal], [data-step])').filter((b) => !used.has(b));
+    const send = (e, type) => e.dispatchEvent(new Event(type, { bubbles: true }));
+    /** Clicks the buttons not used yet, guesses before the main button. When all are used it waits for slow answers, and then goes round again: some pieces have one button for every stage, or tiles that need several swaps. */
+    const press = async () => {
+      for (let rounds = 0; button.disabled;) {
+        const next = fresh().sort((a, b) => a.matches('.main') - b.matches('.main'))[0];
+        if (!next) {
+          await still(800);
+          if (fresh().length) continue;
+          if (!used.size || ++rounds > 6) return;
+          used.clear();
+          continue;
+        }
+        for (const f of usable('input[type=number]')) if (!f.value) { f.value = f.min || '1'; send(f, 'input'); }
+        used.add(next);
+        next.click();
+        await still();
+      }
+    };
+    if (button.disabled) await press();
+    for (const s of button.disabled ? usable('input[type=range]') : []) {
+      // One step first, then every place, until the answer opens or the slider wakes up another button.
+      const step = +s.step || 1, from = +s.value, places = [from + step, from - step];
+      for (let v = +s.min; v <= +s.max; v += step) places.push(v);
+      for (const v of places) {
+        if (!button.disabled || v < +s.min || v > +s.max) continue;
+        s.value = v;
+        send(s, 'input');
+        if (button.disabled && fresh().length) await press();
+      }
+    }
+    if (button.disabled) { wrong.push(`${who} stays locked, whatever is tried`); continue; }
+    await still();
+    if (button.getAttribute('aria-expanded') !== 'true') button.click();
+    if (button.getAttribute('aria-expanded') !== 'true' || panel.hidden || !panel.getClientRects().length) wrong.push(`${who} doesn’t open`);
+  }
+  if (!await still()) wrong.push('never comes to rest with the answers open');
+  return wrong;
+}
+
 const name = (e) => e.id ? `#${e.id}` : `“${(e.getAttribute('aria-label') ?? e.textContent ?? '').trim() || e.closest('label')?.textContent.trim() || e.tagName}”`;
 
 /** Goes through the page with Tab, and uses each control of a piece as it comes. */
@@ -178,7 +240,7 @@ async function look(browser, path, [width, height], pictures = true) {
   const file = join(out, `${path.replaceAll('/', '-').replace(/\.html$/, '') || 'home'}-${width}`);
   await open();
   for (const f of await page.evaluate(faults)) say(f);
-  if (pictures) await picture(`${file}.png`);
+  if (pictures) { await page.evaluate(still); await picture(`${file}.png`); }
   let controls = 0, states = 0;
   if (await page.locator('.piece').count()) {
     controls = await keyboard(page, say);
@@ -186,10 +248,13 @@ async function look(browser, path, [width, height], pictures = true) {
     const s = await page.evaluate(sweep, faults.toString());
     states = s.states;
     for (const [f, where] of s.found) say(`${f} (${where})`);
-    if (pictures) {
-      await open();
-      await page.evaluate(() => { for (const b of document.querySelectorAll('[data-reveal]')) b.click(); });
-      await picture(`${file}-open.png`);
+    await open();
+    if (await page.locator('.piece [data-reveal]').count()) {
+      for (const f of await page.evaluate(openAnswers, still.toString())) say(f);
+      if (pictures) {
+        await picture(`${file}-open.png`);
+        if (readFileSync(`${file}-open.png`).equals(readFileSync(`${file}.png`))) say('looks the same with its answers open');
+      }
     }
   }
   await context.close();

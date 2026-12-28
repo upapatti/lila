@@ -33,12 +33,12 @@ const beesWants = problems.find((p) => p.entry === 68)!.wants!;
   <svg class="scene" viewBox={`0 0 ${WIDE} ${HIGH}`} data-art aria-hidden="true" set:html={drawing(first, first.start)} />
   <p class="sr" data-spoken></p>
   <div class="controls">
+    <div class="mode-bar" data-mode-bar hidden>
+      <span>Your puzzle: leave <strong data-mode-want>{beesWants[0]}</strong> bees at the lotus.</span>
+      <button type="button" data-reset>Back to Bhāskara’s puzzle</button>
+    </div>
     <Slider id="geese-rows" min={first.low} max={first.high} value={first.start} less="Make the square one row smaller" more="Make the square one row bigger"><span data-whole>{first.whole}</span>: <output data-size>{size(first, first.start)}</output></Slider>
     <Verdict />
-    <fieldset class="choice" data-bees-left hidden>
-      <legend>Bees left at the lotus:</legend>
-      {beesWants.map((k) => <label><input type="radio" name="geese-bees-left" value={k} checked={k === beesWants[0]} />{k}</label>)}
-    </fieldset>
     <Reveal panel="geese-how" nudge="Try adjusting the square to match the target first." />
     <details class="puzzle-edit">
       <summary>More problems (6 in all)</summary>
@@ -46,6 +46,10 @@ const beesWants = problems.find((p) => p.entry === 68)!.wants!;
       <div class="choices" role="group" aria-labelledby="geese-other">
         {problems.map((p, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}>{p.button}</button>)}
       </div>
+      <fieldset class="choice" data-bees-left hidden>
+        <legend>Bhāskara asks for {beesWants[0]} bees at the lotus. Try another target:</legend>
+        {beesWants.map((k, i) => <label><input type="radio" name="geese-bees-left" value={k} checked={i === 0} />{i === 0 ? `${k} (as in the book)` : k}</label>)}
+      </fieldset>
     </details>
   </div>
   <div class="how" id="geese-how" hidden>
@@ -63,12 +67,13 @@ const beesWants = problems.find((p) => p.entry === 68)!.wants!;
   #geese .choices button { padding: 0.3rem 0.4rem; font-size: 0.9rem; line-height: 1.25; }
   #geese .choices [aria-pressed='true'] { background: var(--good); border-width: 2px; }
   @media (max-width: 36rem) { #geese .verdict { min-height: 7.5rem; } }
+  #geese .puzzle-edit .choice { margin-top: 0.75rem; }
   #geese .how { max-width: 30rem; margin: 1rem auto 0; width: 100%; }
 </style>
 
 <script>
   import { reveal, slider, stepThrough, verdict } from './controls/controls.ts';
-  import { drawing, goalText, guess, method, problems, size, spoken, spokenScene } from './geese-and-arrows.ts';
+  import { drawing, goalText, guess, method, problems, size, spoken, spokenScene, startFor } from './geese-and-arrows.ts';
 
   const root = document.querySelector<HTMLElement>('#geese')!;
   const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
@@ -91,33 +96,32 @@ const beesWants = problems.find((p) => p.entry === 68)!.wants!;
   const steps = stepThrough(root, (at) => { $('[data-method]').innerHTML = how[at]!.art; return how[at]!.caption; });
   reveal(root);
 
-  function choose(i: number) {
-    p = problems[i]!;
-    touched = false;
-    if (p.halfSwarm) radios[0]!.checked = true;
+  /** A new problem or a new target is a new guess: back to a start that is not the answer, with the method closed. */
+  function begin() {
     const w = want();
+    touched = false;
     how = method(p, w);
     [rows.input.min, rows.input.max] = [String(p.low), String(p.high)];
-    rows.input.valueAsNumber = p.start;
+    rows.input.valueAsNumber = startFor(p, w);
     rows.sync();
-    beesLeft.hidden = !p.halfSwarm;
-    if (storyBox) storyBox.textContent = p.story;
+    $<HTMLElement>('[data-mode-bar]').hidden = !p.halfSwarm || w === Number(radios[0]!.value);
+    $('[data-mode-want]').textContent = String(w);
     $('[data-goal]').textContent = goalText(p, w);
     $('[data-whole]').textContent = p.whole;
-    choices.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
-    // A new problem is a new guess, so the method closes.
     if (!panel.hidden) $<HTMLButtonElement>('[data-reveal]').click();
     steps.start(how.length);
     update();
   }
-  radios.forEach((r) => r.addEventListener('change', () => {
-    const w = want();
-    touched = true;
-    how = method(p, w);
-    $('[data-goal]').textContent = goalText(p, w);
-    steps.refresh();
-    update();
-  }));
+  function choose(i: number) {
+    p = problems[i]!;
+    radios[0]!.checked = true;
+    beesLeft.hidden = !p.halfSwarm;
+    if (storyBox) storyBox.textContent = p.story;
+    choices.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+    begin();
+  }
+  radios.forEach((r) => r.addEventListener('change', begin));
+  $<HTMLButtonElement>('[data-reset]').addEventListener('click', () => { radios[0]!.checked = true; begin(); });
   choices.forEach((b, i) => b.addEventListener('click', () => {
     if (b.getAttribute('aria-pressed') === 'true') return;
     choose(i);

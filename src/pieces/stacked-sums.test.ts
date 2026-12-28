@@ -6,6 +6,9 @@ const gaps = Array.from({ length: FAR - OVER + 1 }, (_, i) => OVER + i), counts 
 const all = [1, 2, 3, ...sizes];
 
 describe('two staircases', () => {
+  it('opens calmly', () => {
+    for (const n of sizes) { const g = guess(n, START, true); expect(g).toEqual({ right: false, state: 'idle', words: 'The two staircases are 5 columns apart. Together they can make one rectangle.' }); }
+  });
   it('starts on the numbers of entry 116, but not on the answer', () => {
     expect(FIRST).toBe(9);
     for (const n of sizes) { const g = guess(n, START); expect(g.right).toBe(false); expect(g.words).not.toMatch(/45|21|15/); }
@@ -39,6 +42,9 @@ describe('two staircases', () => {
 });
 
 describe('six piles', () => {
+  it('opens calmly', () => {
+    for (const n of sizes) expect(blockGuess(n, 1, true)).toEqual({ right: false, state: 'idle', words: 'The block has 1 pile of 6 so far. The first pile stands on the floor.' });
+  });
   it('stays inside the drawing', () => {
     for (const n of all) for (const c of counts) expect(outside(corners(blockDrawing(n, c)), SCENE)).toEqual([]);
     for (const n of all) for (const s of steps) expect(outside(corners(method(n, s).art), ROOM)).toEqual([]);

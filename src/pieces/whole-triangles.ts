@@ -42,8 +42,9 @@ export function guess(p: number, q: number, g: Goal, found: ReadonlySet<string>,
     const rest = all.length === 1 ? '' : left > 0 ? ` Two other picks give ${g.wanted} as well. Can you find them?` : ` You have found both pairs that give ${g.wanted}.`;
     return { right: true, state: 'right', words: `✓ Solved! Picks ${p} and ${q} give sides of <b>${text(t.side)}, ${text(t.upright)} and ${text(t.hypotenuse)}</b>, all whole.${rest}` };
   }
+  if (idle) return { right: false, state: 'idle', words: `Picks ${p} and ${q} make the ${g.length} ${text(now)}. The goal is ${g.wanted}.` };
   const hint = g.length === 'hypotenuse' ? `Try ${more > 0 ? 'larger' : 'smaller'} picks.` : more > 0 ? 'Move the picks farther apart.' : 'Bring the picks closer together.';
-  return { right: false, state: idle ? 'idle' : 'wrong', words: `The ${g.length} is ${text(now)}, and you want ${g.wanted}. It is too ${more > 0 ? 'short' : 'long'}. ${hint}` };
+  return { right: false, state: 'wrong', words: `The ${g.length} is ${text(now)}, and you want ${g.wanted}. It is too ${more > 0 ? 'short' : 'long'}. ${hint}` };
 }
 
 /** Screen-reader summary of the two-picks scene. */

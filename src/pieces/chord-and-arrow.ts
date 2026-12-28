@@ -51,7 +51,7 @@ export function guess(at: number, q: Question, idle = false): { right: boolean; 
   }
   const state = idle ? 'idle' : 'wrong';
   if (q.find === 'circle') {
-    return { right: false, state, words: f > 0 ? 'The arrow stops short of the circle. Try a smaller circle.' : 'The arrow pokes past the circle. Try a bigger circle.' };
+    return { right: false, state, words: f > 0 ? 'The arrow stops short of the circle. Try a bigger circle.' : 'The arrow pokes past the circle. Try a smaller circle.' };
   }
   if (q.find === 'arrow') {
     return { right: false, state, words: f < 0 ? 'The string ends stop inside the circle. Try a smaller arrow.' : 'The string ends stick outside the circle. Try a larger arrow.' };

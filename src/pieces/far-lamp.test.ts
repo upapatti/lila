@@ -20,6 +20,8 @@ describe('the guess', () => {
     // The start is not beside an answer.
     for (const s of every.filter(solved)) expect(Math.abs(s.away - AWAY.start) + Math.abs(s.up - UP.start)).toBeGreaterThan(4);
     expect(said(opening(0))).toBe('This lamp makes shadows of 2 2/5 and 7 1/5 fingers. The measured ones are 8 and 12. Both are too short: the light comes down too steeply.');
+    expect(words(verdict(opening(0), true).words)).toBe('This lamp makes shadows of 2 2/5 and 7 1/5 fingers. The measured ones are 8 and 12. Move the lamp to match them both.');
+    for (const set of sets) { const v = verdict(opening(set), true); expect(v.state).toBe('idle'); expect(words(v.words)).not.toMatch(/\b(too|not|try)\b/i); }
   });
   it('is right in one place only for each pair, and that is where the rule puts the lamp', () => {
     for (const set of sets) {

@@ -38,10 +38,11 @@ export const cutAt = (x: number, c: Strip) => Math.min(lastCut(c), Math.max(1, M
 
 export function stripGuess(at: number, c: Strip, idle = false): { right: boolean; state: 'idle' | 'wrong' | 'right'; words: string } {
   const s = cut(c.total, frac(at, c.parts), c.apart), pair = `${html(s.first)} and ${html(s.second)}`;
+  if (idle && s.close !== 'on') return { right: false, state: 'idle', words: `The parts are ${pair}: ${html(s.gap)} apart. The goal is ${c.apart} apart.` };
   const words = s.close === 'on' ? `That’s it. <b>${pair}</b> add up to ${c.total}, and they are ${c.apart} apart.`
     : equal(s.gap, 0) ? `Level. ${pair} are not apart at all, and they should be ${c.apart} apart.`
       : `${s.close === 'under' ? 'Too close' : 'Too far apart'}. ${pair} are ${html(s.gap)} apart, not ${c.apart}.`;
-  return { right: s.close === 'on', state: s.close === 'on' ? 'right' : idle ? 'idle' : 'wrong', words };
+  return { right: s.close === 'on', state: s.close === 'on' ? 'right' : 'wrong', words };
 }
 
 /** The strip with its cut, and its two parts laid one under the other. */
@@ -108,11 +109,12 @@ export const cornerAt = (x: number, y: number, c: Corner) =>
 export function cornerGuess(at: number, c: Corner, idle = false): { right: boolean; state: 'idle' | 'wrong' | 'right'; words: string } {
   const s = frac(at, c.parts), b = border(s, c.apart, c.squares);
   const sums = `${html(b.larger)} × ${html(b.larger)} is ${html(b.large)}, and ${html(s)} × ${html(s)} is ${html(b.small)}.`;
+  if (idle && b.close !== 'on') return { right: false, state: 'idle', words: `${sums} The L-shape holds ${html(b.left)} tiles. The goal is ${c.squares}.` };
   return {
     right: b.close === 'on',
-    state: b.close === 'on' ? 'right' : idle ? 'idle' : 'wrong',
+    state: b.close === 'on' ? 'right' : 'wrong',
     words: b.close === 'on' ? `That’s it: <b>${html(s)} and ${html(b.larger)}</b>. ${sums} The L-shape holds ${html(b.left)}.`
-      : `${b.close === 'under' ? 'Too few' : 'Too many'} tiles. ${sums} That leaves ${html(b.left)}, not ${c.squares}.`,
+      : `${b.close === 'under' ? 'Too few' : 'Too many'} tiles. ${sums} That leaves ${html(b.left)}, not ${c.squares}. Try ${b.close === 'under' ? 'larger' : 'smaller'} squares.`,
   };
 }
 

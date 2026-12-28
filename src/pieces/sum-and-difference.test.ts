@@ -20,6 +20,10 @@ describe('the strip', () => {
     expect(stripGuess(63, strip).right).toBe(true);
     expect(words(stripGuess(45, strip).words)).toBe('Too close. 45 and 56 are 11 apart, not 25.');
   });
+  it('opens calmly: what is there, and the goal', () => {
+    expect(words(stripGuess(strip.start, strip, true).words)).toBe('The parts are 20 and 81: 61 apart. The goal is 25 apart.');
+    for (const c of strips) { const g = stripGuess(c.start, c, true); expect(g.state).toBe('idle'); expect(words(g.words)).not.toMatch(/\b(too|not|try)\b/i); }
+  });
   it('has the same answer from either end, nowhere else, and never starts on it', () => {
     for (const c of strips) {
       const right = cuts.filter(([d, at]) => d === c && stripGuess(at, c).right).map(([, at]) => at);
@@ -60,9 +64,19 @@ describe('the strip', () => {
 describe('the L-shape', () => {
   it('entry 58: opens on 8 and 400, on a wrong size, and is right at 21 and 29', () => {
     expect([corner.apart, corner.squares]).toEqual([8, 400]);
-    expect(words(cornerGuess(corner.start, corner).words)).toBe('Too few tiles. 18 × 18 is 324, and 10 × 10 is 100. That leaves 224, not 400.');
+    expect(words(cornerGuess(corner.start, corner).words)).toBe('Too few tiles. 18 × 18 is 324, and 10 × 10 is 100. That leaves 224, not 400. Try larger squares.');
     expect(words(cornerGuess(21, corner).words)).toBe('That’s it: 21 and 29. 29 × 29 is 841, and 21 × 21 is 441. The L-shape holds 400.');
     expect(cornerGoal(corner)).not.toMatch(/21|29|50/);
+  });
+  it('points towards the answer from every wrong size', () => {
+    for (const c of corners) {
+      const answer = sides.find(([d, at]) => d === c && cornerGuess(at, c).right)![1];
+      for (const [d, at] of sides) if (d === c && at !== answer) expect(cornerGuess(at, c).words, `${c.apart}, ${at}`).toContain(at < answer ? 'Try larger squares.' : 'Try smaller squares.');
+    }
+  });
+  it('opens calmly: what is there, and the goal', () => {
+    expect(words(cornerGuess(corner.start, corner, true).words)).toBe('18 × 18 is 324, and 10 × 10 is 100. The L-shape holds 224 tiles. The goal is 400.');
+    for (const c of corners) { const g = cornerGuess(c.start, c, true); expect(g.state).toBe('idle'); expect(words(g.words)).not.toMatch(/\b(too|not|try)\b/i); }
   });
   it('has one right size for every choice, and never starts on it', () => {
     for (const c of corners) {

@@ -55,6 +55,10 @@ describe('levelling the stairs', () => {
       expect(d.art).not.toMatch(broken);
       expect(outside([...corners(d.art), d.handle, ...d.moves.map((m) => [m.x, m.y] as const)], SIZE)).toEqual([]);
       expect(settingAt(c, d.handle[1])).toBe(i);
+      // The number of the line stands clear of the handle's arrows, which reach 25 up and down, and of the awning.
+      const at = Number(/<text x="21.0" y="([\d.]+)"/.exec(d.art)![1]), top = at - 11;
+      expect(at < d.handle[1] - 25 || top > d.handle[1] + 25).toBe(true);
+      expect(top).toBeGreaterThan(21);
     }
   });
 });
@@ -73,6 +77,8 @@ describe('the stairs read backwards', () => {
     expect(words(told(questions[1]!, 23).words)).toBe('This march covers 83 yojanas. That is 3 too many.');
     expect(questions.map((q) => q.goal).join()).not.toMatch(/\b(6|18|22)\b/);
     for (const q of questions) expect(told(q, q.start).right).toBe(false);
+    expect(words(told(questions[0]!, 3, true).words)).toBe('These stairs hold 84 coins. The goal is 105.');
+    for (const q of questions) { const g = told(q, q.start, true); expect(g.state).toBe('idle'); expect(words(g.words)).not.toMatch(/\b(too|not|try)\b/i); }
   });
   it('stays inside the drawing at every setting', () => {
     for (const q of questions) for (let i = q.min; i <= q.max; i++) {

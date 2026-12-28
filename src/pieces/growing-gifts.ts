@@ -90,7 +90,9 @@ export function drawing(c: Numbers, at: number): { art: string; handle: readonly
     return { x: x(m.from) + dx, y: p.floor - (low + size) * p.k + dy };
   });
   v.over.forEach((o, i) => { art += pile(p, i + 1, l, l + toNumber(o) - (gone.get(i + 1) ?? 0), c, RED); });
-  art += `<line x1="${HANDLE}" y1="${y.toFixed(2)}" x2="396" y2="${y.toFixed(2)}" stroke="${TEAL}" stroke-width="2.5"/>` + label(HANDLE, y - 14, text(line), { fill: TEAL }) + dayNumbers(p, c.days, 242);
+  // The number of the line stands clear of the handle's arrows: above them, or below where the awning is in the way.
+  const number = y < 64 ? y + 38 : y - 28;
+  art += `<line x1="${HANDLE}" y1="${y.toFixed(2)}" x2="396" y2="${y.toFixed(2)}" stroke="${TEAL}" stroke-width="2.5"/>` + label(HANDLE, number, text(line), { fill: TEAL }) + dayNumbers(p, c.days, 242);
   if (v.isLevel) art += `<g class="after">${middleMark(p, c, 267)}</g>`;
   return { art, handle: [HANDLE, y], moves };
 }
@@ -146,7 +148,8 @@ export const sliderWords: Record<Kind, string> = { first: 'First gift:', increas
 
 export function told(q: Question, at: number, idle = false): { right: boolean; state: 'idle' | 'wrong' | 'right'; words: string } {
   const s = guessed(q, at), r = progression(s)!, off = sub(r.sum, q.sum), n = toNumber(off), hold = q.kind === 'increase' ? 'This march covers' : 'These stairs hold';
-  if (n) return { right: false, state: idle ? 'idle' : 'wrong', words: `${hold} ${inUnits(q, r.sum)}. That is ${html(n < 0 ? sub(0, off) : off)} too ${n < 0 ? 'few' : 'many'}.` };
+  if (n && idle) return { right: false, state: 'idle', words: `${hold} ${inUnits(q, r.sum)}. The goal is ${q.sum}.` };
+  if (n) return { right: false, state: 'wrong', words: `${hold} ${inUnits(q, r.sum)}. That is ${html(n < 0 ? sub(0, off) : off)} too ${n < 0 ? 'few' : 'many'}.` };
   if (q.kind === 'first') return { right: true, state: 'right', words: `Yes, <b>${coins(at)}</b>. Levelled, 105 coins are ${html(r.mean)} a day, and that is day 4. Go down 3 steps of 3 from there, and you are at ${at}.` };
   if (q.kind === 'increase') return { right: true, state: 'right', words: `Yes, <b>${html(reduced(at))}</b>, or ${sum('22 ÷ 7')}. Levelled, the way is ${html(r.mean)} a day, and that is day 4. It takes 3 equal steps to climb there from 2. (22/7 is exact here. It isn’t π.)` };
   return { right: true, state: 'right', words: `Yes, <b>${at} days</b>. Levelled, 360 coins are ${html(r.mean)} a day, and ${sum(`${at} × ${html(r.mean)} = 360`)}.` };

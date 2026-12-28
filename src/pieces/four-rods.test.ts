@@ -37,7 +37,7 @@ describe('the push', () => {
   });
   it('gives nothing away while the guess is wrong', () => {
     for (const c of choices) for (const at of range(c)) if (!isLargest(at, c)) {
-      expect(guess(at, at, c)).toMatchObject({ right: false });
+      expect(guess(at, at, c)).toMatchObject({ right: false, state: 'idle' });
       expect(said(at, c) + goal(c)).not.toMatch(/old rule|19800|square/);
     }
   });

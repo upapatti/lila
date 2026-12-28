@@ -94,7 +94,7 @@
   {
     "entry": 53,
     "kind": "example",
-    "plain": "A pilgrim gives 1/2 of his money at Prayāga, then 2/9 of what remains at Kāśī. Road taxes take 1/4 of what is left, and he gives 6/10 of what remains after that at Gayā.\nHe returns home with 63 nishkas (gold coins). How much money did he start with?",
+    "plain": "A pilgrim gives 1/2 of his money at Prayāga, then 2/9 of what remains at Kāśī. Road taxes take 1/4 of what is left, and he gives 6/10 of what remains after that at Gayā.\nHe returns home with 63 nishkas (a large unit of money). How much money did he start with?",
     "answer": "He started with 540 nishkas.\nStarting from 1, each step leaves 1/2 × 7/9 × 3/4 × 4/10 = 7/60. Multiplying 63 by 1 and dividing by 7/60 gives 540.\nThe book notes this can also be solved by fractional decrease (entry 33) or by working backwards (entry 47).",
     "speaker": "The verse is the author's text. The page does not say who wrote the statement and working below it. The section numbers in square brackets are printed as additions. The note is unsigned.",
     "sums": [

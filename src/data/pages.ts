@@ -78,7 +78,7 @@ export const catalog: readonly PageInfo[] = [
     traps: ['If one of the total and the difference is odd and the other even, the answers have halves.', 'The last line of 58 belongs to the next section.'],
   },
   {
-    slug: 'square-pairs', title: 'Squares, less one', part: 1, level: 'deeper', type: 'steps', theme: 'leaf', entries: to(59, 61),
+    slug: 'square-pairs', title: 'Squares, minus one', part: 1, level: 'deeper', type: 'steps', theme: 'leaf', entries: to(59, 61),
     blurb: 'Pick any number, and three recipes turn it into a pair whose squares, added or subtracted, are one more than a square.',
     start: 'A hunt for the number that goes with 3/2, then with 9/4. It is 1 both times (59-60).',
     why: 'With 1 as the smaller number, one check can’t fail, and the other needs two squares that differ by 2. A rectangle of area 2, bent round a corner, is the border between them. In the third recipe the larger square is 1 and two more squares, and the smaller is twice the product of their roots.', reasonIn: 'note 1 to 61, signed Rang., for the third recipe. The border and its rectangle are drawn in Vija-ganita 148. Using them on this problem is ours. Vija-ganita 194 solves it another way, by the affected square',
@@ -130,7 +130,7 @@ export const catalog: readonly PageInfo[] = [
   },
   {
     slug: 'whole-triangles', title: 'Exact triangles', part: 2, level: 'core', type: 'figure', theme: 'court', entries: to(139, 146), uses: ['triangle'],
-    blurb: 'Pick any two numbers and get a right triangle with no roots left over. Then fit one to a side you are given.',
+    blurb: 'Pick any two numbers and get a right triangle whose sides are all exact, with no square roots. Then fit one to a side you are given.',
     start: 'Picks of 1 and 2, which give 4, 3 and 5 (146). Then the side 12 (141) and the hypotenuse 85 (143).',
     why: 'The square of p² + q² is the square of p² − q² plus the square of 2pq. The rules of 139, 142 and 144 enlarge such a triangle. The rule of 140 splits the square of the side into a sum times a difference.', reasonIn: 'the notes to 139, 142, 144 and 145, and the Vija-ganita, 148 and 150',
     traps: ['A pick of 1 makes the rule of 139 divide by zero, and equal picks in 145 leave no side.', 'A note to 139 has a slip in 1817.', '143 and 144 give the same triangles with the legs swapped.', '146 names the legs the other way round from the rule in 145.', 'Two of the five rules start from a side and two from the hypotenuse. Lead with 145, and keep the rest short.'],
@@ -209,7 +209,7 @@ export const catalog: readonly PageInfo[] = [
   // Part 3. The rest of the pulveriser, and counting
   {
     slug: 'endless-answers', title: 'Endless answers', part: 3, level: 'deeper', type: 'steps', theme: 'mill', entries: [259, ...to(261, 263)], uses: ['pulveriser'],
-    blurb: 'Take something off one side of a true sum. What must come off the other side?',
+    blurb: 'An equation balances. Take something off one side. What must come off the other?',
     start: '17 × 35 + 5 = 15 × 40, five times the answer for 1 (263): 7 and 8. Take 15 off the 35, and find what must come off the 40. The smallest pair is 5 and 6.',
     why: 'Multiplying the whole sum by 5 keeps it true. Adding the divisor to the multiplier adds the dividend to the quotient.', reasonIn: 'Krishna’s notes to the Vija-ganita (64 and 71). The editor of the 1893 edition gives them in algebra. The notes to the Lilavati give none',
     traps: ['Both must be cut down the same number of times. That rule (258) is filed with the pulveriser, but its example, 259, is here, so explain it here.', 'In 259 one quotient is −6. 1817 prints the minus sign as a dot over the 6 the first time, and leaves it out the second time.', '261 has a rule found in only one copy of the text.'],
@@ -290,7 +290,7 @@ export const catalog: readonly PageInfo[] = [
   },
   {
     slug: 'rule-of-three', title: 'The rule of three', part: 5, level: 'core', type: 'proportion', theme: 'market', entries: [...to(70, 78), 89, 93],
-    blurb: 'If this much costs that, what does the rest cost? Plus inverse proportions, loans and shared profit.',
+    blurb: 'If this much costs that, what does the rest cost? Then try a smaller scoop, a loan and a shared profit.',
     start: 'Saffron: 2½ palas for 3/7 of a nishka, and 9 nishkas to spend (71). Also grain (78), a loan (89) and three traders (93).',
     why: 'Two amounts keep the same ratio, or the same product. Ask first which one it is, and what the percentage or share belongs to.', reasonIn: 'notes 3 and 5 to 75 (Gangadhara and Suryadasa), for which way two of the cases go. Note 2 to 92 for sharing a pool',
     traps: ['76 prices an enslaved girl by her age. Say so in the sources, and use the grain measures of 78 or the ox for the piece (D6).', 'Bring the first and last terms to the same unit (73).', 'Price by age is the book’s assumption, not a law.', 'A valla is 3 guñjas (Taylor 1816, page 1; 1893 Sanskrit), not 2 as misprinted in 1817 (D9).'],
@@ -347,7 +347,7 @@ export const catalog: readonly PageInfo[] = [
   },
   {
     slug: 'two-shadows', title: 'Two shadows', part: 5, level: 'deeper', type: 'figure', theme: 'dusk', entries: [238, 239], uses: ['lamp', 'triangle'],
-    blurb: 'All you know is how much two shadows differ, and how much their slanting lines do. Find both shadows.',
+    blurb: 'One stick casts two shadows. You know how much the shadows differ, and how much the slanting lines to their tips differ. Find both shadows.',
     start: 'Differences of 19 and 13, with a stick of 12 (239): shadows 45/2 and 7/2.',
     why: 'Both triangles stand on the same upright. The difference of the shadows times their sum equals the difference of the slanting lines times theirs, so the shadows hold as many 13s as the lines hold 19s. The larger that number, the taller the stick, and one number gives a stick of 12.', reasonIn: 'note 4 to 238, by Gaṇeśa, as far as the two equal products. From there he uses algebra. Counting in 13s and 19s, and the growing stick, are ours',
     traps: ['1817 subtracts the wrong way round. Taylor (1816, page 104) and 1893 have it right, and the answer needs that (D9).', '576 is four times the square of 12, so another stick changes it.', 'The difference of the shadows is always the larger. Otherwise there is no answer.'],

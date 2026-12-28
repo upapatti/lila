@@ -103,6 +103,9 @@ export const goalText = (p: Problem, want = 2) => p.halfSwarm
   ? `Half the swarm is a square, so the slider stops only where half has a whole square root. Change the swarm until only ${want} bees are left at the lotus.`
   : p.goal;
 
+/** Where the slider opens. For entry 68 with another remainder, a first guess that happens to be the answer moves to the far end. */
+export const startFor = (p: Problem, want = 2) => (p.halfSwarm && equal(swarm68(p.start).left, want) ? p.high : p.start);
+
 /** The slider's label, and what a screen reader says for it. */
 export const size = (p: Problem, root: number) => p.halfSwarm
   ? `2 × ${root} × ${root} = ${over(swarm68(root).swarm)} ${p.unit}`
@@ -112,20 +115,21 @@ export const spoken = (p: Problem, root: number) => p.halfSwarm
   : `${root} rows of ${root}, ${over(trial(p.rule, root).number)} ${p.unit}`;
 
 export function guess(p: Problem, root: number, want = 2, idle = false): { right: boolean; state: 'idle' | 'wrong' | 'right'; words: string } {
-  const st = idle ? 'idle' : 'wrong';
   if (p.halfSwarm) {
     const s = swarm68(root), n = over(s.swarm), short = sign(s.left) < 0, right = equal(s.left, want);
     const cut = s.eightNinths.d === 1n ? '' : ' And no bee can be cut up.';
     if (right) return { right, state: 'right', words: `✓ Solved! <b>${n} bees</b>. ${text(s.root)} and ${text(s.eightNinths)} go to the jasmine, and exactly ${want} stay at the lotus.` };
-    if (short) return { right, state: st, words: `Too few bees. ${n} is not enough: the jasmine calls for ${mixed(sub(0, s.left))} more than there are.${cut}` };
+    if (idle) return { right, state: 'idle', words: `With ${n} bees, ${mixed(s.root)} and ${mixed(s.eightNinths)} go to the jasmine. That leaves ${short ? 'none' : mixed(s.left)} at the lotus. The goal is ${want}.` };
+    if (short) return { right, state: 'wrong', words: `Too few bees. ${n} is not enough: the jasmine calls for ${mixed(sub(0, s.left))} more than there are.${cut}` };
     const way = sign(sub(s.left, want)) > 0 ? 'Too many' : 'Too few';
-    return { right, state: st, words: `${way} bees. ${text(s.root)} and ${text(s.eightNinths)} go to the jasmine, and ${over(s.left) === '0' ? 'none' : mixed(s.left)} stay at the lotus, not ${want}.${cut}` };
+    return { right, state: 'wrong', words: `${way} bees. ${text(s.root)} and ${text(s.eightNinths)} go to the jasmine, and ${over(s.left) === '0' ? 'none' : mixed(s.left)} stay at the lotus, not ${want}.${cut}` };
   }
   const t = trial(p.rule, root), right = t.close === 'on', wantText = over(p.rule.given), n = `${over(t.number)} ${p.unit}`;
   const roots = mixed(t.roots), share = mixed(t.share), left = mixed(t.result);
   if (p.rule.kind === 'added') {
     const sum = `${over(t.number)} + ${p.rule.fraction ? `${share} + ` : ''}${roots} = ${left}`;
-    return { right, state: right ? 'right' : st, words: right ? `✓ Solved! <b>${sum}</b>. The number is <b>${over(t.number)}</b>.` : `${t.close === 'under' ? 'Too few' : 'Too many'} tiles. ${sum}, not ${wantText}.` };
+    if (idle && !right) return { right, state: 'idle', words: `${sum} tiles. The goal is ${wantText}.` };
+    return { right, state: right ? 'right' : 'wrong', words: right ? `✓ Solved! <b>${sum}</b>. The number is <b>${over(t.number)}</b>.` : `${t.close === 'under' ? 'Too few' : 'Too many'} tiles. ${sum}, not ${wantText}.` };
   }
   const uses: Record<number, string> = {
     64: `${roots} walk ashore`, 66: `${roots} leave for the lake and ${share} go to the forest`, 67: `${share} stop arrows and ${roots} stop the horses`,
@@ -133,8 +137,9 @@ export function guess(p: Problem, root: number, want = 2, idle = false): { right
   const where = p.entry === 67 ? 'are left' : 'stay in the water';
   const cut = t.whole ? '' : ` And no ${p.unit === 'geese' ? 'goose' : 'arrow'} can be cut up.`;
   if (right) return { right, state: 'right', words: `✓ Solved! <b>${n}</b>. ${uses[p.entry]}, and exactly ${wantText} ${where}.` };
-  if (t.short) return { right, state: st, words: `Too few ${p.unit}. ${n} are not enough, because ${mixed(add(t.roots, t.share))} should go.${cut}` };
-  return { right, state: st, words: `${t.close === 'over' ? 'Too many' : 'Too few'} ${p.unit}. ${uses[p.entry]}, and ${over(t.result) === '0' ? 'none' : left} ${where}, not ${wantText}.${cut}` };
+  if (idle) return { right, state: 'idle', words: `With ${n}, ${uses[p.entry]}. That leaves ${t.short ? 'none' : left}. The goal is ${wantText}.` };
+  if (t.short) return { right, state: 'wrong', words: `Too few ${p.unit}. ${n} are not enough, because ${mixed(add(t.roots, t.share))} should go.${cut}` };
+  return { right, state: 'wrong', words: `${t.close === 'over' ? 'Too many' : 'Too few'} ${p.unit}. ${uses[p.entry]}, and ${over(t.result) === '0' ? 'none' : left} ${where}, not ${wantText}.${cut}` };
 }
 
 /** Screen-reader summary of the scene, without Unicode fractions. */
