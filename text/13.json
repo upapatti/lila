@@ -18,7 +18,7 @@
       }
     ],
     "kind": "rule",
-    "plain": "To count the numbers that a given set of digits can make, multiply 1, 2, 3 and so on up to the number of places. For the sum of all those numbers, divide the count by the number of digits and multiply by the sum of the digits. Write the result once in each place, each time one place further along, and add.",
+    "plain": "To count all numbers formed by a set of distinct digits, multiply 1 × 2 × 3 × … up to the number of places.\nTo add all of those numbers without listing them, divide the count by the number of digits and multiply by the sum of the digits. Write that column sum once in every place value and add.",
     "speaker": "The rule; the page does not say that it is in verse. Note 1 is on the chapter title and cites Ganesa and Suryadasa. Its second paragraph names no commentator. Note 2 is from Ganesa and Suryadasa.",
     "sums": [],
     "noSums": "States a method, with no numbers. Entry 268 has the numbers.",
@@ -46,7 +46,8 @@
     "text": "Example. How many variations of number can there be with two and eight? or with three, nine and eight? or with the continued series from two to nine? and tell promptly the several sums of their numbers.\nStatement 1st Example: 2. 8.\nHere the number of places is 2. The product of the series from 1 to the number of places and increasing by unity, (1, 2.) will be 2. Thus the permutations of number are found 2.\nThat product 2, multiplied by the sum of the figures, 10 [2 and 8] is 20; and divided by the number of digits 2, is 10. This, repeated in the places of figures [10 / 10] and added together, is 110; the sum of the numbers.\nStatement 2d Example: 3. 9. 8.\nThe arithmetical series is 1. 2. 3; of which the product is 6; and so many are the variations of number. That, multiplied by the sum 20, is 120; which, divided by the number of digits 3, gives 40; and this, repeated in the places of figures [40 / 40 / 40] and summed, makes 4440 the sum of the numbers.\nStatement 3d Example: 2. 3. 4. 5. 6. 7. 8. 9.\nThe arithmetical series beginning and increasing by unity is 1. 2. 3. 4. 5. 6. 7. 8. The product gives the permutation of numbers 40320. This, multiplied by the sum of the figures 44, is 1774080; and divided by the number of terms 8, is 221760; and the quotient being repeated in the eight places of figures and summed, the total is the sum of the numbers 2463999935360.",
     "footnotes": [],
     "kind": "example",
-    "plain": "How many numbers can be made with 2 and 8, with 3, 9 and 8, and with all the digits from 2 to 9? What does each set add up to? With 2 and 8 there are 2 numbers, and they add up to 110. With 3, 9 and 8 there are 6, and they add up to 4440. With 2 to 9 there are 40320, and they add up to 2463999975360.",
+    "plain": "How many numbers can you form from the digits 2 and 8, from 3, 9 and 8, and from all eight digits 2 through 9?\nWhat does each set of numbers add up to?",
+    "answer": "From 2 and 8: 2 numbers, adding up to 110.\nFrom 3, 9 and 8: 6 numbers, adding up to 4440.\nFrom 2 through 9: 40320 numbers, adding up to 2463999975360.",
     "speaker": "The question is the example. Worked solution; the page does not name its author. The words and numbers in square brackets are set apart on the page as additions.",
     "sums": [
       "1 * 2 = 2",
@@ -91,7 +92,8 @@
       }
     ],
     "kind": "example",
-    "plain": "Sambhu holds ten things in his ten hands: a rope, an elephant hook, a serpent, a tabor, a skull, a trident, a bedstead, a dagger, an arrow and a bow. In how many ways can they be exchanged among his hands? And Hari's four: the mace, the discus, the lotus and the conch? The answers are 3628800 and 24.",
+    "plain": "Śambhu holds ten emblems in his ten hands: a rope, an elephant hook, a serpent, a small drum, a skull, a trident, a bedstead, a dagger, an arrow and a bow. In how many ways can they be exchanged among his hands?\nAnd in how many ways can Hari's four emblems—mace, discus, lotus and conch—be arranged?",
+    "answer": "Śambhu's ten emblems can be arranged in 1 × 2 × … × 10 = 3628800 ways.\nHari's four emblems can be arranged in 1 × 2 × 3 × 4 = 24 ways.",
     "speaker": "The question is the example. Worked solution; the page does not name its author. Note 1 names no commentator.",
     "sums": [
       "1 * 2 * 3 * 4 * 5 * 6 * 7 * 8 * 9 * 10 = 3628800",
@@ -121,7 +123,7 @@
       }
     ],
     "kind": "rule",
-    "plain": "When some digits are alike, count the arrangements as before. Then, for each group of like digits, count the arrangements of that many places, and divide by those counts. What is left is how many different numbers there are. Their sum is found as before.",
+    "plain": "When some digits repeat, count the total arrangements as if all digits were different.\nThen, for each group of matching digits, count the arrangements of that group alone and divide by those counts. That gives the number of distinct arrangements, and their sum is found as in entry 267.",
     "speaker": "The rule; the page does not say that it is in verse. Note 1 names no commentator.",
     "sums": [],
     "noSums": "States a method, with no numbers. Entry 271 has the numbers.",
@@ -158,7 +160,8 @@
       }
     ],
     "kind": "example",
-    "plain": "How many numbers can be made with 2, 2, 1 and 1, and what do they add up to? And with 4, 8, 5, 5 and 5? The first set gives 6 numbers, which add up to 9999. The second gives 20, which add up to 1199988.",
+    "plain": "How many distinct numbers can you make with the digits 2, 2, 1 and 1, and what do they add up to?\nAnd how many with 4, 8, 5, 5 and 5, and what is their sum?",
+    "answer": "From 2, 2, 1 and 1: 24 ÷ (2 × 2) = 6 numbers, adding up to 9999.\nFrom 4, 8, 5, 5 and 5: 120 ÷ 6 = 20 numbers, adding up to 1199988.",
     "speaker": "The question is the example, put to a \"mathematician\". Worked solution; the page does not name its author. Notes 2, 3 and 4 name no commentator.",
     "sums": [
       "1 * 2 * 3 * 4 = 24",
@@ -201,7 +204,7 @@
       }
     ],
     "kind": "rule",
-    "plain": "If the digits are all different but not named, start from the last digit, 9, and go down by one for as many numbers as there are places. Multiply them together. The result is how many numbers there are.",
+    "plain": "To count numbers made from unspecified nonzero digits that are all different:\nStart at 9 and step down by 1, taking as many factors as there are places, then multiply them together.",
     "speaker": "The rule is a verse (\"half a stanza\"). Note 5 is Ganesa's. Note 6, that \"the last\" is nine, is from Ganesa and others (\"&c.\").",
     "sums": [],
     "noSums": "States a method. Entry 273 has the numbers.",
@@ -223,7 +226,8 @@
       }
     ],
     "kind": "example",
-    "plain": "How many six-place numbers can be made from any digits except zero, all different? Multiply 9, 8, 7, 6, 5 and 4: there are 60480.",
+    "plain": "How many six-digit numbers can be formed from the nonzero digits 1 through 9 if all six digits are different?",
+    "answer": "There are 9 × 8 × 7 × 6 × 5 × 4 = 60480 such numbers.",
     "speaker": "The question is the example. Worked solution; the page does not name its author. The question does not say that the digits must differ; the rule before it (272) and note 1 do. Note 1 names no commentator.",
     "sums": [
       "9 * 8 = 72",
@@ -255,7 +259,7 @@
       }
     ],
     "kind": "rule",
-    "plain": "If the sum of the digits is given, start from one less than that sum and go down by one, for one number fewer than there are places. Divide the first by 1, the second by 2 and so on, and multiply the results. This is how many numbers there are with no zeros in them. It holds only if the sum of the digits is less than the number of places plus 9. Only a summary is given here, for fear of being too long, since calculation is an ocean without bounds.",
+    "plain": "To count zero-free numbers whose digits add up to a given total:\nStart from (digit sum − 1) and step down by 1, taking (number of places − 1) numbers. Divide them by 1, 2, 3 and so on, then multiply those fractions together.\nThis rule holds only when the digit sum is less than (number of places + 9).\nBhāskara closes by noting he gives only a brief summary, since arithmetic is a boundless ocean.",
     "speaker": "The rule is a verse (\"a stanza and a half\"). The two paragraphs after it are its second stanza in the Sanskrit printed in 1893. Note 2 is Ganesa's. The page does not say that zeros are left out. The count is right only without them, and note 3 to the example after it (275) lists none.",
     "sums": [],
     "noSums": "States a method. Entry 275 has the numbers.",
@@ -282,7 +286,8 @@
       }
     ],
     "kind": "example",
-    "plain": "How many five-place numbers, with no zeros, have digits that add up to 13? Take 12, 11, 10 and 9, divide them by 1, 2, 3 and 4, and multiply: there are 495.",
+    "plain": "How many five-digit numbers with no zeros have digits that add up to 13?",
+    "answer": "There are 495 such numbers.\nCompute 12/1 × 11/2 × 10/3 × 9/4 = 11880 ÷ 24 = 495.",
     "speaker": "The question is the example. Worked solution; the page does not name its author. The fraction in square brackets is set apart on the page as an addition. Note 3 lists the 18 sets of digits and how many ways each can be arranged. It names no commentator. The question does not say that zeros are left out; note 3 lists only sets without them.",
     "sums": [
       "13 - 1 = 12",
@@ -303,7 +308,7 @@
     "text": "Though neither multiplier, nor divisor, be asked, nor square, nor cube, still presumptuous inexpert scholars in arithmetic will assuredly fail in [problems on] this combination of numbers.",
     "footnotes": [],
     "kind": "note",
-    "plain": "Nothing is asked here about multipliers, divisors, squares or cubes. Even so, conceited scholars with no skill in arithmetic are sure to fail at problems on these combinations of numbers.",
+    "plain": "No multipliers, divisors, squares or cubes are needed here.\nEven so, boastful scholars without real skill in arithmetic will stumble over these counting problems.",
     "speaker": "The page names no speaker and does not call this a verse. \"[problems on]\" is in square brackets, as an addition.",
     "sums": [],
     "noSums": "A closing remark, with no numbers.",
@@ -324,7 +329,7 @@
       }
     ],
     "kind": "note",
-    "plain": "Joy and happiness always grow in this world for those who have the Līlāvatī clasped to their throats. Its parts are adorned with neat reduction of fractions, multiplication and powers. Its solutions are pure and perfect, and the language of its examples is tasteful.",
+    "plain": "Joy and good fortune grow for those who keep the Līlāvatī close to their hearts.\nIts chapters shine with neat fractions, multiplication and powers; its solutions are clear and exact, and its examples are gracefully worded.",
     "speaker": "Called a stanza in note 1, which explains its double meaning: the words also describe a charming woman held in a close embrace. The note cites Ganesa (\"See Gań.\"). 1893 adds another stanza in square brackets, praising Bháskara's learning. Its editor took it from another edition and thinks a pupil wrote it, so it is left out here.",
     "sums": [],
     "noSums": "A closing verse, with no numbers.",

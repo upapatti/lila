@@ -52,6 +52,8 @@
 .entry h3 { display: flex; align-items: baseline; gap: 0.6rem; margin: 0 0 0.5rem; font-size: 1.35rem; color: var(--leaf); }
 .entry h3 small { font: 600 0.8rem var(--ui); color: var(--soft); }
 .entry .ours { margin: 0 0 0.2rem; font: 600 0.85rem var(--ui); color: var(--soft); }
+.entry .answer-body { font: 1.05rem/1.6 var(--read); color: var(--ink); margin: 0.25rem 0 0; }
+.entry .answer-body p:last-child { margin-bottom: 0; }
 .entry .verse { margin: 0.65rem 0 0.2rem; padding: 0.7rem 0.9rem 0.1rem; background: var(--well); border-radius: 9px; }
 .entry .verse [lang='sa'] { margin: 0 0 0.6rem; color: var(--ink); font: 1.3rem/1.75 'Devanagari MT', 'Kohinoor Devanagari', 'Noto Serif Devanagari', 'Noto Sans Devanagari', 'Nirmala UI', serif; }
 .entry .verse .heading, .entry .verse .extra { font-size: 1.05rem; color: var(--soft); }

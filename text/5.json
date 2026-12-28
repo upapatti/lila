@@ -33,7 +33,7 @@
       }
     ],
     "kind": "rule",
-    "plain": "To add up 1, 2, 3 and so on, multiply half the last number by the last number plus one. To add up all those sums in turn, multiply the result by the last number plus two, and divide by three.",
+    "plain": "To add 1 + 2 + 3 + … up to a last number, multiply half the last number by the last number plus 1.\nTo add all of those running sums together, multiply that sum by the last number plus 2, and divide by 3.",
     "speaker": "The rule is the author's, marked \"Rule\". The notes name Ganesa, Suryadasa and the Manoranjana. In note 5 Ganesa explains the first rule by the middle figure, but says the rule for the sum of sums rests only on acceptance. Camalacara's proof, quoted by Ranganatha, adds the series to itself in reverse order.",
     "sums": [],
     "editions": [],
@@ -49,7 +49,8 @@
     "text": "Example: Tell me, quickly, mathematician, the sums of the several [progressions of] numbers one, &c. continued to nine; and the summed sums of those numbers.\nStatement: Arithmeticals: 1 2 3 4 5 6 7 8 9.\nAnswer: Sums: 1 3 6 10 15 21 28 36 45.\nSummed sums: 1 4 10 20 35 56 84 120 165.",
     "footnotes": [],
     "kind": "example",
-    "plain": "Find the sum of 1, 2, 3 and so on for each number up to 9, and the sums of those sums. The last two answers are 45 and 165.",
+    "plain": "Find the sum of 1, 2, 3 and so on up to each number from 1 to 9, and find the sum of all those sums.",
+    "answer": "The sum of 1 to 9 is 9/2 × 10 = 45.\nThe sum of the nine running sums (1 + 3 + 6 + … + 45) is 45 × 11 ÷ 3 = 165.",
     "speaker": "The question is the example. Worked answer; the page does not name its author. The square brackets mark an addition.",
     "sums": [
       "1 + 2 = 3",
@@ -88,7 +89,7 @@
       }
     ],
     "kind": "rule",
-    "plain": "To add up the squares of 1, 2, 3 and so on, double the last number, add one, divide by three, and multiply by the sum of the numbers. The sum of the cubes is the square of the sum of the numbers.",
+    "plain": "To add the squares of 1, 2, 3 and so on: double the last number, add 1, divide by 3, and multiply by the sum of the plain numbers.\nTo add the cubes of 1, 2, 3 and so on: square the sum of the plain numbers.",
     "speaker": "The rule is the author's, and it credits the rule for cubes to \"the ancients\". The note is from Suryadasa and Ganesa.",
     "sums": [],
     "editions": [],
@@ -109,7 +110,8 @@
       }
     ],
     "kind": "example",
-    "plain": "Find the sum of the squares, and the sum of the cubes, of the numbers 1 to 9. The answers are 285 and 2025.",
+    "plain": "Find the sum of the squares of 1 to 9, and the sum of the cubes of 1 to 9.",
+    "answer": "The sum of the squares is (2 × 9 + 1) ÷ 3 × 45 = 285.\nThe sum of the cubes is 45 × 45 = 2025.",
     "speaker": "The question is the example. Worked answer; the page does not name its author. The note with the running sums is unsigned.",
     "sums": [
       "(2 * 9 + 1) / 3 * 45 = 285",
@@ -166,7 +168,7 @@
       }
     ],
     "kind": "rule",
-    "plain": "For a series that goes up by the same amount each time: multiply the increase by the number of terms less one, and add the first term. That is the last term. Add the first term and halve, which gives the mean. Multiply the mean by the number of terms, which gives the whole sum.",
+    "plain": "For a sequence that grows by the same step each term:\nMultiply the step by (number of terms − 1) and add the first term to get the last term.\nAdd the first and last terms and divide by 2 to get the average term. Multiply that average by the number of terms to get the total sum.",
     "speaker": "The rule is the author's. The notes name Gangadhara, Suryadasa and Ganesa. Note 4 on page 148 lists the Sanskrit names for the first term, increase, last term, middle, number of terms and sum. Its frame is unsigned, and its last sentence is Ganesa's.",
     "sums": [],
     "editions": [],
@@ -182,7 +184,8 @@
     "text": "Example: A person, having given four drammas to priests on the first day, proceeded, my friend, to distribute daily alms at a rate increasing by five a day. Say quickly how many were given by him in half a month?\nStatement: Initial quant. 4; Com. diff. 5; Period 15.\nHere, First term 4. Middle term 39. Last term 74. Sum 585.",
     "footnotes": [],
     "kind": "example",
-    "plain": "A person gave priests 4 drammas on the first day, and 5 more each day than the day before. How many in half a month, taken as 15 days? The last day is 74, the middle day 39, and the sum 585.",
+    "plain": "A donor gives 4 drammas on the first day, and 5 drammas more each day than the day before.\nHow much is given on the last day, on the middle day, and in total over half a month (15 days)?",
+    "answer": "The last day's gift is 4 + 5 × 14 = 74 drammas, the middle day is (4 + 74) ÷ 2 = 39 drammas, and the total is 39 × 15 = 585 drammas.",
     "speaker": "The question is the example. Worked answer; the page does not name its author.",
     "sums": [
       "4 + 5 * (15 - 1) = 74",
@@ -206,7 +209,8 @@
       }
     ],
     "kind": "example",
-    "plain": "The first term is 7, the increase 5, and there are 8 terms. The mean is 49/2, the last term 42 and the sum 196. With an even number of days there is no middle day, so the mean is half the sum of the two days on either side of the middle.",
+    "plain": "A sequence starts at 7, increases by 5 each step, and runs for 8 terms. What are the average term, the last term and the total sum?",
+    "answer": "The last term is 42, the average term is 49/2, and the total sum is 196.\nBecause 8 is even, there is no single middle day; the average 49/2 is halfway between the two middle terms (22 and 27).",
     "speaker": "The question is the example. The answer and the remark after it are the worked solution, whose author the page does not name. The note is Ganesa's.",
     "sums": [
       "7 + 5 * (8 - 1) = 42",
@@ -245,7 +249,7 @@
       }
     ],
     "kind": "rule",
-    "plain": "To find the first term: divide the sum by the number of terms, then take away half the increase multiplied by one less than the number of terms.",
+    "plain": "To find the first term of a steady-step sequence: divide the total sum by the number of terms.\nThen subtract half the step multiplied by (number of terms − 1).",
     "speaker": "The rule is half a verse (\"half a stanza\"). The notes are from Ganesa and Suryadasa.",
     "sums": [],
     "editions": [],
@@ -277,7 +281,8 @@
       }
     ],
     "kind": "example",
-    "plain": "The sum is 105, there are 7 terms, and the increase is 3. The first term is 6. An unnumbered rule follows, for finding the increase: divide the sum by the number of terms, take away the first term, and divide by half of one less than the number of terms.",
+    "plain": "A steady-step sequence has total sum 105, 7 terms, and step 3. What is the first term?",
+    "answer": "The first term is 6 (105 ÷ 7 − 3/2 × 6 = 15 − 9 = 6).\nAn unnumbered rule follows for finding the step instead: divide the sum by the number of terms, subtract the first term, and divide by half of (number of terms − 1).",
     "speaker": "The question is the example, though 1817 does not head it so. Worked answer; the page does not name its author. The unnumbered rule after it is half a verse (\"half a stanza\"). Notes 1 and 3 are Ganesa's; note 2 is unsigned.",
     "sums": [
       "105 / 7 - 3 / 2 * (7 - 1) = 6"
@@ -304,7 +309,8 @@
     "text": "Example: On an expedition to seize his enemy's elephants, a king marched two yójanas the first day. Say, intelligent calculator, with what increasing rate of daily march did he proceed, since he reached his foe's city, a distance of eighty yójanas, in a week?\nStatement: First term 2; Com. diff.? Period 7; Sum 80.\nAnswer: Com. diff. 22/7.",
     "footnotes": [],
     "kind": "example",
-    "plain": "A king marches 2 yojanas on the first day to seize his enemy's elephants, and goes further by the same amount each day. He reaches the enemy's city, 80 yojanas away, in a week. The daily increase is 22/7.",
+    "plain": "A king marches 2 yojanas on the first day to capture his enemy's elephants, adding the same distance each day. He reaches the enemy city, 80 yojanas away, in 7 days.\nBy how much does his march grow each day?",
+    "answer": "His daily increase is 22/7 yojanas.\nUsing the rule after entry 123: (80/7 − 2) ÷ 3 = 66/21 = 22/7.",
     "speaker": "The question is the example. Worked answer; the page does not name its author.",
     "sums": [
       "(80 / 7 - 2) / ((7 - 1) / 2) = 22/7",
@@ -333,7 +339,7 @@
       }
     ],
     "kind": "rule",
-    "plain": "To find the number of terms: multiply the sum by twice the increase, and add the square of the difference between the first term and half the increase. Take the square root. Subtract the first term, add half the increase, and divide by the increase.",
+    "plain": "To find the number of terms in a steady-step sequence:\nMultiply the total sum by twice the step, add the square of (first term − half the step), and take the square root.\nSubtract the first term, add half the step, and divide by the step.",
     "speaker": "The rule is the author's. \"[above-mentioned]\" is an addition in square brackets. Note 4 is Ganesa's. Note 5 opens with Ganesa, who credits Brahmegupta and the rest; the references after his name are unsigned.",
     "sums": [],
     "editions": [
@@ -360,7 +366,8 @@
     "text": "Example: A person gave three drammas on the first day, and continued to distribute alms increasing by two [a day]; and he thus bestowed on the priests three hundred and sixty drammas: say quickly in how many days?\nStatement: First term 3; Com. diff. 2; Period? Sum 360.\nAnswer: Period 18.",
     "footnotes": [],
     "kind": "example",
-    "plain": "A person gave priests 3 drammas on the first day, and 2 more each day than the day before, 360 in all. It took 18 days.",
+    "plain": "A donor gives 3 drammas on the first day and 2 drammas more each day after, giving 360 drammas in all. How many days did it take?",
+    "answer": "It took 18 days.\nCompute 360 × 4 + (3 − 1) × (3 − 1) = 1444, whose square root is 38. Then (38 − 3 + 1) ÷ 2 = 18.",
     "speaker": "The question is the example. Worked answer; the page does not name its author. \"[a day]\" is an addition in square brackets.",
     "sums": [
       "360 * 2 * 2 + (3 - 2 / 2)^2 = 1444",
@@ -395,7 +402,7 @@
       }
     ],
     "kind": "rule",
-    "plain": "To add up a series that is multiplied by the same number each time, start with the number of terms. If it is odd, subtract one and note \"multiply\". If it is even, halve it and note \"square\". Go on until nothing is left. Then follow the notes from the last back to the first, multiplying by the common multiplier and squaring. Subtract one, divide by the common multiplier less one, and multiply by the first term.",
+    "plain": "To sum a sequence that multiplies by the same factor each term:\nStart with the number of terms. Whenever it is odd, subtract 1 and write \"multiply\". Whenever it is even, divide by 2 and write \"square\". Repeat until you reach 0.\nStart from 1 and follow your notes in reverse, multiplying by the common factor or squaring at each note. Subtract 1, divide by (common factor − 1), and multiply by the first term.",
     "speaker": "The rule is a verse (\"a couplet and a half\"). Square brackets mark additions. Notes 2 and 3 are Ganesa's, and note 1 opens with him; the rest of note 1 is unsigned.",
     "sums": [],
     "editions": [
@@ -422,7 +429,8 @@
     "text": "Example: A person gave a mendicant a couple of cowry shells first; and promised a two-fold increase of the alms daily. How many nishcas does he give in a month?\nStatement: First term, 2; Two-fold increase, 2; Period, 30.\nAnswer, 2147483646 cowries; or 104857 nishcas, 9 drammas, 9 pańas, 2 cácinís, and 6 shells.",
     "footnotes": [],
     "kind": "example",
-    "plain": "A person gives a beggar 2 cowry shells on the first day, and doubles the gift every day. In a month of 30 days that makes 2147483646 cowries, or 104857 nishcas, 9 drammas, 9 panas, 2 cacinis and 6 shells.",
+    "plain": "A donor gives a beggar 2 cowry shells on the first day, and doubles the gift every day for a month of 30 days. How many shells does that make?",
+    "answer": "It makes 2147483646 cowry shells—which is 104857 nishkas, 9 drammas, 9 paṇas, 2 kākiṇīs and 6 shells.\nThe squaring shortcut finds 2 to the 30th power = 1073741824, and 2 × (1073741824 − 1) ÷ (2 − 1) = 2147483646.",
     "speaker": "The question is the example. Worked answer; the page does not name its author.",
     "sums": [
       "2^2 * 2 = 8",
@@ -447,7 +455,8 @@
     "text": "Example: The initial quantity being two, my friend; the daily augmentation, a three-fold increase; and the period, seven; say what is in this case the sum?\nStatement: First term, 2; three-fold increase, 3; Period, 7.\nAnswer: 2186.",
     "footnotes": [],
     "kind": "example",
-    "plain": "The first term is 2, each term is three times the one before, and there are 7 terms. The sum is 2186.",
+    "plain": "A sequence starts at 2, triples each step, and has 7 terms. What is the total sum?",
+    "answer": "The sum is 2186.\nThe squaring shortcut gives 3 to the 7th power = 2187, and 2 × (2187 − 1) ÷ (3 − 1) = 2186.",
     "speaker": "The question is the example. Worked answer; the page does not name its author.",
     "sums": [
       "3^2 * 3 = 27",
@@ -483,7 +492,7 @@
       }
     ],
     "kind": "rule",
-    "plain": "To count the forms of a stanza of four verses, take the number of syllables in a verse as the number of terms, and 2 as the common multiplier. Multiplying and squaring as in 127 gives the number with all four verses alike. Square it, and square that square. Each less its own root gives the number with alternate verses alike, and the number with unlike verses.",
+    "plain": "To count the rhythm patterns of a four-line stanza:\nUse the number of syllables per line and factor 2 in the squaring method of entry 127. That gives the count of stanzas with all four lines alike.\nSquare that count and subtract the count itself to get stanzas with alternate lines alike. Square the square and subtract its own square root to get stanzas with unlike lines.",
     "speaker": "The rule is a verse (\"a couplet and an half\"). Square brackets mark additions. Note 1 names Suryadasa, the Manoranjana and Ganesa. Note 2 is unsigned. Note 3 is by Ganesa and others, and its last paragraph is unsigned.",
     "sums": [],
     "editions": [
@@ -517,7 +526,8 @@
       }
     ],
     "kind": "example",
-    "plain": "Count the forms of a stanza in the anushtubh metre, which has 8 syllables to a verse. With all verses alike there are 256, with alternate verses alike 65280, and with unlike verses 4294901760.",
+    "plain": "Count the three kinds of four-line stanzas in the anuṣṭubh metre, which has 8 syllables in each line.",
+    "answer": "All four lines alike: 256.\nAlternate lines alike: 256 × 256 − 256 = 65280.\nUnlike lines: 65536 × 65536 − 65536 = 4294901760.",
     "speaker": "The question is the example. Worked answer; the page does not name its author. The note on page 153 is from the Manoranjana and others. Note 4 on page 152 only cites the Asiatic Researches, but has \"Rang.\" (Ranganatha) at the end of its line. The page does not make clear what he is credited with.",
     "sums": [
       "((2^2)^2)^2 = 256",

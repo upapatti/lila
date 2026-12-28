@@ -2,7 +2,7 @@
   {
     "entry": 228,
     "kind": "rule",
-    "plain": "To measure sawing along a timber: take half the sum of the thicknesses at the two ends, multiply by the length in fingers and by the number of cuts, and divide by 576. That is the measure in cubits.",
+    "plain": "To measure sawing along a tapered log: average the thicknesses at the two ends, then multiply by the length (in fingers) and by the number of cuts.\nDivide by 576 (the number of square fingers in 1 square cubit) to get the sawn area in square cubits.",
     "speaker": "The rule is the author's. Note 1 is Suryadasa's. Notes 2 and 3 are unsigned. Note 2 says the rule is two half stanzas: one ends the stanza begun in 225, the other starts the stanza finished in 230.",
     "sums": [
       "24 * 24 = 576"
@@ -14,7 +14,8 @@
   {
     "entry": 229,
     "kind": "example",
-    "plain": "A timber is 20 fingers thick at the root, 16 at the tip and 100 long, and is cut by four sections. What is the measure in cubits? The mean thickness is 18, and the answer is 25/2.",
+    "plain": "A timber is 20 fingers thick at the base, 16 fingers thick at the tip, and 100 fingers long. It is sawn lengthwise into planks by 4 cuts.\nWhat is the sawn area in square cubits?",
+    "answer": "The sawn area is 25/2 square cubits.\nThe average thickness is (20 + 16) ÷ 2 = 18 fingers. Multiply 18 × 100 × 4 = 7200 square fingers, then divide by 576 to get 25/2.",
     "speaker": "The question is the example. Worked answer; the page does not name its author.",
     "sums": [
       "(20 + 16) / 2 = 18",
@@ -36,7 +37,7 @@
   {
     "entry": 230,
     "kind": "rule",
-    "plain": "When the wood is cut across instead, multiply the thickness by the breadth, and go on as before.",
+    "plain": "When sawing across a timber instead of lengthwise, multiply the thickness by the width (in fingers), multiply by the number of cuts, and divide by 576.",
     "speaker": "The rule is half a stanza. The note is signed with two names, Ganesa and Suryadasa.",
     "sums": [],
     "noSums": "States a method. Entry 232 has the numbers.",
@@ -52,7 +53,7 @@
   {
     "entry": 231,
     "kind": "note",
-    "plain": "The price for stacking bricks or stones, for digging or for sawing is settled by agreement with the workman, according to how soft or hard the material is.",
+    "plain": "No fixed rule sets wages for stacking bricks or stones, digging or sawing.\nPayment is agreed with the worker according to how soft or hard the material is.",
     "speaker": "The page marks it \"Maxim\", not \"Rule\". The note is unsigned. It says the maxim is aimed at earlier writers who gave rules for prices or wages, and names Aryabhata, as quoted by Ganesa, and Brahmegupta.",
     "sums": [],
     "noSums": "A remark about prices, with nothing to work out.",
@@ -62,7 +63,8 @@
   {
     "entry": 232,
     "kind": "example",
-    "plain": "A timber is 32 fingers broad and 16 thick, and is cut across nine times. What is the measure in square cubits? The answer is 8.",
+    "plain": "A timber is 32 fingers wide and 16 fingers thick, and is sawn across 9 times. What is the sawn area in square cubits?",
+    "answer": "The sawn area is 8 square cubits (32 × 16 × 9 ÷ 576 = 8).",
     "speaker": "The question is the example. Worked answer; the page does not name its author.",
     "sums": [
       "32 * 16 * 9 / 576 = 8"

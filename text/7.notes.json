@@ -2,7 +2,7 @@
   {
     "entry": 217,
     "kind": "rule",
-    "plain": "To measure an excavation, take its breadth in several places, add the measures and divide by the number of places. That is the mean breadth. Do the same for the length and the depth. The area of the plane figure multiplied by the depth is the number of solid cubits.",
+    "plain": "To estimate the volume of a pit with uneven sides, measure its width in several places, add those measurements, and divide by how many places you measured. That gives the average width.\nDo the same for the length and the depth.\nMultiply the average base area by the average depth to get the volume in cubic cubits (solid cubits).",
     "speaker": "The rule is the author's, marked \"Rule\". Notes 2 and 4 are Ganesa's and note 5 is Suryadasa's. Notes 1 and 3 are unsigned. Note 3 lists the Sanskrit names for breadth, length, depth and the kinds of excavation.",
     "sums": [],
     "noSums": "States a method. Entry 219-220 has the numbers.",
@@ -29,7 +29,8 @@
   {
     "entry": 219,
     "kind": "example",
-    "plain": "The sides of a cavity slant. Measured in three places, its length is 10, 11 and 12 cubits, its breadth 6, 5 and 7, and its depth 2, 4 and 3. How many solid cubits does it hold? The means are 11, 6 and 3, and the answer is 198.",
+    "plain": "A pit has slanting sides. Measured in three places, its length is 10, 11 and 12 cubits, its width is 6, 5 and 7 cubits, and its depth is 2, 4 and 3 cubits.\nHow many cubic cubits does it hold?",
+    "answer": "It holds 198 cubic cubits.\nThe three averages are length 11, width 6 and depth 3, so the volume is 11 × 6 × 3 = 198.",
     "speaker": "The question is the example, two stanzas. Worked answer; the page does not name its author.",
     "sums": [
       "(10 + 11 + 12) / 3 = 11",
@@ -94,7 +95,7 @@
   {
     "entry": 221,
     "kind": "rule",
-    "plain": "Add the area at the top, the area at the bottom, and the area made by the sums of the top and bottom sides. Divide by six for the mean area, and multiply by the depth. This gives the \"neat\" content. The content of a solid that comes to a point is a third of that of the regular solid.",
+    "plain": "For a pit whose walls slope straight from top to bottom, add three areas: the area at the top, the area at the bottom, and the area formed by the sum of the top and bottom lengths times the sum of their widths.\nDivide that total by 6 to get the average area, then multiply by the depth. This gives the exact volume.\nA pointed solid (pyramid or cone) has 1/3 the volume of a straight-sided solid with the same base and depth.",
     "speaker": "The rule is the author's, a couplet and a half. Words in square brackets are additions. Notes 1 and 2 are unsigned. Note 3 is Ganesa's, with one bracketed addition, and note 4 is Suryadasa's.",
     "sums": [],
     "noSums": "States a method. Entries 222 and 223 have the numbers.",
@@ -110,7 +111,8 @@
   {
     "entry": 222,
     "kind": "example",
-    "plain": "A well is 12 cubits long and 10 broad at the mouth, half as much at the bottom, and 7 deep. How much was dug out? The three areas are 120, 30 and 270, which add up to 420. The mean area is 70 and the content 490.",
+    "plain": "A well is 12 cubits long and 10 cubits wide at the mouth, half as long and wide at the bottom, and 7 cubits deep. How much earth was dug out?",
+    "answer": "The volume is 490 cubic cubits.\nThe bottom is 6 by 5, and the summed sides are 18 by 15. The three areas are 120, 30 and 270, which total 420. Dividing by 6 gives average area 70, and 70 × 7 = 490.",
     "speaker": "The question is the example. Worked answer; the page does not name its author.",
     "sums": [
       "12 / 2 = 6",
@@ -150,7 +152,8 @@
   {
     "entry": 223,
     "kind": "example",
-    "plain": "A square excavation has sides of 12 cubits and is 9 deep. A round one is 10 across and 5 deep. What does each hold, and what would solids with the same base and depth that come to a point hold? Square: 1296, and 432 for the pointed one. Round, nearly exact: 3927/10 and 1309/10. Round, roughly: 2750/7 and 2750/21.",
+    "plain": "A square pit has sides of 12 cubits and depth 9 cubits. A round pit is 10 cubits across and 5 cubits deep.\nWhat is the volume of each pit, and of a pointed solid (pyramid or cone) with the same base and depth?",
+    "answer": "Square pit: 12 × 12 × 9 = 1296 cubic cubits; pyramid: 1296 ÷ 3 = 432.\nRound pit (nearly exact): 3927/10 cubic cubits; cone: 1309/10.\nRound pit (rough): 2750/7 cubic cubits; cone: 2750/21.",
     "speaker": "The question is the example. Worked answer; the page does not name its author. \"[of the cylinder]\" and \"[of the cone]\" are additions in square brackets.",
     "sums": [
       "12 * 12 = 144",

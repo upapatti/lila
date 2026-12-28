@@ -28,6 +28,8 @@ export interface Notes {
   kind: 'rule' | 'example' | 'note';
   /** A plain modern version, written by us. */
   plain: string;
+  /** Optional collapsed answer and working (for examples, so readers can try first). */
+  answer?: string;
   /** Who is speaking, and how we know. */
   speaker: string;
   /** Printed sums, checked exactly. Leave empty only with a reason in `noSums`. */
@@ -120,6 +122,7 @@ export function build(a: Reading[], b: Reading[], notes: Notes[]) {
     rulings.filter((r) => !used.has(r)).forEach((r) => say(e, `ruling not used: ${r.where} ${JSON.stringify(r.a)} / ${JSON.stringify(r.b)}`));
     rulings.filter((r) => !r.why?.trim()).forEach((r) => say(e, `ruling without a reason: ${JSON.stringify(r.take)}`));
     if (!n.plain?.trim()) say(e, 'has no plain version');
+    if (n.answer !== undefined && !n.answer.trim()) say(e, 'has an empty answer');
     if (!n.speaker?.trim()) say(e, 'does not say who is speaking');
     if (!['rule', 'example', 'note'].includes(n.kind)) say(e, `unknown kind ${n.kind}`);
     if (!n.sums.length && !n.noSums?.trim()) say(e, 'has no sums and no reason why not');

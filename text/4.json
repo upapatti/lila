@@ -24,7 +24,7 @@
       }
     ],
     "kind": "rule",
-    "plain": "To split a mixed amount into principal and interest. Multiply the argument by its time, and the fruit by the time of the mixed amount. Set the two products down separately. Divide each by their sum and multiply by the mixed amount: this gives the principal and the interest. Or find the principal by the rule of supposition, and take it from the mixed amount to leave the interest. Note 3 explains the argument as the principal and the fruit as the interest.",
+    "plain": "To split a combined total into principal and interest:\nMultiply the reference principal by its time, and multiply the reference interest by the loan's time. Write those two products separately.\nDivide each product by their sum, then multiply by the combined total. That gives the principal and the interest.\nOr find the principal by supposition (entry 50), and subtract it from the combined total to get the interest.",
     "speaker": "The rule is the author's text. The words in square brackets are printed as additions. Note 1 is on the chapter title: its first sentence is signed Gan., for Ganesa, and the second Ibid., the same. The rest of it is unsigned. In note 2 the first sentence is signed Gan., and the comparisons with Sridhara and Brahmegupta are unsigned, as is note 3.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entry 89.",
@@ -57,7 +57,8 @@
       }
     ],
     "kind": "example",
-    "plain": "A principal, with interest at 5 on the hundred a month, amounts in a year to 1000. What are the principal and the interest? Answer: 625 and 375. A second way: put one as the principal. Its interest is 3/5, and together they make 8/5. 1000 times one, divided by 8/5, is 625, which leaves 375.",
+    "plain": "A loan earning 5 for every 100 (5%) each month grows to 1000 in 1 year (12 months), principal and interest combined.\nWhat were the original principal and the interest?",
+    "answer": "The principal is 625 and the interest is 375.\nFirst way: 100 × 1 = 100 and 5 × 12 = 60, totaling 160. Then 100 × 1000 ÷ 160 = 625 and 60 × 1000 ÷ 160 = 375.\nSecond way (supposition): a principal of 1 earns 3/5 in a year, making 8/5 total. Dividing 1000 by 8/5 gives 625, leaving 375 in interest.",
     "speaker": "The question is the author's text. The page does not say who wrote the statement and answer. Note 4 on page 135 is signed Gang., for Gangadhara, and note 1 on page 136 Sur., for Suryadasa.",
     "sums": [
       "100 * 1 = 100",
@@ -88,7 +89,7 @@
       }
     ],
     "kind": "rule",
-    "plain": "To find the parts of a sum lent out in several portions. Multiply each argument by its own time, and divide by its fruit multiplied by the time elapsed. Divide each quotient by the sum of the quotients and multiply by the mixed amount: these are the parts lent.",
+    "plain": "To find each part when one sum is lent in several portions that earn equal interest:\nFor each portion, multiply the reference principal by its time, and divide by the reference interest times the loan's time.\nDivide each quotient by the sum of all the quotients, then multiply by the total sum lent to get each portion.",
     "speaker": "The rule is the author's text. Note 2 is signed Sur., for Suryadasa.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entry 91.",
@@ -114,7 +115,8 @@
       }
     ],
     "kind": "example",
-    "plain": "94 nishcas were lent in three portions, at 5, 3 and 4 per cent. The three earned equal interest, in 7, 10 and 5 months. How much was each portion? Answer: 24, 28 and 42, and the equal interest is 8 2/5.",
+    "plain": "A total of 94 nishkas is lent in three portions at 5%, 3% and 4% per month. After 7, 10 and 5 months, all three portions have earned the same interest.\nHow large was each portion?",
+    "answer": "The three portions are 24, 28 and 42 nishkas, and each earns 8 2/5 nishkas in interest.\nThe three quotients are 100/35, 100/30 and 100/20 (reduced to 20/7, 20/6 and 20/4), which sum to 235/21. Sharing 94 in those proportions gives 24, 28 and 42.",
     "speaker": "The question is the author's text. The page does not say who wrote the statement and answer. Note 3 is signed Gan., for Ganesa. The first paragraph of note 4 is signed Mano., for the Manoranjana, and the second Sur., for Suryadasa.",
     "sums": [
       "100 - 6 = 94",
@@ -172,7 +174,7 @@
       }
     ],
     "kind": "rule",
-    "plain": "To share out a joint amount. Multiply each contribution by the mixed amount and divide by the sum of the contributions. The results are the respective fruits.",
+    "plain": "To divide a joint pool among partners, multiply each person's contribution by the combined total, then divide by the sum of all contributions. That gives each partner's share.",
     "speaker": "The rule is the author's text. In note 5 on page 136 the first sentence is signed Gan., for Ganesa, and the references are unsigned. In note 1 on page 137 the first meaning is signed Gan. and the second Sur., for Suryadasa. In note 2 the first sentence is signed Gan., and the quoted part is the Vasana by Rang., for Ranganatha.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entry 93.",
@@ -193,7 +195,8 @@
     "text": "Example. Say, mathematician, what are the apportioned shares of three traders, whose original capitals were respectively fifty-one, sixty-eight, and eighty-five; which have been raised by commerce conducted by them on joint stock, to the aggregate amount of three hundred?\nStatement: 51, 68, 85. Sum: 204. Mixt amount: 300.\nAnswer: 75, 100, 125. These, less the capital sums, are the gains: viz. 24, 32, 40.\nOr the mixt amount, less the sum of aggregate capital, is the profit on the whole: viz. 96. This being multiplied by the contributions, and divided by the sum of the contributions, gives the respective gains; viz. 24, 32, and 40.",
     "footnotes": [],
     "kind": "example",
-    "plain": "Three traders put in 51, 68 and 85. Trading on joint stock raised the total to 300. What is each one's share? Answer: 75, 100 and 125, so the gains are 24, 32 and 40. Or take the capital from the total to get the whole profit, 96, and share that out in the same way.",
+    "plain": "Three traders invest 51, 68 and 85 in a joint venture. Together their capital and profit grow to 300.\nWhat is each trader's share of the total, and what is each trader's profit?",
+    "answer": "Their total shares are 75, 100 and 125, giving profits of 24, 32 and 40.\nTheir investments sum to 204. Multiply 300 by 51, 68 and 85 and divide each by 204—or share out the total profit of 300 − 204 = 96 the same way.",
     "speaker": "The question is the author's text. The page does not say who wrote the statement and answer.",
     "sums": [
       "51 + 68 + 85 = 204",
@@ -232,7 +235,7 @@
       }
     ],
     "kind": "rule",
-    "plain": "How long several fountains together take to fill a cistern. Divide each denominator by its numerator, add the quotients, and divide 1 by the sum. The result is the time.",
+    "plain": "To find how long several fountains take to fill one cistern together:\nFlip each filling time upside down (divide denominator by numerator) to get each fountain's rate, add those rates, and divide 1 by the total.",
     "speaker": "The rule is the author's text. The words in square brackets are printed as additions. In note 1 the first sentence is signed Gan., for Ganesa, the second Sur., for Suryadasa, and the reference to Brahmegupta is unsigned. Note 2 is unsigned. It reports Ganesa and Ranganatha for one explanation, and Suryadasa and the Manoranjana for another.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entry 95.",
@@ -258,7 +261,8 @@
     "text": "Example. Say quickly, friend, in what portion of a day will [four] fountains, being let loose together, fill a cistern, which, if severally opened, they would fill in one day, half a day, the third, and the sixth part, respectively?\nStatement: 1/1 1/2 1/3 1/6.\nAnswer: 1/12th part of a day.",
     "footnotes": [],
     "kind": "example",
-    "plain": "Four fountains, each opened alone, would fill a cistern in a day, half a day, a third of a day and a sixth of a day. In what part of a day do they fill it when opened together? Answer: 1/12 of a day.",
+    "plain": "Four fountains, opened one at a time, fill a cistern in 1 day, 1/2 day, 1/3 day and 1/6 day.\nHow long do they take when all four are opened together?",
+    "answer": "Together they fill the cistern in 1/12 of a day.\nTheir daily rates are 1, 2, 3 and 6 cisterns per day, which add up to 12 cisterns per day.",
     "speaker": "The question is the author's text. The page does not say who wrote the statement and answer. The word \"four\" is in square brackets, printed as an addition.",
     "sums": [
       "1/1 + 2/1 + 3/1 + 6/1 = 12",
@@ -291,7 +295,7 @@
       }
     ],
     "kind": "rule",
-    "plain": "To buy several goods in given proportions for a given total. Multiply each price by its portion and divide by the measure of the goods. Then multiply these quotients, and also the portions, by the mixed sum, and divide each by the sum of the quotients. The first set gives the prices and the second the quantities.",
+    "plain": "To spend a fixed budget on several goods in chosen proportions:\nFor each item, multiply its unit price by its desired share, and divide by the amount that price buys. Add all those quotients.\nMultiply each quotient by the total budget and divide by that sum to get what you spend on each item. Multiply each desired share by the budget and divide by the same sum to get the quantity of each item.",
     "speaker": "The rule is the author's text. The words in square brackets are printed as additions. In note 1 the first sentence is signed Gan., for Ganesa, the second Sur., for Suryadasa, and the reference to Sridhara is unsigned. Note 2 is signed Sur. and Mano., for Suryadasa and the Manoranjana, and note 3 Rang., for Ranganatha.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entries 97 and 98.",
@@ -334,7 +338,8 @@
       }
     ],
     "kind": "example",
-    "plain": "One dramma buys 3 1/2 manas of rice, or 8 of kidney-beans. For 13 cacinis, give me two parts of rice to one of kidney-beans, quickly: we must eat and go, because my companion is about to leave. The mixed sum is 13/64 of a dramma. Correct answer: the rice costs 1/6 of a dramma (1817 misprints 1/5), which is 10 cacinis and 13 1/3 shells. The beans cost 7/192, which is 2 cacinis and 6 2/3 shells. The quantities are 7/12 and 7/24 of a mana.",
+    "plain": "One dramma buys 3 1/2 māṇas of rice, or 8 māṇas of kidney beans. A traveller has 13 kākiṇīs (13/64 of a dramma) and wants 2 parts rice to 1 part beans—quickly, because his companion is about to leave.\nHow much does he spend on each, and how much of each does he get?",
+    "answer": "Rice costs 1/6 of a dramma (10 kākiṇīs and 13 1/3 cowry shells) for 7/12 of a māṇa.\nKidney beans cost 7/192 of a dramma (2 kākiṇīs and 6 2/3 cowry shells) for 7/24 of a māṇa.\nThe two cost quotients are 2 ÷ 7/2 = 4/7 and 1 ÷ 8 = 1/8, summing to 39/56. Scaling 13/64 by these gives both prices and quantities.",
     "speaker": "The question is the author's text. The page does not say who wrote the statement and answer. The notes are unsigned. Note 5 reports the Manoranjana, Chaturveda and Ganesa on the size of the mana.",
     "sums": [
       "4 * 16 = 64",
@@ -396,7 +401,8 @@
       }
     ],
     "kind": "example",
-    "plain": "A pala of the best camphor costs two nishcas, a pala of sandal-wood 1/8 of a dramma, and half a pala of aloe-wood also 1/8 of a dramma. For one nishca, give me these in the proportions 1, 16 and 8, for a perfume. Answer: the prices are 14 2/9, 8/9 and 8/9 drammas, and the quantities 4/9, 64/9 and 32/9 palas.",
+    "plain": "One pala of the best camphor costs 2 nishkas (32 drammas), 1 pala of sandalwood costs 1/8 of a dramma, and 1/2 pala of aloe-wood also costs 1/8 of a dramma.\nFor 1 nishka (16 drammas), how much of each ingredient—in the proportions 1, 16 and 8—can you buy to make a perfume, and what does each cost?",
+    "answer": "The costs are 14 2/9 drammas for camphor, 8/9 dramma for sandalwood and 8/9 dramma for aloe-wood.\nThe quantities are 4/9 pala of camphor, 64/9 palas of sandalwood and 32/9 palas of aloe-wood.\nThe three cost quotients are 32, 2 and 2 (total 36); multiplying by 16 and dividing by 36 gives every value.",
     "speaker": "The question is the author's text. The page does not say who wrote the statement and answer. The notes are unsigned.",
     "sums": [
       "2 * 16 = 32",
@@ -439,7 +445,7 @@
       }
     ],
     "kind": "rule",
-    "plain": "On a present of gems. Take the gift times the number of persons from each stock of gems. Divide any number you choose by each remainder: the quotients are the prices. Or multiply the remainders together and divide the product by each one, which gives the values in whole numbers.",
+    "plain": "Finding gem prices after everyone exchanges equal gifts.\nMultiply the gift size by the number of people, and subtract that from each person's original stock of gems. Divide any chosen number by each remainder to get a valid set of prices.\nOr multiply all the remainders together and divide that product by each remainder to get whole-number prices.",
     "speaker": "The rule is the author's text. Note 1 is unsigned. Note 2 is signed Rang., for Ranganatha, at the end. Its opening, which says that Suryadasa cites the Vija-ganita, speaks about both commentators, so it is probably Colebrooke's.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entry 100.",
@@ -460,7 +466,8 @@
     "text": "Example. Four jewellers, possessing respectively eight rubies, ten sapphires, a hundred pearls, and five diamonds, presented, each from his own stock, one apiece to the rest in token of regard and gratification at meeting: and they thus become owners of stock of precisely equal value. Tell me, severally, friend, what were the prices of their gems respectively?\nStatement: Rub. 8; sapph. 10; pearls 100; diam. 5. Gift 1. Persons 4.\nHere, the product of the gift 1 by the persons 4, viz. 4, being severally subtracted, there remain rubies 4; sapphires 6; pearls 96; diamond 1. Any number arbitrarily assumed being divided by these remainders, the quotients are the relative values. Taking it at random, they may be fractional values; or by judicious selection, whole numbers: thus, put 96; and the prices thence deduced are 24, 16, 1, 96; and the equal stock 233.\nOr the remainders being multiplied together, and the product severally divided by those remainders, the prices are 576, 384, 24, 2304: and the equal amount of stock (after interchange of presents) is 5592.",
     "footnotes": [],
     "kind": "example",
-    "plain": "Four jewellers have 8 rubies, 10 sapphires, 100 pearls and 5 diamonds. Each gives one of his own gems to each of the others, and then their stocks are worth the same. What are the prices of the gems? Subtracting 4 from each leaves 4, 6, 96 and 1. Choosing 96, the prices are 24, 16, 1 and 96, and each stock is worth 233. Using the product of the remainders, they are 576, 384, 24 and 2304, and each stock is worth 5592.",
+    "plain": "Four jewellers hold 8 rubies, 10 sapphires, 100 pearls and 5 diamonds. Each gives 1 of his own gems to each of the other three, and afterward all four collections are worth the same.\nWhat is each kind of gem worth?",
+    "answer": "One whole-number solution is 24 for a ruby, 16 for a sapphire, 1 for a pearl and 96 for a diamond (each jeweller ends with 233).\nSubtracting 1 × 4 = 4 from each stock leaves 4, 6, 96 and 1. Dividing 96 by each remainder gives 24, 16, 1 and 96; using the full product 2304 gives 576, 384, 24 and 2304 (5592 per jeweller).",
     "speaker": "The question is the author's text. The page does not say who wrote the statement and answer.",
     "sums": [
       "1 * 4 = 4",
@@ -523,7 +530,7 @@
       }
     ],
     "kind": "rule",
-    "plain": "To find the touch, or fineness, of melted gold. Multiply the touch of each parcel by its weight and add the products. Divide by the total weight to get the touch of the mass. After refining, divide by the weight of fine gold to get the touch, or by the touch to get the weight of the purified gold.",
+    "plain": "To find the purity (fineness or touch) of melted gold:\nMultiply each lump's purity by its weight, add those products, and divide by the total weight.\nIf refining reduces the weight, divide that same sum by the new weight to get the new purity—or divide by the new purity to find the refined weight.",
     "speaker": "The rule is the author's text. The words in square brackets are printed as additions, and note 4 credits \"weight of several parcels\" to Gang., for Gangadhara. Note 1, on the section title, is unsigned. Note 2 is signed Gan., for Ganesa. In note 3 only the quoted sentence is signed Gan. Note 5 is unsigned and reports Ranganatha and Ganesa.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entry 102.",
@@ -557,7 +564,8 @@
       }
     ],
     "kind": "example",
-    "plain": "Parcels of gold of 10, 4, 2 and 4 mashas, of fineness 13, 12, 11 and 10, are melted together. What is the fineness of the mass? If refining reduces the 20 mashas to 16, what is the touch? If the refined gold has touch 16, what does it weigh? Answers: fineness 12, touch 15, and weight 15 mashas.",
+    "plain": "Lumps of gold weighing 10, 4, 2 and 4 māṣas—with purities 13, 12, 11 and 10—are melted together.\nWhat is the purity of the mix? If refining shrinks the 20 māṣas to 16, what is its new purity? And if refined to purity 16, what does it weigh?",
+    "answer": "The mix has purity 12; refined to 16 māṣas, its purity is 15; refined to purity 16, it weighs 15 māṣas.\nThe sum of weight × purity is 130 + 48 + 22 + 40 = 240. Dividing 240 by 20 gives 12, and dividing 240 by 16 gives 15.",
     "speaker": "The question is the author's text. The page does not say who wrote the statement and answer. Note 6 is unsigned.",
     "sums": [
       "13 * 10 = 130",
@@ -591,7 +599,7 @@
       }
     ],
     "kind": "rule",
-    "plain": "To find the unknown fineness of one parcel in a mixture. Multiply the fineness of the mixture by the total weight. Subtract the sum of the products of weight and fineness of the known parcels. Divide by the weight of the gold of unknown fineness.",
+    "plain": "To find the unknown purity (fineness) of one lump in a gold mix:\nMultiply the mix's purity by the total weight of all the lumps, then subtract the sum of weight × purity for the known lumps.\nDivide what remains by the weight of the unknown lump.",
     "speaker": "The rule is the author's text. The words in square brackets are printed as additions. Note 1 is signed Gan., for Ganesa, and note 2 Rang., for Ranganatha.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entry 105.",
@@ -606,7 +614,8 @@
     "text": "Example. Eight máshas of ten, and two of eleven by the touch, and six of unknown fineness, being mixed together, the mass of gold, my friend, became of the fineness of twelve; tell the degree of unknown fineness.\nStatement: [10 / 8] [11 / 2] [ / 6] Fineness of the mixture 12.\nAnswer: Degree of the unknown fineness 15.",
     "footnotes": [],
     "kind": "example",
-    "plain": "8 mashas of gold of touch 10, 2 of touch 11, and 6 of unknown fineness make a mixture of fineness 12. What is the unknown fineness? Answer: 15.",
+    "plain": "Three lumps of gold—8 māṣas of purity 10, 2 māṣas of purity 11, and 6 māṣas of unknown purity—melt into a mix of purity 12. What is the unknown purity?",
+    "answer": "The unknown purity is 15.\nTotal weight is 16 māṣas, so 12 × 16 = 192. Subtracting 10 × 8 + 11 × 2 = 102 leaves 90, and 90 ÷ 6 = 15.",
     "speaker": "The question is the author's text. The page does not say who wrote the statement and answer.",
     "sums": [
       "8 + 2 + 6 = 16",
@@ -633,7 +642,7 @@
       }
     ],
     "kind": "rule",
-    "plain": "To find the unknown weight of one parcel in a mixture. Multiply the fineness of the mixture by the weight of the known parcels. Subtract from that the sum of the products of weight and fineness of those parcels. Divide by the difference between the fineness of the gold of unknown weight and that of the mass.",
+    "plain": "To find the unknown weight of one lump in a gold mix:\nMultiply the mix's purity by the weight of the known lumps, and take the difference between that product and the sum of weight × purity for the known lumps.\nDivide by the difference between the unknown lump's purity and the mix's purity.",
     "speaker": "The rule is the author's text. The words in square brackets are printed as additions. Note 3 is signed Gan., for Ganesa.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entry 107.",
@@ -648,7 +657,8 @@
     "text": "Example. Three máshas of gold of the touch of ten, and one of the fineness of fourteen, being mixt with some gold of the fineness of sixteen, the degree of purity of the mixture, my friend, is twelve. How many máshas were there of the fineness of sixteen?\nStatement: [10 / 3] [14 / 1] [16 / ] Fineness of the mixture 12.\nAnswer: Másha 1.",
     "footnotes": [],
     "kind": "example",
-    "plain": "3 mashas of gold of touch 10 and 1 of fineness 14 are mixed with some gold of fineness 16. The mixture has fineness 12. How many mashas had fineness 16? Answer: 1.",
+    "plain": "3 māṣas of gold of purity 10 and 1 māṣa of purity 14 are melted with an unknown weight of purity 16 to make a mix of purity 12. How many māṣas of purity 16 were added?",
+    "answer": "1 māṣa of purity 16 was added.\nThe known weight is 4 māṣas: 12 × 4 = 48 minus (10 × 3 + 14 × 1) = 44 leaves 4. Dividing 4 by (16 − 12) = 4 gives 1.",
     "speaker": "The question is the author's text. The page does not say who wrote the statement and answer.",
     "sums": [
       "3 + 1 = 4",
@@ -682,7 +692,7 @@
       }
     ],
     "kind": "rule",
-    "plain": "To find weights of two kinds of gold that give a wanted fineness. Subtract the fineness obtained from the higher touch: this gives the weight of the lower gold. Subtract the lower touch from the fineness obtained: this gives the weight of the higher gold. Both may be multiplied by any number you choose.",
+    "plain": "To mix two purities of gold to reach a target purity between them:\nSubtract the target purity from the higher purity—that gives the weight of the lower-purity gold. Subtract the lower purity from the target purity—that gives the weight of the higher-purity gold.\nYou can multiply both weights by any number you choose to get more solutions.",
     "speaker": "The rule is the author's text. In note 1 the first sentence is signed Gan. and Sur., for Ganesa and Suryadasa. The rest of it is unsigned. It mentions \"the author\", so it is not his. Note 2 is signed Sur.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entry 109.",
@@ -703,7 +713,8 @@
     "text": "Example. Two ingots of gold, of the touch of sixteen and ten respectively, being mixt together, the gold became of the fineness of twelve: tell me, friend, the weight of gold in both lumps.\nStatement: 16, 10. Fineness resulting 12.\nPutting one, and multiplying by that; and proceeding as directed; the weights of gold are found, máshas 2 and 4. Assuming two, they are 4 and 8. Taking half, they come out 1 and 2. Thus, manifold answers are obtained by varying the assumption.",
     "footnotes": [],
     "kind": "example",
-    "plain": "Two lumps of gold, of touch 16 and 10, make a mixture of fineness 12. How much does each weigh? Choosing one as the multiplier, the weights are 2 and 4 mashas. Choosing two, they are 4 and 8. Choosing a half, they are 1 and 2. Other choices give more answers.",
+    "plain": "Two lumps of gold, of purities 16 and 10, are melted to make a mix of purity 12. How much can each lump weigh?",
+    "answer": "Subtracting gives 12 − 10 = 2 māṣas of purity 16 and 16 − 12 = 4 māṣas of purity 10.\nScaling by any chosen factor gives more answers: multiplying by 2 gives 4 and 8 māṣas; multiplying by 1/2 gives 1 and 2 māṣas.",
     "speaker": "The question is the author's text. The page does not say who wrote the statement and answer.",
     "sums": [
       "16 - 12 = 4",
@@ -755,7 +766,7 @@
       }
     ],
     "kind": "rule",
-    "plain": "To count the changes by ones, twos, threes and so on. Write the numbers from one upwards in reverse order, and divide each by the same numbers in direct order. Multiply the second by the first, the third by that result, and so on. The results are the numbers of changes. The rule serves in prosody for the variations of metre, in the arts for the openings of a building, in music for the scheme of musical permutations, and in medicine for combinations of savours.",
+    "plain": "To count how many ways to choose 1, 2, 3 and so on from a set of items:\nWrite the count down to 1 in reverse order, and divide each number by 1, 2, 3 and so on in forward order. Keep a running product: the first fraction, then the first times the second, then times the third, and so on.\nBhāskara notes this rule counts verse metres in poetry, door openings in architecture, note patterns in music, and taste blends in medicine.",
     "speaker": "The rule is the author's text. The words in square brackets are printed as additions. Note 1 is signed Gan., for Ganesa. Note 2 is unsigned and reports Ganesa and Ranganatha. Note 3 is signed Gang. Sur., for Gangadhara and Suryadasa, though its opening speaks about commentators. In note 4 the first words are signed Gan. The rest is by \"the translator\", so it is Colebrooke's.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entries 113 and 114.",
@@ -789,7 +800,8 @@
       }
     ],
     "kind": "example",
-    "plain": "In the gayatri metre a verse has six syllables, each long or short. How many changes of the verse are there, and how many with one, two, three and so on long syllables? Answer: 6, 15, 20, 15, 6 and 1, and 1 with all short, 64 altogether. For the whole stanza of four verses there are 16777216. The same way serves for every metre from Ucta, with one syllable to a verse, to Utcriti, with twenty-six.",
+    "plain": "In the gāyatrī metre, each line has 6 syllables, and each syllable can be long or short.\nHow many rhythms have 1, 2, 3, 4, 5 or 6 long syllables, how many rhythms are there for one line, and how many for a four-line stanza?",
+    "answer": "For one line, the counts with 1 to 6 long syllables are 6, 15, 20, 15, 6 and 1—plus 1 with all short, making 64 rhythms in all.\nFor a full four-line stanza there are 64 × 64 × 64 × 64 = 16777216 forms.\nThe same rule works for every Sanskrit metre from 1 syllable per line (Uktā) up to 26 (Utkṛti).",
     "speaker": "The question is the author's text. The page does not say who wrote the statement and answer. The words in square brackets are printed as additions. Both notes are unsigned.",
     "sums": [
       "6/1 = 6",
@@ -848,7 +860,8 @@
       }
     ],
     "kind": "example",
-    "plain": "A palace has eight doors. In how many ways can they be opened by ones, twos, threes and so on? Answer: 8, 28, 56, 70, 56, 28, 8 and 1, which is 255 altogether. Six tastes are sweet, pungent, astringent, sour, salt and bitter. How many mixtures are there, by ones, twos, threes and so on? Answer: 6, 15, 20, 15, 6 and 1.",
+    "plain": "A palace has 8 doors. In how many ways can you open 1, 2, 3 and so on up to all 8 doors?\nAnd from 6 tastes—sweet, pungent, astringent, sour, salty and bitter—how many mixtures can you make by ones, twos, threes and so on?",
+    "answer": "For 8 doors: 8, 28, 56, 70, 56, 28, 8 and 1, which add up to 255 ways (leaving out all doors shut).\nFor 6 tastes: 6, 15, 20, 15, 6 and 1 (63 mixtures in all).",
     "speaker": "The question is the author's text. The page does not say who wrote the statement and answer. In note 2 the meaning of a window is signed Gan., for Ganesa, and that of a portico or terrace Gang. and Sur., for Gangadhara and Suryadasa. Notes 3 and 4 are unsigned. The * note is unsigned and points to Ganesa. The † note is signed Gang.",
     "sums": [
       "8/1 = 8",

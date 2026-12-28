@@ -2,7 +2,7 @@
   {
     "entry": 238,
     "kind": "rule",
-    "plain": "Given the difference of two shadows of a gnomon, and the difference of their hypotenuses, to find the shadows. Take the difference of the squares of those two differences, and divide 576 by it. Add one, take the square root, and multiply by the difference of the hypotenuses. Add the difference of the shadows to this product, and also subtract it from the product. Half of each result is a shadow.",
+    "plain": "To find two shadows of an upright shadow stick (gnomon, 12 fingers tall) from the difference of the shadows and the difference of their hypotenuses:\nSquare both differences and take the difference of those squares. Divide 576 by that result, add 1, and take the square root.\nMultiply that root by the difference of the hypotenuses. Add the difference of the shadows to this product, and also subtract the difference of the shadows from this product.\nDivide each result by 2 to get the two shadows.",
     "speaker": "The rule is the author's, marked \"Rule\". The first part of note 2 is Suryadasa's; its second paragraph, on the order of the rules, is unsigned, as are notes 1 and 3. Note 4 opens in an unsigned voice that says the solution is in Ganesa's commentary, and it is signed Ganesa at the end.",
     "sums": [
       "12^2 * 4 = 576",
@@ -55,7 +55,8 @@
   {
     "entry": 239,
     "kind": "example",
-    "plain": "Two shadows differ by 19, and their hypotenuses by 13. Whoever can tell the shadows knows algebra as well as arithmetic. With a gnomon of 12, the shadows are 45/2 and 7/2, and the hypotenuses 51/2 and 25/2.",
+    "plain": "Two shadows of a 12-finger shadow stick (gnomon) differ by 19, and their hypotenuses differ by 13. What are the two shadows?\nBhāskara says whoever can find them knows both algebra and arithmetic.",
+    "answer": "The shadows are 45/2 and 7/2, and the hypotenuses are 51/2 and 25/2.\nThe difference of squares is 19 × 19 − 13 × 13 = 192. Dividing 576 by 192 gives 3; add 1 to get 4, whose square root is 2.\nMultiply 13 by 2 to get 26. Adding 19 gives 45 and subtracting 19 from 26 gives 7; dividing each by 2 gives the shadows 45/2 and 7/2.",
     "speaker": "The question is the example, in the author's voice (\"I take to be\"). Worked answer; the page does not name its author. \"[Gnomon 12.]\" is an addition in square brackets.",
     "sums": [
       "19^2 - 13^2 = 192",
@@ -84,7 +85,7 @@
   {
     "entry": 240,
     "kind": "rule",
-    "plain": "To find the shadow of a gnomon lit by a torch: multiply the gnomon by the distance between its foot and the foot of the light, and divide by the height of the flame less the gnomon.",
+    "plain": "To find the shadow of an upright shadow stick (gnomon) lit by a torch:\nMultiply the stick's height by the ground distance between the stick and the torch.\nThen divide by how much taller the flame is than the stick.",
     "speaker": "The rule is half a verse (\"half a stanza\"). Note 1 is Ganesa's. Note 2, with the figure and the proof by proportion, is Suryadasa's.",
     "sums": [],
     "noSums": "States a method. Entry 241 has the numbers.",
@@ -103,7 +104,8 @@
   {
     "entry": 241,
     "kind": "example",
-    "plain": "A gnomon of twelve fingers stands three cubits from a torch, and the light is three and a half cubits high. How long is the shadow? It is 12 fingers.",
+    "plain": "An upright shadow stick (gnomon) 12 fingers tall stands 3 cubits from a torch whose flame is 3 1/2 cubits high. How long is its shadow?",
+    "answer": "The shadow is 12 fingers (1/2 cubit).\nSince 24 fingers make 1 cubit, the stick is 1/2 cubit tall. Multiply 1/2 by 3 and divide by 3 1/2 − 1/2 = 3 to get 1/2 cubit, or 12 fingers.",
     "speaker": "The question is the example, addressed to a \"friend\". Statement and answer; the page does not name their author.",
     "sums": [
       "12 / 24 = 1/2",
@@ -131,7 +133,7 @@
   {
     "entry": 242,
     "kind": "rule",
-    "plain": "To find the height of the torch: multiply the gnomon by its distance from the light, divide by the shadow, and add the gnomon.",
+    "plain": "To find the height of a torch from a shadow stick (gnomon):\nMultiply the stick's height by its distance from the torch, divide by the shadow's length, and add the stick's height.",
     "speaker": "The rule is half a verse (\"half a stanza\"). Both notes are Suryadasa's.",
     "sums": [],
     "noSums": "States a method. Entry 243 has the numbers.",
@@ -141,7 +143,8 @@
   {
     "entry": 243,
     "kind": "example",
-    "plain": "The torch and gnomon are three cubits apart, and the shadow is sixteen fingers. How high is the torch? It is 11/4 cubits. The question also asks for the distance when the height is given, which entry 244 answers.",
+    "plain": "A torch stands 3 cubits from a 12-finger shadow stick (gnomon), casting a shadow 16 fingers long. How high is the torch?\nThe verse also asks for the distance when the height is known, which entry 244 answers.",
+    "answer": "The torch is 11/4 cubits high.\nIn cubits (24 fingers each), the stick is 1/2 cubit and the shadow is 2/3 cubit. Multiply 1/2 by 3, divide by 2/3 to get 9/4, and add 1/2 to get 11/4 cubits.",
     "speaker": "The question is the example. Statement and answer; the page does not name their author. \"[if the elevation be given]\" is an addition in square brackets.",
     "sums": [
       "16 / 24 = 2/3",
@@ -162,7 +165,7 @@
   {
     "entry": 244,
     "kind": "rule",
-    "plain": "To find the distance between the gnomon and the light: multiply the shadow by the height of the light less the gnomon, and divide by the gnomon. For the example in entry 243, with the light 11/4 high, the distance is 3 cubits.",
+    "plain": "To find the distance between a shadow stick (gnomon) and a torch:\nSubtract the stick's height from the flame's height. Multiply that difference by the shadow's length, and divide by the stick's height.\nFor the question in entry 243—with the torch 11/4 cubits high—the distance comes out to 3 cubits.",
     "speaker": "The rule is half a verse (\"half a stanza\"). The example under it is the second question of entry 243; the page does not name the author of its answer. The note is from Suryadasa and Ganesa.",
     "sums": [
       "2/3 * (11/4 - 1/2) / (1/2) = 3"
@@ -181,7 +184,7 @@
   {
     "entry": 245,
     "kind": "rule",
-    "plain": "The gnomon is set up in two places. Multiply the length of a shadow by the distance between the tips of the two shadows, and divide by the difference of the shadows. This gives the base. Multiply the base by the gnomon and divide by that shadow, which gives the height of the flame. All that has been taught so far is pervaded by the rule of three and its variations, as the universe is by the Deity.",
+    "plain": "Set the shadow stick (gnomon) in two spots along a line from the torch.\nMultiply either shadow by the distance between the tips of the two shadows, then divide by the difference of the two shadows. That gives the distance from the torch's foot to that shadow's tip (the base).\nMultiply that base by the stick's height and divide by the same shadow to find the flame's height.\nBhāskara closes by saying that everything taught so far is pervaded by the rule of three and its variations, just as the universe is by the Deity.",
     "speaker": "The rule is a verse and a half (\"a stanza and a half\"). Note 2 is from Suryadasa and Ganesa. Note 3, which says the rule is borrowed from Brahmegupta, is unsigned. Both parts of note 4 are Ganesa's.",
     "sums": [],
     "noSums": "States a method. Entry 246 has the numbers.",
@@ -191,7 +194,8 @@
   {
     "entry": 246,
     "kind": "example",
-    "plain": "A gnomon of twelve fingers has a shadow of eight. Moved two cubits further in the same direction, its shadow is twelve fingers. How far is the shadow from the torch, and how high is the light? The tips of the shadows are 52 fingers apart, and lie 104 and 156 fingers from the foot of the torch. The light is 6 1/2 cubits high. The passage then explains both steps by the rule of three, and says that rules with five or more terms are the rule of three used twice, and so on. As the being who made the universe pervades all of it, so the rule of three pervades all these instructions. Why then have so many writers set it out in so many ways? Entry 247 answers.",
+    "plain": "A 12-finger shadow stick (gnomon) casts an 8-finger shadow. Moved 2 cubits farther away in the same direction, it casts a 12-finger shadow.\nHow far are the shadow tips from the torch, and how high is the flame?",
+    "answer": "The shadow tips lie 104 and 156 fingers from the foot of the torch, and the flame is 6 1/2 cubits high.\nMoving the stick 2 cubits (48 fingers) moves the shadow tip by 48 − 8 + 12 = 52 fingers. The difference of the shadows is 12 − 8 = 4.\nMultiply 52 by 8 and divide by 4 to get 104 fingers; multiply 52 by 12 and divide by 4 to get 156 fingers. Multiplying either base by 12 and dividing by its shadow gives 156 fingers, or 6 1/2 cubits.\nThe prose then shows both steps as proportions and repeats that the rule of three pervades all of these methods. It ends by asking why writers give so many separate rules—which entry 247 answers.",
     "speaker": "The question is the example, addressed to an \"intelligent mathematician\". The worked answer and the prose after it have no named author on the page. The prose starts by quoting \"In like manner\" from entry 245, as note 2 on page 208 says. Square brackets mark additions. The first two notes on each page are unsigned. Note 3 on page 209 is from the Manoranjana and Gangadhara.",
     "sums": [
       "2 * 24 = 48",
@@ -225,7 +229,7 @@
   {
     "entry": 247,
     "kind": "note",
-    "plain": "Whatever is worked out with a multiplier and a divisor, in algebra or in arithmetic, the wise can see as the rule of three. Yet wise teachers have set it out in many rules, with easy variations, to sharpen dull minds like ours.",
+    "plain": "Anything worked out with a multiplier and a divisor—in algebra or in arithmetic—the wise can see as the rule of three.\nYet wise teachers have set it out in many rules, with easy variations, to sharpen slower minds like ours.",
     "speaker": "The answer to the question that ends entry 246. The page does not name the speaker. \"[arithmetic]\" is an addition in square brackets.",
     "sums": [],
     "noSums": "A closing remark, with no numbers.",

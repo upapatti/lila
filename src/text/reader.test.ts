@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { chapterOf, chapters } from '../data/chapters.ts';
 import { pageFor, pages } from '../data/pages.ts';
 import { topicRanges } from '../data/topics.ts';
-import { done, entriesOf, groups, last, noSanskrit, passageOf, sanskritOf, topics, total } from './corpus.ts';
+import { anchorsOf, done, entriesOf, entryAnchor, groups, last, noSanskrit, passageOf, sanskritOf, topics, total } from './corpus.ts';
 import { line, numbers, opening, paragraphs, verseLines } from './format.ts';
 
 const plain = (h: string) => h.replace(/<span class="sr">[^<]*<\/span>/g, '').replace(/<[^>]+>/g, '');
@@ -55,7 +55,7 @@ describe('the book', () => {
   });
   it('loses no word or number when it is set', () => {
     const bare = (s: string) => s.replace(/&(amp|lt|gt|nbsp);/g, '').replace(/−/g, '-').replace(/[^\p{L}\p{N}]/gu, '');
-    for (const c of chapters) for (const e of entriesOf(c.n)) for (const t of [e.text, e.plain, ...e.footnotes.map((f) => f.text)]) {
+    for (const c of chapters) for (const e of entriesOf(c.n)) for (const t of [e.text, e.plain, ...(e.answer ? [e.answer] : []), ...e.footnotes.map((f) => f.text)]) {
       expect(bare(plain(paragraphs(t)).replaceAll('Drawing in the book:', 'Figure:'))).toBe(bare(t));
     }
   });
@@ -77,6 +77,17 @@ describe('the book', () => {
     expect(new Set(all).size).toBe(all.length);
     expect(pageFor(54)!.slug).toBe('bees');
     expect(pageFor(264)).toBeUndefined();
+  });
+  it('deep-links only to #entry-N anchors that exist on the target page and belong to it', () => {
+    expect(entryAnchor('bees', [54])).toBe(54);
+    expect(entryAnchor('bees', [52])).toBe(52);
+    expect(entryAnchor('bees', [50])).toBeUndefined();
+    expect(entryAnchor('square-pairs', [59, 60])).toBe(59);
+    expect(entryAnchor('cut-the-field', [177])).toBe(177);
+    expect(entryAnchor('no-such-page', [1])).toBeUndefined();
+    for (const p of pages) {
+      for (const n of anchorsOf(p.slug)) expect(p.entries, `${p.slug}#entry-${n}`).toContain(n);
+    }
   });
   it('covers entries 1–277 in topicRanges without gaps or overlaps', () => {
     expect(topicRanges.map(([first]) => first)).toEqual([1, ...topicRanges.slice(0, -1).map(([, end]) => end + 1)]);

@@ -2,7 +2,7 @@
   {
     "entry": 133,
     "kind": "rule",
-    "plain": "Pick one side of a figure and call it the side. The side that runs in the other direction is the upright. This holds for triangles and for four-sided figures.",
+    "plain": "Choose one straight side of a triangle or four-sided figure and call it the side (base).\nThe side running at right angles to it is called the upright (height).",
     "speaker": "The rule is the author's, marked \"Rule\". Note 1, on the chapter title, gives Ganesa's meaning of the title and his list of figures, and says Ranganatha divides figures as the commentator of Brahmegupta does. The other two notes are signed Ganesa and Suryadasa. The unsigned last sentence, that the upright is the cathetus, comes after their names.",
     "sums": [
       "2 + 4 + 6 + 1 + 1 = 14"
@@ -30,7 +30,7 @@
   {
     "entry": 134,
     "kind": "rule",
-    "plain": "The diagonal is the square root of the sum of the squares of the two legs. The upright is the square root of the square of the diagonal less the square of the side. The side is found from the diagonal and upright in the same way.",
+    "plain": "In a right triangle, add the squares of the two legs (the side and the upright) and take the square root—that is the hypotenuse (longest side).\nTo find either leg from the hypotenuse and the other leg, subtract the known leg's square from the hypotenuse's square and take the square root.",
     "speaker": "The rule is the author's and follows on from entry 133. Note 2 is from Suryadasa, Ranganatha and others, with an unsigned addition on triangles. Note 3 is unsigned and reads as Colebrooke's: it reports which commentators prove the rule and cites Bhascara's own proof.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entries 136 and 137.",
@@ -47,7 +47,7 @@
   {
     "entry": 135,
     "kind": "rule",
-    "plain": "Take two numbers. Twice their product, plus the square of their difference, is the sum of their squares. Their sum times their difference is the difference of their squares.",
+    "plain": "Two shortcuts for squares of any two numbers:\nTwice their product, plus the square of their difference, equals the sum of their squares.\nTheir sum multiplied by their difference equals the difference of their squares.",
     "speaker": "The rule is the author's. The notes are unsigned: one names the metre, the other reports which proofs Ganesa gives and points to the Vija-ganita.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entry 136.",
@@ -57,7 +57,8 @@
   {
     "entry": 136,
     "kind": "example",
-    "plain": "The upright is 4 and the side 3. The hypotenuse is 5. Then find the upright from the hypotenuse and side, and the side from the hypotenuse and upright. The answers are 4 and 3.",
+    "plain": "A right triangle has upright 4 and side 3. Find its hypotenuse.\nThen recover the upright from the hypotenuse and side, and recover the side from the hypotenuse and upright.",
+    "answer": "The hypotenuse is 5, the upright is 4, and the side is 3.\nUsing entry 135: 2 × 3 × 4 + (4 − 3) × (4 − 3) = 25, whose root is 5. Then (5 + 3) × (5 − 3) = 16 (root 4) and (5 + 4) × (5 − 4) = 9 (root 3).",
     "speaker": "The question is the example. Worked answer; the page does not name its author. It uses the two shortcuts of entry 135. The square brackets mark an addition.",
     "sums": [
       "3^2 + 4^2 = 25",
@@ -87,7 +88,8 @@
   {
     "entry": 137,
     "kind": "example",
-    "plain": "The side is three and a quarter, and so is the upright. How long is the hypotenuse? The sum of the squares is 169/8, which has no exact root. The next rule shows how to get close.",
+    "plain": "A right triangle has side 3 1/4 and upright 3 1/4. How long is its hypotenuse?",
+    "answer": "The square of the hypotenuse is 169/8, which has no exact fraction as its square root.\nEntry 138 shows how to approximate that root (about 4 477/800).",
     "speaker": "The question is the example. Worked answer; the page does not name its author. The words in square brackets are additions.",
     "sums": [
       "3 + 1/4 = 13/4",
@@ -107,7 +109,7 @@
   {
     "entry": 138,
     "kind": "rule",
-    "plain": "To get close to the square root of a fraction, multiply top by bottom, and that by a large square number. Take the square root. Divide it by the bottom times the root of the large square. For 169/8, with 10000, this gives 4 477/800.",
+    "plain": "To approximate the square root of a fraction:\nMultiply its numerator by its denominator, then multiply by a large square number and take the nearest whole-number square root. Divide that root by the denominator times the square root of the large square.\nFor 169/8 using 10000 (100 squared), this gives 3677/800 = 4 477/800.",
     "speaker": "The rule is the author's. Worked answer; the page does not name its author. Note 1 is Ganesa's. Note 2, the reason for the rule, is from Ganesa and others, and adds that a like rule is in Sridhara's compendium. Note 3 is unsigned.",
     "sums": [
       "169 * 8 = 1352",
@@ -147,7 +149,7 @@
   {
     "entry": 139,
     "kind": "rule",
-    "plain": "Given one side, find an upright and hypotenuse. Pick a number. Multiply the side by twice that number and divide by its square less one: that is the upright. Multiply the upright by the number and take away the side: that is the hypotenuse. Such a triangle is called right-angled.",
+    "plain": "To build an exact right triangle from one given side:\nChoose any number greater than 1. Multiply the given side by twice your chosen number, then divide by (chosen number squared − 1) to get the upright.\nMultiply that upright by your chosen number and subtract the given side to get the hypotenuse.",
     "speaker": "The rule is the author's. The note opens with one-line summaries signed Suryadasa and Ganesa, then unsigned remarks that read as Colebrooke's. It goes on with Suryadasa's proof of this rule, and a proof of the second rule (entry 140) by Ganesa, with Suryadasa and Ranganatha said to give a similar one.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entry 141.",
@@ -169,7 +171,7 @@
   {
     "entry": 140,
     "kind": "rule",
-    "plain": "Another way, given one side. Divide its square by any number you like. Add that number to the result and halve: that is the hypotenuse. Take it away and halve: that is the upright. The same works from the upright, to give the side and hypotenuse. All come out as exact numbers.",
+    "plain": "A second way to build an exact right triangle from one given side:\nSquare the side and divide by any chosen number. Add your chosen number to that quotient and divide by 2 to get the hypotenuse.\nSubtract your chosen number from that quotient and divide by 2 to get the upright. Starting from an upright instead gives the side and hypotenuse.",
     "speaker": "The rule is the author's, a second method after entry 139. Its proof is in the note to entry 139.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entry 141.",
@@ -179,7 +181,8 @@
   {
     "entry": 141,
     "kind": "example",
-    "plain": "The side is 12. Find several uprights and hypotenuses that are exact, by both methods. The first method gives 16 and 20, 9 and 15, 5 and 13. The second gives 35 and 37, 16 and 20, 9 and 15.",
+    "plain": "One side of a right triangle is 12. Find several exact uprights and hypotenuses using both rules (entries 139 and 140).",
+    "answer": "First rule (picks 2, 3 and 5): uprights and hypotenuses are 16 and 20, 9 and 15, and 5 and 13.\nSecond rule (picks 2, 4 and 6): uprights and hypotenuses are 35 and 37, 16 and 20, and 9 and 15.",
     "speaker": "The question is the example. Worked answer; the page does not name its author. The note, which starts from an upright of 16, is from Gangadhara and Suryadasa.",
     "sums": [
       "2 * 2 = 4",
@@ -226,7 +229,7 @@
   {
     "entry": 142,
     "kind": "rule",
-    "plain": "Given the hypotenuse, find a side and upright that are exact. Pick a number. Multiply twice the hypotenuse by it and divide by its square plus one: that is the upright. Multiply the upright by the number. The difference between that and the hypotenuse is the side.",
+    "plain": "To build an exact right triangle from a given hypotenuse:\nChoose any number. Multiply twice the hypotenuse by your chosen number, and divide by (chosen number squared + 1) to get the upright.\nMultiply that upright by your chosen number; the difference between that product and the hypotenuse is the side.",
     "speaker": "The rule is the author's. Note 2 is Ganesa's, with an unsigned remark after it. Note 3, the proof, is Suryadasa's.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entry 143.",
@@ -242,7 +245,8 @@
   {
     "entry": 143,
     "kind": "example",
-    "plain": "The hypotenuse is 85. Which exact uprights and sides fit it? With 2 as the chosen number they are 68 and 51. With 4 they are 40 and 75.",
+    "plain": "The hypotenuse of a right triangle is 85. Find exact pairs of upright and side that fit it.",
+    "answer": "Choosing 2 gives upright 68 and side 51.\nChoosing 4 gives upright 40 and side 75.",
     "speaker": "The question is the example. Worked answer; the page does not name its author.",
     "sums": [
       "85 * 2 = 170",
@@ -268,7 +272,7 @@
   {
     "entry": 144,
     "kind": "rule",
-    "plain": "Another way, given the hypotenuse. Double it and divide by the square of a chosen number plus one. The hypotenuse less this result is the upright. The result times the chosen number is the side. With 85 and 2 the upright and side are 51 and 68. With 4 they are 75 and 40. Compared with entry 143, only the names have changed places.",
+    "plain": "A second way to find exact legs from a given hypotenuse:\nDouble the hypotenuse and divide by (chosen number squared + 1). Subtract that quotient from the hypotenuse to get the upright, and multiply that quotient by your chosen number to get the side.\nFor hypotenuse 85, choosing 2 gives upright 51 and side 68, and choosing 4 gives 75 and 40—the same triangles as entry 143 with the two legs swapped.",
     "speaker": "The rule is the author's. The lines on 85 and on the names are a worked answer and a remark; the page does not name their author. The note's first part is Suryadasa's. Its last sentence, unsigned, comes after his name and reads as Colebrooke's.",
     "sums": [
       "85 * 2 = 170",
@@ -293,7 +297,7 @@
   {
     "entry": 145,
     "kind": "rule",
-    "plain": "Pick any two numbers. Twice their product is the upright, the difference of their squares is the side, and the sum of their squares is the hypotenuse. All three come out exact.",
+    "plain": "To make an exact right triangle from scratch, pick any two different numbers.\nTwice their product is the upright, the difference of their squares is the side, and the sum of their squares is the hypotenuse.",
     "speaker": "The rule is the author's. Note 2 is Ganesa's, with an unsigned remark after it. Note 3, which gets the rule by algebra from the fraction 2/3, is signed Ganesa at its end on page 160. The two * notes give its references.",
     "sums": [
       "(3/2 - 2/3) / 2 = 5/12",
@@ -317,7 +321,8 @@
   {
     "entry": 146,
     "kind": "example",
-    "plain": "Name three numbers that make a right triangle, with none given. From 1 and 2 come 4, 3 and 5. From 2 and 3 come 12, 5 and 13. From 2 and 4 come 16, 12 and 20. There are many more.",
+    "plain": "With no side given, find exact whole-number right triangles using entry 145.",
+    "answer": "Picking 1 and 2 gives legs 4 and 3 with hypotenuse 5.\nPicking 2 and 3 gives 12, 5 and 13; picking 2 and 4 gives 16, 12 and 20—and endlessly many more.",
     "speaker": "The question is the example. Worked answer; the page does not name its author. The words in square brackets are additions.",
     "sums": [
       "2 * 1 * 2 = 4",
@@ -346,7 +351,7 @@
   {
     "entry": 147,
     "kind": "rule",
-    "plain": "For a bent bamboo whose tip touches the ground: square the distance from root to tip and divide by the length of the bamboo. Add the result to the length and halve: that is the broken part, the hypotenuse. Take it from the length and halve: that is the part still standing, the upright.",
+    "plain": "When a standing bamboo breaks and its tip touches the ground:\nSquare the ground distance from root to tip, then divide by the bamboo's full height.\nAdd that quotient to the full height and divide by 2 for the leaning broken part (hypotenuse). Subtract that quotient from the full height and divide by 2 for the standing part (upright).",
     "speaker": "The rule is the author's. Note 1 is Ganesa's, with an unsigned remark after it. Note 2, the reason for the rule, is signed Ganesa. The square brackets mark additions.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entry 148.",
@@ -363,7 +368,8 @@
   {
     "entry": 148,
     "kind": "example",
-    "plain": "A bamboo 32 cubits tall is broken by the wind, and its tip touches the ground 16 cubits from the root. How high is the break? The upper part is 20 cubits and the lower part 12.",
+    "plain": "The wind snaps a 32-cubit bamboo so its tip touches the ground 16 cubits from its root. How high above the ground is the break?",
+    "answer": "The break is 12 cubits high, and the leaning upper part is 20 cubits long.\nCompute 16 × 16 ÷ 32 = 8. Then (32 − 8) ÷ 2 = 12 and (32 + 8) ÷ 2 = 20.",
     "speaker": "The question is the example. Worked answer; the page does not name its author. The note is unsigned and reads as Colebrooke's.",
     "sums": [
       "16^2 = 256",
@@ -393,7 +399,7 @@
   {
     "entry": 149,
     "kind": "rule",
-    "plain": "To find where the snake and the peacock meet: square the height of the pillar, divide by the snake's distance from the hole, and take the result from that distance. They meet at half of what is left, measured from the hole.",
+    "plain": "To find where a swooping peacock intercepts a snake gliding toward its hole at the foot of a pillar (both moving at equal speed):\nSquare the pillar's height and divide by the snake's starting distance from the hole.\nSubtract that quotient from the starting distance and divide by 2. That gives how far from the hole they meet.",
     "speaker": "The rule is the author's. Note 1 is Ganesa's. Note 2 is unsigned. The square brackets mark an addition.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entry 150.",
@@ -403,7 +409,8 @@
   {
     "entry": 150,
     "kind": "example",
-    "plain": "A peacock sits on a pillar with a snake's hole at its foot. It sees the snake at three times the pillar's height away, gliding to the hole, and pounces. Both travel the same distance. How far from the hole do they meet? The pillar is 9 cubits and the distance 27, and they meet at 12.",
+    "plain": "A peacock sits atop a pillar 9 cubits high with a snake's hole at its foot. Seeing the snake at 3 times the pillar's height away (27 cubits), the peacock swoops down at the same speed the snake glides toward its hole.\nHow far from the hole do they meet?",
+    "answer": "They meet 12 cubits from the hole (each travels 15 cubits).\nCompute 9 × 9 ÷ 27 = 3, then (27 − 3) ÷ 2 = 12.",
     "speaker": "The question is the example. Worked answer; the page does not name its author. Note 3 is unsigned and reads as Colebrooke's. Note 4 is Suryadasa's.",
     "sums": [
       "9 * 3 = 27",
@@ -437,7 +444,7 @@
   {
     "entry": 151,
     "kind": "rule",
-    "plain": "You know one side, and how much longer the hypotenuse is than the upright. Square the side and divide by that difference. Take the difference from the result and halve: that is the upright. Add it and halve: that is the hypotenuse. A wise mathematician can use this widely.",
+    "plain": "When you know one side of a right triangle and how much longer the hypotenuse is than the upright:\nSquare the known side and divide by that difference.\nSubtract the difference from that quotient and divide by 2 to get the upright. Add the difference to that quotient and divide by 2 to get the hypotenuse.",
     "speaker": "The rule is the author's. The notes are Ganesa's. By note 3, the last sentence covers everything from the broken bamboo on, entry 147. The square brackets mark additions.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entry 153.",
@@ -447,7 +454,7 @@
   {
     "entry": 152,
     "kind": "note",
-    "plain": "How the lotus problem fits the rule. The distance from where the lotus stood to where it went under is the side. The part seen above the water is the difference between hypotenuse and upright. The stalk under water is the upright, which is the depth asked for.",
+    "plain": "How the lotus problem fits the right-triangle rule.\nThe flat side runs along the water from where the lotus stood to where the wind pushed it under.\nThe upright is the straight stalk under water—that is the depth we want to find.\nThe leaning stalk is the hypotenuse (the long slanted side). The tip that stood above the water is how much longer the hypotenuse is than the upright.",
     "speaker": "The author speaks to a friend. The note, from Suryadasa and Ganesa, says that the sides of the next example are set out here to help the student. The square brackets mark additions.",
     "sums": [],
     "noSums": "It only says which length is which. The numbers are in entry 153.",
@@ -457,7 +464,8 @@
   {
     "entry": 153,
     "kind": "example",
-    "plain": "The tip of a lotus bud stood a span above the water of a lake. The wind pushed it over until it went under two cubits away. How deep is the water? The span is taken as half a cubit. The depth is 15/4 cubits and the whole stalk 17/4.",
+    "plain": "The tip of a lotus bud stands 1 span (1/2 cubit) above a lake. A gentle breeze pushes it over until it slips beneath the surface 2 cubits away.\nHow deep is the lake?",
+    "answer": "The water is 15/4 cubits deep, and the whole stalk is 17/4 cubits long.\nCompute 2 × 2 ÷ (1/2) = 8. Then (8 − 1/2) ÷ 2 = 15/4 for the depth, and (8 + 1/2) ÷ 2 = 17/4 for the stalk.",
     "speaker": "The question is the example. Worked answer; the page does not name its author. The notes are unsigned: one says where else the example is found, the other gives a Latin name for the geese.",
     "sums": [
       "2^2 / (1/2) = 8",
@@ -486,7 +494,7 @@
   {
     "entry": 154,
     "kind": "rule",
-    "plain": "A tree stands some way from a pond. Multiply its height by that distance. Divide by twice the height plus the distance. The result is the height of the leap.",
+    "plain": "When two apes take equal-length paths from a treetop to a pond—one climbing down and walking, the other leaping straight up and gliding diagonally:\nMultiply the tree's height by the distance to the pond, then divide by (twice the tree's height + the distance). That gives the height of the leap.",
     "speaker": "The rule is the author's. The first part of the note is Ganesa's. The rest is unsigned and reads as Colebrooke's.",
     "sums": [],
     "noSums": "A rule in words. Its numbers are in entry 155.",
@@ -508,7 +516,8 @@
   {
     "entry": 155,
     "kind": "example",
-    "plain": "A tree is 100 cubits high and a pond is 200 cubits away. One ape climbs down and walks to the pond. Another leaps some way up from the tree, then goes straight down the slope to the pond. Both travel the same distance. How high was the leap? The answer is 50.",
+    "plain": "A tree 100 cubits tall stands 200 cubits from a pond. One ape climbs down the tree and walks straight to the pond. Another leaps straight up from the treetop and glides diagonally to the pond.\nIf both travel the exact same distance, how high was the leap?",
+    "answer": "The leap was 50 cubits high (both apes travel 300 cubits).\nCompute 100 × 200 ÷ (2 × 100 + 200) = 20000 ÷ 400 = 50.",
     "speaker": "The question is the example. Worked answer; the page does not name its author. The note is unsigned.",
     "sums": [
       "100 * 200 / (2 * 100 + 200) = 50",
@@ -537,7 +546,7 @@
   {
     "entry": 156,
     "kind": "rule",
-    "plain": "You know the hypotenuse and the sum of the side and upright. Double the square of the hypotenuse and take away the square of the sum. Take the square root. Subtract it from the sum and halve, and add it to the sum and halve. These are the side and upright.",
+    "plain": "When you know the hypotenuse of a right triangle and the sum of its two legs:\nDouble the square of the hypotenuse, subtract the square of the sum of the legs, and take the square root—that gives the difference of the legs.\nSubtract that root from the sum and divide by 2 for the shorter leg; add it to the sum and divide by 2 for the longer leg.",
     "speaker": "The rule is the author's. Note 2 is Ganesa's. Note 3 begins with Ganesa's remark. The sentence after his name, on using the difference, is unsigned. The principle of the rule is signed Ganesa and Suryadasa.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entries 157 and 158.",
@@ -554,7 +563,8 @@
   {
     "entry": 157,
     "kind": "example",
-    "plain": "The hypotenuse is 17, and the side and upright add up to 23. What are they? They are 8 and 15.",
+    "plain": "A right triangle has hypotenuse 17, and its two legs add up to 23. How long are the two legs?",
+    "answer": "The two legs are 8 and 15.\nCompute 2 × 289 − 529 = 49, whose square root is 7. Then (23 − 7) ÷ 2 = 8 and (23 + 7) ÷ 2 = 15.",
     "speaker": "The question is the example, put to a friend. Worked answer; the page does not name its author.",
     "sums": [
       "2 * 17^2 - 23^2 = 49",
@@ -585,7 +595,8 @@
   {
     "entry": 158,
     "kind": "example",
-    "plain": "The side and upright differ by 7, and the hypotenuse is 13. What are they? They are 5 and 12.",
+    "plain": "A right triangle has hypotenuse 13, and its two legs differ by 7. How long are the two legs?",
+    "answer": "The two legs are 5 and 12.\nCompute 2 × 169 − 49 = 289, whose square root is 17 (the sum of the legs). Then (17 − 7) ÷ 2 = 5 and (17 + 7) ÷ 2 = 12.",
     "speaker": "The question is the example. Worked answer; the page does not name its author. The note is unsigned and reads as Colebrooke's. It says that Suryadasa leaves this example out, Ganesa has it, and copies of the text vary.",
     "sums": [
       "2 * 13^2 - 7^2 = 289",
@@ -610,7 +621,7 @@
   {
     "entry": 159,
     "kind": "rule",
-    "plain": "Two bamboos stand upright. A thread runs from the foot of each to the tip of the other. Multiply the two heights and divide by their sum: that is how high the threads cross. Pick any distance between the bamboos. Multiply it by each height and divide by the sum of the heights: these are the two parts of the ground, on either side of the crossing.",
+    "plain": "Two bamboos stand upright on level ground, with a string from the foot of each to the top of the other.\nMultiply the two heights and divide by their sum to get the height where the strings cross (it does not depend on how far apart the bamboos stand).\nFor any ground distance between them, multiply that distance by each height and divide by the sum of the heights to get the two segments of the ground on either side of the crossing.",
     "speaker": "The rule is the author's. Note 2 is from Ganesa and Suryadasa, each signing one sentence. Note 3, a list of Sanskrit words for the perpendicular, is unsigned. The square brackets mark additions.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entry 160.",
@@ -620,7 +631,8 @@
   {
     "entry": 160,
     "kind": "example",
-    "plain": "Two bamboos are 15 and 10 cubits high, and nobody says how far apart they are. Strings run from the foot of each to the top of the other. How high do the strings cross? At 6 cubits, whatever the distance. If the ground is 5, its parts are 3 and 2. If it is 10, they are 6 and 4. If it is 15, they are 9 and 6.",
+    "plain": "Two upright bamboos stand 15 cubits and 10 cubits tall, at any distance apart. Strings stretch from the foot of each bamboo to the top of the other.\nHow high above the ground do the strings cross, and how do they split the ground if the bamboos are 5, 10 or 15 cubits apart?",
+    "answer": "The strings always cross at height 15 × 10 ÷ (15 + 10) = 6 cubits, regardless of spacing.\nIf the bamboos stand 5 cubits apart, the ground splits into 3 and 2; if 10 apart, into 6 and 4; if 15 apart, into 9 and 6.",
     "speaker": "The question is the example. Worked answer; the page does not name its author. The proof by the rule of three at the end is part of it. Note 4 is unsigned. Note * and the long note on page 165 are Ganesa's.",
     "sums": [
       "15 * 10 / (15 + 10) = 6",
@@ -659,7 +671,7 @@
   {
     "entry": 161,
     "kind": "note",
-    "plain": "If someone names the sides of a straight-sided figure, and one side is as long as all the others together, or longer, there is no such figure.",
+    "plain": "In any straight-sided figure, no side can be as long as—or longer than—all the other sides put together.\nIf one is, no such figure exists.",
     "speaker": "The saying is the author's, headed \"Aphorism\". Note 2 is made of remarks by Suryadasa, by Ganesa, by Suryadasa again, and one marked \"Caum. Rang.\". Note 3 is marked \"Gan. Caum. Rang.\".",
     "sums": [],
     "noSums": "A statement in words. Its numbers are in entry 162.",
@@ -676,7 +688,8 @@
   {
     "entry": 162,
     "kind": "example",
-    "plain": "Someone proposes a four-sided figure with sides 2, 3, 6 and 12, or a triangle with sides 3, 6 and 9. Neither exists. Lay straight rods of these lengths on the ground and you will see it.",
+    "plain": "Can you build a four-sided figure with sides 2, 3, 6 and 12, or a triangle with sides 3, 6 and 9?",
+    "answer": "No—neither figure exists. For the four sides, 2 + 3 + 6 = 11 is shorter than 12; for the triangle, 3 + 6 = 9 just collapses flat.\nBhāskara suggests laying straight rods of those lengths on the ground to see it directly.",
     "speaker": "The question is the example. Worked answer; the page does not name its author. The note is Suryadasa's.",
     "sums": [
       "2 + 3 + 6 = 11 < 12",
@@ -689,7 +702,7 @@
   {
     "entry": 163,
     "kind": "rule",
-    "plain": "To split the base of a triangle at the foot of its perpendicular: multiply the sum of the other two sides by their difference, and divide by the base. Subtract the result from the base and halve, and add it to the base and halve. These are the two parts of the base, each next to its own side.",
+    "plain": "To find where the height (perpendicular) of a triangle meets its base:\nMultiply the sum of the other two sides by their difference, and divide by the base.\nSubtract that result from the base and divide by 2 for the shorter base segment; add it to the base and divide by 2 for the longer segment, each next to its matching side.",
     "speaker": "The rule is the author's, printed as 163-164 and going on in 164. Note 5 is from Ganesa and Suryadasa, with an unsigned addition that the rule is taken from Brahmegupta. Note 6 explains the Sanskrit words. Only its last paragraph ends with the names of Ganesa and Suryadasa, and the page does not say how far back they reach. The sentence on Ganesa's use of the word reads as Colebrooke's. Note 1 on page 166 is Ganesa's.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entries 165 and 166.",
@@ -716,7 +729,7 @@
   {
     "entry": 164,
     "kind": "rule",
-    "plain": "Square a side and square its own part of the base. The square root of the difference is the perpendicular. Half the base times the perpendicular is the exact area of a triangle.",
+    "plain": "Subtract the square of either base segment from the square of its adjacent side, then take the square root—that is the height (perpendicular).\nMultiply half the base by that height to get the triangle's exact area.",
     "speaker": "The rule is the author's. Note 2 is Ganesa's. Note 3 is unsigned. In note 4, the first proof and the cutting of the triangle into an oblong are Ganesa's, the proof by the rule of three and what follows it are Suryadasa's, and the last sentence is Ganesa's. The square brackets mark an addition.",
     "sums": [
       "12 / 2 = 6",
@@ -765,7 +778,8 @@
   {
     "entry": 165,
     "kind": "example",
-    "plain": "A triangle has base 14 and sides 13 and 15. Find the perpendicular, the two parts of the base and the area. The parts are 5 and 9, the perpendicular is 12 and the area is 84.",
+    "plain": "A triangle has base 14 and other two sides 13 and 15. Find the two base segments, the height (perpendicular) and the area.",
+    "answer": "The base segments are 5 and 9, the height is 12, and the area is 84.\nCompute (15 + 13) × (15 − 13) ÷ 14 = 4, giving segments (14 − 4) ÷ 2 = 5 and (14 + 4) ÷ 2 = 9. Then height = square root of (13 × 13 − 5 × 5) = 12, and area = 7 × 12 = 84.",
     "speaker": "The question is the example. Worked answer; the page does not name its author.",
     "sums": [
       "(15 + 13) * (15 - 13) / 14 = 4",
@@ -790,7 +804,8 @@
   {
     "entry": 166,
     "kind": "example",
-    "plain": "A triangle has sides 10 and 17 and base 9. The rule gives 21, which is more than the base, so the base is taken from it instead. Half of what is left is 6. It is negative, which means it lies the other way, outside the triangle. The two parts are 6 and 15, the perpendicular is 8 and the area is 36.",
+    "plain": "A triangle has sides 10 and 17 on a base of 9. Find its base segments, height and area.",
+    "answer": "The base segments are -6 (outside the base) and 15, the height is 8, and the area is 36.\nCompute (17 + 10) × (17 − 10) ÷ 9 = 21, which is larger than the base 9. Subtracting 9 from 21 and dividing by 2 gives 6 in the opposite direction (outside the triangle), so the height falls 6 units past the base. Then height = square root of (10 × 10 − 6 × 6) = 8, and area = 9/2 × 8 = 36.",
     "speaker": "The question is the example. Worked answer; the page does not name its author. The first part of the note is Ganesa's and the second Suryadasa's. The reference to the Vija-ganita comes after both names and is unsigned.",
     "sums": [
       "(17 + 10) * (17 - 10) / 9 = 21",
@@ -818,7 +833,7 @@
   {
     "entry": 167,
     "kind": "rule",
-    "plain": "Add all the sides and halve. Write this down four times and take one side from each. Multiply the four results and take the square root. For a four-sided figure this is only a rough area. For a triangle it is exact.",
+    "plain": "Add all the sides of a figure and divide by 2 (the half-perimeter). Write that down four times and subtract each side in turn (leaving the fourth untouched for a triangle).\nMultiply those four numbers and take the square root.\nFor a triangle this gives the exact area; for a four-sided figure it gives only a rough area.",
     "speaker": "The rule is the author's. Note 1 is from Ganesa, Ranganatha and the \"Caum.\", and its end, with the references to Sridhara and Brahmegupta, is unsigned. The first paragraph of note 2 is Ganesa's and the second Suryadasa's.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entry 168.",
@@ -845,7 +860,8 @@
   {
     "entry": 168,
     "kind": "example",
-    "plain": "A four-sided figure has base 14, top 9, sides 13 and 12, and perpendicular 12. What is its area by the old rule? The rule gives the square root of 19800, a little under 141. That is not the true area, which is 138 by the method of entry 175. For the triangle with sides 13, 14 and 15, the same rule gives 84, which is right.",
+    "plain": "A four-sided figure has base 14, top 9, sides 13 and 12, and height 12. What does the rough rule of entry 167 give for its area, and how does that compare to its true area?\nAlso test entry 167 on the triangle with sides 13, 14 and 15.",
+    "answer": "For the four-sided figure, entry 167 gives the square root of 19800 (just under 141), whereas the true area by entry 175 is (14 + 9) ÷ 2 × 12 = 138.\nFor the triangle with sides 13, 14 and 15, entry 167 gives the square root of 7056 = 84, which is exact.",
     "speaker": "The question is the example. Worked answer; the page does not name its author. Note 3 begins with Ganesa's definition. What follows his name, that it is too restricted, is unsigned and reads as Colebrooke's. Note 4 is unsigned.",
     "sums": [
       "(14 + 9 + 13 + 12) / 2 = 24",
@@ -885,7 +901,7 @@
   {
     "entry": 169,
     "kind": "note",
-    "plain": "In a four-sided figure the sides do not fix the diagonals, so they do not fix the area. The diagonals that the old writers found by assumption do not fit other cases. Push two opposite corners together and their diagonal gets shorter, while the other two corners move apart and theirs gets longer. The sides stay the same, but the area changes.",
+    "plain": "Four side lengths alone do not lock a four-sided figure's diagonals—so they do not lock its area.\nPush two opposite corners closer together and their diagonal shrinks, while the other two corners spread apart and their diagonal grows. All four sides stay the same, yet the area changes, so the fixed diagonals assumed by older writers do not hold in general.",
     "speaker": "The saying is the author's, headed \"Aphorism\". The second paragraph explains it and quotes its words with \"it is said\"; the page does not name who wrote it. The note, on who the ancients are, is Ganesa's.",
     "sums": [],
     "noSums": "A statement in words, with no numbers.",
@@ -895,7 +911,7 @@
   {
     "entry": 171,
     "kind": "note",
-    "plain": "How can anyone ask for the other lines of a four-sided figure without giving a perpendicular or a diagonal? How can they ask for a definite area, when these are not fixed?",
+    "plain": "How can anyone ask for the diagonals or height of a four-sided figure without fixing one of them first?\nAnd how can anyone ask for a definite area when the shape itself is not fixed?",
     "speaker": "The author speaks. The note is Ganesa's.",
     "sums": [],
     "noSums": "A statement in words, with no numbers.",
@@ -905,7 +921,7 @@
   {
     "entry": 172,
     "kind": "note",
-    "plain": "Whoever asks such a question is a blundering devil. Whoever answers it is worse, because they do not see that the lines of a four-sided figure are not fixed.",
+    "plain": "Whoever poses such a problem is a blundering devil.\nAnd whoever tries to answer it is even worse, for failing to see that four sides do not fix a four-sided figure.",
     "speaker": "The author speaks. Both notes are Suryadasa's.",
     "sums": [],
     "noSums": "A statement in words, with no numbers.",
@@ -915,7 +931,7 @@
   {
     "entry": 173,
     "kind": "rule",
-    "plain": "A four-sided figure has four equal sides, and one diagonal is given. Subtract its square from four times the square of the side. The square root is the other diagonal.",
+    "plain": "In a four-sided figure with four equal sides (a rhombus) and one known diagonal:\nSubtract that diagonal's square from four times the square of one side, then take the square root to get the other diagonal.",
     "speaker": "The rule is the author's, printed as 173-175 and going on in 174 and 175. The first sentence of the note is Ganesa's. The rest is signed Suryadasa. The square brackets mark additions.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entry 176.",
@@ -932,7 +948,7 @@
   {
     "entry": 174,
     "kind": "rule",
-    "plain": "When the four sides are equal and the diagonals are not, half the product of the diagonals is the exact area. When the diagonals are equal too, or in an oblong, the area is the side times the upright.",
+    "plain": "When all four sides are equal and the diagonals differ, half the product of the two diagonals is the exact area.\nWhen the diagonals are equal as well (a square), or in a rectangle, the area is the base times the height.",
     "speaker": "The rule is the author's. The note is Ganesa's.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entry 176.",
@@ -943,7 +959,7 @@
   {
     "entry": 175,
     "kind": "rule",
-    "plain": "In any other four-sided figure whose perpendiculars are equal, add the base and the top, halve, and multiply by the perpendicular. That is the area.",
+    "plain": "For any other four-sided figure with parallel top and bottom (equal heights at both ends), add the base and the top, divide by 2, and multiply by the height to get the area.",
     "speaker": "The rule is the author's. The first sentence of the note is Suryadasa's and the second Ranganatha's. The square brackets mark an addition.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entry 168.",
@@ -959,7 +975,8 @@
   {
     "entry": 176,
     "kind": "example",
-    "plain": "A figure has four sides of 25. Find its diagonals and area, and its area when the diagonals are equal. Find also the area of an oblong 6 by 8. With equal diagonals, each is the square root of 1250 and the area is 625. If one diagonal is 30, the other is 40 and the area 600. If one is 14, the other is 48 and the area 336. The oblong is 48.",
+    "plain": "A figure has four equal sides of 25. Find its diagonals and area when the diagonals are equal, when one diagonal is 30, and when one diagonal is 14.\nAlso find the area of a rectangle measuring 6 by 8.",
+    "answer": "Square (equal diagonals): each diagonal is the square root of 1250 and the area is 625.\nRhombus with diagonal 30: the other diagonal is 40 and the area is 600.\nRhombus with diagonal 14: the other diagonal is 48 and the area is 336.\nRectangle 6 by 8: the area is 48.",
     "speaker": "The question is the example, put to a mathematician. Worked answer; the page does not name its author. The square brackets mark an addition.",
     "sums": [
       "5^2 = 25",
@@ -1021,7 +1038,8 @@
   {
     "entry": 177,
     "kind": "example",
-    "plain": "A four-sided figure has summit 11, base 22, flanks 13 and 20, and perpendicular 12. What is its area? The rough rule gives 250. The true area is 198. It can be shown by cutting the figure into three parts, finding the area of each and adding them.",
+    "plain": "A four-sided figure with parallel top and bottom has top 11, base 22, sides 13 and 20, and height 12. What is its true area (and what does the rough rule give)?",
+    "answer": "The true area is (22 + 11) ÷ 2 × 12 = 198, whereas the rough rule of entry 167 gives about 250.\nYou can verify 198 directly by cutting the figure into a middle rectangle (6 × 12 = 72) and two side right triangles (30 and 96).",
     "speaker": "The question is the author's, marked \"Example\". A worked answer follows; the page does not name its author.",
     "sums": [
       "11 * 2 = 22",
@@ -1061,7 +1079,8 @@
   {
     "entry": 178,
     "kind": "example",
-    "plain": "A four-sided figure has summit 51, base 75, left side 68 and the other side 40. Find its diagonal, its perpendicular and its area.",
+    "plain": "A four-sided figure has top 51, base 75, left side 68 and right side 40. Find its diagonal, its height (perpendicular) and its area.",
+    "answer": "Because four sides alone do not fix the shape, entries 179–184 assume one diagonal is 77.\nWith diagonal 77, the height to the base is 308/5, the second diagonal is 85, and the area is 3234.",
     "speaker": "The question is the author's, marked \"Example\". The answers come in the entries that follow, up to 184.",
     "sums": [
       "2 * 20 = 40"
@@ -1072,7 +1091,7 @@
   {
     "entry": 179,
     "kind": "rule",
-    "plain": "If the perpendicular is known, so is the diagonal, and the other way round. Once they are fixed, so is the area. If the diagonal is not fixed, neither is the perpendicular. To find the perpendicular, use the triangle inside the figure made by the diagonal, a side and the base, and work as before. Take the diagonal as 77. With sides 68 and 77 and base 75, the parts of the base are 144/5 and 231/5, and the perpendicular is 308/5.",
+    "plain": "In a four-sided figure, fixing the height (perpendicular) fixes the diagonal, and fixing the diagonal fixes the height—and once either is fixed, the area is fixed too.\nTo find the height from a chosen diagonal, treat the diagonal, one side and the base as a triangle and apply the triangle-height rule (entries 163–164).\nFor the figure in entry 178 with diagonal 77, the triangle with sides 68, 77 and base 75 has base segments 144/5 and 231/5, giving height 308/5.",
     "speaker": "The saying is headed \"Aphorism\" and is the author's. The sentence after it, ending \"Such is the meaning\", explains it; the page does not name who wrote it. The rule under \"179 continued\" is the author's, and its working follows without a name. Note 1 is Ganesa's and note 3 Ranganatha's. Note 2 is unsigned.",
     "sums": [
       "(75 - (77^2 - 68^2) / 75) / 2 = 144 / 5",
@@ -1107,7 +1126,7 @@
   {
     "entry": 180,
     "kind": "rule",
-    "plain": "To find the diagonal when the perpendicular is known: subtract the square of the perpendicular from the square of the side next to it. The square root is the segment. Take the segment from the base, square the rest, and add the square of the perpendicular. The square root is the diagonal. With the perpendicular 308/5, the segment is 144/5 and the diagonal is 77.",
+    "plain": "To find the diagonal from a known height (perpendicular):\nSubtract the height's square from the square of the adjacent side, and take the square root to get the base segment. Subtract that segment from the base, square what remains, add the height's square, and take the square root—that is the diagonal.\nFor height 308/5 in entry 178, the base segment is 144/5 and the diagonal comes back as 77.",
     "speaker": "The rule is the author's. The working follows; the page does not name its author.",
     "sums": [
       "sqrt(68^2 - (308 / 5)^2) = 144 / 5",
@@ -1120,7 +1139,7 @@
   {
     "entry": 181,
     "kind": "rule",
-    "plain": "To find the second diagonal, first take a value for one diagonal. It cuts the figure into two triangles. Use it as the base of both, and find their perpendiculars and segments. Take the difference of the two segments on the same side, and the sum of the perpendiculars. Add their squares. The square root is the second diagonal. With the first diagonal 77, the perpendiculars are 24 and 60, the difference 13 and the sum 84, so the second diagonal is 85.",
+    "plain": "To find the second diagonal once the first diagonal is chosen:\nThe first diagonal splits the four-sided figure into two triangles sharing that diagonal as their base. Find each triangle's height and base segments (entries 163–164).\nTake the difference between the two segments on the same side of the diagonal, and take the sum of the two heights. Add their squares and take the square root to get the second diagonal.\nWith first diagonal 77 in entry 178, the heights are 24 and 60 (sum 84) and the segment difference is 13, giving second diagonal 85.",
     "speaker": "The rule is the author's. The square brackets mark an addition. The working follows; the page does not name its author. Note 1 is Ganesa's and note 2 Gangadhara's. Note 3 is unsigned. Note 4, with its figure, is Ganesa's, and its last paragraph is signed \"Ibid.\", the same.",
     "sums": [
       "45 + 32 = 77",
@@ -1175,7 +1194,7 @@
   {
     "entry": 183,
     "kind": "rule",
-    "plain": "A diagonal cannot be given just any value. It has two sides of the figure on one side of it and two on the other. Add the shorter pair, and use the sum as the base of a triangle, with the other two sides as its legs. Find the perpendicular. Do the same for the other diagonal. A diagonal cannot be longer than its own base, or shorter than the perpendicular found for the other. The reason given is that a four-sided figure squeezed at two opposite corners ends as a triangle.",
+    "plain": "A diagonal cannot be chosen arbitrarily—it has upper and lower limits.\nEach diagonal splits the four sides into two pairs. Add the shorter pair and use that sum as the base of a triangle with the other two sides as legs, then find its height. Do the same for the other diagonal.\nA diagonal cannot exceed its own triangle's base, and cannot be shorter than the height found for the other diagonal, because squeezing two opposite corners eventually flattens the figure into a triangle.",
     "speaker": "The rule is the author's. The square brackets mark additions. The second paragraph gives the reason; the page does not name its author.",
     "sums": [],
     "noSums": "A rule in words, with no numbers.",
@@ -1192,7 +1211,7 @@
   {
     "entry": 184,
     "kind": "rule",
-    "plain": "The area of the figure is the sum of the areas of the two triangles on either side of the diagonal. Here they are 924 and 2310, so the area is 3234.",
+    "plain": "The area of the four-sided figure is the sum of the areas of the two triangles on either side of its diagonal.\nFor entry 178 (diagonal 77, heights 24 and 60), those two triangle areas are 924 and 2310, giving a total area of 3234.",
     "speaker": "The rule is the author's. The working follows; the page does not name its author. The note is signed by both Ganesa and Suryadasa.",
     "sums": [
       "77 * 24 / 2 = 924",
@@ -1205,7 +1224,7 @@
   {
     "entry": 185,
     "kind": "rule",
-    "plain": "This is for a figure whose perpendiculars are equal. Make a triangle whose base is the base less the summit, with the flanks as its legs. Find its perpendicular and segments. Take a segment from the base of the figure, square the rest, and add the square of the perpendicular. The square root is a diagonal. In such a figure the base and the shorter flank together are more than the summit and the other flank.",
+    "plain": "To find the diagonals of a figure with parallel top and bottom (equal heights at both ends):\nForm a triangle whose base is (base − top) and whose legs are the two side flanks, then find its height and base segments.\nSubtract each segment from the full base, square what remains, add the height's square, and take the square root to get each diagonal. In such a figure, the base plus the shorter flank is always greater than the top plus the longer flank.",
     "speaker": "The rule is the author's. The square brackets mark additions. Note 2 is unsigned. Note 3 is Ganesa's.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entries 187-189.",
@@ -1231,7 +1250,8 @@
   {
     "entry": 187,
     "kind": "example",
-    "plain": "A figure has sides 52 and 39, summit 25 and base 60. Older writers gave it unequal perpendiculars and the fixed diagonals 56 and 63. Find other diagonals for it, and those it has when its perpendiculars are equal. If one diagonal is 63 the other is 56. If one is 32 the other is the sum of the roots of 621 and 2700, about 76 22/25. With equal perpendiculars, the perpendicular is the root of 38016/25, about 38 622/625. The diagonals are the roots of 5049 and 2176, about 71 1/25 and 46 16/25. So the same sides allow many diagonals, though Brahmegupta and others looked for fixed ones.",
+    "plain": "A four-sided figure has sides 52 and 39, top 25 and base 60—an example where earlier writers assumed fixed diagonals 56 and 63.\nFind other valid diagonals for the same four sides, and also find its diagonals when its top and bottom are parallel (equal heights).",
+    "answer": "If one diagonal is 63, the other is 56. If one diagonal is 32, the other is the sum of the square roots of 621 and 2700 (about 76 22/25).\nWhen the top and bottom are parallel, the height is the square root of 38016/25 (about 38 622/625), and the diagonals are the square roots of 5049 and 2176 (about 71 1/25 and 46 16/25).\nThis shows that the same four sides allow many different diagonals.",
     "speaker": "The question is the author's. The page does not head it \"Example\", but the text calls it one given by former writers. A worked answer follows; the page does not name its author. The square brackets mark an addition.",
     "sums": [
       "40 - 1 = 39",
@@ -1306,7 +1326,7 @@
   {
     "entry": 190,
     "kind": "rule",
-    "plain": "This is the rule of the older writers. For each diagonal, multiply the two sides that meet at one of its ends, multiply the two that meet at the other end, and add the products. Divide each of the two sums by the other. Multiply each quotient by the sum of the products of opposite sides. The square roots are the diagonals. (Our remark: this holds only when all four corners lie on one circle, which the page does not say.) The author objects that this is long work, and promises a shorter way.",
+    "plain": "An older rule (quoted from Brahmagupta) for the diagonals of a four-sided figure:\nFor each diagonal, multiply the two sides meeting at one end, multiply the two meeting at the other end, and add those products. Divide each sum by the other, multiply each quotient by the sum of products of opposite sides, and take the square roots.\nThis rule holds only when all four corners lie on a single circle. Bhāskara objects that the calculation is long, and promises a shorter method next.",
     "speaker": "The author quotes the rule: the sentence before it, at the end of entry 189, calls it the rule of Brahmegupta and others, and the note says it is a couplet cited from him. The second paragraph is the author's objection, in the first person. The note is unsigned.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entries 191-192, where the diagonals are found \"by the former method\".",
@@ -1327,7 +1347,7 @@
   {
     "entry": 191,
     "kind": "rule",
-    "plain": "Take two right triangles. Multiply the upright and side of each by the hypotenuse of the other. The four products are the sides of a four-sided figure: the greatest is the base, the least the summit, and the other two the flanks. One diagonal is the product of the uprights plus the product of the sides. The other is each upright times the other triangle's side, added together. The author does not know why older writers did it the long way. From 3, 4, 5 and 5, 12, 13 the sides are 60, 52, 39 and 25, and the diagonals 56 and 63. If the summit and a flank change places, the second diagonal is the product of the hypotenuses, 65.",
+    "plain": "A shortcut for building a cyclic four-sided figure with exact diagonals from two right triangles:\nMultiply each leg of each right triangle by the other triangle's hypotenuse. Those four products are the sides: the largest is the base, the smallest the top, and the other two the flanks.\nOne diagonal is the sum of the products of matching legs (upright × upright + side × side). The other is the sum of cross-products (each upright × the other side). Swapping the top with a flank makes the second diagonal equal to the product of the two hypotenuses.\nFrom triangles (3, 4, 5) and (5, 12, 13), the sides are 60, 52, 39 and 25 with diagonals 56 and 63—or diagonal 65 after swapping.",
     "speaker": "The rule is the author's. A worked answer follows; the page does not name its author. The square brackets mark additions. Notes 2 and 3 on page 176 are unsigned; note 2 reports an objection that Ganesa answers. The long note 1 on page 177, with its figures, and note 2 on page 178 are signed Ganesa. The * note, on the manuscripts of that note, is unsigned.",
     "sums": [
       "12 * 5 = 60",
@@ -1445,7 +1465,8 @@
   {
     "entry": 193,
     "kind": "example",
-    "plain": "A figure has base 300, summit 125, flanks 260 and 195, diagonals 280 and 315, and perpendiculars 189 and 224. Find the parts of the perpendiculars and diagonals below the points where they cross. Find the perpendicular from the point where the diagonals cross, and the parts it cuts the base into. Then extend the flanks until they meet, in what is called the needle. Find its perpendicular, the parts of the base on each side of that, and its two sides.",
+    "plain": "A four-sided figure has base 300, top 125, flanks 260 and 195, diagonals 280 and 315, and corner heights 189 and 224.\nFind the lower segments of each height and diagonal below where they cross, the height from where the two diagonals cross to the base, and the two base segments it creates.\nThen extend both flanks upward until they meet in a point (the \"needle\"): find the needle's height, its two base segments, and its two extended sides.",
+    "answer": "Worked out across entries 195–200:\nLower segments of the heights and diagonals: 64 and 80 on the left, 99 and 165 on the right (entries 195–196).\nDiagonal-crossing height: 144, splitting the base into 108 and 192 (entry 197).\nNeedle (entries 198–200): height 6048/17, base segments 1536/17 and 3564/17, and extended sides 6240/17 and 7020/17.",
     "speaker": "The question is the author's, marked \"Example\" and put to a mathematician. The statement lists its numbers; the page does not name who set it out. In note 1 the first sentence is Ganesa's, the second Gangadhara's, and the third comes from the Manoranjana. Its second paragraph, on Brahmegupta, is unsigned. Note 2 names the Manoranjana as the source of the words in brackets.",
     "sums": [
       "195^2 - 189^2 = 48^2",
@@ -1485,7 +1506,7 @@
   {
     "entry": 195,
     "kind": "rule",
-    "plain": "The part of the base between a perpendicular and its flank is called the link. The rest of the base is the complement. Write down the link beside the part you want, twice. Multiply it once by the other perpendicular and once by the diagonal. Divide both by the other perpendicular's complement. The results are the lower parts of the perpendicular and the diagonal. Here the links are 48 and 132 and the complements 252 and 168. The lower parts are 64 and 80 for the first perpendicular, and 99 and 165 for the second.",
+    "plain": "Each corner height drops to the base near its own flank, cutting off a short outer base segment called the link; the rest of the base is its complement.\nTo find the lower parts of a height and the diagonal crossing it, multiply that height's link by the other height, and also by the diagonal, then divide both by the other height's complement.\nIn entry 193, the links are 48 and 132 (complements 252 and 168), giving lower segments 64 and 80 on the left and 99 and 165 on the right.",
     "speaker": "The rule is the author's. The square brackets mark additions. The statement and working follow; the page does not name their author. The note, on the two Sanskrit words, is unsigned.",
     "sums": [
       "sqrt(195^2 - 189^2) = 48",
@@ -1503,7 +1524,7 @@
   {
     "entry": 197,
     "kind": "rule",
-    "plain": "Multiply each perpendicular by the base and divide by its own complement. This gives two upright poles, one at each end of the base. From them find, by the earlier rule, the perpendicular from the point where the diagonals cross and the parts of the base. Here the poles are 225 and 400, the perpendicular is 144, and the parts of the base are 108 and 192.",
+    "plain": "Multiply each corner height by the full base and divide by its own complement—this gives two tall poles standing at the two ends of the base.\nApply the crossing-strings rule (entry 159) to those two poles to find the height where the diagonals cross and the two base segments beneath it.\nIn entry 193, the poles are 225 and 400, giving crossing height 144 and base segments 108 and 192.",
     "speaker": "The rule is the author's. The statement gives the answers; the page does not name its author. The note is unsigned.",
     "sums": [
       "189 * 300 / 252 = 225",
@@ -1533,7 +1554,7 @@
   {
     "entry": 198,
     "kind": "rule",
-    "plain": "To find the needle, the triangle made by extending the flanks until they meet: multiply a perpendicular's link by the other perpendicular and divide by its own. This is the mean. The mean plus the other link is the divisor. Multiply the mean and the other link by the base and divide by the divisor. These are the parts of the needle's base. The other perpendicular times the base, over the divisor, is the needle's perpendicular. Each flank times that, over its own perpendicular, is a leg of the needle. The mean is 891/8 and the divisor 1275/8. The parts of the base are 1536/17 and 3564/17, the perpendicular 6048/17 and the legs 6240/17 and 7020/17. It all rests on the rule of three.",
+    "plain": "To find the \"needle\" (the tall triangle formed by extending both flanks upward until they meet):\nMultiply one height's link by the other height and divide by its own height; call that the mean. Add the other link to the mean to form the divisor.\nMultiply the mean and the other link by the base, and divide each by that divisor—those are the needle's two base segments. Multiply the other height by the base and divide by the divisor for the needle's height, then scale each flank by (needle's height ÷ its own height) for the needle's two sides.\nIn entry 193, the mean is 891/8 and divisor 1275/8, giving base segments 1536/17 and 3564/17, needle height 6048/17, and sides 6240/17 and 7020/17—all by the rule of three.",
     "speaker": "The rule is the author's. The square brackets mark additions. The working and the last paragraph follow; the page does not name their author. Note 1 on page 181, on the Sanskrit words, is unsigned. Note 2, with its two figures, is signed Ganesa. Note 1 on page 182 is signed Suryadasa.",
     "sums": [
       "132 * 189 / 224 = 891 / 8",
@@ -1590,7 +1611,7 @@
   {
     "entry": 201,
     "kind": "rule",
-    "plain": "To get the circumference of a circle, multiply the diameter by 3927 and divide by 1250. That is close. For everyday use, multiply by 22 and divide by 7. That is rougher.",
+    "plain": "To find the circumference of a circle closely, multiply the diameter by 3927 and divide by 1250.\nFor everyday rough work, multiply the diameter by 22 and divide by 7.",
     "speaker": "The rule is the author's. Note 1 is Ganesa's. Note 2, on the words, is unsigned. The first part of note 3 is signed Gangadhara and Suryadasa; what follows, on Brahmagupta, is unsigned and refers to Colebrooke's translation. Note 4 is Ganesa's.",
     "sums": [
       "3927 / 1250 = 3 + 177 / 1250",
@@ -1635,7 +1656,8 @@
   {
     "entry": 202,
     "kind": "example",
-    "plain": "The diameter is 7. What is the circumference? It is 21 1239/1250, or roughly 22. The circumference is 22. What is the diameter? Swap the multiplier and the divisor: it is 7 11/3927, or roughly 7.",
+    "plain": "A circle has diameter 7. What is its circumference?\nAnd if a circle has circumference 22, what is its diameter?",
+    "answer": "For diameter 7, the circumference is 21 1239/1250 (close), or 22 (rough).\nFor circumference 22, swap multiplier and divisor: the diameter is 7 11/3927 (close), or 7 (rough).",
     "speaker": "The question is the example, put to a friend. Worked answer; the page does not name its author.",
     "sums": [
       "7 * 3927 / 1250 = 21 + 1239 / 1250",
@@ -1664,7 +1686,7 @@
   {
     "entry": 203,
     "kind": "rule",
-    "plain": "A quarter of the diameter times the circumference is the area of a circle. Four times that is the surface of the ball, like a net around it. The surface times the diameter, divided by six, is the volume of the ball.",
+    "plain": "The area of a circle is 1/4 of the diameter multiplied by the circumference.\nFour times that circle area is the surface area of a sphere (like a net wrapped around a ball). Multiply that surface area by the diameter and divide by 6 to get the sphere's volume.",
     "speaker": "The rule is the author's. Note 1 is Ganesa's. Note 2, on the words, is unsigned. Note 3 is signed Ganesa once, at its end on the next page. The * note is unsigned.",
     "sums": [
       "14 / 2 = 7",
@@ -1711,7 +1733,8 @@
   {
     "entry": 204,
     "kind": "example",
-    "plain": "The diameter is 7. What is the area of the circle, the surface of a ball of that size, and its volume? They are 38 2423/5000, 153 1173/1250 and 179 1487/2500.",
+    "plain": "A circle and a sphere both have diameter 7. Find the circle's area, the sphere's surface area, and the sphere's volume.",
+    "answer": "Using the closer circumference 21 1239/1250: circle area is 38 2423/5000, sphere surface area is 153 1173/1250, and sphere volume is 179 1487/2500.",
     "speaker": "The question is the example, put to an \"intelligent friend\". Worked answer; the page does not name its author.",
     "sums": [
       "7 / 4 * (21 + 1239 / 1250) = 38 + 2423 / 5000",
@@ -1732,7 +1755,7 @@
   {
     "entry": 205,
     "kind": "rule",
-    "plain": "Multiply the square of the diameter by 3927 and divide by 5000: that is the area of the circle, nearly exact. Or multiply by 11 and divide by 14, which is rougher. Half the cube of the diameter, with a twenty-first part of itself added, is the rough volume of the ball. For diameter 7 the area is 38 2423/5000, or roughly 38 1/2, and the rough volume is 179 2/3.",
+    "plain": "Direct formulas from the diameter alone:\nCircle area: multiply the diameter squared by 3927 and divide by 5000 (close), or multiply by 11 and divide by 14 (rough).\nRough sphere volume: take half the cube of the diameter, and add 1/21 of that result.\nFor diameter 7, the circle area is 38 2423/5000 (or roughly 38 1/2), and the rough sphere volume is 179 2/3.",
     "speaker": "The rule is the author's. The second paragraph works it for the circle of entry 204; the page does not name who wrote it. The notes refer to Ganesa and others and are not signed by them.",
     "sums": [
       "7^2 * 3927 / 5000 = 38 + 2423 / 5000",
@@ -1767,7 +1790,7 @@
   {
     "entry": 206,
     "kind": "rule",
-    "plain": "A chord cuts a circle. The arrow is the short line from the middle of the chord to the arc. To find the arrow: multiply the sum of diameter and chord by their difference, take the square root, subtract it from the diameter, and halve. To find the chord: multiply the diameter less the arrow by the arrow, take the square root, and double it. To find the diameter: divide the square of half the chord by the arrow, and add the arrow.",
+    "plain": "A chord cuts across a circle like a bowstring; the arrow is the short line from the midpoint of the chord out to the curved arc.\nTo find the arrow: multiply (diameter + chord) by (diameter − chord), take the square root, subtract it from the diameter, and divide by 2.\nTo find the chord: multiply (diameter − arrow) by the arrow, take the square root, and double it.\nTo find the diameter: divide the square of half the chord by the arrow, then add the arrow.",
     "speaker": "The rule is the author's. Note 3 and the first paragraph of note 4 are signed Ganesa and Suryadasa. The list of words after it is unsigned. The first sentence of note 1 on the next page is Ganesa's; the rest, on Brahmagupta, is unsigned and refers to Colebrooke's translation. The proof in note 2 is Suryadasa's. Its last paragraph gives a rule that Ganesa cites from Aryabhata. The square brackets mark additions.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entry 208.",
@@ -1797,7 +1820,8 @@
   {
     "entry": 208,
     "kind": "example",
-    "plain": "In a circle with diameter 10, a chord is 6. What is the arrow? It is 1. From the arrow 1 the chord comes back as 6, and from chord and arrow the diameter comes back as 10.",
+    "plain": "In a circle of diameter 10, a chord has length 6. Find the arrow, then recover the chord from the arrow, and recover the diameter from the chord and arrow.",
+    "answer": "The arrow is 1.\nCompute (10 + 6) × (10 − 6) = 64 (root 8), then (10 − 8) ÷ 2 = 1. Reversing gives chord = 2 × square root of (9 × 1) = 6, and diameter = (3 × 3) ÷ 1 + 1 = 10.",
     "speaker": "The question is the example, put to a friend. Worked answer; the page does not name its author.",
     "sums": [
       "(10 + 6) * (10 - 6) = 64",
@@ -1821,7 +1845,7 @@
   {
     "entry": 209,
     "kind": "rule",
-    "plain": "To find the side of a regular figure drawn inside a circle, multiply the diameter by the number for that figure and divide by 120000. The numbers are 103923 for three sides, 84853 for four, 70534 for five, 60000 for six, 52055 for seven, 45922 for eight and 41031 for nine. Only the number for six sides is exact. The others are close.",
+    "plain": "To find the side of a regular polygon drawn inside a circle, multiply the diameter by its table number and divide by 120000.\nThe table numbers are: 103923 (3 sides), 84853 (4 sides), 70534 (5 sides), 60000 (6 sides), 52055 (7 sides), 45922 (8 sides) and 41031 (9 sides).\nOnly the number for 6 sides is exact; the other six are close approximations.",
     "speaker": "The rule is the author's. Note 1 is signed Suryadasa and Ganesa. The first paragraph of note 2 is unsigned and reports both. From \"Or the demonstration\" to the proof that \"cannot be shown in a similar manner\" is Ganesa's. The rest, from \"First to find the side of a triangle\" to the end, is Suryadasa's. The * and † notes are unsigned. The square brackets mark additions.",
     "sums": [
       "120000 / 2 = 60000",
@@ -1942,7 +1966,8 @@
   {
     "entry": 212,
     "kind": "example",
-    "plain": "In a circle with diameter 2000, find the sides of the regular figures from three sides to nine. They are 1732 1/20, 1414 13/60, 1175 17/30, 1000, 867 7/12, 765 11/30 and 683 17/20. Other chords can be found from other diameters, as will be shown in the book on spheres, under the making of sines. A short rule for rough chords comes next.",
+    "plain": "In a circle of diameter 2000, find the side length of every regular polygon from 3 sides up to 9 sides.",
+    "answer": "The seven side lengths are 1732 1/20 (3 sides), 1414 13/60 (4), 1175 17/30 (5), 1000 (6), 867 7/12 (7), 765 11/30 (8) and 683 17/20 (9).\nBhāskara adds that exact sines and chords belong to the treatise on spheres, and introduces a quick approximation for chords next.",
     "speaker": "The question is the example. Worked answer. The closing remark says \"shown by us\", so the author speaks there.",
     "sums": [
       "2000 * 103923 / 120000 = 1732 + 1 / 20",
@@ -1974,7 +1999,7 @@
   {
     "entry": 213,
     "kind": "rule",
-    "plain": "To find a chord from its arc, roughly: multiply the arc by the rest of the circumference. Call this the first product. Take five times a quarter of the square of the circumference, and subtract the first product. Multiply the first product by four times the diameter and divide by that remainder. The result is the chord.",
+    "plain": "A quick approximation for a chord from its arc:\nMultiply the arc by the rest of the circumference—call this the first product. Subtract this first product from 5/4 of the circumference squared.\nMultiply the first product by 4 times the diameter, then divide by that remainder to get the approximate chord.",
     "speaker": "The rule is the author's. Note 1, on the words, is unsigned. Note 2 is unsigned and reports what \"the commentators\" say.",
     "sums": [
       "9^2 - 8^2 = 1 * (18 - 1)",
@@ -1998,7 +2023,8 @@
   {
     "entry": 214,
     "kind": "example",
-    "plain": "The radius is 120. Take arcs of one eighteenth of the circumference, two eighteenths, and so on up to nine. Find their chords quickly. The circumference is nearly 754, but it is easier to call it 18 and the arcs 1 to 9. The chords are 42, 82, 120, 154, 184, 208, 226, 236 and 240.",
+    "plain": "In a circle of radius 120 (diameter 240), find quick chords for arcs of 1/18, 2/18, … up to 9/18 of the circumference.",
+    "answer": "The nine chords are 42, 82, 120, 154, 184, 208, 226, 236 and 240.\nRather than using the full circumference (about 754), the working scales the circumference to 18 and the arcs to 1 through 9.",
     "speaker": "The question is the example. Worked answer; the page does not name its author. The square brackets mark additions. Note 1 is Ganesa's. Note 2 gives only Gangadhara and others as the source of the words in brackets.",
     "sums": [
       "5 * 18^2 / 4 = 405",
@@ -2056,7 +2082,7 @@
   {
     "entry": 215,
     "kind": "rule",
-    "plain": "To find an arc from its chord, roughly: multiply the square of the circumference by a quarter of the chord and by five. Divide by the chord added to four times the diameter. Subtract that from a quarter of the square of the circumference and take the square root. Half the circumference less this root is the arc.",
+    "plain": "A quick approximation for an arc from its chord (reversing entry 213):\nMultiply the circumference squared by 5/4 of the chord, then divide by (chord + 4 × diameter).\nSubtract that quotient from 1/4 of the circumference squared and take the square root. Subtract that root from half the circumference to get the approximate arc.",
     "speaker": "The rule is the author's. The notes are unsigned.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entry 216.",
@@ -2072,7 +2098,8 @@
   {
     "entry": 216,
     "kind": "example",
-    "plain": "Go back from the chords just found to their arcs. With the circumference called 18, the arcs come out 1 to 9, to the nearest whole number. Multiply them by an eighteenth of the real circumference.",
+    "plain": "Work backwards from the nine chords found in entry 214 (42, 82, 120, 154, 184, 208, 226, 236 and 240) to recover their arcs.",
+    "answer": "With the circumference scaled to 18, the rule returns the arcs 1, 2, 3, 4, 5, 6, 7, 8 and 9 to the nearest whole number.\nMultiply each by 1/18 of the true circumference to get the actual arc lengths.",
     "speaker": "The question is the example, put to a mathematician. Worked answer; the page does not name its author. Notes 1 and 2 are unsigned: they report rules and figures from Vishnu, Gangadhara, Kesava, Sridhara, Ganesa, Suryadasa and the Manoranjana, and name the source each time. The square brackets mark additions.",
     "sums": [
       "18^2 / 4 = 81",

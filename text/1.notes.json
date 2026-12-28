@@ -2,7 +2,7 @@
   {
     "entry": 1,
     "kind": "note",
-    "plain": "The author bows to the elephant-headed god, who frees his worshippers from trouble and gives them happiness. He then offers this easy method of computation: elegant, clear, in few words that are soft and correct, and pleasing to the learned.",
+    "plain": "The author bows to the elephant-headed god, who frees his worshippers from trouble and brings them happiness.\nHe then offers this easy method of arithmetic: elegant, clear, brief and accurate, written to please the learned.",
     "speaker": "The author, speaking as \"I\". The page does not name him. Note 1 names the god as Ganesa. The notes are unsigned.",
     "sums": [],
     "noSums": "An opening verse, with no numbers.",
@@ -12,7 +12,7 @@
   {
     "entry": 2,
     "kind": "note",
-    "plain": "Money, counted by number. 20 cowry shells make a cacini, 4 cacinis a pana, 16 panas a dramma, and 16 drammas a nishca.",
+    "plain": "Money, counted by number.\n20 cowry shells make 1 kākiṇī, 4 kākiṇīs make 1 paṇa, 16 paṇas make 1 dramma, and 16 drammas make 1 nishka.",
     "speaker": "The definition is the author's text. The bracketed headings above it are printed as additions. The note is unsigned.",
     "sums": [
       "2 * 10 = 20",
@@ -26,7 +26,7 @@
   {
     "entry": 3,
     "kind": "note",
-    "plain": "Weights. A gunja, a seed of Abrus, equals 2 barley-corns. A valla is 3 gunjas. The 1817 edition prints 2, but Taylor's translation of 1816, the 1893 edition and the Sanskrit verse have 3. 8 vallas make a dharana, and 2 dharanas a gadyanaca. In the same way, 14 vallas make a dhataca.",
+    "plain": "Weights.\n1 guñja (a seed of the Abrus plant) equals 2 barley-corns, and 3 guñjas make 1 valla.\n8 vallas make 1 dharaṇa, and 2 dharaṇas make 1 gadyāṇaka. In the same way, 14 vallas make 1 dhāṭaka.",
     "speaker": "The definition is the author's text. The note is unsigned.",
     "sums": [
       "2 * 8 = 16"
@@ -47,7 +47,7 @@
   {
     "entry": 4,
     "kind": "note",
-    "plain": "More weights, as used by people who work with scales. 5 gunjas make a masha, 16 mashas a carsha, and 4 carshas a pala. A carsha of gold is called a suverna.",
+    "plain": "More weights, used by people who work with scales.\n5 guñjas make 1 māṣa, 16 māṣas make 1 karsha, and 4 karshas make 1 pala. A karsha of gold is called a suvarṇa.",
     "speaker": "The definition is the author's text. The note is signed Gan., for Ganesa. It says physicians count 7 gunjas to the masha and lawyers 7 1/2, and that the weight is the same but the seeds are lighter or heavier.",
     "sums": [
       "10 / 2 = 5",
@@ -67,7 +67,7 @@
   {
     "entry": 5,
     "kind": "note",
-    "plain": "Lengths. 8 barley-corns side by side make a finger, 24 fingers a cubit, 4 cubits a staff, 2000 staffs a crosa, and 4 crosas a yojana. A bamboo pole is 10 cubits. A four-sided field measuring 20 poles is a nivartana.",
+    "plain": "Lengths and land area.\n8 barley-corns side by side make 1 finger, 24 fingers make 1 cubit, 4 cubits make 1 staff, 2000 staffs make 1 krośa, and 4 krośas make 1 yojana.\nA bamboo pole is 10 cubits. A four-sided field measuring 20 poles on each side is 1 nivartana.",
     "speaker": "The definitions are the author's text. Note 3 is signed Gan., for Ganesa, and note 6 Sur., for Suryadasa. Note 5 cites Menu. Note 4 reports Ganesa's view of the cubit and then disagrees with it, without a signature, so the disagreement is probably Colebrooke's.",
     "sums": [
       "4 * 6 = 24",
@@ -88,7 +88,7 @@
   {
     "entry": 7,
     "kind": "note",
-    "plain": "Volume. A cube one cubit long, broad and thick is a solid cubit. For grain and the like, a measure that holds one solid cubit is called a chari of Magadha.",
+    "plain": "Volume.\nA cube 1 cubit long, wide and tall is 1 cubic cubit (a solid cubit).\nFor grain and similar goods, a vessel holding 1 cubic cubit is called a khārī of Magadha.",
     "speaker": "The definition is the author's text. In note 1 on page 99, the first sentence is signed Gan., for Ganesa. The rest, and note 7, are unsigned.",
     "sums": [
       "1 * 1 * 1 = 1"
@@ -100,7 +100,7 @@
   {
     "entry": 8,
     "kind": "note",
-    "plain": "Smaller measures of volume. A drona is 1/16 of a chari, an adhaca 1/4 of a drona, a prastha 1/4 of an adhaca, and a cudaba 1/4 of a prastha. The remaining definitions, for time and so on, are commonly known.",
+    "plain": "Smaller measures of volume.\nA droṇa is 1/16 of a khārī, an āḍhaka is 1/4 of a droṇa, a prastha is 1/4 of an āḍhaka, and a kuḍaba is 1/4 of a prastha.\nThe remaining definitions—for time and other measures—are already familiar.",
     "speaker": "The definitions are the author's text. In note 2, the first quotation is Sridhara's, cited by Gangadhara and Suryadasa, and the second is signed Gang. and Sur. Note 3 is signed Sur., and note 5 Gang. and Sur. In note 4, the quoted stanza is in only one copy of the text and is explained only by Gangadhara. The rest of note 4 rejects it as a later addition and is unsigned, as are note 6 and the note marked *.",
     "sums": [
       "3 * 3 * (3 / 2) = 13 + 1/2",

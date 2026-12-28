@@ -83,6 +83,14 @@ describe('building the checked text', () => {
   it('finds gaps and overlaps in the numbering', () => {
     expect(coverage([{ entry: 1 }, { entry: 2, through: 4 }, { entry: 4 }], 1, 6)).toEqual({ missing: [5, 6], twice: [4], outside: [] });
   });
+  it('keeps an optional answer, omits it when absent, and rejects a blank one', () => {
+    const withAnswer = build([reading('x')], [reading('x')], [notes({ kind: 'example', answer: 'The answer is 15.' })]);
+    expect(withAnswer.problems).toEqual([]);
+    expect(withAnswer.entries[0]!.answer).toBe('The answer is 15.');
+    const withoutAnswer = build([reading('x')], [reading('x')], [notes()]);
+    expect(withoutAnswer.entries[0]).not.toHaveProperty('answer');
+    expect(build([reading('x')], [reading('x')], [notes({ answer: '   ' })]).problems[0]).toMatch('empty answer');
+  });
 });
 
 describe('sums', () => {

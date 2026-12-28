@@ -40,6 +40,7 @@ Page-number offsets:
 5. **Notes (`text/N.notes.json`):** each entry carries:
    - `kind`: `rule`, `example`, or `note`
    - `plain`: short plain-modern-English summary adding nothing absent from the page
+   - `answer` *(optional)*: collapsed answer and working for `example` entries, so readers can try first
    - `speaker`: who speaks in each part (verse, prose solution, named commentator, Colebrooke)
    - `sums`: exact mathematical checks (`+ - * / ^ ( ) sqrt( ) = < >`, exponents ≤ 20; bracket irrational roots like `"3676^2 < 13520000 < 3677^2"`), or `noSums` explaining why there is nothing to verify. For a printed misprint, put the **correct** arithmetic in `sums`, note the misprint in `editions`, and keep the transcribed text as printed.
    - `settled`, `editions`, `rulings`, and `open` as needed.

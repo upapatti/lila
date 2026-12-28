@@ -9,6 +9,23 @@ const byChapter = new Map(Object.entries(files).map(([path, entries]) => [Number
 
 const sanskritFiles = import.meta.glob<CheckedVerse[]>(['../../text/sanskrit/*.json', '!../../text/sanskrit/*.notes.json'], { eager: true, import: 'default' });
 const verses = Object.values(sanskritFiles).flat();
+
+const pageSources = import.meta.glob<string>('../pages/*.astro', { query: '?raw', import: 'default', eager: true });
+const pageAnchors = new Map(
+  Object.entries(pageSources).map(([path, src]) => [
+    /([^/]+)\.astro$/.exec(path)![1]!,
+    new Set([...src.matchAll(/\bid="entry-(\d+)"/g)].map((m) => Number(m[1]))),
+  ]),
+);
+
+/** All `id="entry-N"` anchors defined on an interactive page. */
+export const anchorsOf = (slug: string): readonly number[] => [...(pageAnchors.get(slug) ?? [])];
+
+/** The first entry number in `numbers` that has an `#entry-N` anchor on `slug`, if any. */
+export const entryAnchor = (slug: string, numbers: readonly number[]): number | undefined => {
+  const anchors = pageAnchors.get(slug);
+  return anchors ? numbers.find((n) => anchors.has(n)) : undefined;
+};
 /** The Sanskrit printed for a passage, in order. Empty while it is not transcribed. */
 export const sanskritOf = (e: Pick<Entry, 'entry' | 'through'>): CheckedVerse[] => verses.filter((v) => v.entry >= e.entry && v.entry <= last(e)).sort((a, b) => a.entry - b.entry);
 

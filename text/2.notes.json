@@ -2,7 +2,7 @@
   {
     "entry": 9,
     "kind": "note",
-    "plain": "The author bows to Ganesa, who shines like a blue, spotless lotus and delights in the dark snake that is always coiling round his throat.",
+    "plain": "The author bows to Gaṇeśa, who shines like a spotless blue lotus and delights in the dark snake coiling round his throat.",
     "speaker": "The salutation is the author's text. Note 1 is signed Gan. and Mano., for Ganesa and the Manoranjana. It explains that this second opening verse is here because the definitions of terms are not properly part of the treatise.",
     "sums": [],
     "noSums": "A salutation, with no numbers.",
@@ -12,7 +12,7 @@
   {
     "entry": 10,
     "kind": "note",
-    "plain": "The names of the places of figures, set by earlier writers for practical use. Each place is ten times the one before: unit, ten, hundred, and so on up to a hundred thousand billions. Note 4 counts 18 places. A billion here is a million millions.",
+    "plain": "Earlier writers named 18 place values for everyday arithmetic.\nEach place is 10 times the one before it: ones, tens, hundreds, thousands, and so on up to a hundred thousand billions (here a billion means a million millions).",
     "speaker": "The list is the author's text. Note 2 is unsigned. It reports the origin of numeration from the Vasana and its gloss, and from Crishna's commentary on the Vija-ganita. Note 3 is signed Gan. &c. In note 4 the Veda passage is cited by Suryadasa, and the remark on longer lists is Ganesa's. The comparison with the Ganita-sara that follows is unsigned, so it is probably Colebrooke's.",
     "sums": [
       "10^12 = 1000000 * 1000000",
@@ -47,7 +47,7 @@
   {
     "entry": 12,
     "kind": "rule",
-    "plain": "To add, add the figures place by place, working in either direction. To subtract, take their difference place by place in the same way.",
+    "plain": "To add numbers, add the digits in each place, working from right to left or left to right.\nTo subtract, take the difference of the digits place by place in the same way.",
     "speaker": "The rule is the author's verse, half a stanza. The words in square brackets are printed as an addition. Note 3, on the two directions, is signed Gang., for Gangadhara. Notes 1 and 2 are unsigned lists of Sanskrit terms.",
     "sums": [],
     "noSums": "The rule is in words only. Its numbers are in entry 13.",
@@ -57,7 +57,8 @@
   {
     "entry": 13,
     "kind": "example",
-    "plain": "Add 2, 5, 32, 193, 18, 10 and 100, then take the total from 10000. The sum is 360 and the remainder 9640.",
+    "plain": "Add 2, 5, 32, 193, 18, 10 and 100, then subtract their total from 10000.",
+    "answer": "The sum is 360, and subtracting 360 from 10000 leaves 9640.",
     "speaker": "The question is the author's verse, addressed to Lilavati. The statement and results follow it as prose, and the page does not say whose they are; \"[Answer.]\" is printed as an addition. Note 5, the working by columns, is from the Manoranjana. Note 4, on the name Lilavati, is unsigned.",
     "sums": [
       "2 + 5 + 32 + 193 + 18 + 10 + 100 = 360",
@@ -103,7 +104,7 @@
   {
     "entry": 14,
     "kind": "rule",
-    "plain": "Ways to multiply. Multiply each figure of the multiplicand by the multiplier, starting from the last. Or split the multiplier into parts, multiply by each, and add. Or divide the multiplier by one of its factors, then multiply by that factor and by the quotient. Or multiply by each digit separately and add according to place. Or multiply by the multiplier made smaller or larger by any number you like, then add or subtract the multiplicand times that number.",
+    "plain": "Five ways to multiply:\nMultiply each digit of the first number by the multiplier, starting from the left.\nOr split the multiplier into parts that add up to it, multiply by each part, and add the results.\nOr factor the multiplier into two numbers, then multiply by one factor and next by the other.\nOr multiply by each digit of the multiplier separately and add according to place value.\nOr raise or lower the multiplier by any chosen amount, multiply, and then subtract or add the first number times that amount.",
     "speaker": "The rule is the author's verse, two and a half stanzas. Note 1 on page 102 is unsigned. It compares how Suryadasa, Gangadhara, Ganesa and the Manoranjana count and explain the methods, and quotes Ganesa on cross multiplication. Note 7 cites Sridhara. Note 6 and the note marked * are unsigned.",
     "sums": [],
     "noSums": "The rule is in words only. Each method is worked with numbers in entry 16.",
@@ -120,7 +121,8 @@
   {
     "entry": 16,
     "kind": "example",
-    "plain": "Multiply 135 by 12, by the whole and by parts, then divide the product by 12 again. The product is 1620. It is found in one go, with 12 split as 8 + 4, with 12 as 3 times 4, by the digits 1 and 2, with 12 as 10 + 2, and with 12 as 20 - 8.",
+    "plain": "Multiply 135 by 12 using both the whole number and its parts. Then divide the result back by 12.",
+    "answer": "The product is 1620 (and entry 17 divides it back to 135).\nThe book finds 1620 six ways: digit by digit; splitting 12 as 8 + 4; factoring 12 as 3 × 4; using the digits 1 and 2 by place value; writing 12 as 10 + 2; and writing 12 as 20 − 8.",
     "speaker": "The question is the author's verse, addressed to Lilavati. The worked solution follows it as prose, and the page does not say whose it is. In note 1 the grid is from Ganesa's commentary, the next two layouts from Gangadhara, and the last three from \"Chaturveda, &c.\"",
     "sums": [
       "135 * 12 = 1620",
@@ -166,7 +168,7 @@
   {
     "entry": 17,
     "kind": "rule",
-    "plain": "To divide, find the number that, times the divisor, matches the last digits of the dividend, and go on in the same way. If you can, first divide both numbers by a common factor. Example: 1620 divided by 12 is 135. So is 540 by 4, and 405 by 3.",
+    "plain": "To divide, find the digit that, multiplied by the divisor, matches the leftmost digits of the dividend, then keep going through the remaining digits.\nIf both numbers share a common factor, divide both by it first to make the work smaller.\nFor 1620 divided by 12, the quotient is 135. Reducing by 3 gives 540 divided by 4, and reducing by 4 gives 405 divided by 3—both still give 135.",
     "speaker": "The rule is the author's verse, one stanza. The example is prose, and the page does not say whose it is; the words in square brackets are printed as additions. Note 2 is signed Gang., for Gangadhara. Note 4, the long division, is signed Manor., for the Manoranjana. Notes 1 and 3 are unsigned.",
     "sums": [
       "1620 / 12 = 135",
@@ -186,7 +188,7 @@
   {
     "entry": 18,
     "kind": "rule",
-    "plain": "The square is a number times itself. To find it by digits, write the square of the last digit over it, and twice the last digit times each other digit over those digits. Then drop the last digit and repeat. Or split the number in two, and add twice the product of the parts to the squares of the parts. Or take any number, multiply the sum and the difference of the two numbers, and add the square of the number you took.",
+    "plain": "The square of a number is the number multiplied by itself.\nTo square a number digit by digit, write the square of the leftmost digit above it, and write twice that digit times each remaining digit above those digits. Then drop the leftmost digit and repeat.\nOr split the number into two parts: add twice the product of the two parts to the sum of their squares.\nOr choose any number, multiply the sum and difference of your number and the chosen one, and add the square of the chosen number.",
     "speaker": "The rule is the author's verse, two stanzas. The words in square brackets are printed as additions. The first part of note 7 is signed Rang., for Ranganatha, and works from the commentator on the Vasana. Its second part is signed Gan., for Ganesa. Note 1 on page 105 is signed Rang. and reports a method hinted at in \"the author's note\". Notes 5 and 6 are unsigned.",
     "sums": [],
     "noSums": "The rule is in words only. Its numbers are in entry 20.",
@@ -203,7 +205,8 @@
   {
     "entry": 20,
     "kind": "example",
-    "plain": "Find the squares of 9, 14, 297 and 10005. They are 81, 196, 88209 and 100100025. The same squares are then found from parts: 9 as 4 + 5, 14 as 10 + 4 and as 6 + 8, and 297 from 294 times 300, plus 9.",
+    "plain": "Find the squares of 9, 14, 297 (300 minus 3) and 10005.",
+    "answer": "The squares are 81, 196, 88209 and 100100025.\nThe book also works them by parts: 9 as 4 + 5, 14 as 10 + 4 and as 6 + 8, and 297 using (297 − 3) × (297 + 3) + 9 = 294 × 300 + 9 = 88209.",
     "speaker": "The question is the author's verse, addressed to a \"dear woman\". The worked solution follows it as prose, and the page does not say whose it is; \"[Answer.]\" is printed as an addition.",
     "sums": [
       "9^2 = 81",
@@ -233,7 +236,7 @@
   {
     "entry": 21,
     "kind": "rule",
-    "plain": "To find a square root, take a square from the last odd place and double its root. Divide the next even place by that double, take the square of the quotient from the next odd place, and write twice the quotient in line after the double. Divide the next even place by the number in the line, and go on in the same way until the digits run out. Half the number in the line is the root.",
+    "plain": "To find a square root, mark the digits from the right as odd and even places in turn.\nSubtract the largest possible square from the leftmost odd place and double its root. Divide the next even place by that double, subtract the quotient's square from the next odd place, and place twice the quotient in line after the doubled root.\nKeep dividing the next even place by the number in the line and subtracting the quotient's square until all digits are used. Half the final number in the line is the square root.",
     "speaker": "The rule is the author's verse, one stanza. The words in square brackets are printed as additions. Note 3, which works the root of 88209, is signed Mano. and Gang., for the Manoranjana and Gangadhara. Note 2 is unsigned.",
     "sums": [
       "8 - 2^2 = 4",
@@ -271,7 +274,8 @@
   {
     "entry": 22,
     "kind": "example",
-    "plain": "Find the square roots of 4 and 9, and of the squares found before: 81, 196, 88209 and 100100025. The roots are 2, 3, 9, 14, 297 and 10005.",
+    "plain": "Find the square roots of 4 and 9, and of the squares found in entry 20: 81, 196, 88209 and 100100025.",
+    "answer": "The square roots are 2, 3, 9, 14, 297 and 10005.",
     "speaker": "The question is the author's verse, addressed to a \"dear woman\". The statement and answer follow it as prose, and the page does not say whose they are.",
     "sums": [
       "sqrt(4) = 2",
@@ -287,7 +291,7 @@
   {
     "entry": 23,
     "kind": "rule",
-    "plain": "The cube is a number multiplied by itself twice. To find it by digits, take the cube of the last digit, three times its square times the first, three times the square of the first times the last, and the cube of the first, and add them according to place. A longer number is split in two, again and again if needed. You can also start from the first digit, for squares as well. Or add three times the number times its two parts to the cubes of the parts. For a number that is a square, cube its root and square the result.",
+    "plain": "The cube of a number is the number multiplied by itself twice (three equal factors).\nFor a two-digit number, add four terms by place value: the cube of the left digit, three times its square times the right digit, three times the left digit times the right digit squared, and the cube of the right digit. Split longer numbers into two parts repeatedly. You can also start from the ones digit, for both cubes and squares.\nOr split the number into any two parts: add three times the whole number times both parts to the sum of the cubes of the parts.\nIf a number is already a square, cube its square root and square that result.",
     "speaker": "The rule is the author's verse, three stanzas. The words in square brackets are printed as additions. In note 2 the view that the number may only be split by places is Ganesa's. In note 3 the names of the higher powers are Ganesa's. Note 1 is unsigned.",
     "sums": [],
     "noSums": "The rule is in words only. Its numbers are in entry 26.",
@@ -297,7 +301,8 @@
   {
     "entry": 26,
     "kind": "example",
-    "plain": "Find the cubes of 9, 27 and 125, and then the cube roots of the results. The cubes are 729, 19683 and 1953125. Then 9 is worked from the parts 4 and 5, and 27 from 20 and 7. The cubes of 4 and 9 are found by cubing their square roots, 2 and 3, and squaring the results.",
+    "plain": "Find the cubes of 9, 27 (the cube of 3) and 125 (the cube of 5), and then the cube roots of those cubes.",
+    "answer": "The cubes are 729, 19683 and 1953125 (entry 27–28 gives their cube roots).\nThe book also works 9 from parts 4 and 5 (9 × 4 × 5 × 3 + 64 + 125 = 729), and 27 from 20 and 7 (27 × 20 × 7 × 3 + 8000 + 343 = 19683).\nFor squares like 4 and 9, cubing their square roots (2 and 3) gives 8 and 27, and squaring those gives 64 and 729.",
     "speaker": "The question is the author's verse, addressed to a \"dear woman\". The worked solution follows it as prose, and the page does not say whose it is. Note 1, the cube of 125, is signed Mano., for the Manoranjana.",
     "sums": [
       "3^3 = 27",
@@ -339,7 +344,7 @@
   {
     "entry": 27,
     "kind": "rule",
-    "plain": "To find a cube root, mark the first digit as a cube's place, the next two as not, and so on. Take the nearest cube from the last cube's place and write down its root. Divide the next place by three times the square of the root, and write the quotient in line after the root. Take three times the last term times the square of the quotient from the next digit, and the cube of the quotient from the one after. Repeat as needed. The number in the line is the root. Example: the cube roots of 729, 19683 and 1953125 are 9, 27 and 125.",
+    "plain": "To find a cube root, mark the ones digit as a cube's place, the next two as non-cube places, and repeat leftward.\nSubtract the nearest cube from the leftmost cube's place and write down its root.\nDivide the next digit by three times the square of that root, and place the quotient next to the root. Subtract three times the previous root times the quotient squared from the next digit, and subtract the quotient's cube from the digit after that.\nRepeat until all digits are used; the line of digits is the cube root.\nFor the cubes from entry 26—729, 19683 and 1953125—the cube roots are 9, 27 and 125.",
     "speaker": "The rule is the author's verse, two stanzas. The words in square brackets are printed as additions. The example follows as prose, and the page does not say whose it is. Note 3, which works the root of 1953125, is from the Manoranjana. Note 2 is unsigned.",
     "sums": [
       "9^3 = 729",
@@ -366,7 +371,7 @@
   {
     "entry": 29,
     "kind": "rule",
-    "plain": "To give two fractions the same denominator, multiply the top and bottom of each by the denominator of the other. Or first divide both denominators by a common factor, and multiply by the reduced ones.",
+    "plain": "To give two fractions the same bottom number (denominator), multiply the top and bottom of each fraction by the other's bottom number.\nOr divide both bottom numbers by a shared factor first, and multiply each fraction by the other's reduced bottom number.",
     "speaker": "The rule is the author's verse. In note 1 the first and last definitions are signed Gan., for Ganesa, and the second Gang., for Gangadhara. Note 4 is signed Gan. and Sur., for Ganesa and Suryadasa, and note 5 Gang. Note 2, which compares Chaturveda, Sridhara and Bhascara, and note 3 are unsigned.",
     "sums": [],
     "noSums": "The rule is in words only. Its numbers are in entry 30.",
@@ -383,7 +388,8 @@
   {
     "entry": 30,
     "kind": "example",
-    "plain": "Bring 3, 1/5 and 1/3 to a common denominator and add them: 45/15, 3/15 and 5/15 make 53/15. Bring 1/63 and 1/14 to a common denominator and subtract: with the denominators divided by 7, the fractions become 2/126 and 9/126, and the difference is 7/126.",
+    "plain": "Give 3, 1/5 and 1/3 a common denominator and add them.\nThen give 1/63 and 1/14 a common denominator and subtract the smaller from the larger.",
+    "answer": "First problem: 3, 1/5 and 1/3 become 45/15, 3/15 and 5/15, which add up to 53/15.\nSecond problem: divide the denominators 63 and 14 by their shared factor 7 to get 9 and 2. Multiplying across gives 2/126 and 9/126, whose difference is 7/126.",
     "speaker": "The question is the author's verse. The worked solution follows it as prose, and the page does not say whose it is. The first sentence of the note marked * is signed Gan., for Ganesa. The rest is unsigned, and is probably Colebrooke's, since it speaks of what was changed \"in the version\": the line in the fractions is his.",
     "sums": [
       "3 / 1 = 45 / 15",
@@ -417,7 +423,7 @@
   {
     "entry": 31,
     "kind": "rule",
-    "plain": "To reduce a fraction of a fraction to a single fraction, multiply the numerators together and the denominators together.",
+    "plain": "To turn a fraction of a fraction into one fraction, multiply the top numbers (numerators) together and multiply the bottom numbers (denominators) together.",
     "speaker": "The rule is the author's verse, half a stanza. In note 2 the first paragraph is signed Gan., for Ganesa, and the second Gang., for Gangadhara. The third reports Chaturveda's name for the operation and is unsigned.",
     "sums": [],
     "noSums": "The rule is in words only. Its numbers are in entry 32.",
@@ -428,7 +434,8 @@
   {
     "entry": 32,
     "kind": "example",
-    "plain": "Someone gave a beggar 1/4 of 1/16 of 1/5 of 3/4 of 2/3 of 1/2 of a dramma. How many cowry shells did the miser give? The product is 6/7680, or 1/1280 of a dramma, which is one cowry shell.",
+    "plain": "A miser gives a beggar 1/4 of 1/16 of 1/5 of 3/4 of 2/3 of 1/2 of a dramma. How many cowry shells did he give?",
+    "answer": "He gave 1 cowry shell.\nMultiplying all the fractions gives 6/7680, which simplifies to 1/1280 of a dramma. Since 1280 cowry shells make 1 dramma (entry 2), that is a single shell.",
     "speaker": "The question is the author's verse. The worked solution follows it as prose, and the page does not say whose it is. Note 1 is unsigned.",
     "sums": [
       "(1 / 1) * (1 / 2) * (2 / 3) * (3 / 4) * (1 / 5) * (1 / 16) * (1 / 4) = 6 / 7680",
@@ -441,7 +448,7 @@
   {
     "entry": 33,
     "kind": "rule",
-    "plain": "To add a fraction to a whole number, or take one away, multiply the whole number by the denominator and add or subtract the numerator. If a quantity grows or shrinks by a fraction of itself, multiply its denominator by the denominator of that fraction, written below it. Multiply its numerator by that same denominator with its own numerator added or taken away.",
+    "plain": "Adding or subtracting a fraction of 1 (such as 2 plus 1/4): multiply the whole number by the fraction's denominator, then add or subtract the numerator.\nIncreasing or decreasing a number by a fraction of itself (such as 1/4 increased by 1/3 of itself): multiply the original denominator by the new fraction's denominator. Then multiply the original numerator by that new denominator plus (or minus) its own numerator.",
     "speaker": "The rule is the author's verse, a stanza and a half. Note 2 gives readings from Ganesa, Suryadasa and Gangadhara (Gan., Sur., Gang.), and says who named each term. In note 4 the quotation is signed Sur., and the last sentence \"Gano.\", which must be Gang., for Gangadhara. Note 3 is unsigned.",
     "sums": [],
     "noSums": "The rule is in words only. Its numbers are in entries 34 and 35.",
@@ -458,7 +465,8 @@
   {
     "entry": 34,
     "kind": "example",
-    "plain": "Write 2 and a quarter, and 3 less a quarter, as single fractions. They are 9/4 and 11/4.",
+    "plain": "Write 2 plus 1/4, and 3 minus 1/4, as single fractions.",
+    "answer": "2 plus 1/4 is 9/4, and 3 minus 1/4 is 11/4.",
     "speaker": "The question is the author's verse. The worked solution follows it as prose, and the page does not say whose it is.",
     "sums": [
       "2 + 1 / 4 = 9 / 4",
@@ -471,7 +479,8 @@
   {
     "entry": 35,
     "kind": "example",
-    "plain": "Three questions. Take 1/4, add a third of it, then add half of the sum (the verse says a quarter in 1817, but the statement and the answer use a half): 1/2. Take 2/3, less an eighth of it, then less 3/7 of what is left: 1/3. Take 1/2, less an eighth of it, then add 9/7 of what is left: 1.",
+    "plain": "Three fraction chains:\nStart with 1/4, add 1/3 of it, then add 1/2 of that sum.\nStart with 2/3, subtract 1/8 of it, then subtract 3/7 of what remains.\nStart with 1/2, subtract 1/8 of it, then add 9/7 of what remains.",
+    "answer": "The three results are 1/2, 1/3 and 1.\nFirst chain: 1/4 becomes 4/12 (which is 1/3), then adding half gives 12/24 = 1/2.\nSecond chain: 2/3 × 7/8 × 4/7 = 1/3.\nThird chain: 1/2 × 7/8 × 16/7 = 1.",
     "speaker": "The question is the author's verse, addressed to a \"dear woman\". The worked solution follows it as prose, and the page does not say whose it is. The note marked *, which works the first question, is signed Mano., for the Manoranjana.",
     "sums": [
       "(1 / 4) * (1 + 1 / 3) * (1 + 1 / 2) = 1 / 2",
@@ -505,7 +514,7 @@
   {
     "entry": 36,
     "kind": "rule",
-    "plain": "Fractions can be added or subtracted once they have a common denominator. A number with no denominator is given the denominator 1.",
+    "plain": "Once fractions share the same denominator, add or subtract their numerators.\nAny whole number can be written as a fraction with denominator 1.",
     "speaker": "The rule is the author's verse, half a stanza. The words in square brackets are printed as additions. In note 1 on page 113 the first definition is signed Gang., for Gangadhara. The other notes are unsigned.",
     "sums": [],
     "noSums": "The rule is in words only. Its numbers are in entry 37.",
@@ -516,7 +525,8 @@
   {
     "entry": 37,
     "kind": "example",
-    "plain": "Add 1/5, 1/4, 1/3, 1/2 and 1/6, then take them all from 3. The sum is 29/20 and the remainder 31/20.",
+    "plain": "Add 1/5, 1/4, 1/3, 1/2 and 1/6, then subtract their sum from 3.",
+    "answer": "The sum is 29/20, and subtracting it from 3 leaves 31/20.",
     "speaker": "The question is the author's verse, addressed to a \"dear woman\". The worked solution follows it as prose, and the page does not say whose it is. The second statement, in square brackets, is printed as an addition.",
     "sums": [
       "1 / 5 + 1 / 4 + 1 / 3 + 1 / 2 + 1 / 6 = 29 / 20",
@@ -528,7 +538,7 @@
   {
     "entry": 38,
     "kind": "rule",
-    "plain": "To multiply fractions, divide the product of the numerators by the product of the denominators.",
+    "plain": "To multiply fractions, multiply their top numbers (numerators) together and divide by the product of their bottom numbers (denominators).",
     "speaker": "The rule is the author's verse, half a stanza. The words in square brackets are printed as an addition. Note 4 is unsigned.",
     "sums": [],
     "noSums": "The rule is in words only. Its numbers are in entry 39.",
@@ -547,7 +557,8 @@
   {
     "entry": 39,
     "kind": "example",
-    "plain": "Multiply 2 and a seventh by 2 and a third, and a half by a third. As single fractions the first two are 15/7 and 7/3. The products are 5 and 1/6.",
+    "plain": "Multiply 2 1/7 by 2 1/3, and multiply 1/2 by 1/3.",
+    "answer": "The products are 5 and 1/6.\nWritten as single fractions, 2 1/7 is 15/7 and 2 1/3 is 7/3; multiplying gives 105/21 = 5. Multiplying 1/2 by 1/3 gives 1/6.",
     "speaker": "The question is the author's verse. The worked solution follows it as prose, and the page does not say whose it is.",
     "sums": [
       "2 + 1 / 3 = 7 / 3",
@@ -562,7 +573,7 @@
   {
     "entry": 40,
     "kind": "rule",
-    "plain": "To divide by a fraction, turn it upside down and multiply.",
+    "plain": "To divide by a fraction, flip the divisor upside down (swap its numerator and denominator) and multiply.",
     "speaker": "The rule is the author's verse, half a stanza. Note 5 is unsigned.",
     "sums": [],
     "noSums": "The rule is in words only. Its numbers are in entry 41.",
@@ -572,7 +583,8 @@
   {
     "entry": 41,
     "kind": "example",
-    "plain": "Divide 5 by 2 and a third, and a sixth by a third. The quotients are 15/7 and 1/2.",
+    "plain": "Divide 5 by 2 1/3, and divide 1/6 by 1/3.",
+    "answer": "The quotients are 15/7 and 1/2.\nWritten as a single fraction, 2 1/3 is 7/3, so 5 × 3/7 = 15/7. For the second, 1/6 × 3/1 = 1/2.",
     "speaker": "The question is the author's verse. The worked solution follows it as prose, and the page does not say whose it is. Note 1 is unsigned. It says that Ganesa leaves out the second half of the stanza and Gangadhara gives it whole.",
     "sums": [
       "2 + 1 / 3 = 7 / 3",
@@ -586,7 +598,7 @@
   {
     "entry": 42,
     "kind": "rule",
-    "plain": "To square or cube a fraction, square or cube its numerator and its denominator. To find a square or cube root, take the root of both.",
+    "plain": "To square or cube a fraction, square or cube both its numerator and its denominator.\nTo take a square root or cube root, take that root of both the numerator and the denominator.",
     "speaker": "The rule is the author's verse, half a stanza. The words in square brackets are printed as additions. Note 2 is unsigned.",
     "sums": [],
     "noSums": "The rule is in words only. Its numbers are in entry 43.",
@@ -596,7 +608,8 @@
   {
     "entry": 43,
     "kind": "example",
-    "plain": "Find the square of 3 and a half and its square root, then the cube and its cube root. The square of 7/2 is 49/4 and the cube 343/8. Each root brings back 7/2.",
+    "plain": "Find the square of 3 1/2 and its square root, then the cube of 3 1/2 and its cube root.",
+    "answer": "Written as 7/2, its square is 49/4 and its cube is 343/8.\nTaking the square root of 49/4 or the cube root of 343/8 brings back 7/2.",
     "speaker": "The question is the author's verse. The worked solution follows it as prose, and the page does not say whose it is.",
     "sums": [
       "3 + 1 / 2 = 7 / 2",
@@ -610,7 +623,7 @@
   {
     "entry": 44,
     "kind": "rule",
-    "plain": "Rules for zero. Adding a number to zero gives that number. The powers and roots of zero are zero. A number divided by zero is a fraction with zero below it. A number times zero is zero, but if more steps follow, keep it written as a multiple of zero. If it is then divided by zero, the number is taken to be unchanged. Adding or subtracting zero changes nothing.",
+    "plain": "Rules for zero.\nAdding a number to 0 gives that number. Adding or subtracting 0 leaves any number unchanged.\nThe square, cube, square root and cube root of 0 are all 0. A number divided by 0 is written as a fraction with 0 in the denominator.\nA number multiplied by 0 is 0—unless further steps follow, in which case keep it written as a multiple of 0. If it is later divided by 0, Bhāskara treats the number as unchanged.",
     "speaker": "The rule is the author's verse, two couplets. The words in square brackets are printed as additions. Note 1 is signed at its first sentence Crishn., for Crishna on the Vija-ganita, and its second paragraph is unsigned. Notes 2 and 3 are signed Gang., for Gangadhara, and note 6 Gan., for Ganesa. Note 5 reports Ganesa and Ranganatha, who both call a number divided by zero infinite.",
     "sums": [],
     "noSums": "The rule is in words only. Its numbers are in entry 46.",
@@ -621,7 +634,8 @@
   {
     "entry": 46,
     "kind": "example",
-    "plain": "Questions on zero: 5 added to it, its square, square root, cube and cube root, 5 times zero, and 10 divided by zero. Then: which number, multiplied by 0, added to its own half, multiplied by 3 and divided by 0, gives 63? The answers are 5, 0, 0, 0, 0, 0, 10/0 and 14.",
+    "plain": "Zero questions: what is 0 + 5, the square, square root, cube and cube root of 0, 5 × 0, and 10 divided by 0?\nThen: which number, multiplied by 0, increased by half of itself, multiplied by 3, and divided by 0, gives 63?",
+    "answer": "The first seven answers are 5, 0, 0, 0, 0, 0 and 10/0.\nFor the puzzle, cancelling the multiplying and dividing by 0 leaves a number increased by half of itself and multiplied by 3 to make 63. Working backwards (63 ÷ 3 = 21, then dividing by 3/2) gives 14.",
     "speaker": "The question is the author's verse. The worked solution follows it as prose, and the page does not say whose it is. It adds that this way of computing is often used in astronomy.",
     "sums": [
       "0 + 5 = 5",
