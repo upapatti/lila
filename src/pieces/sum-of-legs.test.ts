@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { corners, outside, words } from './drawn.ts';
-import { X, Y, choices, drawing, goal, guess, last, method, name, roomFor, sideAt, spoken, steps, uprightOf } from './sum-of-legs.ts';
+import { X, Y, choices, drawing, goal, guess, last, method, name, roomFor, sceneSpoken, sideAt, spoken, steps, uprightOf } from './sum-of-legs.ts';
 
 const sides = (c: (typeof choices)[number]) => Array.from({ length: last(c) }, (_, i) => i + 1);
 const book = choices[0]!, other = choices[4]!;
@@ -9,14 +9,16 @@ describe('the guess', () => {
   it('entry 157: opens on 17 and 23, on a wrong split, and is right at 8 and 15, either way round', () => {
     expect([book.diagonal, book.given, book.known]).toEqual([17, 23, 'sum']);
     expect(sides(book).filter((s) => guess(s, book).right)).toEqual([8, 15]);
-    expect(words(guess(8, book).words)).toBe('It fits. The side is 8 and the upright is 15. The other way round fits too.');
+    expect(guess(8, book)).toMatchObject({ right: true, state: 'right' });
+    expect(words(guess(8, book).words)).toBe('✓ It fits! Side 8 and upright 15. Swapping them fits too. Open Show the method below.');
+    expect(guess(5, book, true)).toMatchObject({ right: false, state: 'idle' });
     expect(guess(7, book).words).toContain('too far apart');
     expect(guess(9, book).words).toContain('too close');
   });
   it('entry 158: 13 and 7 are right only at 5 and 12', () => {
     expect([other.diagonal, other.given, other.known]).toEqual([13, 7, 'difference']);
     expect(sides(other).filter((s) => guess(s, other).right)).toEqual([5]);
-    expect(words(guess(5, other).words)).toBe('It fits. The side is 5 and the upright is 12.');
+    expect(words(guess(5, other).words)).toBe('✓ It fits! Side 5 and upright 12. Open Show the method below.');
   });
   it('never starts on an answer, and gives none away', () => {
     for (const c of choices) {
@@ -26,6 +28,7 @@ describe('the guess', () => {
     }
     expect(goal(book) + goal(other)).not.toMatch(/\b(8|15|5|12)\b/);
     expect(spoken(5, book)).toBe('side 5, upright 18');
+    expect(sceneSpoken(8, book)).toContain('fits exactly');
   });
   it('a total of 25 is never close enough and one of 16 never far enough, and both say so', () => {
     const [large, small] = [choices[2]!, choices[3]!];

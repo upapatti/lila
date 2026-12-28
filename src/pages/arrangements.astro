@@ -5,6 +5,7 @@ import Page from '../layouts/Page.astro';
 import Source from '../layouts/Source.astro';
 import Leaves from '../scenes/Leaves.astro';
 import Arrangements from '../pieces/Arrangements.astro';
+import { link } from '../data/link.ts';
 import { addAll, factorial, fillPlaces } from '../maths/arrangements.ts';
 
 const tex = (s: string) => katex.renderToString(s, { displayMode: true });
@@ -14,20 +15,31 @@ const Column = (t: typeof two, places: number) => `${t.numbers} × ${t.digits} �
 <Page theme="leaf" heading="Every arrangement" title="Every arrangement · Līlāvatī" description="Swap digit tiles to make every number they can, then find the sum of all the numbers without adding them one by one.">
   <Leaves slot="scene" />
   <div class="problem">
-    <p>Take the digits 3, 9 and 8. How many numbers can you make by changing their order, using all three each time? And what do all those numbers add up to?</p>
+    <p>Take the digits 3, 9, and 8. How many different numbers can you make by reordering all three — and what do all those numbers add up to?</p>
+    <p class="goal">Swap tiles to find every arrangement, then type their sum and press Check.</p>
   </div>
   <Arrangements />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. The second of three questions in entry 268, retold from Colebrooke’s 1817 translation.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 268, adapted from Colebrooke (1817). <a href={link('/book/13#entry-268')}>From the book: Chapter 13, entry 268 →</a></p>
 
-  <p><strong>The rule</strong> is in entry 267. To count the numbers, multiply 1, 2, 3 and so on, up to the number of places. To add them all, divide the count by the number of digits and multiply by the sum of the digits. (The worked solutions multiply first. So do we, because then no step gives a fraction.) Write the result once for each place, each time one place further along, and add.</p>
-  <p>When some digits are alike (entry 270), divide the first count by the number of orders that the like digits have among themselves. The rest of the rule stays the same.</p>
-  <p><strong>Why it works.</strong> Each tile stands in each place equally often. Put the 3 in front, and the 9 and 8 can still follow in 2 orders. The same goes for each tile, in each place. So every column holds the same digits and has the same sum, and only its place makes it worth more or less. The editor of the 1893 edition gives this reason in algebra, in square brackets after entries 267 and 270. The notes of the 1817 edition give none. Counting the tiles left for each place, swapping whole columns and putting dots on like tiles are our ways to show it.</p>
+  <h2>Bhāskara’s rule (entries 267 &amp; 270)</h2>
+  <ol class="rule-steps">
+    <li><strong>Count the numbers:</strong> multiply 1 × 2 × 3 … up to the number of places. With repeated digits (entry 270), divide by the orderings of each repeated group.</li>
+    <li><strong>Find one column’s sum:</strong> multiply the count by the sum of the digits, then divide by the number of places.</li>
+    <li><strong>Add across places:</strong> write that column total once in each place — shifted one column each time — and add.</li>
+  </ol>
+
+  <h2>Why it works</h2>
+  <p>Every digit visits every column equally often. Fix 3 in the hundreds place, and 9 and 8 still have 2 orders — the same holds for every digit in every place.</p>
+  <p>Every column therefore holds the exact same digits and shares the same total; only place value (hundreds, tens, ones) shifts its worth.</p>
+  <p class="credit">Column-symmetry proof appears in algebra in the 1893 edition; tile diagrams are ours (see Sources).</p>
 
   <h2>Hands instead of places</h2>
-  <p>In entry 269 the places are hands. The god Śambhu, or Śiva, holds ten things in his ten hands: a rope, an elephant hook, a serpent, a drum, a skull, a trident, a khaṭvāṅga (a kind of club), a dagger, an arrow and a bow. If they change hands in every possible way, he has {factorial(10)} forms. Hari, or Viṣṇu, holds a mace, a discus, a lotus and a conch, and so has {factorial(4)}. This is only the first half of the rule, 1 × 2 × 3 and so on. There is nothing to add up.</p>
+  <p>In entry 269, the places are hands. Śambhu (Śiva) holds ten emblems: rope, elephant hook, serpent, drum, skull, trident, khaṭvāṅga (a club), dagger, arrow, and bow.</p>
+  <p>Swapping them in every order gives {factorial(10)} forms. Hari (Viṣṇu) holds four — mace, discus, lotus, and conch — giving {factorial(4)} forms. Here only the count applies.</p>
 
   <h2>When you may pick the digits</h2>
-  <p>Entry 273 asks how many numbers have six places, with any digits except zero. The rule for it, in entry 272, is for digits that are all different. The question itself doesn’t say so. There are 9 digits for the first place, 8 for the next, and so on down to 4: 9 × 8 × 7 × 6 × 5 × 4 = {fillPlaces(9, 6)}. This way of explaining the rule is ours.</p>
+  <p>Entry 273 asks how many six-digit numbers use digits 1–9 (no zero). Entry 272’s rule assumes distinct digits, though the question leaves that unsaid.</p>
+  <p>There are 9 choices for the first place, 8 for the next, down to 4: 9 × 8 × 7 × 6 × 5 × 4 = {fillPlaces(9, 6)}.</p>
 
   <details>
     <summary>The solution in words</summary>

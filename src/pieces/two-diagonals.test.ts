@@ -3,7 +3,7 @@ import { equal, toNumber } from '../maths/fraction.ts';
 import { sidesOf } from '../maths/four-rods.ts';
 import { areaNear, otherNear } from '../maths/two-diagonals.ts';
 import { corners, outside, words } from './drawn.ts';
-import { FIRST, ROOM, SIZE, STEPS, figure, finding, firstAt, firsts, follows, goals, guess, loose, looseAt, method, moving, rods } from './two-diagonals.ts';
+import { FIRST, ROOM, SIZE, STEPS, figure, finding, firstAt, firsts, follows, goals, guess, loose, looseAt, method, moving, rods, sceneSpoken } from './two-diagonals.ts';
 
 const range = (r: { low: number; high: number }) => Array.from({ length: r.high - r.low + 1 }, (_, i) => r.low + i);
 const NOT = /NaN|undefined|Infinity|null/;
@@ -14,7 +14,10 @@ describe('finding the other diagonal', () => {
   it('entry 178: opens on the book’s sides and on 77, away from the answer', () => {
     expect(sidesOf(rods)).toEqual([75, 40, 51, 68]);
     expect(FIRST).toBe(77);
+    expect(guess(loose.start, true)).toMatchObject({ right: false, state: 'idle' });
     expect(guess(loose.start).right).toBe(false);
+    expect(sceneSpoken(0, 85)).toContain('reaches the far corner exactly');
+    expect(sceneSpoken(1, 77)).toContain('area is 3234');
   });
   it('has one right place, 85, and does not give it away before', () => {
     expect(range(loose).filter((n) => guess(n).right)).toEqual([85]);

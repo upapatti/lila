@@ -2,7 +2,7 @@
 import { type Frac, type Num, div, equal, frac, toNumber } from '../maths/fraction.ts';
 import { meeting, paths } from '../maths/peacock-and-snake.ts';
 import type { Point } from '../maths/triangle.ts';
-import { html as stacked, text } from './show.ts';
+import { html as stacked, spoken, text } from './show.ts';
 
 /** A number that never breaks between its whole part and its fraction. */
 const html = (x: Num) => `<span style="white-space:nowrap">${stacked(x)}</span>`;
@@ -28,14 +28,23 @@ export function steps(pillar: number, snake: number) {
 export const stepAt = (x: number, parts: number) => Math.round(((x - X) / CUBIT) * parts);
 
 export const cubits = (x: Num) => `${text(x)} ${equal(x, 1) ? 'cubit' : 'cubits'}`;
+export const cubitsSpoken = (x: Num) => `${spoken(x)} ${equal(x, 1) ? 'cubit' : 'cubits'}`;
+export const setting = (pillar: number, snake: number) => `Pillar ${pillar} cubits high; snake ${snake} cubits from its hole. Drag the meeting point until both paths match.`;
 /** The peacock's path, as "15" or "about 20.1". */
 const flight = (p: { exact: Frac | null; tenths: bigint }) => (p.exact ? text(p.exact) : `about ${p.tenths / 10n}.${p.tenths % 10n}`);
+const flightSpoken = (p: { exact: Frac | null; tenths: bigint }) => (p.exact ? spoken(p.exact) : `about ${p.tenths / 10n}.${p.tenths % 10n}`);
 
-export function guess(pillar: number, snake: number, at: Num): { right: boolean; words: string } {
+export function sceneSpoken(pillar: number, snake: number, at: Num): string {
   const p = paths(pillar, snake, at);
-  if (p.longer === 'neither') return { right: true, words: `They meet. The snake and the peacock each go ${cubits(p.snake)}.` };
+  return `Pillar ${pillar} cubits tall, snake ${snake} cubits from the hole. Meeting point ${cubitsSpoken(at)} from the hole: snake goes ${cubitsSpoken(p.snake)}, peacock ${flightSpoken(p.peacock)} cubits.`;
+}
+
+export function guess(pillar: number, snake: number, at: Num, idle = false): { right: boolean; words: string; state: 'idle' | 'wrong' | 'right' } {
+  const p = paths(pillar, snake, at);
+  if (p.longer === 'neither') return { right: true, state: 'right', words: `✓ They meet! The snake and the peacock each go ${cubits(p.snake)}. Open Show the method below.` };
+  if (idle) return { right: false, state: 'idle', words: `Starting at ${cubits(at)}: snake goes ${text(p.snake)}, peacock ${flight(p.peacock)}. Drag the point to make them equal.` };
   const both = `The snake goes ${text(p.snake)} and the peacock ${flight(p.peacock)}.`;
-  return { right: false, words: `${both} ${p.longer === 'peacock' ? 'The snake’s path is shorter, so it has slipped past before the peacock lands. Try nearer the hole.' : 'The peacock’s path is shorter, so it lands before the snake arrives. Try farther from the hole.'}` };
+  return { right: false, state: 'wrong', words: `${both} ${p.longer === 'peacock' ? 'The snake’s path is shorter, so it slips past before the peacock lands. Try nearer the hole.' : 'The peacock’s path is shorter, so it lands before the snake arrives. Try farther from the hole.'}` };
 }
 
 const label = ([x, y]: Point, words: string, fill: string, anchor = 'middle') =>
@@ -81,8 +90,8 @@ export function method(pillar: number, snake: number): string[] {
   return [
     `Square the pillar: ${pillar} × ${pillar} = <b>${html(m.square)}</b>.`,
     `Divide by the snake’s distance: ${html(m.square)} ÷ ${snake} = <b>${html(m.quotient)}</b>.`,
-    `Take that from the distance: ${snake} − ${html(m.quotient)} = <b>${html(m.remainder)}</b>.`,
-    `Halve it: <b>${html(m.meets)}</b>. They meet ${html(m.meets)} cubits from the hole.`,
+    `Subtract that from the distance: ${snake} − ${html(m.quotient)} = <b>${html(m.remainder)}</b>.`,
+    `Divide by 2: <b>${html(m.meets)}</b>. They meet ${html(m.meets)} cubits from the hole.`,
     `Check: the snake goes ${snake} − ${html(m.meets)} = <b>${html(m.path)}</b>. The peacock’s path is the square root of ${html(m.square)} + ${html(paths(0, snake, m.meets).peacock.square)}, which is also <b>${html(m.path)}</b>.`,
   ];
 }

@@ -8,8 +8,8 @@ interface Props { part: 'puzzle' | 'small' }
 const { part } = Astro.props;
 ---
 {part === 'puzzle' ? (
-  <section class="piece zero" id="zero-puzzle" aria-label="Find the number that ends as 63">
-    <p class="ask">{goal}</p>
+  <section class="piece split zero" id="zero-puzzle" aria-label="Find the number that ends as 63">
+    <p class="ask split-top">{goal}</p>
     <svg class="scene" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true" data-art set:html={drawing(TRY.start, 0)} />
     <p class="sr" data-spoken></p>
     <div class="controls">
@@ -21,12 +21,12 @@ const { part } = Astro.props;
     <div class="how" id="zero-how" hidden><ol class="steps">{method().map((s) => <li set:html={s} />)}</ol></div>
   </section>
 ) : (
-  <section class="piece zero" id="zero-small" aria-label="Put a small number in place of the zeros">
-    <p class="ask">{question}</p>
-    <div class="three" role="group" aria-label="What the red bar will do">{guesses.map((g, i) => <button type="button" data-guess={i} aria-pressed="false">{g}</button>)}</div>
+  <section class="piece split zero" id="zero-small" aria-label="Put a small number in place of the zeros">
+    <p class="ask split-top">{question}</p>
     <svg class="scene" viewBox={`0 0 ${VIEW.w} ${VIEW.h}`} aria-hidden="true" data-art set:html={bars(LARGEST)} />
     <p class="sr" data-spoken></p>
     <div class="controls">
+      <div class="three" role="group" aria-label="What the red bar will do">{guesses.map((g, i) => <button type="button" data-guess={i} aria-pressed="false">{g}</button>)}</div>
       <Slider id="zero-z" min={0} max={LARGEST} value={LARGEST} less="Make z smaller" more="Make z larger">z = <output data-out></output></Slider>
       <Verdict />
     </div>
@@ -35,7 +35,6 @@ const { part } = Astro.props;
 
 <style is:global>
   .zero .ask { margin: 0 0 0.6rem; font-weight: 600; min-height: 1.5rem; }
-  .piece.zero svg.scene { width: min(calc(100% + 2rem), 34rem); margin: 0.5rem max(-1rem, calc((100% - 34rem) / 2)) 0.5rem; }
   .zero .sum { white-space: nowrap; }
   .zero .verdict { min-height: 4.5rem; }
   #zero-small .verdict { min-height: 5.75rem; }
@@ -55,7 +54,6 @@ const { part } = Astro.props;
   import { spokenOf } from './show.ts';
   import { DONE, LARGEST, barWords, bars, decimal, drawing, inWords, judge, running, sizes, told, waiting } from './zero.ts';
 
-  const ends = (root: HTMLElement, input: HTMLInputElement) => { for (const b of root.querySelectorAll<HTMLButtonElement>('[data-step]')) b.disabled = input.disabled || input.value === (b.dataset.step === '1' ? input.max : input.min); };
   {
     const root = document.querySelector<HTMLElement>('#zero-puzzle')!, $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
     const say = verdict(root), how = reveal(root);
@@ -71,9 +69,9 @@ const { part } = Astro.props;
       clearTimeout(timer);
       found(false);
       $('[data-out]').textContent = pick.input.value;
-      ends(root, pick.input);
+      pick.sync();
       draw(0);
-      say({ right: false, words: waiting(pick.input.valueAsNumber) });
+      say({ right: false, state: 'idle', words: waiting(pick.input.valueAsNumber) });
     };
     const pick = slider(root, 'zero-try', fresh);
     $('[data-send]').addEventListener('click', () => {
@@ -88,7 +86,7 @@ const { part } = Astro.props;
         how.enable(true);
       };
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return go(DONE);
-      say({ right: false, words: running });
+      say({ right: false, state: 'idle', words: running });
       go(1);
     });
     how.enable(false);
@@ -105,7 +103,7 @@ const { part } = Astro.props;
       $('[data-out]').textContent = name;
       z.input.setAttribute('aria-valuetext', name);
       say(told(guess, at));
-      ends(root, z.input);
+      z.sync();
     };
     const z = slider(root, 'zero-z', draw);
     buttons.forEach((b, i) => b.addEventListener('click', () => {

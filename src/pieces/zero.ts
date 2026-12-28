@@ -50,10 +50,10 @@ export function inWords(first: number, at: number): string {
 }
 export const waiting = (first: number) => `The zero isn’t worked out. It is kept beside the number until the last step. What will ${first} end as?`;
 export const running = 'Watch the zero beside the number.';
-export function judge(first: number): { right: boolean; words: string } {
+export function judge(first: number): { right: boolean; state: 'right' | 'wrong'; words: string } {
   const e = end(first);
-  if (equal(e, GIVEN)) return { right: true, words: `Yes, <b>${first}</b>. With its half it is ${html(kept(first)[2]!.number)}, and 3 times that is ${GIVEN}. One zero multiplies and one divides, so both are struck out.` };
-  return { right: false, words: `${first} ends as ${html(e)}. That is too ${toNumber(e) < GIVEN ? 'small' : 'large'}. The two zeros are struck out, so only the half and the 3 change the number.` };
+  if (equal(e, GIVEN)) return { right: true, state: 'right', words: `Yes, <b>${first}</b>. With its half it is ${html(kept(first)[2]!.number)}, and 3 times that is ${GIVEN}. One zero multiplies and one divides, so both are struck out.` };
+  return { right: false, state: 'wrong', words: `${first} ends as ${html(e)}. That is too ${toNumber(e) < GIVEN ? 'small' : 'large'}. The two zeros are struck out, so only the half and the 3 change the number.` };
 }
 /** Supposing 1 is the way of entry 46. Working backwards is in the commentary that Taylor gives. */
 export function method(): string[] {
@@ -114,12 +114,12 @@ export function barWords(at: number): string {
 }
 
 /** `guess` is null until one is picked. */
-export function told(guess: number | null, at: number): { right: boolean; words: string } {
-  if (guess === null) return { right: false, words: 'Pick one first. Then make z smaller and see.' };
-  if (at === LARGEST) return { right: false, words: 'Now make z smaller, and watch the red bar.' };
+export function told(guess: number | null, at: number): { right: boolean; state: 'idle' | 'wrong' | 'right'; words: string } {
+  if (guess === null) return { right: false, state: 'idle', words: 'Pick one first. Then make z smaller and see.' };
+  if (at === LARGEST) return { right: false, state: 'idle', words: 'Now make z smaller, and watch the red bar.' };
   const z = sizes[at]!, ten = divided(TEN, z), stays = decimal(kept(START).at(-1)!.number), name = decimal(z);
   const wrong = `Not “${(guesses[guess] ?? '').toLowerCase()}”: `;
-  if (!ten) return { right: false, words: `${guess === STAYS ? 'You were right for every z above 0: the bar stays' : `${wrong}for every z above 0 the bar stays`} at ${stays}. At 0 itself, ÷ 0 has no value today, in the chain or in ${sum(`${TEN} ÷ 0`)}. The three bars after the start have shrunk to nothing. ${START} × 0 and ${START + 1} × 0 are both 0, so 0 can’t tell you which number it came from.` };
+  if (!ten) return { right: false, state: guess === STAYS ? 'idle' : 'wrong', words: `${guess === STAYS ? 'You were right for every z above 0: the bar stays' : `${wrong}for every z above 0 the bar stays`} at ${stays}. At 0 itself, ÷ 0 has no value today, in the chain or in ${sum(`${TEN} ÷ 0`)}. The three bars after the start have shrunk to nothing. ${START} × 0 and ${START + 1} × 0 are both 0, so 0 can’t tell you which number it came from.` };
   const times = decimal(divided(1, z)!), said = guess === STAYS ? `It stays at ${stays}, as you said.` : `${wrong}it stays at ${stays}.`;
-  return { right: guess === STAYS, words: `${said} ${sum(`× ${name}`)} makes a bar ${times} times shorter, and ${sum(`÷ ${name}`)} makes it ${times} times longer again. The green ${TEN} was not made shorter first, so ${sum(`${TEN} ÷ ${name}`)} is ${decimal(ten)}.` };
+  return { right: guess === STAYS, state: guess === STAYS ? 'right' : 'wrong', words: `${said} ${sum(`× ${name}`)} makes a bar ${times} times shorter, and ${sum(`÷ ${name}`)} makes it ${times} times longer again. The green ${TEN} was not made shorter first, so ${sum(`${TEN} ÷ ${name}`)} is ${decimal(ten)}.` };
 }

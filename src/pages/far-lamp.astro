@@ -18,20 +18,28 @@ const book = measured(0), r = farLamp(book)!, slip = forgotten(book)!;
 <Page theme="dusk" heading="The far lamp" title="The far lamp · Līlāvatī" description="You can’t get to the lamp, but you can measure two shadows of one stick. Find how far away the lamp is, and how high.">
   <Dusk slot="scene" />
   <div class="problem">
-    <p>A stick 12 fingers long has a shadow of 8 fingers. Moved 2 cubits straight away from the lamp, its shadow is 12. Say, clever mathematician: how far is the lamp from the tip of each shadow, and how high is its light?</p>
+    <p>A stick 12 fingers tall casts an 8-finger shadow. Move it 2 cubits (48 fingers; 1 cubit = 24 fingers) straight away from the lamp, and the shadow grows to 12 fingers. How far is the lamp from each shadow tip, and how high is its flame?</p>
+    <p class="goal">Drag the lamp until its light matches both measured shadows at once.</p>
   </div>
-  <p class="credit">A cubit is 24 fingers (entry 5).</p>
 
   <FarLamp />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 246, retold from Colebrooke’s 1817 translation.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 246, adapted from Colebrooke (1817). <a href={link('/book/11#entry-246')}>From the book: Chapter 11, entry 246 →</a></p>
 
-  <p><strong>The rule</strong> is entry 245. Take one of the shadows. Multiply it by the distance between the tips of the two shadows, and divide by the difference of the shadows. The result is the base, which runs from the foot of the lamp to the tip of that shadow. Multiply the base by the stick and divide by the same shadow, and you have the height of the flame.</p>
+  <h2>Bhāskara’s rule (entry 245)</h2>
+  <ol class="rule-steps">
+    <li>Multiply one shadow by the distance between the two shadow tips.</li>
+    <li>Divide by the difference of the shadows — this gives the base from the lamp to that shadow’s tip.</li>
+    <li>Multiply the base by the stick and divide by the same shadow — this gives the flame’s height.</li>
+  </ol>
 
-  <p><strong>Why it works.</strong> The prose of entry 246 puts both steps as a <a href={link('/rule-of-three')}>rule of three</a>. First: if the extra length of the second shadow gives the distance between the tips, what does the first shadow give? Then: if the shadow has the stick for its upright, what upright does the base have? It doesn’t say why the first of these holds. The editor of the 1893 edition remarks on that, and gets it from similar triangles, with algebra. Standing both shadows on one stick, to make the whole figure in small, is our way to see it.</p>
+  <h2>Why it works</h2>
+  <p>Place both shadows on one stick to shrink the whole lamp-and-shadow diagram to stick size. Because both rays keep the same slopes, this small figure has the exact shape of the full scene.</p>
+  <p>The shadow difference plays the part of the gap between shadow tips. A <a href={link('/rule-of-three')}>rule of three</a> then scales each shadow up to its base, and the stick up to the flame.</p>
+  <p class="credit">Entry 246 puts both steps as rules of three; the side-by-side stick picture is ours (see Sources).</p>
 
-  <p><strong>Two shadows, not one.</strong> One shadow alone fits many lamps. You would also need the distance or the height, as on the page <a href={link('/lamp')}>Lamp and shadow</a>.</p>
+  <p><strong>Two shadows, not one.</strong> One shadow alone fits many lamps. You would also need the distance or height, as on <a href={link('/lamp')}>Lamp and shadow</a>.</p>
 
-  <p><strong>Which way to move?</strong> Straight away from the lamp. The shadow itself points that way, so follow it. If the stick is moved to one side, the lamp and the two tips are no longer on one line, and the rule doesn’t hold. (This paragraph is ours.)</p>
+  <p><strong>Which way to move?</strong> Straight away from the lamp — follow the shadow itself. Moving sideways breaks the straight line through the lamp and both tips, so the rule fails.</p>
 
   <details>
     <summary>The solution in words</summary>
@@ -47,14 +55,14 @@ const book = measured(0), r = farLamp(book)!, slip = forgotten(book)!;
     <p>If both shadows are equally long, their difference is 0, and the rule would divide by 0. No lamp does that when the stick is moved straight away from it. Two equal shadows mean that the rays run side by side. Sunlight comes very close to it: move a stick a few cubits, and its shadow doesn’t visibly change. If the second shadow is shorter, the stick was moved towards the lamp. Then take the two places the other way round. The book’s entries don’t mention these cases. (Our remark.)</p>
   </details>
 
-  <p><strong>The rule of three, everywhere.</strong> With this problem the chapter on shadows ends, and the book looks back. The rule of three runs through all of it, says entry 245, as God does through the universe. Entry 246 says it again at length, with worlds, mountains, rivers and trees. It is in the translation below. Then it asks why so many writers have set out so many rules, if one is enough. The answer is <a href={link('/book/11#entry-247')}>entry 247</a>.</p>
+  <p><strong>The rule of three, everywhere.</strong> Entry 245 closes the shadow chapter by saying the rule of three runs through all of arithmetic as God does through the universe. Entry 246 echoes this with worlds, mountains, rivers, and trees, then asks why writers list so many rules when one suffices — see <a href={link('/book/11#entry-247')}>entry 247</a>.</p>
 
   <Source entries={[245, 246]}>
     <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 245 and 246, pages 109 to 111. The length of the cubit is in entry 5, page 2. The translation calls the stick a “gnomon” and the lamp a “torch”.</p>
     <p>Entry 246 asks for the distance “of the shadow” from the lamp, and its answer goes to the tips of the shadows. Note 1 on page 110 says that all the commentators seem to have read “gnomon” there, which would ask for the distance to the stick, but that “shadow”, found in one copy, seems correct.</p>
-    <p>The page doesn’t say who wrote the prose with the two proportions. The 1893 edition (pages 143 and 144) takes it to be Bhāskara’s own. Its editor’s proof is in square brackets after entry 245. In note 4 to entry 245 the commentator Gaṇeśa says that Bhāskara means the whole system of computation so far to rest on proportion.</p>
+    <p>The page doesn’t say who wrote the prose with the two proportions. The 1893 edition (pages 143 and 144) takes it to be Bhāskara’s own, remarks that it does not justify the first proportion, and derives it from similar triangles by algebra in square brackets after entry 245. In note 4 to entry 245 the commentator Gaṇeśa says that Bhāskara means the whole system of computation so far to rest on proportion.</p>
     <p>In the figure of the 1817 book, 48 stands between the first tip and the second stick. It is the distance between the two places of the stick, as the 1893 edition says in words.</p>
     <p>Note 3 to entry 245 says that the rule is borrowed from Brahmagupta. It is the main text of rule 54 in his arithmetic, in the same 1817 volume (page 318), in almost the same words. An unsigned note there works an example: a stick of 12 fingers has shadows of 15 and 18, in places 22 fingers apart, and the flame is 100 fingers up. The note puts the same two proportions as entry 246.</p>
-    <p>Bhāskara’s are the shadows of 8 and 12. The pair 8 and 24, the lamp that is moved until it fits, the dashed lines, the small figure, the colours and the evening are ours.</p>
+    <p>Bhāskara’s are the shadows of 8 and 12. The pair 8 and 24, the lamp that is moved until it fits, the dashed lines, the small figure, the note on moving straight away from the lamp, the colours and the evening are ours.</p>
   </Source>
 </Page>

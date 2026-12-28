@@ -36,7 +36,7 @@ describe('the guess', () => {
     const one = every.filter((s) => s.set === 0 && fits(s)[0]);
     expect(one.map(place)).toEqual([[1, 2], [2, 3.5], [3, 5], [4, 6.5]]);
     for (const s of one) expect((s.up / 2 - 0.5) / s.away).toBe(12 / 8);
-    expect(said(one[0]!)).toContain('The first shadow fits.');
+    expect(said(one[0]!)).toContain('The first shadow fits');
     expect(said(one[0]!)).toContain('the second is 24, not 12.');
   });
   it('remembers a shadow that has fitted, until other shadows are chosen', () => {
@@ -117,5 +117,9 @@ describe('the method in words', () => {
     expect(steps(1)[4]).toContain('56 − 8 = 48 fingers, or 2 cubits to stick 1');
     expect(steps(1)[3]).not.toContain('only because');
   });
-  it('reads heights aloud with a decimal', () => expect([spokenUp(3), spokenUp(4)]).toEqual(['1.5 cubits up', '2 cubits up']));
+  it('reads heights aloud with a decimal, and speaks scenes without Unicode fractions', () => {
+    expect([spokenUp(3), spokenUp(4)]).toEqual(['1.5 cubits up', '2 cubits up']);
+    expect(spoken(opening(0))).toContain('2 and 2/5 fingers and 7 and 1/5 fingers');
+    for (const s of every) expect(spoken(s)).not.toMatch(/[⁰-₉¹²³⁄½⅓⅔¼¾]/);
+  });
 });

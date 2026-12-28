@@ -11,10 +11,12 @@ const { part } = Astro.props;
 const first = pairs[0]!;
 ---
 {part === 'apart' ? (
-  <section class="piece crossing" id="apart" aria-label="What does the crossing do when the bamboos move apart?">
-    <p class="ask" id="apart-ask">Suppose the right bamboo moves farther away. What will the crossing of the strings do? Pick an answer, then try it.</p>
-    <div class="choices three" role="group" aria-labelledby="apart-ask">
-      {picks.map((p) => <button type="button" data-pick={p.key} aria-pressed="false">{p.name}</button>)}
+  <section class="piece split crossing" id="apart" aria-label="What does the crossing do when the bamboos move apart?">
+    <div class="split-top">
+      <p class="ask" id="apart-ask">Suppose the right bamboo moves farther away. What will the crossing do? Pick a prediction, then test it.</p>
+      <div class="choices three" role="group" aria-labelledby="apart-ask">
+        {picks.map((p) => <button type="button" data-pick={p.key} aria-pressed="false">{p.name}</button>)}
+      </div>
     </div>
     <svg class="scene" viewBox={`0 0 400 ${HIGH}`} aria-hidden="true">
       <rect width="400" height={HIGH} fill="#dcebe6" />
@@ -22,14 +24,14 @@ const first = pairs[0]!;
       <path d={`M0 ${Y}H400V${HIGH}H0Z`} fill="#d9bd6c" /><path d={`M0 ${Y}H400`} stroke="#8a6d2a" stroke-width="2" />
       <g data-art></g>
       <g data-knob>
-        <path data-hint d="M-15 -6L-22 0 -15 6M15 -6L22 0 15 6" fill="none" stroke="var(--mark)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-        <DragPoint name="bamboo" fill="var(--mark)" />
+        <DragPoint name="bamboo" fill="var(--mark)" arrows="x" />
       </g>
     </svg>
+    <p class="sr" data-apart-spoken></p>
     <div class="controls">
       <Slider id="apart-ground" min={NEAR} max={FAR} value={NEAR} less="Move the bamboos closer" more="Move the bamboos farther apart">The bamboos are <output data-out></output> apart</Slider>
       <Verdict />
-      <Reveal panel="apart-how" what="why" />
+      <Reveal panel="apart-how" what="why" locked="Pick a prediction above to unlock why it works." />
     </div>
     <div class="how" id="apart-how" hidden>
       <svg viewBox={`0 0 320 ${WHY_HIGH}`} data-why aria-hidden="true"></svg>
@@ -37,27 +39,30 @@ const first = pairs[0]!;
     </div>
   </section>
 ) : (
-  <section class="piece crossing" id="heights" aria-label="Guess where the strings cross for other bamboos">
-    <p class="ask" data-goal>{goal(first)}</p>
+  <section class="piece split crossing" id="heights" aria-label="Guess where the strings cross for other bamboos">
+    <p class="ask split-top" data-goal>{goal(first)}</p>
     <svg class="scene" viewBox={`0 0 400 ${HIGH}`} aria-hidden="true">
       <rect width="400" height={HIGH} fill="#dcebe6" />
       <path d={`M0 ${Y - 26}Q110 ${Y - 50} 220 ${Y - 32}T400 ${Y - 40}V${Y}H0Z`} fill="#c9dbb0" />
       <path d={`M0 ${Y}H400V${HIGH}H0Z`} fill="#d9bd6c" /><path d={`M0 ${Y}H400`} stroke="#8a6d2a" stroke-width="2" />
       <text x="180" y={Y + 27} text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">any distance apart</text>
       <g data-art></g>
-      <path data-hint d="M-6 -15L0 -22 6 -15M-6 15L0 22 6 15" fill="none" stroke="var(--mark)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-      <DragPoint name="line" fill="var(--mark)" />
+      <DragPoint name="line" fill="var(--mark)" arrows="y" />
     </svg>
+    <p class="sr" data-heights-spoken></p>
     <div class="controls">
       <Slider id="heights-guess" min={1} max={last(first)} value={first.start} less="Move the line down" more="Move the line up">Your guess: <output data-out></output> up</Slider>
       <Verdict />
-      <div>
-        <p class="ask" id="heights-other">Try other bamboos</p>
-        <div class="choices four" role="group" aria-labelledby="heights-other">
-          {pairs.map((p, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}>{pairName(p)}</button>)}
+      <Reveal panel="heights-how" what="working" nudge="Try placing the dashed line at the crossing first." />
+      <details class="puzzle-edit">
+        <summary>Change the puzzle</summary>
+        <div class="controls">
+          <p class="ask" id="heights-other">Try other bamboos</p>
+          <div class="choices four" role="group" aria-labelledby="heights-other">
+            {pairs.map((p, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}>{pairName(p)}</button>)}
+          </div>
         </div>
-      </div>
-      <Reveal panel="heights-how" what="working" nudge />
+      </details>
     </div>
     <div class="how" id="heights-how" hidden><ol class="steps" data-steps></ol></div>
   </section>
@@ -82,7 +87,7 @@ const first = pairs[0]!;
 
 <script>
   import { dragPoint, reveal, slider, stepThrough, verdict } from './controls/controls.ts';
-  import { type Pick, NEAR, WHY, answer, apart, cubits, goal, groundAt, guess, guessAt, heights, last, method, pairs, why } from './crossing-strings.ts';
+  import { type Pick, NEAR, WHY, answer, apart, apartSpoken, cubits, cubitsSpoken, goal, groundAt, guess, guessAt, heights, heightsSpoken, last, method, pairs, why } from './crossing-strings.ts';
 
   const within = (id: string) => {
     const root = document.querySelector<HTMLElement>(id)!;
@@ -99,13 +104,13 @@ const first = pairs[0]!;
       const d = apart(ground, far, pick !== null);
       $('[data-art]').innerHTML = d.art;
       $('[data-out]').textContent = cubits(ground);
-      $('[data-hint]').setAttribute('transform', `translate(${d.handle})`);
+      $('[data-apart-spoken]').textContent = apartSpoken(ground, far, pick !== null);
       point.place(...d.handle);
-      bar.input.setAttribute('aria-valuetext', `${cubits(ground)} apart`);
+      bar.input.setAttribute('aria-valuetext', `${cubitsSpoken(ground)} apart`);
       say(answer(pick, ground, far));
     };
     const bar = slider(root, 'apart-ground', update);
-    const point = dragPoint(root, 'bamboo', (x) => { if (pick) { bar.input.valueAsNumber = groundAt(x); update(); } });
+    const point = dragPoint(root, 'bamboo', (x) => { if (pick) { bar.input.valueAsNumber = groundAt(x); bar.sync(); update(); } });
     const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-pick]')];
     buttons.forEach((b) => b.addEventListener('click', () => {
       pick = b.dataset.pick as Pick;
@@ -127,27 +132,29 @@ const first = pairs[0]!;
 
   {
     const { root, $, say } = within('#heights');
-    let p = pairs[0]!;
+    let p = pairs[0]!, touched = false;
     const update = () => {
       const at = bar.input.valueAsNumber, d = heights(at, p);
       $('[data-art]').innerHTML = d.art;
       $('[data-out]').textContent = d.words;
-      $('[data-hint]').setAttribute('transform', `translate(${d.handle})`);
+      $('[data-heights-spoken]').textContent = heightsSpoken(at, p);
       point.place(...d.handle);
       bar.input.setAttribute('aria-valuetext', d.spoken);
-      say(guess(at, p));
+      say(guess(at, p, !touched));
     };
     const begin = () => {
       bar.input.max = String(last(p));
       bar.input.valueAsNumber = p.start;
+      bar.sync();
+      touched = false;
       $('[data-goal]').textContent = goal(p);
       $('[data-steps]').innerHTML = method(p).map((s) => `<li>${s}</li>`).join('');
       // New numbers are a new guess, so the rule closes again.
       if (!$<HTMLElement>('.how').hidden) $<HTMLButtonElement>('[data-reveal]').click();
       update();
     };
-    const bar = slider(root, 'heights-guess', update);
-    const point = dragPoint(root, 'line', (_, y) => { bar.input.valueAsNumber = guessAt(y, p); update(); });
+    const bar = slider(root, 'heights-guess', () => { touched = true; update(); });
+    const point = dragPoint(root, 'line', (_, y) => { touched = true; bar.input.valueAsNumber = guessAt(y, p); bar.sync(); update(); });
     const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-choice]')];
     buttons.forEach((b) => b.addEventListener('click', () => { p = pairs[Number(b.dataset.choice)]!; press(buttons, b); begin(); }));
     reveal(root);

@@ -5,13 +5,14 @@ import StepThrough from './controls/StepThrough.astro';
 import Verdict from './controls/Verdict.astro';
 import { GRAIN_WORDS, GUESS, ROOM, ROUND, SIZE, choices, goals, grains } from './grain.ts';
 ---
-<section class="piece" id="grain" aria-label="Guess how much grain makes a heap, then make up the heaps that lean on walls">
-  <p class="ask" data-goal>{goals.pour}</p>
+<section class="piece split" id="grain" aria-label="Guess how much grain makes a heap, then make up the heaps that lean on walls">
+  <p class="ask split-top" data-goal hidden>{goals.pour}</p>
   <svg class="scene" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true">
     <rect width="400" height={SIZE.h} fill="#e9d9a6" /><rect width="400" height="60" fill="#c3d293" />
     <path d="M0 60q20-5 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#adc27a" stroke-width="3" />
     <g data-art></g>
   </svg>
+  <p class="sr" data-grain-spoken></p>
   <div class="controls">
     <div class="now">
       <div data-turn="pour">
@@ -22,7 +23,7 @@ import { GRAIN_WORDS, GUESS, ROOM, ROUND, SIZE, choices, goals, grains } from '.
         {choices.map((c, i) => <button type="button" data-choice={i} aria-pressed="false">{c}</button>)}
       </div>
       <div data-turn="change" hidden>
-        <Slider id="grain-round" min={ROUND.min} max={ROUND.max} value={ROUND.start} less="A smaller heap" more="A larger heap">Way round: <output data-round></output></Slider>
+        <Slider id="grain-round" min={ROUND.min} max={ROUND.max} value={ROUND.start} less="Smaller heap" more="Larger heap">Base distance: <output data-round></output></Slider>
         <div class="kinds" role="group" aria-label="The grain">
           {grains.map((g) => <button type="button" data-grain={g} aria-pressed="false">{GRAIN_WORDS[g].button}<small>{GRAIN_WORDS[g].part}</small></button>)}
         </div>
@@ -30,7 +31,7 @@ import { GRAIN_WORDS, GUESS, ROOM, ROUND, SIZE, choices, goals, grains } from '.
     </div>
     <Verdict />
     <div class="two">
-      <Reveal panel="grain-how" locked="Make a guess first" />
+      <Reveal panel="grain-how" locked="Pour a guess first to unlock the method" />
       <button type="button" data-go disabled>Next: against a wall</button>
     </div>
   </div>
@@ -41,7 +42,7 @@ import { GRAIN_WORDS, GUESS, ROOM, ROUND, SIZE, choices, goals, grains } from '.
 </section>
 
 <style is:global>
-  #grain .ask { margin: 0 0 0.5rem; font-weight: 600; min-height: 3rem; }
+  #grain .ask { margin: 0; font-weight: 600; }
   #grain .now { min-height: 8.9rem; }
   #grain .now > div:not([hidden]) { display: grid; gap: 0.6rem; }
   #grain .now .choices, #grain .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
@@ -52,14 +53,14 @@ import { GRAIN_WORDS, GUESS, ROOM, ROUND, SIZE, choices, goals, grains } from '.
   #grain .now [aria-pressed='true'] { background: var(--good); border-width: 2px; }
   #grain .two button { padding: 0.3rem 0.5rem; line-height: 1.2; }
   #grain .verdict { min-height: 4.9rem; }
-  #grain .how { --room: 6.35rem; max-width: 32rem; margin: 1rem auto 0; }
-  @media (max-width: 36rem) { #grain .ask { min-height: 4.5rem; } #grain .verdict { min-height: 8.75rem; } #grain .how { --room: 10.6rem; } }
+  #grain .how { --room: 5.5rem; max-width: 32rem; margin: 1rem auto 0; }
+  @media (max-width: 36rem) { #grain .verdict { min-height: 7.5rem; } #grain .how { --room: 8.2rem; } }
 </style>
 
 <script>
   import { reveal, slider, stepThrough, verdict } from './controls/controls.ts';
   import type { Grain } from '../maths/grain.ts';
-  import { BOOK, LEANS, type Lean, SAME, ROUND, STEPS, amountAt, changed, chosen, filling, goals, leanMethod, leaningHeaps, openHeap, openMethod, poured, pouring, ready, roundAt, waiting } from './grain.ts';
+  import { BOOK, LEANS, type Lean, SAME, ROUND, STEPS, amountAt, changed, chosen, filling, goals, leanMethod, leaningHeaps, openHeap, openMethod, poured, pouring, ready, roundAt, sceneSpoken, waiting } from './grain.ts';
 
   const root = document.querySelector<HTMLElement>('#grain')!;
   const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
@@ -81,12 +82,15 @@ import { GRAIN_WORDS, GUESS, ROOM, ROUND, SIZE, choices, goals, grains } from '.
     $('[data-art]').innerHTML = stage === 'open'
       ? openHeap({ round: round(), grain, lies, known: openDone })
       : leaningHeaps(whole, leanDone);
+    $('[data-grain-spoken]').textContent = sceneSpoken(stage, round(), grain, lies, openDone, whole, leanDone);
   }
   /** Everything around the drawing. */
   function labels() {
     const turn = stage === 'lean' ? 'lean' : openDone ? 'change' : 'pour';
     for (const e of all<HTMLElement>('[data-turn]')) e.hidden = e.dataset.turn !== turn;
-    $('[data-goal]').textContent = goals[stage === 'lean' && leanDone ? 'leaned' : turn];
+    const goalEl = $<HTMLElement>('[data-goal]');
+    goalEl.textContent = goals[stage === 'lean' && leanDone ? 'leaned' : turn];
+    goalEl.hidden = turn === 'pour';
     const amount = `${amountAt(guess.input.valueAsNumber)} solid cubits`;
     $('[data-out]').textContent = amount;
     guess.input.setAttribute('aria-valuetext', amount);
@@ -103,9 +107,9 @@ import { GRAIN_WORDS, GUESS, ROOM, ROUND, SIZE, choices, goals, grains } from '.
     show.classList.toggle('main', stage === 'lean' && leanDone);
   }
   function words() {
-    if (stage === 'lean') say(choice === null ? { right: false, words: waiting } : chosen(choice, LEANS.filter((p) => whole[p] === 1)));
+    if (stage === 'lean') say(choice === null ? { right: false, state: 'idle', words: waiting } : chosen(choice, LEANS.filter((p) => whole[p] === 1)));
     else if (openDone) say(round() === BOOK.round && grain === BOOK.grain ? poured(600) : changed(round(), grain));
-    else say(lies === null ? { right: false, words: ready(last) } : poured(lies));
+    else say(lies === null ? { right: false, state: last === null ? 'idle' : 'wrong', words: ready(last) } : poured(lies));
   }
   const update = () => { labels(); draw(); words(); };
 

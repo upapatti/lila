@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { frac } from '../maths/fraction.ts';
-import { BOTTOM, ROOM, SIZE, STEPS, answers, apart, bottomAt, bottomWords, drawing, goal, guess, method, solve, truth, unlocks } from './digging.ts';
+import { BOTTOM, ROOM, SIZE, STEPS, answers, apart, bottomAt, bottomWords, drawing, goal, guess, method, solve, spokenScene, truth, unlocks } from './digging.ts';
+import { spoken } from './show.ts';
 import { corners, outside, words } from './drawn.ts';
 
 const BAD = /NaN|undefined|Infinity|null/;
@@ -93,4 +94,5 @@ it('the method says the numbers of 222 in order', () => {
   expect(said[2]).toContain('210 + 210 + 70 = 490');
   expect(said[2]).toContain('13 1/8 in place of 17 1/2. Four times that gap is the missing 17 1/2.');
   expect(said[3]).toMatch(/120.*30.*18 × 15 = 270.*420.*70, and 70 × 7 = 490/);
+  for (const at of stops) expect(bottomWords(at, spoken) + spokenScene(at, true)).not.toMatch(/[⁰-₉¹²³⁄½⅓⅔¼¾]/);
 });

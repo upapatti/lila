@@ -17,20 +17,27 @@ const off = daysOf({ first: 3, increase: 2, sum: 350 })!, half = daysOf({ first:
 <Page theme="market" heading="A bigger gift each day" title="A bigger gift each day · Līlāvatī" description="Four coins on the first day and five more each day after. Level the stairs to add up fifteen days of gifts, then read the stairs backwards.">
   <Market slot="scene" />
   <div class="problem">
-    <p>A man gives priests 4 drammas on the first day. After that he gives 5 more each day than the day before. How many has he given in half a month, which is 15 days?</p>
+    <p>A donor gives priests 4 drammas (silver coins) on day 1, then 5 more each day than the day before. How many coins does he give in 15 days?</p>
+    <p class="goal">Drag the level line where the daily gifts average out, then press Level the stairs.</p>
   </div>
   <GrowingGifts part="level" />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 120, retold from Colebrooke’s 1817 translation. The dramma is an amount of money (entry 2). We draw it as a coin.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 120, adapted from Colebrooke (1817). <a href={link('/book/5#entry-120')}>From the book: Chapter 5, entry 120 →</a></p>
 
   <h2>Read the stairs backwards</h2>
-  <p>The same stairs answer three more of Bhāskara’s questions. Each time the sum is known and another number is missing. In the second, a king marches out to seize his enemy’s elephants. A yojana is 32000 cubits (entry 5).</p>
+  <p>The same stairs solve three more problems where the total is known and one input is hidden. (A yojana is 32,000 cubits, entry 5.)</p>
   <GrowingGifts part="back" />
 
-  <p><strong>The rule</strong> is in entry 119. Multiply the increase by the days less one, and add the first gift. That is the last gift. Add the first gift again and halve, for the mean. The mean times the days is the whole. The other three rules undo these steps.</p>
-  <p><strong>Why it works.</strong> Bhāskara’s verse gives no reason, but notes in the same chapter do. For the last gift, a note signed Sūryadāsa “&amp;c.” uses proportion: one day brings one increase, so there are as many increases as there are days after the first. For the whole, the commentator Gaṇeśa explains the sum of 1, 2, 3 and so on by the middle number. The numbers before it fall short by as much as the numbers after it go over. He speaks only of steps of 1, but the same is true of any equal steps, as the stairs show.</p>
-  <p>The levelling comes from Chaturveda, a commentator on the older mathematician Brahmagupta, who has the same rule. Chaturveda makes an oblong with the days along one side and the mean along the other. The parts of the stairs that stick out of it are gathered into the empty places inside. He asks for this figure, but the 1817 book prints none. The drawing here is ours.</p>
-  <p><strong>With an even number of days</strong> there is no middle day. The working under entry 121 then takes half of the two days beside the middle place. It comes to the same as half of the first and last.</p>
-  <p>Half of the first and last gives the level here because every step is the same. For gifts that double, it doesn’t: see <a href={link('/doubling')}>Doubling every day</a>.</p>
+  <h2>Bhāskara’s rule (entry 119)</h2>
+  <ol class="rule-steps">
+    <li><strong>Last gift:</strong> multiply the daily increase by (days − 1) and add the first gift.</li>
+    <li><strong>Mean gift:</strong> add the first and last gifts, then halve.</li>
+    <li><strong>Total:</strong> multiply the mean gift by the number of days. (Entries 122–125 reverse these steps.)</li>
+  </ol>
+
+  <h2>Why it works</h2>
+  <p>Because every daily step is identical, earlier days fall below the middle by the exact amount later days rise above it. Trimming the tall steps above the mean fills the gaps below it, forming a neat rectangle (days × mean).</p>
+  <p>With an even number of days there is no single middle day. The mean sits halfway between the two central days, still half of first plus last. This holds only for equal steps; for gifts that double, see <a href={link('/doubling')}>Doubling every day</a>.</p>
+  <p class="credit">Step proportion from Sūryadāsa, middle-number idea from Gaṇeśa, and levelling rectangle from Chaturveda; our stairs draw it (see Sources).</p>
 
   <details>
     <summary>The solution in words</summary>

@@ -25,20 +25,20 @@ export function move(gaps: readonly number[], i: number, to: number, sum: Sum): 
 export type Stage = 'guess' | 'find' | 'done';
 export function goal(stage: Stage, sum: Sum): string {
   if (sum === 14) return stage === 'done' ? 'Ten beads can’t be one digit, but the rule counts such settings too.' : `The rule counts ${rule(14).count}, a few too many. Make a group too big for a digit.`;
-  return stage === 'done' ? 'Open the method for the exact count. Then try a row of 14 beads.' : 'Move the dividers to make other numbers. The digits always add up to 13.';
+  return stage === 'done' ? 'Open the method for the exact count. Then try a row of 14 beads.' : 'Drag dividers to explore numbers adding to 13, then choose your estimate below.';
 }
 export const QUESTION = 'How many numbers can you make in all?';
 export const options = ['Under 100', 'Hundreds', 'Thousands'] as const;
 export const opening = (sum: Sum) => (sum === 13 ? 'Try a few numbers, then choose. A rough idea is enough.' : `The first group has ${groups(START[14], 14)[0]} beads, the most a digit can be. Give it one more.`);
 /** For the row of 14, once a group has ten. */
-export const FOUND = { right: true, words: 'You made a group of ten. The method finds all such settings and takes them out.' };
+export const FOUND = { right: true, state: 'right' as const, words: '✓ Solved! You made a group of ten. The method finds all such settings and takes them out.' };
 
 /** How the guess for 13 went. */
-export function judge(option: number): { right: boolean; words: string } {
+export function judge(option: number): { right: boolean; state: 'wrong' | 'right'; words: string } {
   const c = rule(13);
-  if (option === 0) return { right: false, words: `More than that. Leave one bead in the first group, and the other three dividers alone make ${trueCount(PLACES - 1, 12)} numbers.` };
-  if (option === 2) return { right: false, words: `Not so many. There are only ${c.gaps} gaps, and two dividers that change places make no new number.` };
-  return { right: true, words: `Yes, hundreds. There are ${c.gaps} gaps, and each number is a choice of ${c.dividers} of them. The method counts them exactly.` };
+  if (option === 0) return { right: false, state: 'wrong', words: `More than that. Leave one bead in the first group, and the other three dividers alone make ${trueCount(PLACES - 1, 12)} numbers.` };
+  if (option === 2) return { right: false, state: 'wrong', words: `Not so many. There are only ${c.gaps} gaps, and two dividers that change places make no new number.` };
+  return { right: true, state: 'right', words: `✓ Solved! Yes, hundreds. There are ${c.gaps} gaps, and each number is a choice of ${c.dividers} of them. The method counts them exactly.` };
 }
 
 // The drawing: beads and dividers above, and the number they make on a leaf below.

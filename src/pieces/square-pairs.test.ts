@@ -3,7 +3,7 @@ import { type Num, add, div, equal, frac, mul, sub, toNumber } from '../maths/fr
 import { bend, recipe, rectangle, roots } from '../maths/square-pairs.ts';
 import { corners, outside, words } from './drawn.ts';
 import {
-  BEND_HIGH, BEND_STEPS, DROP, FIG, HUNT_HIGH, LAST, LONG, MOST, OPENING, answers, bendDrawing, bendGoal, bendGuess, checkLines, html, huntDrawing, huntGoal, huntGuess, hunts,
+  BEND_HIGH, BEND_STEPS, DROP, FIG, HUNT_HIGH, LAST, LONG, MOST, OPENING, answers, bendDrawing, bendGoal, bendGuess, checkLines, html, huntDrawing, huntGoal, huntGuess, huntSpoken, hunts,
   longAt, longChecks, method, outcome, picks, recipeChecks, text, tileWords, why, whySteps, working,
 } from './square-pairs.ts';
 
@@ -23,13 +23,15 @@ describe('the hunt', () => {
   it('opens on 3/2, on a wrong number, and only 1 is right', () => {
     const h = hunts[0]!;
     expect(equal(h.larger, frac(3, 2))).toBe(true);
+    expect(huntGuess(h.start, h, false, true)).toMatchObject({ right: false, state: 'idle' });
     expect(huntGuess(h.start, h, false).words).toBe('Neither is a square. Added: 9 × 9 and 8 over. Taken away: 8 × 8 and 7 over.');
-    expect(said(huntGuess(8, h, false).words)).toBe('That’s it: 3/2 and 1. Both boxes are square. Now start from 9/4. Do you expect a different answer?');
+    expect(said(huntGuess(8, h, false).words)).toBe('✓ That’s it: 3/2 and 1. Both boxes are square. Now try 9/4 in Change the starting number.');
+    expect(huntSpoken(8, h)).toContain('Pair 3/2 and 1');
     expect(huntGuess(4, h, false).words).toContain('One of the two is a square');
     expect(huntGuess(9, h, false).words).toContain('less than nothing is left');
   });
   it('gives the reason when 1 comes the second time, in either order', () => {
-    expect(said(huntGuess(4, hunts[1]!, true).words)).toBe('1 again. Why? Added, the 1 goes on and comes off again: 81 + 16 − 16. The square of 9/4 is left, so that box can’t fail. Only the other box matters.');
+    expect(said(huntGuess(4, hunts[1]!, true).words)).toBe('✓ 1 again. Why? Added, the 1 goes on and comes off again: 81 + 16 − 16. The square of 9/4 is left, so that box can’t fail. Only the other box matters.');
     expect(said(huntGuess(8, hunts[0]!, true).words)).toContain('144 + 64 − 64');
   });
   it('has one right number each time, 1 and 1, and never opens on it or shows it', () => {

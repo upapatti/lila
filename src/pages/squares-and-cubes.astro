@@ -15,20 +15,27 @@ const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9], r = rule(9)!, five = rule(5)!, all 
 <Page theme="leaf" heading="Squares and cubes" title="Squares and cubes · Līlāvatī" description="Add up the cubes from 1 to 9 and you land on a square. Fit them into a square frame, then lay them round each other layer by layer to see why.">
   <Leaves slot="scene" />
   <div class="problem">
-    <p>Take the numbers from 1 to 9. Tell me quickly: what do their squares add up to? And what do their cubes add up to?</p>
+    <p>Take the numbers from 1 to 9. What do their squares add up to, and what do their cubes add up to? (The cube of 3 is 3 × 3 × 3 = 27.)</p>
+    <p class="goal">Resize the square frame until every cube fits with no gaps and none left over.</p>
   </div>
-  <p>The cube of 3 is 3 × 3 × 3, or 27: the small cubes in a cube 3 long, 3 wide and 3 high.</p>
 
   <SquaresAndCubes part="cubes" />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 118, retold from Colebrooke’s 1817 translation. He asks for the squares first. This page starts with the cubes.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 118, adapted from Colebrooke (1817). <a href={link('/book/5#entry-118')}>From the book: Chapter 5, entry 118 →</a></p>
 
   <h2>Then the squares</h2>
-  <p>The squares don’t land on a square each time. But three sets of them fill an oblong.</p>
+  <p>The squares don’t form a single square, but three equal sets of them fill a neat rectangle.</p>
   <SquaresAndCubes part="squares" />
 
-  <p><strong>The rule</strong> is in entry 117. For the squares, double the last number, add 1, divide by 3, and multiply by the sum of the numbers. For the cubes, square the sum of the numbers. Bhāskara doesn’t claim the rule for the cubes as his own: he says it was “pronounced by the ancients”.</p>
-  <p><strong>Why the cubes make a square.</strong> Neither Bhāskara nor the notes printed with the rule give a reason. Laying the cubes in L-shapes is our idea. Say the cubes up to 3 already make a square. Its side is 1 + 2 + 3, and two such sides together are 3 times 4, as <a href={link('/stacked-sums')}>two staircases</a> show. So there is room for exactly 3 layers of cube 4 along the two sides, and the fourth layer fills the corner. The same holds for every cube: the two sides take all its layers but one. When the number is even, they take a whole number and a half each, so one layer has to be cut in half. Bhāskara’s algebra book, the <cite>Vīja-gaṇita</cite>, draws such an L in tiles: a small square, an oblong along each of two sides, and a square in the corner. But he doesn’t use it for cubes there.</p>
-  <p><strong>Why the rule for the squares works.</strong> The book gives no reason for this one either, and the oblong is ours. Its breadth is twice the last number plus 1, and its length is the sum of the numbers. It holds three equal sets of squares, and that is why the rule divides by 3.</p>
+  <h2>Bhāskara’s rule (entry 117)</h2>
+  <ol class="rule-steps">
+    <li><strong>Sum of squares:</strong> double the last number, add 1, divide by 3, and multiply by the sum of the numbers.</li>
+    <li><strong>Sum of cubes:</strong> square the sum of the numbers.</li>
+  </ol>
+
+  <h2>Why it works</h2>
+  <p><strong>Cubes:</strong> suppose the cubes up to 3 already form a square of side 1 + 2 + 3. Two such sides total 3 × 4, as <a href={link('/stacked-sums')}>two staircases</a> show. That fits 3 layers of cube 4 along the sides and the 4th layer in the corner, and the pattern repeats forever.</p>
+  <p><strong>Squares:</strong> three equal sets of squares pack into a rectangle. Its height is twice the last number plus 1, and its width is the sum of the numbers. One set is therefore one third of that rectangle.</p>
+  <p class="credit">Entry 117 cites “the ancients” for cubes and states both rules without proof; L-layer and three-set rectangle pictures are ours (see Sources).</p>
 
   <details>
     <summary>The solution in words</summary>

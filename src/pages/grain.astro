@@ -20,15 +20,25 @@ const barley = heap(30, 'coarse'), rice = heap(36, 'bearded'), riceWall = leanin
 ---
 <Page theme="field" heading="The heap of grain" title="The heap of grain · Līlāvatī" description="Walk round a heap of grain and you know how much is in it, even when it leans on a wall or in a corner.">
   <Field slot="scene" />
-  <div class="problem">
-    <p>A heap of coarse grain stands on level ground, 60 cubits round. Tell me quickly, mathematician: how much grain is in it?</p>
+  <div class="problem" id="entry-234">
+    <p>A cone-shaped heap of coarse grain stands on flat ground, measuring 60 cubits around its base (a cubit is about 45 cm). How many cubic cubits of grain are inside it?</p>
   </div>
+  <p class="goal">Your goal: Choose a volume with the slider, then press Pour it out to reach the 60-cubit rope.</p>
   <Grain />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entries 234, 236 and 237, retold from Colebrooke’s 1817 translation.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entries 234 and 236–237. Retold from Colebrooke (1817). · <a href={link('/book/10#entry-234')}>From the book: Chapter 10, entry 234 →</a></p>
 
-  <p><strong>The rule</strong> (entry 233). The height of a heap of coarse grain is a tenth of the way round. Take a sixth of the way round, square it, and multiply by the height. That gives the solid cubits. For a heap that leans (entry 235), first multiply the measured edge: by 2 against a wall, by 4 in an inner corner, by one and a third round an outer corner. Then use the same rule, and divide by the same number.</p>
-  <p><strong>Why it works.</strong> Bhāskara gives no reason. The notes to his text treat the heap as a cone. A cone holds a third of the straight stack on the same floor (entry 221, on the page about <a href={link('/digging')}>digging</a>). The area of the floor is a quarter of the way across times the way round (entry 203, on the page about <a href={link('/circle-and-ball')}>circles and balls</a>). If the way round is three times the way across, a third of the stack comes to a sixth of the way round, squared, times the height. The 1893 edition shows this in algebra. The picture with three squares is ours.</p>
-  <p>An unsigned note to entry 235 gives the reason for the walls. Against a wall the heap is half a cone, in an inner corner a quarter, and round an outer corner three quarters. The measured edge is the same part of a circle. So the rule finds the whole cone first, and then takes the part.</p>
+  <h2>Bhāskara’s rule (entries 233 &amp; 235)</h2>
+  <ol class="rule-steps">
+    <li><strong>Find the height:</strong> for coarse grain, divide the distance around the base by 10 (60 ÷ 10 = {text(coarse.height)} cubits).</li>
+    <li><strong>Square one sixth of the base:</strong> divide 60 by 6 to get {text(coarse.sixth)}, then square it ({text(coarse.square)}).</li>
+    <li><strong>Multiply by the height:</strong> {text(coarse.square)} × {text(coarse.height)} = {text(coarse.content)} solid (cubic) cubits.</li>
+    <li><strong>Leaning heaps (entry 235):</strong> scale the curved edge to a full circle (× 2 wall, × 4 inner corner, × 4/3 outer corner). Find that volume, then divide back.</li>
+  </ol>
+
+  <h2>Why it works</h2>
+  <p>A cone holds one third of a cylinder with the same floor and height (entry 221, <a href={link('/digging')}>How much earth?</a>). Using 3 as a rough value for π, the floor area equals three squares of side (circumference ÷ 6). One third of that stack leaves one square times the height. Because 3 is slightly smaller than π, this rough rule overestimates a true cone by about 4.7%.</p>
+  <p>Against a wall or corner, the heap is simply a fraction of a full cone: half, a quarter, or three quarters. Scaling the curved edge gives the full cone’s volume, and dividing back takes the exact fraction.</p>
+  <p class="credit">Proof ideas: 1893 edition algebra and an unsigned note to entry 235; the three-squares picture is ours—see Sources below.</p>
 
   <details>
     <summary>The solution in words</summary>
@@ -50,7 +60,7 @@ const barley = heap(30, 'coarse'), rice = heap(36, 'bearded'), riceWall = leanin
     <p>So the rule gives too much, by about 4.7%. It is the same for every size and every grain, as long as the heap really is a cone with the height that the rule gives. The size of this error is our own working.</p>
   </details>
   <Source entries={[233, 234, 235, 236]}>
-    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 233 to 237, pages 103 to 105. Entries 236 and 237 are one example in two verses. A solid cubit of grain is also a measure called a khārī of Magadha, by entry 7 (pages 2 and 3), so the answers can be read either way.</p>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 233 to 237, pages 103 to 105. Bhāskara states the rule without proof. Entries 236 and 237 are one example in two verses. A solid cubit of grain is also a measure called a khārī of Magadha, by entry 7 (pages 2 and 3), so the answers can be read either way.</p>
     <p>Gaṇeśa’s remark about the rough circle is note 4 to entry 233. The heights and the kinds of grain are in note 3. Note 1 to entry 235, on the parts of a cone, is unsigned and ends by pointing to Gaṇeśa and others. The answers for fine and bearded grain against the walls are in the note on page 105.</p>
     <p>Note 5 to entry 233 has two short rules by Gaṇeśa for local measures. As printed, they leave out the height, so we don’t use them.</p>
     <p>The 1893 edition (pages 136 to 138) shows in square brackets how the sixth comes from a cone, with 3 for the way round a circle one across. It calls the rule “very rough”.</p>

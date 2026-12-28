@@ -1,7 +1,7 @@
 /** Digging a pit, entries 217 to 223: a pit with sloping sides beside the straight box with its average sides, then the pit taken apart. */
 import { type Num, add, div, equal, mul, sub, toNumber } from '../maths/fraction.ts';
 import { type Oblong, averageBox, frustum, pieces } from '../maths/digging.ts';
-import { html as stacked, text } from './show.ts';
+import { html as stacked, spoken, text } from './show.ts';
 
 type Point = readonly [number, number];
 /** Along the length, along the breadth (away from us), and down from the ground. */
@@ -31,18 +31,25 @@ export const bottomWords = (at: number, show = text) => (at ? by(bottomAt(at), s
 export const unlocks = (at: number, answer: number | null) => answer === 0 && truth(at) === 0;
 
 /** How the guess went. `known` once the numbers are unlocked, so that moving the slider is no longer a guess. */
-export function guess(at: number, answer: number | null, known = false): { right: boolean; words: string } {
+export function guess(at: number, answer: number | null, known = false): { right: boolean; state: 'idle' | 'wrong' | 'right'; words: string } {
   const { pit, box, short } = solve(at), straight = truth(at) === 2, low = bottomAt(at);
   if (answer === null) {
     const sides = straight ? 'The bottom is as large as the mouth, so its average sides are 12 and 10.' : at
       ? `Halfway between ${MOUTH.length} and ${html(low.length)} is ${html(box.length)}. Halfway between ${MOUTH.breadth} and ${html(low.breadth)} is ${html(box.breadth)}.`
       : `A point has no length or breadth, so the averages are half of ${MOUTH.length} and half of ${MOUTH.breadth}.`;
-    return { right: false, words: `${sides} The box has those sides, and it is as deep as the pit. Choose one.` };
+    return { right: false, state: 'idle', words: `${sides} The box has those sides, and it is as deep as the pit. Choose one.` };
   }
-  if (answer !== truth(at)) return { right: false, words: straight ? 'No. Here the pit has straight sides too, so look at the two again.' : answer === 1 ? 'No. The box is wider at the bottom, but the pit is wider at the top. Choose again.' : 'It looks fair, but it isn’t. The pit is wider than the box at the top and narrower at the bottom, but the two don’t cancel. Choose again.' };
-  if (straight) return { right: true, words: `The sides are straight here, so the averages change nothing. Both hold <b>${html(pit.content)}</b> cubits.${known ? '' : ' Now make the bottom smaller and guess again.'}` };
+  if (answer !== truth(at)) return { right: false, state: 'wrong', words: straight ? 'No. Here the pit has straight sides too, so look at the two again.' : answer === 1 ? 'No. The box is wider at the bottom, but the pit is wider at the top. Choose again.' : 'It looks fair, but it isn’t. The pit is wider than the box at the top and narrower at the bottom, but the two don’t cancel. Choose again.' };
+  if (straight) return { right: true, state: 'right', words: `The sides are straight here, so the averages change nothing. Both hold <b>${html(pit.content)}</b> cubits.${known ? '' : ' Now make the bottom smaller and guess again.'}` };
   const much = equal(mul(short, 4), pit.content) ? ', a quarter of the pit' : '';
-  return { right: true, words: `${known ? 'The pit' : 'Yes, the pit. It'} holds <b>${html(pit.content)}</b> cubits, and the box only <b>${html(box.content)}</b>. The box is ${html(short)} short${much}. All of that goes missing at the four corners.` };
+  return { right: true, state: 'right', words: `${known ? 'The pit' : 'Yes, the pit. It'} holds <b>${html(pit.content)}</b> cubits, and the box only <b>${html(box.content)}</b>. The box is ${html(short)} short${much}. All of that goes missing at the four corners.` };
+}
+
+/** Screen-reader summary of the pit vs. box scene, without Unicode fractions. */
+export function spokenScene(at: number, known: boolean): string {
+  const { pit, box } = solve(at);
+  const vols = known ? ` Pit volume: ${spoken(pit.content)} cubic cubits; box volume: ${spoken(box.content)} cubic cubits.` : '';
+  return `Pit with mouth 12 by 10, bottom ${bottomWords(at, spoken)}, and depth ${DEPTH}, beside a straight box ${spoken(box.length)} by ${spoken(box.breadth)}.${vols}`;
 }
 
 // Drawing solids
@@ -154,7 +161,7 @@ export function method(step: number): { art: string; caption: string } {
     const labels = label(put([6, 5, 0], v)[0], put([6, 5, 0], v)[1] + 5, by(LOW, text), 'middle', 15, BLOCK);
     return {
       art: apart(v, [42, 42]).map((p) => `<g class="part" style="transform:translate(${p.shift[0]}px,${p.shift[1]}px)">${p.art}</g>`).join('') + labels,
-      caption: `Cut the earth from Bhāskara’s pit, ${by(MOUTH)} at the mouth and ${by(LOW)} at the bottom, straight down along the edges of the bottom. You get a middle block, four wedges and four corners. The block has straight sides, so it holds ${sum(`${html(LOW.length)} × ${html(LOW.breadth)} × ${DEPTH} = <b>${html(middle.each)}</b>`)}. A wedge is half of a straight block with the same top. Here that block is ${html(long.block)} for all four, so each wedge holds ${html(long.each)}, and the four hold <b>${html(wedges)}</b>.`,
+      caption: `<b>Slice into 9 pieces.</b> The middle block holds ${sum(`${html(LOW.length)} × ${html(LOW.breadth)} × ${DEPTH} = <b>${html(middle.each)}</b>`)}. Each wedge is half its block: Here that block is ${html(long.block)} for all four, so each wedge holds ${html(long.each)}, and the four hold <b>${html(wedges)}</b>.`,
     };
   }
   if (step === 1) {
@@ -166,12 +173,12 @@ export function method(step: number): { art: string; caption: string } {
       art: inBlock(one.top, [cx, cx, 0, 0], v, CORNER, text(one.each))
         + three.map(([base, colour, x]) => solid(spike(base, tip), { ...w, x: w.x + x }, colour)).join('')
         + label(290, w.y + DEPTH * w.unit + 34, `all three: ${text(one.block)}`, 'middle', 17),
-      caption: `A corner comes to a point. Three pointed pieces fill its block: one has the left side for its base, one the back and one the top. Their points meet in one corner. In a cube the three are alike. Any other block is a stretched cube, and stretching treats all three the same. So a corner is a third of ${html(one.block)}, which is ${html(one.each)}, and the four hold <b>${html(corners)}</b>.`,
+      caption: `<b>Measure the four corners.</b> Three equal pointed pieces pack into one corner block. So each corner is a third of ${html(one.block)}, which is ${html(one.each)}, and the four hold <b>${html(corners)}</b>.`,
     };
   }
   if (step === 2) return {
     art: inBlock(one.top, [cx, cx, 0, 0], { x: 78, y: 74, unit: 17 }, CORNER, `pit: ${text(one.each)}`) + inBlock(post.top, [0, px, 0, py], { x: 278, y: 74, unit: 17 }, EARTH, `box: ${text(post.content)}`),
-    caption: `The pit holds ${sum(`${html(middle.each)} + ${html(wedges)} + ${html(corners)} = <b>${html(pit.content)}</b>`)}. The box counts the block and the wedges rightly. But for each corner it has a post half as long and half as broad. That is a quarter of the corner’s block, not a third: ${html(post.content)} in place of ${html(one.each)}. Four times that gap is the missing ${html(WHOLE.short)}.`,
+    caption: `<b>Spot what the box misses.</b> Pit total: ${sum(`${html(middle.each)} + ${html(wedges)} + ${html(corners)} = <b>${html(pit.content)}</b>`)}. Each box corner is a quarter of its block, not a third: ${html(post.content)} in place of ${html(one.each)}. Four times that gap is the missing ${html(WHOLE.short)}.`,
   };
   if (step === 3) {
     const v = { x: 12, y: 82, unit: 15 }, { top, low } = levels(MOUTH, LOW), half = top.map((x, i) => (x + low[i]!) / 2) as unknown as Level;
@@ -180,7 +187,7 @@ export function method(step: number): { art: string; caption: string } {
     const note = (z: number, words: string) => label(254, v.y + (z - 1.6) * v.unit + 5, words, 'start');
     return {
       art: edges + plate(low, DEPTH, CORNER) + plate(half, DEPTH / 2, WEDGE) + plate(top, 0, '#f3dc93') + note(0, `mouth ${text(pit.areas.mouth)}`) + note(DEPTH / 2, `4 × ${text(box.area)} = ${text(pit.areas.sums)}`) + note(DEPTH, `bottom ${text(pit.areas.bottom)}`),
-      caption: `Bhāskara’s rule needs no cutting. He adds the area of the mouth, ${html(pit.areas.mouth)}, the area of the bottom, ${html(pit.areas.bottom)}, and the two sums of the sides multiplied together, ${sum(`${html(pit.sums.length)} × ${html(pit.sums.breadth)} = ${html(pit.areas.sums)}`)}. That last one is four times the area halfway down. The total is ${html(pit.total)}. Divided by 6 it is ${html(pit.meanArea)}, and ${sum(`${html(pit.meanArea)} × ${DEPTH} = <b>${html(pit.content)}</b>`)}.`,
+      caption: `<b>Apply Bhāskara’s rule.</b> Add mouth (${html(pit.areas.mouth)}), bottom (${html(pit.areas.bottom)}), and ${sum(`${html(pit.sums.length)} × ${html(pit.sums.breadth)} = ${html(pit.areas.sums)}`)} (4 × middle slice) for ${html(pit.total)}. Divide by 6 for ${html(pit.meanArea)}, and ${sum(`${html(pit.meanArea)} × ${DEPTH} = <b>${html(pit.content)}</b>`)}.`,
     };
   }
   // Each kind of piece in a block of the same size, with its area halfway down in white.
@@ -191,6 +198,6 @@ export function method(step: number): { art: string; caption: string } {
       return ghost(size, v, true) + solid(faces([0, 4, 0, 4], low, DEPTH), v, colour) + shape(corner(half, DEPTH / 2).map((p) => put(p, v)), `fill="${PALE}" fill-opacity="0.85" stroke="${INK}" stroke-width="1.4"`) + ghost(size, v, false)
         + label(v.x + 42, 190, count, 'middle', 15) + label(v.x + 42, 214, share, 'middle', 16);
     }).join(''),
-    caption: `Why six? Try the rule on each kind of piece, counting its top as 1. The white slice, halfway down, counts four times. In the block it is 1. In a wedge it is a half, so it gives 2. In a corner it is a quarter, so it gives 1. That makes 6, 3 and 2 sixths: all of the block, half for a wedge and a third for a corner. The rule is right for every piece, so it is right for the pit.`,
+    caption: `<b>Why divide by 6?</b> Weighting top + 4 × middle + bottom gives 6/6 (all) for the block, 3/6 (half) for a wedge, and 2/6 (a third) for a corner — exact on every piece.`,
   };
 }

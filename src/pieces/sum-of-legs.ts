@@ -36,19 +36,32 @@ export const goal = (c: Choice) => (c.known === 'sum'
   : `The upright is ${c.given} longer than the side. Drag either end to change both, until the diagonal of ${c.diagonal} just fits.`);
 export const spoken = (side: number, c: Choice) => `side ${side}, upright ${uprightOf(side, c)}`;
 
-export function guess(side: number, c: Choice): { right: boolean; words: string } {
+export function sceneSpoken(side: number, c: Choice): string {
+  const upright = uprightOf(side, c), j = judge(c.diagonal, side, upright);
+  const fit = j === 'fits' ? 'fits exactly' : j === 'far' ? 'is too short to reach' : 'sticks out past the top';
+  return `Right triangle with side ${side} and upright ${upright}. A diagonal of ${c.diagonal} ${fit}.`;
+}
+
+export function guess(side: number, c: Choice, idle = false): { right: boolean; words: string; state: 'idle' | 'wrong' | 'right' } {
   const upright = uprightOf(side, c), { why } = legs(c.diagonal, c.given, c.known);
   const no = `<b>No right triangle has a diagonal of ${c.diagonal} and a total of ${c.given}.</b>`;
-  if (why === 'large' && Math.abs(side - upright) <= 5) return { right: false, words: `Even with equal legs, the ends are too far apart and the diagonal doesn’t reach. ${no}` };
-  if (why === 'small' && Math.min(side, upright) <= 3) return { right: false, words: `Even with one leg shrunk to almost nothing, the diagonal still sticks out. ${no}` };
+  if (idle) return { right: false, state: 'idle', words: `Starting at side ${side} and upright ${upright}. Drag either corner until the diagonal of ${c.diagonal} fits.` };
+  if (why === 'large' && Math.abs(side - upright) <= 5) return { right: false, state: 'wrong', words: `Even with equal legs, the ends are too far apart and the diagonal doesn’t reach. ${no}` };
+  if (why === 'small' && Math.min(side, upright) <= 3) return { right: false, state: 'wrong', words: `Even with one leg shrunk to almost nothing, the diagonal still sticks out. ${no}` };
   const j = judge(c.diagonal, side, upright);
+  if (j === 'fits') {
+    return {
+      right: true,
+      state: 'right',
+      words: `✓ It fits! Side <b>${side}</b> and upright <b>${upright}</b>.${c.known === 'sum' ? ' Swapping them fits too.' : ''} Open Show the method below.`,
+    };
+  }
   return {
-    right: j === 'fits',
-    words: {
-      far: `The ends are too far apart. A diagonal of ${c.diagonal} doesn’t reach.`,
-      close: `The ends are too close. A diagonal of ${c.diagonal} sticks out.`,
-      fits: `It fits. The side is <b>${side}</b> and the upright is <b>${upright}</b>.${c.known === 'sum' ? ' The other way round fits too.' : ''}`,
-    }[j],
+    right: false,
+    state: 'wrong',
+    words: j === 'far'
+      ? `The ends are too far apart. A diagonal of ${c.diagonal} doesn’t reach.`
+      : `The ends are too close. A diagonal of ${c.diagonal} sticks out.`,
   };
 }
 

@@ -16,27 +16,45 @@ const s = bySide(12, 2), t = s.found!, r = bySquare(12, 2)!, h = byHypotenuse(85
 <Page theme="court" heading="Exact triangles" title="Exact triangles · Līlāvatī" description="Pick any two numbers and get a right triangle with no roots left over. See why it never fails, then fit one to a length you are given.">
   <Court slot="scene" />
   <div class="problem">
-    <p>Quickly, friend: name three numbers that are the sides of a right triangle. Nothing is given. All three must be exact, with no square root left over.</p>
+    <p>Name three exact lengths for a <a href={link('/triangle')}>right triangle</a> — base (side), height (upright), and slanted hypotenuse — with no square roots left over.</p>
+    <p class="goal">Adjust the two picks until the target length matches.</p>
   </div>
-  <p>Most <a href={link('/triangle')}>right triangles</a> don’t come out. With legs of 1 and 2, the longest side is the square root of 5, which is no whole number or fraction. Bhāskara’s way is to pick any two numbers and build the triangle from them. Here the side lies along the ground, the upright stands on it, and the hypotenuse is the long slanting line.</p>
 
   <WholeTriangles part="picks" />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 146, retold from Colebrooke’s 1817 translation.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 146, adapted from Colebrooke (1817). <a href={link('/book/6#entry-146')}>From the book: Chapter 6, entry 146 →</a></p>
 
-  <p><strong>The rule</strong> is entry 145. Pick two numbers. Twice their product is the upright. The difference of their squares is the side. The sum of their squares is the hypotenuse. The order of the picks doesn’t matter, but they must be different: equal picks leave no side.</p>
-  <p><strong>Why it works.</strong> The square of the hypotenuse can be cut up and laid out again as the squares of the two legs. The entry gives no reason. The commentator Gaṇeśa proves the rule by algebra, using methods from Bhāskara’s algebra book, the <cite>Vīja-gaṇita</cite>. Our first picture is Bhāskara’s own from that book: four rectangles round the square of a difference. He uses it for any two quantities. Using it for the squares of the picks, and cutting the rectangles into tiles, is ours.</p>
+  <h2>Bhāskara’s rule (entry 145)</h2>
+  <ol class="rule-steps">
+    <li>Pick any two different numbers.</li>
+    <li><strong>Upright (height):</strong> twice their product.</li>
+    <li><strong>Side (base):</strong> the difference of their squares.</li>
+    <li><strong>Hypotenuse:</strong> the sum of their squares.</li>
+  </ol>
+  <p>The order of the picks doesn’t matter, but equal picks leave a side of 0.</p>
+
+  <h2>Why it works</h2>
+  <p>The hypotenuse square can be cut up and rebuilt into the squares of the two legs. Four rectangles of the picks’ squares frame the side square inside the hypotenuse square, and each rectangle retiles into a quarter of the upright square.</p>
+  <p class="credit">Entry 145 states the rule without a proof; the four-rectangle frame comes from Bhāskara’s <cite>Vīja-gaṇita</cite>, and our tiling adapts it (see Sources).</p>
 
   <h2>When one length is given</h2>
   <div class="problem">
-    <p>The side is 12. Find exact uprights and hypotenuses to go with it. Then do the same for a hypotenuse of 85: find exact uprights and sides.</p>
+    <p>The side is 12 — find exact uprights and hypotenuses. Then do the same for a hypotenuse of 85.</p>
+    <p class="goal">Slide your pick to find right triangles where all three sides are whole numbers.</p>
   </div>
-  <p class="credit">Entries 141 and 143, retold from the same translation. Now you make only one pick. Bhāskara asks for exact numbers, so fractions are allowed. Hunting for whole ones is our game.</p>
 
   <WholeTriangles part="fit" />
+  <p class="credit">Entries 141 and 143, adapted from Colebrooke (1817). Bhāskara allows exact fractions; hunting for whole numbers is our game. <a href={link('/book/6#entry-141')}>From the book: Chapter 6, entries 141 &amp; 143 →</a></p>
 
-  <p><strong>The rules</strong> are entries 139 and 142. Your pick makes a triangle: twice the pick is the upright, its square less 1 is the side, and its square plus 1 is the hypotenuse. That is the first rule again, with 1 as the second pick. Then every length is multiplied by the same number, until the given one is right.</p>
-  <p><strong>Why it works.</strong> The commentator Sūryadāsa gives this reason for both rules. The two triangles have the same shape, so their sides are in proportion. He also explains the last step. The upright times the pick is the side and the hypotenuse together, so you take away the one you know.</p>
-  <p><strong>Where it fails.</strong> A pick of 1 gives a side of 0. The rule for a given side would then divide by zero, and the rule for a given hypotenuse leaves no side. For a given side, the pick must be more than 1. The book doesn’t mention this.</p>
+  <h3>Bhāskara’s rules (entries 139 and 142)</h3>
+  <ol class="rule-steps">
+    <li>Build a small triangle from your pick and 1: upright is twice the pick, side is square minus 1, hypotenuse is square plus 1.</li>
+    <li>Scale every side by the same factor until the given length matches.</li>
+  </ol>
+
+  <h3>Why it works</h3>
+  <p>Scaling keeps the triangle’s shape, so its sides stay in proportion. Because the upright times the pick equals the side plus the hypotenuse, subtracting the known length gives the missing one.</p>
+  <p><strong>Where it fails:</strong> a pick of 1 gives a side of 0. For a given side the rule divides by zero; for a given hypotenuse it leaves no side. Pick a number above 1.</p>
+  <p class="credit">Proportion proof from Sūryadāsa; the pick = 1 limit is our note (see Sources).</p>
 
   <details>
     <summary>Two more rules</summary>
@@ -62,7 +80,7 @@ const s = bySide(12, 2), t = s.found!, r = bySquare(12, 2)!, h = byHypotenuse(85
     <p>Note 1 to entry 139 has a slip. It takes the side of the small triangle as one less than the assumed number. It should be one less than its square, as the rule says and as the same note says further on.</p>
     <p>The answers in entry 146 name the legs the other way round from the rule in 145. The rule makes twice the product the upright, and the answers list it as the side: 4, 3, 5. Both English editions have this. The Sanskrit working printed in 1893 doesn’t: it says upright, side and hypotenuse, 4, 3, 5, as the rule does. We keep to the rule, so our side for 1 and 2 is 3.</p>
     <p>The editor of the 1893 edition checks these rules in algebra, in square brackets (pages 79 to 82), and calls Gaṇeśa’s proof of 145 “very obscure”.</p>
-    <p>The figure of four rectangles is in the <cite>Vīja-gaṇita</cite>, in the same 1817 volume, entry 150, pages 224 and 225, with the numbers 3 and 5. Bhāskara’s reason for the rule of entry 140 is in entry 148 there, pages 223 and 224.</p>
+    <p>The figure of four rectangles is in the <cite>Vīja-gaṇita</cite>, in the same 1817 volume, entry 150, pages 224 and 225, with the numbers 3 and 5. Bhāskara uses it for any two quantities; using it for the squares of the picks and cutting the rectangles into tiles is ours. Bhāskara’s reason for the rule of entry 140 is in entry 148 there, pages 223 and 224.</p>
     <p>An unsigned note to entry 139 says that the second rule, entry 140, is in substance Brahmagupta’s. It is his rule 35 (pages 306 and 307 of the same volume), in his own text. His rule 33, on page 306, is close to entry 145, though the notes don’t say so. It makes a triangle with two equal sides out of two of our right triangles, back to back. The commentator Chaturveda works it with 2 and 3, and gets sides of 13, a height of 12 and a base of 10.</p>
     <p>The picks 1 and 2, 2 and 3, and 2 and 4 are the book’s. So are 2, 3 and 5 for the side of 12, and 2 and 4 for the hypotenuse of 85. The three goals of the first game are ours, though 13, 35 and 85 are all numbers from these entries. That the small triangle of entries 139 and 142 is the rule of 145 with a pick of 1 is our remark. The other picks, the banded ropes, the tiles, the colours and the courtyard are ours too.</p>
   </Source>

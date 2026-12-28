@@ -22,14 +22,24 @@ const gross = mul(div(add(well.areas.mouth, well.areas.bottom), 2), 7), gap = su
 <Page theme="field" heading="How much earth?" title="How much earth? · Līlāvatī" description="A pit with sloping sides beside a straight box. Take the pit apart and see why its average sides are not enough.">
   <Field slot="scene" />
   <div class="problem">
-    <p>A well is 12 cubits long and 10 broad at its mouth, and half as much at the bottom. It is 7 cubits deep. How much earth was dug out, friend?</p>
+    <p>A well is 12 cubits long and 10 wide at its mouth, half as much at the bottom, and 7 cubits deep. A cubit is about 45 cm. What volume of earth was dug out?</p>
+    <p class="goal">Compare the sloping pit to the average-sided box, then guess which holds more earth.</p>
   </div>
   <Digging />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 222, retold from Colebrooke’s 1817 translation.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 222, adapted from Colebrooke (1817). <a href={link('/book/7#entry-222')}>From the book: Chapter 7, entry 222 →</a></p>
 
-  <p><strong>The rule</strong> (entry 221). Find three areas: the mouth, the bottom, and a third one: the two lengths added, times the two breadths added. Add the three and divide by 6. That is the mean area, and the mean area times the depth is what the pit holds.</p>
-  <p><strong>Why it works.</strong> Bhāskara gives no reason. The commentator Gaṇeśa points out where the third area comes from. Half the sum of the sides is the side halfway down, and a bracketed remark in his note adds that the third area is four times the area there. So the rule counts the mouth once, the bottom once and the middle four times, six in all. Cutting the pit into a block, wedges and corners comes from the editor of the 1893 edition. Trying the rule on each kind of piece is ours.</p>
-  <p>Bhāskara also says that a solid that comes to a point holds a third of the straight one. He states it, and the editions don’t show why. The three pointed pieces of a block, in the method above, are our reason. His own rule agrees: when the bottom is a point, its area is nothing, and the sums of the sides are just the sides of the mouth. That leaves twice the mouth, divided by 6, which is a third.</p>
+  <h2>Bhāskara’s rule (entry 221)</h2>
+  <ol class="rule-steps">
+    <li>Find three areas: the mouth, the bottom, and (sum of lengths) × (sum of widths).</li>
+    <li>Add all three areas and divide by 6 to get the mean area.</li>
+    <li>Multiply the mean area by the depth to get the volume.</li>
+  </ol>
+
+  <h2>Why it works</h2>
+  <p>The third area is four times the slice halfway down. So the rule weights the mouth once, the middle slice four times, and the bottom once (six slices total).</p>
+  <p>Cutting down along the bottom’s edges splits the pit into one straight block, four wedges, and four pointed corners. The 1-4-1 weights give 6/6 for the block, 3/6 (half) for a wedge, and 2/6 (one third) for each corner.</p>
+  <p>A pointed solid holds one third of a straight block with the same mouth and depth. Setting the bottom to zero in Bhāskara’s rule gives twice the mouth divided by 6 — one third.</p>
+  <p class="credit">Middle-slice note from Gaṇeśa; nine-piece cut from the 1893 edition; per-piece check and three-corner cut are ours (see Sources).</p>
 
   <details>
     <summary>The solution in words</summary>

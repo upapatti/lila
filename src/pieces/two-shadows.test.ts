@@ -28,6 +28,7 @@ describe('the guess', () => {
       expect(side(opening(set))).toBe(1);
       expect(SHORT.start - at).toBeGreaterThan(5);
     }
+    expect(verdict(opening(0), true)).toMatchObject({ right: false, state: 'idle' });
     expect(said(opening(0))).toBe('The slanting lines differ by about 15.8. That is too much. Slide left, nearer the stick. Farther out the lines lie flatter, and their difference comes closer to that of the shadows, 19.');
   });
   it('says too much and too little the right way round, and never shows a near miss as the number wanted', () => {
@@ -142,7 +143,9 @@ describe('the stick of its own', () => {
     const right = stands.filter((s) => standVerdict(s).right);
     expect(right.map(numberOf)).toEqual(['2', '3']);
     expect(right.map(stickOf)).toEqual(['12', '12']);
-    expect(told(right[0]!)).toBe('Right: only 2 gives a stick of 12. So the shadows together are 2 × 13 = 26. They differ by 19, so they are 3 1/2 and 22 1/2.');
+    expect(standVerdict(standing(0))).toMatchObject({ right: false, state: 'idle' });
+    expect(standVerdict(right[0]!)).toMatchObject({ right: true, state: 'right' });
+    expect(told(right[0]!)).toBe('✓ Right: only 2 gives a stick of 12. So the shadows together are 2 × 13 = 26. They differ by 19, so they are 3 1/2 and 22 1/2.');
     expect(told(right[1]!)).toContain('3 × 7 = 21. They differ by 11, so they are 5 and 16.');
   });
   it('starts too short and not beside the answer, with every shadow above nothing', () => {

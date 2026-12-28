@@ -15,6 +15,44 @@ const MIGRATED = new Set([
   'working-backwards',
   'triangle',
   'pulveriser',
+  'rule-of-three',
+  'chord-and-arrow',
+  'grain',
+  'whole-triangles',
+  'quick-chords',
+  'far-lamp',
+  'geese-and-arrows',
+  'gold',
+  'cistern',
+  'gems',
+  'arrangements',
+  'eight-doors',
+  'digit-sum',
+  'digging',
+  'sum-and-difference',
+  'stacked-sums',
+  'squares-and-cubes',
+  'growing-gifts',
+  'doubling',
+  'long-and-short',
+  'by-parts',
+  'zero',
+  'peacock-and-snake',
+  'lotus',
+  'ape-and-tree',
+  'sum-of-legs',
+  'crossing-strings',
+  'triangle-height',
+  'four-rods',
+  'cut-the-field',
+  'circle-and-ball',
+  'lamp',
+  'polygons',
+  'needle',
+  'endless-answers',
+  'square-pairs',
+  'two-diagonals',
+  'two-shadows',
 ]);
 
 const PIECE_FILES = {
@@ -23,6 +61,44 @@ const PIECE_FILES = {
   'working-backwards': ['WorkingBackwards.astro', 'working-backwards.ts'],
   triangle: ['Triangle.astro', 'triangle.ts'],
   pulveriser: ['Pulveriser.astro', 'pulveriser.ts'],
+  'rule-of-three': ['RuleOfThree.astro', 'rule-of-three.ts'],
+  'chord-and-arrow': ['ChordAndArrow.astro', 'chord-and-arrow.ts'],
+  grain: ['Grain.astro', 'grain.ts'],
+  'whole-triangles': ['WholeTriangles.astro', 'whole-triangles.ts'],
+  'quick-chords': ['QuickChords.astro', 'quick-chords.ts'],
+  'far-lamp': ['FarLamp.astro', 'far-lamp.ts'],
+  'geese-and-arrows': ['GeeseAndArrows.astro', 'geese-and-arrows.ts'],
+  gold: ['Gold.astro', 'gold.ts'],
+  cistern: ['Cistern.astro', 'cistern.ts'],
+  gems: ['Gems.astro', 'gems.ts'],
+  arrangements: ['Arrangements.astro', 'arrangements.ts'],
+  'eight-doors': ['EightDoors.astro', 'eight-doors.ts'],
+  'digit-sum': ['DigitSum.astro', 'digit-sum.ts'],
+  digging: ['Digging.astro', 'digging.ts'],
+  'sum-and-difference': ['SumAndDifference.astro', 'sum-and-difference.ts'],
+  'stacked-sums': ['StackedSums.astro', 'stacked-sums.ts'],
+  'squares-and-cubes': ['SquaresAndCubes.astro', 'squares-and-cubes.ts'],
+  'growing-gifts': ['GrowingGifts.astro', 'growing-gifts.ts'],
+  doubling: ['Doubling.astro', 'doubling.ts'],
+  'long-and-short': ['LongAndShort.astro', 'long-and-short.ts'],
+  'by-parts': ['ByParts.astro', 'by-parts.ts'],
+  zero: ['Zero.astro', 'zero.ts'],
+  'peacock-and-snake': ['PeacockAndSnake.astro', 'peacock-and-snake.ts'],
+  lotus: ['Lotus.astro', 'lotus.ts'],
+  'ape-and-tree': ['ApeAndTree.astro', 'ape-and-tree.ts'],
+  'sum-of-legs': ['SumOfLegs.astro', 'sum-of-legs.ts'],
+  'crossing-strings': ['CrossingStrings.astro', 'crossing-strings.ts'],
+  'triangle-height': ['TriangleHeight.astro', 'triangle-height.ts'],
+  'four-rods': ['FourRods.astro', 'four-rods.ts'],
+  'cut-the-field': ['CutTheField.astro', 'cut-the-field.ts'],
+  'circle-and-ball': ['CircleAndBall.astro', 'circle-and-ball.ts'],
+  lamp: ['Lamp.astro', 'lamp.ts'],
+  polygons: ['Polygons.astro', 'polygons.ts'],
+  needle: ['Needle.astro', 'needle.ts'],
+  'endless-answers': ['EndlessAnswers.astro', 'endless-answers.ts'],
+  'square-pairs': ['SquarePairs.astro', 'square-pairs.ts'],
+  'two-diagonals': ['TwoDiagonals.astro', 'two-diagonals.ts'],
+  'two-shadows': ['TwoShadows.astro', 'TwoShadowsStick.astro', 'two-shadows.ts'],
 };
 
 const RETIRED_VOCAB = [
@@ -117,8 +193,11 @@ function checkPage(slug, strict) {
       }
     }
     if (fname.endsWith('.ts')) {
-      // Ban text() Unicode fractions inside functions named *Spoken or inWords.
-      const spokenFns = [...psrc.matchAll(/export (?:function|const)\s+\w*(?:Spoken|spoken|inWords)\b[\s\S]*?\n\}/g)];
+      // Ban text() Unicode fractions inside functions named *Spoken, spoken, or inWords.
+      const spokenFns = [
+        ...psrc.matchAll(/export function\s+\w*(?:Spoken|spoken|inWords)\b[\s\S]*?\n\}/g),
+        ...psrc.matchAll(/export const\s+\w*(?:Spoken|spoken|inWords)\b[^;{]*=>\s*(?:\{[\s\S]*?\n\};|[\s\S]*?;)/g),
+      ];
       for (const m of spokenFns) {
         if (/\btext\(/.test(m[0])) record(`${fname}: text() used inside screen-reader helper (use spoken() instead)`);
       }

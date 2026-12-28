@@ -8,7 +8,8 @@ import StepThrough from './controls/StepThrough.astro';
 import Verdict from './controls/Verdict.astro';
 import { MOST, places } from './ape-and-tree.ts';
 ---
-<section class="piece" id="apes" aria-label="Guess the height of the leap">
+<section class="piece split" id="apes" aria-label="Guess the height of the leap">
+  <p class="ask split-top" data-setting hidden></p>
   {/* The sky and the ground are drawn wider than the box, so they reach both edges of a wide card. */}
   <svg class="scene" viewBox="0 0 400 312" aria-hidden="true">
     <rect x="-600" width="1600" height="222" fill="#d9ebe9" />
@@ -36,16 +37,22 @@ import { MOST, places } from './ape-and-tree.ts';
       <LeapingApe />
     </g>
     <g data-bars></g>
-    <DragPoint name="leap" fill="#17728c" />
+    <DragPoint name="leap" fill="#17728c" arrows="y" />
   </svg>
+  <p class="sr" data-apes-spoken></p>
   <div class="controls">
-    <Slider id="apes-leap" min={0} max={MOST} value={places[0]!.first} less="Leap 5 cubits lower" more="Leap 5 cubits higher">Drag the top of the leap until both apes go equally far. The leap: <output data-leap></output></Slider>
+    <Slider id="apes-leap" min={0} max={MOST} value={places[0]!.first} less="Leap 5 cubits lower" more="Leap 5 cubits higher">Height of the leap: <output data-leap></output></Slider>
     <Verdict />
-    <fieldset class="choice">
-      <legend>Tree and distance to the pond, in cubits:</legend>
-      {places.map((p, i) => <label><input type="radio" name="apes-place" value={i} checked={i === 0} />{p.tree} and {p.pond}</label>)}
-    </fieldset>
-    <Reveal panel="apes-how" nudge />
+    <Reveal panel="apes-how" nudge="Try matching both journeys first." />
+    <details class="puzzle-edit">
+      <summary>Change the puzzle</summary>
+      <div class="controls">
+        <fieldset class="choice">
+          <legend>Tree and distance to the pond, in cubits:</legend>
+          {places.map((p, i) => <label><input type="radio" name="apes-place" value={i} checked={i === 0} />{p.tree} and {p.pond}</label>)}
+        </fieldset>
+      </div>
+    </details>
   </div>
   <div id="apes-how" hidden>
     <ol class="steps" data-steps></ol>
@@ -56,36 +63,41 @@ import { MOST, places } from './ape-and-tree.ts';
 </section>
 
 <style is:global>
-  #apes svg.scene { max-height: 420px; }
-  #apes svg.why { max-height: 340px; }
+  #apes .ask { margin: 0 0 0.5rem; font-weight: 600; }
   #apes output { white-space: nowrap; }
+  #apes-how { max-width: 30rem; margin: 1rem auto 0; }
   @media (max-width: 30rem) { #apes .verdict { min-height: 5.7rem; } #apes .caption { min-height: 11.5rem !important; } }
 </style>
 
 <script>
   import { dragPoint, reveal, slider, stepThrough, verdict } from './controls/controls.ts';
-  import { GROUND, PICTURES, X, cubits, drawing, guess, heightOf, method, places, reason, stepAt } from './ape-and-tree.ts';
+  import { GROUND, PICTURES, X, cubits, cubitsSpoken, drawing, guess, heightOf, method, places, reason, sceneSpoken, setting, stepAt } from './ape-and-tree.ts';
 
   const root = document.querySelector<HTMLElement>('#apes')!;
   const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
   const say = verdict(root);
-  let place = places[0]!;
+  let place = places[0]!, touched = false;
 
   function update() {
-    const step = height.input.valueAsNumber, d = drawing(step, place), words = cubits(heightOf(step));
+    const step = height.input.valueAsNumber, d = drawing(step, place), h = heightOf(step);
     $('[data-paths]').innerHTML = d.paths;
     $('[data-bars]').innerHTML = d.bars;
     $('[data-leaper]').setAttribute('transform', `translate(${d.up})`);
     top.place(...d.up);
-    $('[data-leap]').textContent = words;
-    height.input.setAttribute('aria-valuetext', words);
-    say(guess(step, place));
+    $('[data-leap]').textContent = cubits(h);
+    $('[data-apes-spoken]').textContent = sceneSpoken(step, place);
+    height.input.setAttribute('aria-valuetext', cubitsSpoken(h));
+    say(guess(step, place, !touched));
   }
 
   /** A new tree and pond are a new puzzle: the leap goes back to a wrong height and the method closes. */
   function begin() {
     place = places[Number($<HTMLInputElement>('input[name=apes-place]:checked').value)]!;
     height.input.valueAsNumber = place.first;
+    height.sync();
+    touched = false;
+    $('[data-setting]').textContent = setting(place);
+    $<HTMLElement>('[data-setting]').hidden = place === places[0];
     const d = drawing(place.first, place), trunk = `M${X} ${GROUND}V${d.top[1]}`;
     $('[data-trunk]').setAttribute('d', trunk);
     $('[data-rings]').setAttribute('d', trunk);
@@ -98,8 +110,8 @@ import { MOST, places } from './ape-and-tree.ts';
     update();
   }
 
-  const height = slider(root, 'apes-leap', update);
-  const top = dragPoint(root, 'leap', (_, y) => { height.input.valueAsNumber = stepAt(y, place.tree); update(); });
+  const height = slider(root, 'apes-leap', () => { touched = true; update(); });
+  const top = dragPoint(root, 'leap', (_, y) => { touched = true; height.input.valueAsNumber = stepAt(y, place.tree); height.sync(); update(); });
   const pictures = stepThrough(root, (at) => {
     const r = reason(place, at);
     $('[data-reason]').innerHTML = r.art;

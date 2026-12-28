@@ -26,21 +26,27 @@ const rows = [
   <Leaves slot="scene" />
   <div class="problem">
     <p>A number is multiplied by 0. Half of what you have is added. That is multiplied by 3, and divided by 0. The end is 63. What was the number?</p>
+    <p class="goal">Send a starting number through the chain to reach 63, then replace both zeros with a tiny number z to see what stays constant.</p>
   </div>
   <Zero part="puzzle" />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. From entry 46, retold from Colebrooke’s 1817 translation.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, c. 1150, entry 46 (<a href={link('/book/2#entry-46')}>read the original</a>).</p>
 
-  <p><strong>The rule</strong> is entries 44 and 45. A number times zero is zero. But if more steps follow, don’t work it out: keep the zero beside the number as a multiplier. If a zero then divides, the number is unchanged. The worked solution adds that astronomers often reckon in this way.</p>
-  <p>Today’s arithmetic doesn’t allow that. A number times 0 is 0, whatever the number was, and <span class="sum">0 ÷ 0</span> has no value. Is there still some sense in the rule?</p>
+  <h2>Bhāskara’s rule (entries 44–45)</h2>
+  <ol class="rule-steps">
+    <li>A number times 0 is 0.</li>
+    <li>If more steps follow, do not evaluate it yet: keep × 0 beside the number.</li>
+    <li>If ÷ 0 appears later, strike out both zeros and leave the number unchanged.</li>
+  </ol>
+  <p>The worked solution adds that astronomers often reckon this way. Modern arithmetic forbids this: a number times 0 is always 0, and <span class="sum">0 ÷ 0</span> has no value.</p>
 
   <h2>Shrink the zero</h2>
-  <p>Put a small number, z, where the two zeros were, and start the chain from {kept(4)[0]!.number.n}. Below it is a plain division, <span class="sum">10 ÷ z</span>.</p>
+  <p>Put a small number, z, where the two zeros were, starting from {kept(4)[0]!.number.n}. Below it is a plain division, <span class="sum">10 ÷ z</span>.</p>
 
   <Zero part="small" />
 
-  <p><strong><span class="sum">10 ÷ 0</span> on its own.</strong> The rule makes it a fraction with zero below, and the solution writes 10/0 and leaves it there. In Bhāskara’s algebra, the <cite>Vīja-gaṇita</cite>, the solution to a like question, <span class="sum">3 ÷ 0</span>, calls such a fraction infinite. So do two commentators on the <cite>Līlāvatī</cite>. Gaṇeśa says that nobody can find out how great it is. Raṅganātha’s reason is what the green bar shows: the smaller the divisor, the greater the quotient, and zero is as small as can be. Today we say that <span class="sum">10 ÷ z</span> grows past every limit, but that <span class="sum">10 ÷ 0</span> itself is no number.</p>
-  <p><strong>Why the rule nearly works.</strong> Multiplying by z and dividing by z undo each other, for every z except 0. So the end is the same however small z is, and Bhāskara’s rule gives that same end. In modern words, his answer is the limit as z goes to 0. The small number and the limit are ours.</p>
-  <p>The <cite>Līlāvatī</cite> gives no reason for striking out the zeros, and nor do its notes in the 1817 edition. The solution to a question in the <cite>Vīja-gaṇita</cite> (entry 136) gives a short one: the multiplier and the divisor are equal, so both vanish. The editor of the 1893 edition says plainly that this part of the rule is not accurate, because <span class="sum">0 ÷ 0</span> is indeterminate: it doesn’t settle on one number.</p>
+  <h2>Why it works — and where it stops</h2>
+  <p><strong><span class="sum">10 ÷ 0</span> on its own.</strong> Bhāskara leaves it as a fraction with zero below, 10/0. In his <cite>Vīja-gaṇita</cite>, <span class="sum">3 ÷ 0</span> is called infinite, and Gaṇeśa and Raṅganātha agree. As the divisor shrinks, the quotient grows without bound. Today we say <span class="sum">10 ÷ z</span> grows past every limit, while <span class="sum">10 ÷ 0</span> itself is undefined.</p>
+  <p><strong>Why the chain nearly works.</strong> Multiplying by z and dividing by z undo each other for every nonzero z. So the red bar stays at 18 no matter how small z gets. Bhāskara’s answer matches the modern limit as z approaches 0. At z = 0 itself, modern arithmetic leaves <span class="sum">0 ÷ 0</span> undefined because it cannot settle on one number.</p>
 
   <h2>Bhāskara’s zero and ours</h2>
   <div class="scroll">
@@ -67,9 +73,9 @@ const rows = [
     <p>What Gaṇeśa and Raṅganātha say about dividing by zero is in note 5 to entry 44. Gaṇeśa adds that the fraction doesn’t change when an ordinary number is added to it or taken away. He is also credited with note 6, which says that the zero is written beside the number.</p>
     <p>Entry 46 also asks about ten. The 1817 and 1893 translations have “subtracting cipher” in that question, but their solution divides. John Taylor’s translation (Bombay, 1816, page 29) divides in the question too, and so does the Sanskrit printed in the 1893 edition. So we read it as ten divided by zero.</p>
     <p>Taylor’s pages 29 and 30 also give notes from commentaries. They strike out the two zeros, try 4, which ends as 18, and work backwards from {GIVEN}. A book of examples that he calls the “Udaharna” says that the quotient grows as the divisor shrinks.</p>
-    <p>The 1893 edition (pages 22 and 23) has its editor’s remarks in square brackets. They say that the rule on striking out is not accurate, and that the half must be multiplied by 0 as well, or the question makes no sense. They also say that Bhāskara doesn’t bring in the infinite here, but does in the <cite>Vīja-gaṇita</cite>. That is in the same 1817 volume: entry 15, page 137, in the main text. A note there, signed Kṛṣṇa, has the shrinking divisor too. Entry 136 is on page 214, with its solution in the main text.</p>
+    <p>The <cite>Līlāvatī</cite> and its 1817 notes give no proof for striking out the zeros. The solution to <cite>Vīja-gaṇita</cite> entry 136 (page 214) says briefly that the multiplier and divisor are equal, so both vanish. The 1893 edition (pages 22 and 23) adds remarks in square brackets saying that striking out is not accurate because 0 ÷ 0 is indeterminate, that the half must be multiplied by 0 as well, and that Bhāskara introduces infinity in the <cite>Vīja-gaṇita</cite> (entry 15, page 137, with a shrinking-divisor note by Kṛṣṇa) rather than here.</p>
     <p>A note to the title of this section points to zero in Brahmagupta’s algebra (pages 339 and 340 of the 1817 volume, rules 31 to 36). He also makes a fraction with 0 below. But he says that 0 divided by 0 is 0.</p>
-    <p>The palm leaves, the bars, the small number z and the decimals are ours.</p>
+    <p>The palm leaves, the bars, the small number z, the limit wording, and the decimals are ours.</p>
   </Source>
 </Page>
 

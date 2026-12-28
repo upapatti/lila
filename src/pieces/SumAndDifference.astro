@@ -11,53 +11,57 @@ const { part } = Astro.props;
 const strip = strips[0]!, corner = corners[0]!;
 ---
 {part === 'strip' ? (
-  <section class="piece hidden-pair" id="strip" aria-label="Find two numbers from their sum and difference">
-    <p class="ask" data-goal>{stripGoal(strip)}</p>
+  <section class="piece split hidden-pair" id="strip" aria-label="Find two numbers from their sum and difference">
+    <p class="ask split-top" data-goal>{stripGoal(strip)}</p>
     <svg class="scene" viewBox={`0 0 400 ${STRIP_HIGH}`} aria-hidden="true">
       <rect width="400" height={STRIP_HIGH} fill="#f3e3bd" /><path d={`M0 94H400M0 ${STRIP_HIGH - 6}H400`} stroke="#dcc28c" stroke-width="2" />
       <g data-art></g>
       <path data-hint d="M-15 -6L-22 0 -15 6M15 -6L22 0 15 6" fill="none" stroke="var(--mark)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
       <DragPoint name="cut" fill="var(--mark)" />
     </svg>
+    <p class="sr" data-spoken></p>
     <div class="controls">
       <Slider id="strip-cut" min={1} max={lastCut(strip)} value={strip.start} less="Move the cut left" more="Move the cut right">Cut it into <output data-first></output> and <output data-second></output></Slider>
       <Verdict />
-      <div>
-        <p class="ask" id="strip-other">Try other numbers</p>
+      <Reveal panel="strip-how" nudge="Try moving the cut until the pieces match the gap first." />
+      <details class="puzzle-edit">
+        <summary>Try other numbers</summary>
+        <p class="ask" id="strip-other">Choose a sum and difference</p>
         <div class="choices two" role="group" aria-labelledby="strip-other">
           {strips.map((c, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}>{c.total} in all, {c.apart} apart</button>)}
         </div>
-      </div>
-      <Reveal panel="strip-how" nudge />
+      </details>
     </div>
     <div class="how" id="strip-how" hidden>
       <svg viewBox={`0 0 320 ${LEVEL_HIGH}`} data-method aria-hidden="true"></svg>
-      <StepThrough room="7.75rem" counted />
+      <StepThrough room="7.5rem" counted />
     </div>
   </section>
 ) : (
-  <section class="piece hidden-pair" id="corner" aria-label="Find two numbers from their difference and the difference of their squares">
-    <p class="ask" data-goal>{cornerGoal(corner)}</p>
+  <section class="piece split hidden-pair" id="corner" aria-label="Find two numbers from their difference and the difference of their squares">
+    <p class="ask split-top" data-goal>{cornerGoal(corner)}</p>
     <svg class="scene" viewBox={`0 0 400 ${CORNER_HIGH}`} aria-hidden="true">
       <rect width="400" height={CORNER_HIGH} fill="#f3e3bd" /><path d={`M252 0V${CORNER_HIGH}`} stroke="#dcc28c" stroke-width="2" />
       <g data-art></g>
       <path data-hint d="M7 16H16V7" fill="none" stroke="var(--mark)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
       <DragPoint name="corner" fill="var(--mark)" />
     </svg>
+    <p class="sr" data-spoken></p>
     <div class="controls">
       <Slider id="corner-size" min={corner.low} max={corner.high} value={corner.start} less="Make both squares smaller" more="Make both squares larger">Squares with sides <output data-first></output> and <output data-second></output></Slider>
       <Verdict />
-      <div>
-        <p class="ask" id="corner-other">Try other squares</p>
+      <Reveal panel="corner-how" nudge="Try sizing the squares until the L-shape matches first." />
+      <details class="puzzle-edit">
+        <summary>Try other squares</summary>
+        <p class="ask" id="corner-other">Choose a width and tile count</p>
         <div class="choices three" role="group" aria-labelledby="corner-other">
           {corners.map((c, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}><span>{c.apart} wider,</span> <span>{c.squares} tiles</span></button>)}
         </div>
-      </div>
-      <Reveal panel="corner-how" nudge />
+      </details>
     </div>
     <div class="how" id="corner-how" hidden>
       <svg viewBox={`0 0 320 ${unfoldHigh(corner)}`} data-method aria-hidden="true"></svg>
-      <StepThrough room="9.25rem" counted />
+      <StepThrough room="8.5rem" counted />
     </div>
   </section>
 )}
@@ -70,9 +74,9 @@ const strip = strips[0]!, corner = corners[0]!;
   .hidden-pair .guess output { margin-right: 0.25rem; }
   .hidden-pair .two { grid-template-columns: 1fr 1fr; }
   .hidden-pair .three { grid-template-columns: 1fr 1fr 1fr; }
-  .hidden-pair .choices button { padding: 0.3rem 0.4rem; font-size: 0.95rem; line-height: 1.25; }
+  .hidden-pair .choices button { padding: 0.3rem 0.4rem; font-size: 0.9rem; line-height: 1.25; }
   .hidden-pair .choices [aria-pressed='true'] { background: var(--good); border-width: 2px; }
-  .hidden-pair .how { max-width: 30rem; margin: 1rem auto 0; }
+  .hidden-pair .how { max-width: 30rem; margin: 1rem auto 0; width: 100%; }
   @media (max-width: 36rem) { #corner .verdict { min-height: 5.7rem; } }
 </style>
 
@@ -87,7 +91,7 @@ const strip = strips[0]!, corner = corners[0]!;
   interface Piece<C> {
     root: string; bar: string; point: string; choices: readonly C[]; steps: number;
     ends: (c: C) => [number, number]; start: (c: C) => number; goal: (c: C) => string; high: (c: C) => number;
-    draw: (at: number, c: C) => Drawn; guess: (at: number, c: C) => { right: boolean; words: string };
+    draw: (at: number, c: C) => Drawn; guess: (at: number, c: C, idle?: boolean) => { right: boolean; state: 'idle' | 'wrong' | 'right'; words: string };
     from: (x: number, y: number, c: C) => number; method: (c: C, step: number) => { art: string; caption: string };
   }
 
@@ -95,20 +99,21 @@ const strip = strips[0]!, corner = corners[0]!;
     const root = document.querySelector<HTMLElement>(p.root)!;
     const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
     const say = verdict(root), panel = $<HTMLElement>('.how'), hint = root.querySelector('[data-hint]');
-    let c = p.choices[0]!;
+    let c = p.choices[0]!, touched = false;
 
     function update() {
       const at = bar.input.valueAsNumber, d = p.draw(at, c);
       $('[data-art]').innerHTML = d.art;
+      $('[data-spoken]').textContent = d.spoken;
       $('[data-first]').textContent = d.first;
       $('[data-second]').textContent = d.second;
       hint?.setAttribute('transform', `translate(${d.at})`);
       point.place(...d.at);
       bar.input.setAttribute('aria-valuetext', d.spoken);
-      say(p.guess(at, c));
+      say(p.guess(at, c, !touched));
     }
-    const bar = slider(root, p.bar, update);
-    const point = dragPoint(root, p.point, (x, y) => { bar.input.valueAsNumber = p.from(x, y, c); update(); });
+    const bar = slider(root, p.bar, () => { touched = true; update(); });
+    const point = dragPoint(root, p.point, (x, y) => { touched = true; bar.input.valueAsNumber = p.from(x, y, c); bar.sync(); update(); });
     const steps = stepThrough(root, (i) => {
       const s = p.method(c, i);
       $('[data-method]').innerHTML = s.art;
@@ -117,9 +122,11 @@ const strip = strips[0]!, corner = corners[0]!;
     const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-choice]')];
     buttons.forEach((b) => b.addEventListener('click', () => {
       c = p.choices[Number(b.dataset.choice)]!;
+      touched = false;
       buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
       [bar.input.min, bar.input.max] = p.ends(c).map(String) as [string, string];
       bar.input.valueAsNumber = p.start(c);
+      bar.sync();
       $('[data-goal]').textContent = p.goal(c);
       $('[data-method]').setAttribute('viewBox', `0 0 320 ${p.high(c)}`);
       // New numbers are a new guess, so the method closes again.

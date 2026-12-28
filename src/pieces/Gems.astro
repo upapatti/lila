@@ -5,23 +5,26 @@ import StepThrough from './controls/StepThrough.astro';
 import Verdict from './controls/Verdict.astro';
 import { FIGURE, FIRST, MOST, SIZE, button, drawing, goal, nameOf, sets } from './gems.ts';
 ---
-<section class="piece" id="gems" aria-label="Exchange gems, then find their prices">
-  <p class="gems-goal" aria-live="polite" data-goal>{goal('start')}</p>
-  <button type="button" class="main gems-next" data-next-stage>{button.start}</button>
+<section class="piece split" id="gems" aria-label="Exchange gems, then find their prices">
+  <p class="gems-goal split-top" aria-live="polite" data-goal>{goal('start')}</p>
   <svg class="scene" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true" data-drawing set:html={drawing(sets[0]!, 'start', [FIRST, FIRST, 1, FIRST])} />
   <p class="sr" data-spoken></p>
   <div class="controls">
+    <button type="button" class="main gems-next" data-next-stage>{button.start}</button>
     <div class="gems-prices" role="group" aria-label="The price of each gem">
       {[0, 1, 2, 3].map((k) => k === 2 ? <div class="number">Pearl <b>1</b></div> : <NumberField name={`price-${k}`} min={1} max={MOST} value={FIRST}>{nameOf(k)}</NumberField>)}
     </div>
     <Verdict />
     <Reveal panel="gems-how" locked="Set four sets aside to see the method" />
-    <fieldset class="choice">
-      <legend>Rubies, sapphires, pearls and diamonds at the start:</legend>
-      {sets.map((s, i) => <label><input type="radio" name="gems-set" value={i} checked={i === 0} />{s.join(', ')}</label>)}
-    </fieldset>
+    <details class="puzzle-edit">
+      <summary>Change the puzzle</summary>
+      <fieldset class="choice">
+        <legend>Rubies, sapphires, pearls and diamonds at the start:</legend>
+        {sets.map((s, i) => <label><input type="radio" name="gems-set" value={i} checked={i === 0} />{s.join(', ')}</label>)}
+      </fieldset>
+    </details>
   </div>
-  <div id="gems-how" hidden>
+  <div class="how" id="gems-how" hidden>
     <svg data-figure viewBox={`0 0 ${FIGURE.w} ${FIGURE.h}`} aria-hidden="true"></svg>
     <StepThrough room="var(--room)" counted />
   </div>
@@ -29,21 +32,21 @@ import { FIGURE, FIRST, MOST, SIZE, button, drawing, goal, nameOf, sets } from '
 
 <style is:global>
   #gems { --room: 11.1rem; }
-  #gems .gems-goal { margin: 0 0 0.5rem; font-weight: 600; min-height: 4.5rem; }
-  #gems .gems-next { width: 100%; margin-bottom: 0.75rem; }
-  #gems svg { width: min(calc(100% + 2rem), 32rem); margin-inline: max(-1rem, calc((100% - 32rem) / 2)); }
-  #gems [data-figure] { margin-top: 1.25rem; }
+  #gems .gems-goal { margin: 0 0 0.5rem; font-weight: 600; min-height: 3rem; }
+  #gems .gems-next { width: 100%; }
+  #gems [data-figure] { width: min(100%, 32rem); margin: 1.25rem auto 0; display: block; }
+  #gems .how { max-width: 32rem; margin: 1rem auto 0; width: 100%; }
   /* The fields are in the order of the rows, right under the bars. */
-  #gems .gems-prices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; max-width: 32rem; width: 100%; margin: 0.6rem auto 0; }
+  #gems .gems-prices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; width: 100%; margin: 0; }
   #gems .number { flex-direction: column; align-items: stretch; gap: 0.15rem; }
   #gems .number input { width: 100%; }
   #gems .number input:disabled { opacity: 0.5; }
   #gems .number b { font-size: 1.1rem; min-height: 2.75rem; display: flex; align-items: center; padding: 0 0.5rem; border-radius: 9px; background: var(--well); }
-  #gems .verdict { min-height: 8.8rem; }
+  #gems .verdict { min-height: 6.5rem; }
   @media (min-width: 40rem) {
     #gems { --room: 6.2rem; }
-    #gems .gems-goal { min-height: 3rem; }
-    #gems .verdict { min-height: 4.2rem; }
+    #gems .gems-goal { min-height: 1.5rem; }
+    #gems .verdict { min-height: 4.5rem; }
   }
   #gems .gift { animation: gems-gift 0.9s cubic-bezier(0.3, 0.7, 0.3, 1); }
   @keyframes gems-gift { from { transform: translate(var(--x), var(--y)); } }

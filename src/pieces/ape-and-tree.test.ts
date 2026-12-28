@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { leap } from '../maths/ape-and-tree.ts';
 import { equal } from '../maths/fraction.ts';
-import { GROUND, MOST, PICTURES, REASON, SIZE, cubits, drawing, guess, heightOf, method, places, reason, stepAt, wide } from './ape-and-tree.ts';
+import { GROUND, MOST, PICTURES, REASON, SIZE, cubits, cubitsSpoken, drawing, guess, heightOf, method, places, reason, sceneSpoken, stepAt, wide } from './ape-and-tree.ts';
 import { corners, outside, words } from './drawn.ts';
 
 /** The left and right ends of every label. */
@@ -12,11 +12,15 @@ const labels = (svg: string) => [...svg.matchAll(/<text x="([^"]*)" y="([^"]*)" 
 const book = places[0]!, steps = Array.from({ length: MOST + 1 }, (_, i) => i);
 
 describe('the guess', () => {
-  it('entry 155: a leap of 50 is right, and both go 300', () => expect(guess(10, book)).toEqual({ right: true, words: 'Both go <b>300 cubits</b>. The leap is <b>50</b> and the slant 250.' }));
+  it('entry 155: a leap of 50 is right, and both go 300', () => expect(guess(10, book)).toEqual({ right: true, state: 'right', words: '✓ Both go <b>300 cubits</b>! Leap <b>50</b>, slant 250. Open Show the method below.' }));
+  it('opens in a neutral idle state before first move', () => {
+    expect(guess(4, book, true)).toMatchObject({ right: false, state: 'idle' });
+    expect(guess(4, book, true).words).toContain('Starting at a 20-cubit leap');
+  });
   it('says which way to go', () => {
     // 20 + the root of 120² + 200², and 80 + the root of 180² + 200².
-    expect(guess(4, book)).toEqual({ right: false, words: 'The climber goes 300 and the leaper about 253.2. The leaper’s way is shorter. Try a higher leap.' });
-    expect(guess(16, book)).toEqual({ right: false, words: 'The climber goes 300 and the leaper about 349.1. The leaper’s way is longer. Try a lower leap.' });
+    expect(guess(4, book)).toEqual({ right: false, state: 'wrong', words: 'The climber goes 300 and the leaper about 253.2. The leaper’s way is shorter. Try a higher leap.' });
+    expect(guess(16, book)).toEqual({ right: false, state: 'wrong', words: 'The climber goes 300 and the leaper about 349.1. The leaper’s way is longer. Try a lower leap.' });
   });
   it('opens wrong, with exactly one right step, for every place', () => {
     for (const p of places) {
@@ -26,7 +30,11 @@ describe('the guess', () => {
       expect(equal(heightOf(right[0]!), leap(p.tree, p.pond).leap)).toBe(true);
     }
   });
-  it('writes one cubit and more', () => expect([cubits(1), cubits(0), cubits(50)]).toEqual(['1 cubit', '0 cubits', '50 cubits']));
+  it('writes one cubit and more, with screen-reader summary', () => {
+    expect([cubits(1), cubits(0), cubits(50)]).toEqual(['1 cubit', '0 cubits', '50 cubits']);
+    expect(cubitsSpoken(50)).toBe('50 cubits');
+    expect(sceneSpoken(10, book)).toContain('leaper goes 300 cubits');
+  });
 });
 
 describe('the drawing', () => {

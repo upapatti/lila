@@ -15,26 +15,37 @@ const a = triangleHeight(14, 15, 13)!, b = triangleHeight(9, 10, 17)!, six = sub
 ---
 <Page theme="court" heading="The height of a triangle" title="The height of a triangle · Līlāvatī" description="Three sides are enough. Slide a pole until two leaning rods meet on it, and get the height and the exact area.">
   <Court slot="scene" />
-  <div class="problem">
-    <p>A triangle has a base of 14 and sides of 13 and 15. How high is it, where does the upright line from the top meet the base, and what is the area?</p>
+  <div class="problem" id="entry-165">
+    <p>A triangle has base 14 and sides 13 and 15. Where does the upright height line from the top meet the base, how tall is it, and what is the area?</p>
   </div>
+  <p class="goal">Your goal: Slide the pole until the 15 and 13 rods meet at the same height.</p>
   <TriangleHeight part="inside" />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 165, retold from Colebrooke’s 1817 translation.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 165. Retold from Colebrooke (1817). · <a href={link('/book/6#entry-165')}>From the book: Chapter 6, entry 165 →</a></p>
 
-  <p><strong>The rule</strong> is in entries 163 and 164. Multiply the sum of the two sides by their difference, and divide by the base. Take the result from the base and halve it: that is the part of the base beside the shorter side. Add it to the base and halve: that is the part beside the longer side. Square a side, take away the square of its part, and the square root is the height. Half the base times the height is the exact area.</p>
-  <p><strong>Why it works.</strong> The rule comes without a reason. The commentator Gaṇeśa gives one. The upright line makes two <a href={link('/triangle')}>right triangles</a> with the same height. Take the square of that height from the square of each side, and the squares of the two parts are left. So the squares of the parts are as far apart as the squares of the sides. Divide by the sum of the parts, which is the base, and you have their difference. A <a href={link('/sum-and-difference')}>sum and a difference</a> give both parts. For the area, he cuts the top off the triangle and lays it beside the lower half, as in the last step of the method above.</p>
+  <h2>Bhāskara’s rule (entries 163–164)</h2>
+  <ol class="rule-steps">
+    <li><strong>Multiply sum by difference:</strong> multiply (15 + 13) by (15 − 13) to get {text(a.product)}, then divide by base 14 ({text(a.quotient)}).</li>
+    <li><strong>Split the base:</strong> subtract {text(a.quotient)} from 14 and divide by 2 ({text(a.rightPart)}, beside 13); add {text(a.quotient)} to 14 and divide by 2 ({text(a.leftPart)}, beside 15).</li>
+    <li><strong>Find height and area:</strong> subtract {text(a.rightPart)}² from 13² ({text(a.heightSquared)}), take the square root for the height ({text(a.height!)}), and multiply by half the base ({text(a.area!)}).</li>
+  </ol>
+
+  <h2>Why it works</h2>
+  <p>The height line splits the triangle into two <a href={link('/triangle/')}>right triangles</a> sharing that same height. Subtracting height² from each side’s square leaves each base part’s square.</p>
+  <p>So the squares of the base parts differ by as much as the squares of the sides. Dividing by the base (their sum) gives their <a href={link('/sum-and-difference/')}>difference</a>.</p>
+  <p>For the area, cutting off the top half and turning its two corners down fills a rectangle half as tall as the triangle.</p>
+  <p class="credit">Proof idea: the commentator Gaṇeśa (1545); the sliding pole and diagrams are ours—see Sources below.</p>
 
   <h2>A triangle with a surprise</h2>
-  <div class="problem">
-    <p>The sides are 10 and 17, and the base is 9. Find the two parts of the base, the height and the area.</p>
+  <div class="problem" id="entry-166">
+    <p>A second triangle has base 9 and sides 10 and 17. Find the base parts, the height, and the area.</p>
   </div>
-  <p class="credit">Entry 166, retold from the same translation.</p>
-
+  <p class="goal">Your goal: Slide the pole—even past the ends of the base—until the 10 and 17 rods meet.</p>
   <TriangleHeight part="outside" />
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 166. Retold from Colebrooke (1817). · <a href={link('/book/6#entry-166')}>From the book: Chapter 6, entry 166 →</a></p>
 
-  <p>The 17 leans so far over that the top of the triangle is not above the base at all. Drop a line from the top, and it lands on the ground outside. The rule still works. Its division gives {text(b.quotient)}, which is more than the whole base, so the first part comes out as less than nothing.</p>
-  <p>The book does not throw this answer away. It says that the part is {text(six)}, that it is negative, and what that means: it lies “in the contrary direction”. From the foot of the line, the near end of the base should lie to the left. It lies {text(six)} to the right instead, on the same side as the far end. So the two parts overlap, and to make the base you take the smaller from the larger: {text(b.rightPart)} − {text(six)} = 9.</p>
-  <p>Now stand the 10 on the other side of the line. The base becomes 21, and the parts are still {text(six)} and {text(b.rightPart)}. The two triangles have traded numbers: with a base of 9 the rule’s division gives 21, and with a base of 21 it gives 9.</p>
+  <p>The 17 leans so far over that the top does not sit above the base. Drop a height line from the top, and it lands outside. The rule still works: its division gives {text(b.quotient)}, more than the whole base, so the first part comes out negative.</p>
+  <p>Bhāskara keeps that negative answer, −{text(six)}, and explains it as lying “in the contrary direction”. Instead of lying left of the pole, the near base end lies {text(six)} to the right. The two parts overlap, so subtracting recovers the base: {text(b.rightPart)} − {text(six)} = 9.</p>
+  <p>Swing the 10 to the other side of the pole instead. The base becomes 21 while the parts stay {text(six)} and {text(b.rightPart)}. The two triangles swap roles: base 9 yields {text(b.quotient)}, and base 21 yields 9.</p>
 
   <details>
     <summary>The solutions in words</summary>
@@ -51,7 +62,7 @@ const a = triangleHeight(14, 15, 13)!, b = triangleHeight(9, 10, 17)!, six = sub
     <p>The square of the height always comes out exactly, but its square root may not. With a base of 6 and sides of 5 and 7 the square of the height is 24. No whole number or fraction has the square 24, so the height is about 4.9.</p>
   </details>
   <Source entries={[163, 164, 165, 166]}>
-    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 163 to 166, pages 69 to 72. Entry 162 is on page 69. Entries 163 and 164 are one rule in two verses. The reason for the parts and the cutting for the area are in note 4 to entry 164, signed Gaṇeśa. The note goes on with a second argument by Sūryadāsa, who gets the difference of the parts from the inverse rule of three.</p>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 163 to 166, pages 69 to 72. Entry 162 is on page 69. Entries 163 and 164 are one rule in two verses, given without a proof. The reason for the parts and the cutting for the area are in note 4 to entry 164, signed Gaṇeśa. The note goes on with a second argument by Sūryadāsa, who gets the difference of the parts from the inverse rule of three.</p>
     <p>That note says to subtract “the square of the other side”. The sense needs “from the square of the other side”. The 1893 edition has the same words. Its editor adds the rule in algebra, without the case where the line falls outside.</p>
     <p>For entry 166, the note by Gaṇeśa says that both parts lie on the same side of the line, so the smaller is inside the larger and is negative compared with it. Sūryadāsa adds that to add two parts of opposite kinds, you take their difference. For the area, Gaṇeśa says only that the same rule holds when the triangle leans over like this. Taking one half box from another is our way to see it.</p>
     <p>Bhāskara’s algebra book, the <cite>Vīja-gaṇita</cite>, has the rule for subtracting negative numbers in entry 5 (page 132 of the same volume). There the commentator Kṛṣṇa quotes this very line of the <cite>Līlāvatī</cite> to say what “negative” means: the opposite, as west is of east.</p>

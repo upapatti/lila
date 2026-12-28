@@ -5,6 +5,7 @@ import Page from '../layouts/Page.astro';
 import Source from '../layouts/Source.astro';
 import Field from '../scenes/Field.astro';
 import CrossingStrings from '../pieces/CrossingStrings.astro';
+import { link } from '../data/link.ts';
 import { crossing, groundParts } from '../maths/crossing-strings.ts';
 import { text } from '../pieces/show.ts';
 
@@ -14,19 +15,31 @@ const parts = (ground: number) => { const p = groundParts(15, 10, ground); retur
 ---
 <Page theme="field" heading="Where the strings cross" title="Where the strings cross · Līlāvatī" description="Two bamboos, with a string from the foot of each to the tip of the other. Move them apart and watch the crossing.">
   <Field slot="scene" />
-  <div class="problem">
-    <p>Two bamboos stand upright, one 15 cubits high and the other 10. A string runs from the foot of each to the tip of the other. We aren’t told how far apart they stand. How high above the ground do the strings cross?</p>
+  <div class="problem" id="entry-160">
+    <p>Two bamboos stand upright, 15 cubits and 10 cubits tall (a cubit is a forearm’s length, about 45 cm). Strings run from each foot to the other’s tip, with no distance given. How high above the ground do they cross?</p>
   </div>
+  <p class="goal">Your goal: Predict what happens as the bamboos move apart, then slide one away to test it.</p>
   <CrossingStrings part="apart" />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 160, retold from Colebrooke’s 1817 translation.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 160. Retold from Colebrooke (1817). · <a href={link('/book/6#entry-160')}>From the book: Chapter 6, entry 160 →</a></p>
 
-  <p><strong>The rule</strong> is entry 159. Multiply the two heights, and divide by the two heights added together. That is how high the strings cross. It is a product divided by a sum, and the distance between the bamboos is not in it.</p>
-  <p>The distance matters only for where the crossing stands along the ground. For that, choose any distance. Multiply it by each height and divide by the sum of the heights. You get the two parts of the ground, and the longer part is beside the taller bamboo. The book tries three distances. A ground of 5 splits into {parts(5)}, a ground of 10 into {parts(10)}, and a ground of 15 into {parts(15)}.</p>
-  <p><strong>Why it works.</strong> Each string makes a large triangle with a bamboo and the whole ground, and a small one of the same shape under the crossing. The working of entry 160 gives this as the proof, in one sentence: if the whole ground goes with the height of the bamboo, what height goes with a part of it? The commentator Gaṇeśa fills in the steps. First share the ground in proportion to the bamboos, then find the height from a part. The ground is multiplied in once and divided out once, so it drops out. He takes it as given that the parts go with the bamboos. The two shaded triangles that show it are ours.</p>
+  <details>
+    <summary>Read Bhāskara’s rule without playing (entry 159)</summary>
+    <ol class="rule-steps">
+      <li><strong>Multiply the heights:</strong> 15 × 10 = {text(c.product)}.</li>
+      <li><strong>Add the heights:</strong> 15 + 10 = {text(c.sum)}.</li>
+      <li><strong>Divide product by sum:</strong> {text(c.product)} ÷ {text(c.sum)} = {text(c.height)} cubits high. The distance between the bamboos never enters the rule.</li>
+    </ol>
+    <p>To find where the crossing stands along the ground, multiply any chosen ground distance by each height and divide by the sum of the heights. For 5, 10, and 15 cubits, the ground splits into {parts(5)}, {parts(10)}, and {parts(15)}.</p>
+  </details>
+
+  <h2>Why it works</h2>
+  <p>Each string forms a large right triangle with one bamboo and the ground, plus a matching smaller triangle beneath the crossing.</p>
+  <p>Sharing the ground in the bamboos’ ratio multiplies by the ground distance, and scaling the triangle divides by it. The ground cancels out.</p>
+  <p class="credit">Proof idea: entry 160 and the commentator Gaṇeśa (1545); the shaded triangles are ours—see Sources below.</p>
 
   <h2>Change the bamboos</h2>
   <CrossingStrings part="heights" />
-  <p>The crossing is always lower than the tip of the shorter bamboo, and never lower than half of it. It is exactly half when the two are equal. Make the taller one as tall as you like and the crossing creeps up towards the shorter tip, but never reaches it. The book doesn’t mention this. It follows from the rule.</p>
+  <p>The crossing is always lower than the shorter bamboo and at least half its height. Equal bamboos cross at exact half height. Making the taller bamboo taller nudges the crossing toward the shorter tip, without ever reaching it.</p>
 
   <details>
     <summary>The solution in words</summary>
@@ -38,6 +51,6 @@ const parts = (ground: number) => { const p = groundParts(15, 10, ground); retur
     <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 159 and 160, pages 68 and 69. The proof by the rule of three ends the working of entry 160, which doesn’t name its author. Gaṇeśa’s steps are in note 1 on page 69. Another note of his, on page 68, says that the height stays the same whatever ground is chosen.</p>
     <p>Bhāskara asks the same question in his algebra book, the <cite>Vīja-gaṇita</cite>, in the same volume (entry 127, pages 205 and 206). There the main text takes a ground of 20, shares it in proportion to the bamboos into {parts(20)}, and finds the 6 from a part by a second proportion. We use that ground in the first four pictures of the reason. It also gives the short rule, “whatever be the distance between the bambus”, and says that stretching strings on the ground will make it clear. The commentator Kṛṣṇa explains there, as Gaṇeśa does here, how the ground drops out.</p>
     <p>The editor of the 1893 edition takes the proof at the end of 160 as Bhāskara’s own. The edition adds a proof in algebra from the large and small triangles (page 90), and a bracket inside Gaṇeśa’s note shows why the parts go with the bamboos (page 91).</p>
-    <p>The guess about moving the bamboos, the distances other than 5, 10, 15 and 20, the other pairs of bamboos and the drawings are ours. The last picture of the reason follows the three small figures printed in the book.</p>
+    <p>The guess about moving the bamboos, the half-height and shorter-tip bounds, the distances other than 5, 10, 15 and 20, the other pairs of bamboos and the drawings are ours. The last picture of the reason follows the three small figures printed in the book.</p>
   </Source>
 </Page>

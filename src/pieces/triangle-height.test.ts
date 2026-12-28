@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { triangleHeight } from '../maths/triangle-height.ts';
 import { corners, outside as beyond, words } from './drawn.ts';
-import { ROOM, SIZE, STEPS, drawing, footAt, goal, guess, inside, method, outside, place } from './triangle-height.ts';
+import { ROOM, SIZE, STEPS, drawing, footAt, goal, guess, inside, method, outside, place, sceneSpoken } from './triangle-height.ts';
 
 const choices = [...inside, ...outside];
 const all = choices.flatMap((c) => Array.from({ length: c.high - c.low + 1 }, (_, i) => [c, c.low + i] as const));
@@ -11,14 +11,17 @@ const apartFrom = (p: readonly [number, number], q: readonly [number, number]) =
 describe('the guess', () => {
   it('entry 165: opens on 14, 15 and 13 with the pole in the wrong place, and is right at 9', () => {
     expect([a.base, a.left, a.right]).toEqual([14, 15, 13]);
+    expect(guess(a.start, a, true)).toMatchObject({ right: false, state: 'idle' });
     expect(words(guess(a.start, a).words)).toBe('The 15 touches the pole at about 14.5, the 13 at about 8.3. They don’t meet.');
-    expect(words(guess(9, a).words)).toBe('They meet. The parts of the base are 9 and 5. The height is 12 and the area 84.');
+    expect(guess(9, a)).toMatchObject({ right: true, state: 'right' });
+    expect(words(guess(9, a).words)).toBe('✓ They meet! The parts of the base are 9 and 5. The height is 12 and the area 84.');
   });
   it('entry 166: nowhere over the base, but 6 outside it', () => {
     expect([b.base, b.left, b.right]).toEqual([9, 10, 17]);
     for (let f = 0; f <= 9; f++) expect(guess(f, b).right).toBe(false);
     expect(guess(0, b).words).toContain('The base ends here');
-    expect(words(guess(-6, b).words)).toBe('They meet, but not over the base! The pole is 6 outside it, so that part counts as −6. The other part, from the pole to the far end, is 15. The height is 8 and the area 36.');
+    expect(words(guess(-6, b).words)).toBe('✓ They meet, outside the base! The pole is 6 outside, so that part is −6 and the far part 15. The height is 8 and the area 36.');
+    expect(sceneSpoken(-6, b)).toContain('Both rods meet at 8');
   });
   it('ours: a height that is not a fraction, and the rods of 166 leaning apart', () => {
     expect(words(guess(1, rough).words)).toContain('The height is √24, about 4.9, and the area about 14.7.');

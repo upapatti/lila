@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { equal, frac } from '../maths/fraction.ts';
-import { ROOM, SIZE, STEPS, drawing, goal, guess, guessAt, lengths, method, questions, reading, solve } from './chord-and-arrow.ts';
+import { ROOM, SIZE, STEPS, drawing, goal, guess, guessAt, lengths, method, questions, reading, sceneSpoken, solve } from './chord-and-arrow.ts';
 import { text } from './show.ts';
 import { corners, outside, words } from './drawn.ts';
 
@@ -31,17 +31,19 @@ describe('the guess', () => {
     }
   });
   it('says which way it misses', () => {
-    expect(guess(4, arrow).words).toContain('don’t reach');
-    expect(guess(1, arrow).words).toContain('stick out');
+    expect(guess(4, arrow, true).state).toBe('idle');
+    expect(guess(4, arrow).words).toContain('stop inside');
+    expect(guess(1, arrow).words).toContain('stick outside');
     expect(guess(7, string).words).toContain('don’t reach');
     expect(guess(9, string).words).toContain('stick out');
     expect(guess(12, circle).words).toContain('stops short');
-    expect(guess(14, circle).words).toContain('pokes out');
+    expect(guess(14, circle).words).toContain('pokes past');
   });
   it('names the triangle when it is right', () => {
-    expect(words(guess(2, arrow).words)).toContain('The arrow is 1 long. The shaded triangle has half the string, 3, the rest of a radius, 4, and a whole radius, 5.');
-    expect(words(guess(13, circle).words)).toContain('6, the rest of a radius, 2 1/2, and a whole radius, 6 1/2.');
-    expect(reading(3, arrow)).toEqual({ label: 'Your arrow:', words: '1¹⁄₂ long', spoken: '1.5 long' });
+    expect(words(guess(2, arrow).words)).toContain('The arrow is 1 long. Shaded right triangle: half string 3, radius minus arrow 4, radius 5.');
+    expect(words(guess(13, circle).words)).toContain('half string 6, radius minus arrow 2 1/2, radius 6 1/2.');
+    expect(reading(3, arrow)).toEqual({ label: 'Your arrow:', words: '1¹⁄₂ long', spoken: '1 and 1/2 long' });
+    expect(sceneSpoken(3, arrow)).toBe('Circle 10 across, string 6, arrow 1 and 1/2.');
   });
 });
 
@@ -77,13 +79,13 @@ describe('the method', () => {
   });
   it('entry 208: 16 × 4 = 64, root 8, and half of 2', () => {
     const [, root, half] = said(arrow);
-    expect(root).toContain('(10 + 6) × (10 − 6) = 16 × 4 = 64. Its square root is 8');
-    expect(half).toContain('10 − 8 = 2 is two arrows, and half of it is 1.');
+    expect(root).toContain('(10 + 6) × (10 − 6) = 16 × 4 = 64. Square root: 8');
+    expect(half).toContain('10 − 8 = 2 for two arrows, so one arrow is 1.');
   });
   it('entry 206, second and third parts', () => {
     expect(said(string)[1]).toContain('(5 + 3) × (5 − 3) = 8 × 2 = 16.');
     expect(said(string)[2]).toContain('2 × 4 = 8.');
     expect(said(circle)[1]).toContain('36 ÷ 4 = 9.');
-    expect(said(circle)[2]).toContain('9 + 4 = 13. You can check it. The radius is 6 1/2, and less the arrow it is 2 1/2. Their squares are 42 1/4 and 6 1/4, and they differ by 36.');
+    expect(said(circle)[2]).toContain('9 + 4 = 13. Check: radius 6 1/2 and 2 1/2 have squares 42 1/4 and 6 1/4, differing by 36.');
   });
 });

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { frac, toNumber } from '../maths/fraction.ts';
 import { heap } from '../maths/grain.ts';
 import { corners, outside, words } from './drawn.ts';
-import { BOOK, GUESS, LEANS, type Lean, ROOM, ROUND, SAME, SIZE, STEPS, amountAt, changed, choices, chosen, edgeOf, goals, grains, leanMethod, leaningHeaps, openHeap, openMethod, poured, ready, roundAt, waiting } from './grain.ts';
+import { BOOK, GUESS, LEANS, type Lean, ROOM, ROUND, SAME, SIZE, STEPS, amountAt, changed, choices, chosen, edgeOf, goals, grains, leanMethod, leaningHeaps, openHeap, openMethod, poured, ready, roundAt, sceneSpoken, waiting } from './grain.ts';
 
 const BAD = /NaN|undefined|Infinity|null/;
 const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
@@ -38,9 +38,10 @@ describe('the open heap', () => {
       expect(said.words).toContain(a < 600 ? 'Pour more' : 'Pour less');
       expect(ready(a)).toContain(a < 600 ? 'too little' : 'too much');
     }
-    expect(words(poured(500).words)).toContain('500 solid cubits make a heap only about 56 cubits round');
-    expect(words(poured(700).words)).toContain('about 63 cubits round');
-    expect(words(poured(600).words)).toBe('Yes, 600 solid cubits. A heap of coarse grain settles about a tenth as high as it is round, here 6 cubits. So the way round is all you need to measure.');
+    expect(words(poured(500).words)).toContain('500 solid cubits reach only about 56 cubits around');
+    expect(words(poured(700).words)).toContain('about 63 cubits around');
+    expect(words(poured(600).words)).toBe('✓ Solved! 600 solid cubits (6 cubits high). Open Show the method or try leaning heaps next.');
+    expect(sceneSpoken('open', 60, 'fine', null, true, none, false)).not.toMatch(/[⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉⁄]/);
   });
   it('leaves a gap that can be seen after the nearest misses', () => {
     // The foot of the heap is the lowest corner of the shapes after the floor. At 375 px a unit is about 0.86 px.
@@ -62,13 +63,13 @@ describe('the leaning heaps', () => {
       for (const tried of [[p], [...LEANS]]) {
         const said = chosen(i, tried);
         expect(said.right).toBe(false);
-        expect(said.words).toContain('60 cubits round');
+        expect(said.words).toContain('60 cubits around');
         expect(said.words).not.toMatch(/300|150|450/);
-        expect(said.words).toContain(tried.length === 3 ? 'So do the other two' : 'more than the others');
+        expect(said.words).toContain(tried.length === 3 ? 'All three complete to 60' : 'larger than the others');
       }
     });
     expect(chosen(SAME, []).right).toBe(true);
-    expect(words(chosen(SAME, []).words)).toBe('Yes. Each is a part of the same heap, 60 cubits round, which holds 600 solid cubits. So half of it is 300, a quarter 150 and three quarters 450.');
+    expect(words(chosen(SAME, []).words)).toBe('✓ Right! All three come from the same 60-cubit heap (600): half is 300, a quarter 150, three quarters 450.');
   });
   it('carry their three amounts once they are known', () => {
     expect(texts(leaningHeaps(all, true)).filter((t) => t!.includes('solid'))).toEqual(['300 solid cubits', '150 solid cubits', '450 solid cubits']);
@@ -81,12 +82,12 @@ describe('other sizes and grains', () => {
     const number = (x: { n: bigint; d: bigint }) => { const whole = x.n / x.d, rest = x.n % x.d; return rest ? `${whole} ${rest}/${x.d}` : String(whole); };
     for (const round of rounds) for (const grain of grains) {
       const h = heap(round, grain), said = words(changed(round, grain).words);
-      expect(said).toContain(`: ${number(h.height)} cubits.`);
+      expect(said).toContain(`(${number(h.height)} cubits)`);
       expect(said).toContain(`holds ${number(h.content)} solid cubits.`);
       // No sentence says “1 cubits”.
       expect(toNumber(h.height)).toBeGreaterThan(1);
     }
-    expect(words(changed(60, 'fine').words)).toBe('A heap of fine grain, such as mustard seed, is an eleventh as high as it is round: 5 5/11 cubits. It holds 545 5/11 solid cubits.');
+    expect(words(changed(60, 'fine').words)).toBe('A heap of fine grain, such as mustard seed is an eleventh as high as its base (5 5/11 cubits) and holds 545 5/11 solid cubits.');
   });
 });
 

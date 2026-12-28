@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { equal, frac, sign, sub, toNumber } from '../maths/fraction.ts';
 import { together } from '../maths/cistern.ts';
 import { corners, outside, words } from './drawn.ts';
-import { BOOK, GUESS, ROOM, SIZE, STEPS, TANK, TIMES, averageAt, drawing, goal, guessAt, heightOf, inDays, inHours, isRight, judge, levelOf, method, opening, plain, said, startFor, timeOf } from './cistern.ts';
+import { BOOK, GUESS, ROOM, SIZE, STEPS, TANK, TIMES, averageAt, drawing, goal, guessAt, heightOf, inDays, inHours, isRight, judge, levelOf, method, opening, plain, said, spokenScene, startFor, timeOf } from './cistern.ts';
 
 const settings = Array.from({ length: GUESS.max - GUESS.min + 1 }, (_, i) => GUESS.min + i);
 const position = (n: number, d: number) => settings.find((at) => equal(guessAt(at), frac(n, d)))!;
@@ -11,7 +11,7 @@ const sets = Array.from({ length: 16 }, (_, i) => [1, 2, 4, 8].map((bit) => (i &
 const told = (n: number, d: number, times = BOOK) => words(judge(position(n, d), times).words);
 
 describe('the guess', () => {
-  it('entry 95: 1/12 of a day is right, and says why', () => expect(told(1, 12)).toBe('Just full, after  1/12 of a day. In a whole day the four would fill 1 + 2 + 3 + 6 = 12 cisterns, so one cistern takes 1 ÷ 12 =  1/12 of a day.'));
+  it('entry 95: 1/12 of a day is right, and says why', () => expect(told(1, 12)).toBe('✓ Solved! Just full, after  1/12 of a day. In a whole day the four would fill 1 + 2 + 3 + 6 = 12 cisterns, so one cistern takes 1 ÷ 12 =  1/12 of a day.'));
   it('runs from a short time to a whole day', () => {
     expect([guessAt(GUESS.min), guessAt(GUESS.max)]).toEqual([frac(1, 30), frac(1)]);
     for (const at of settings.slice(1)) expect(sign(sub(guessAt(at), guessAt(at - 1)))).toBe(1);
@@ -99,8 +99,9 @@ describe('the method', () => {
     expect(s[0]).toContain('1, 2, 3 and 6');
     expect(s[1]).toContain('1 + 2 + 3 + 6 = 12 cisterns');
     expect(s[1]).toContain('Adding the times gives 2 days');
-    expect(words(method(Array(4).fill(TIMES.at(-1)), 1).caption)).toContain('gives  2/3 of a day.');
+    expect(words(method(Array(4).fill(TIMES.at(-1)), 1).caption)).toContain('gives  2/3 of a day');
     expect(s[2]).toContain('1 ÷ 12 =  1/12 of a day');
+    expect(spokenScene(BOOK, [true, false, false, false], 0, frac(1, 12))).not.toMatch(/[⁰-₉¹²³⁄½⅓⅔¼¾]/);
   });
   it('draws as many small cisterns as it says', () => {
     for (const times of every) {

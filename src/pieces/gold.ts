@@ -85,23 +85,23 @@ export const FALLING = 'The props are gone.';
 export const averageAt = (p: Puzzle) => floor(add(mul(plainAverage(p.known)!, 2), frac(1, 2)));
 
 /** What the beam does. `found` holds the pairs of weights that balanced before, written "4 and 2". */
-export function judge(p: Puzzle, at: readonly number[], found: readonly string[] = []): { right: boolean; words: string } {
+export function judge(p: Puzzle, at: readonly number[], found: readonly string[] = []): { right: boolean; state: 'wrong' | 'right'; words: string } {
   const s = settingOf(p, at), { left, right } = turning(s.lumps, s.support), off = sign(sub(right, left)), value = at[0]!;
   if (off === 0) {
     const both = `Weight times distance is ${html(left)} on each side.`;
-    if (p.hide === 'mix') return { right: true, words: `It balances, so the mix has fineness <b>${html(s.support)}</b>. ${both} What the finer lumps have over ${html(s.support)}, the others have under it.` };
-    if (p.hide === 'fineness') return { right: true, words: `It balances, so the ${p.weight} māṣas have fineness <b>${value}</b>. ${both}${equal(plainAverage(s.lumps)!, p.mixed) ? ` The plain average gives ${value} here too, but only by luck.` : ''}` };
+    if (p.hide === 'mix') return { right: true, state: 'right', words: `✓ Solved! It balances, so the mix has fineness <b>${html(s.support)}</b>. ${both} Extra fineness on the right cancels what is under on the left.` };
+    if (p.hide === 'fineness') return { right: true, state: 'right', words: `✓ Solved! It balances, so the ${p.weight} māṣas have fineness <b>${value}</b>. ${both}${equal(plainAverage(s.lumps)!, p.mixed) ? ` The plain average gives ${value} here too, but only by luck.` : ''}` };
     const [low, high] = answerOf(p) as [Frac, Frac], ratio = keep(`${text(low)} to ${text(high)}`);
     const pairs = found.includes(pair(at)) ? found : [...found, pair(at)];
-    return { right: true, words: `It balances with <b>${mashas(value)}</b> of fineness ${p.low} and <b>${html(at[1]!)}</b> of ${p.high}. ${pairs.length > 1 ? `There is no end to the right pairs, all in the ratio ${ratio}. Found so far: ${pairs.join('; ')}.` : `${both} Only the ratio is fixed, ${ratio}. Find another right pair.`}` };
+    return { right: true, state: 'right', words: `✓ Solved! It balances with <b>${mashas(value)}</b> of fineness ${p.low} and <b>${html(at[1]!)}</b> of ${p.high}. ${pairs.length > 1 ? `There is no end to the right pairs, all in the ratio ${ratio}. Found so far: ${pairs.join('; ')}.` : `${both} Only the ratio is fixed, ${ratio}. Find another right pair.`}` };
   }
   const way = off > 0 ? 'right' : 'left', sums = `Weight times distance is ${html(left)} on the left, and ${html(right)} on the right.`;
   if (p.hide === 'mix') {
     const mean = plainAverage(p.known)!, tempted = at[0] === averageAt(p) ? ` ${equal(s.support, mean) ? 'This is' : 'This is close to'} the plain average, which forgets how much each lump weighs.` : '';
-    return { right: false, words: `It tips to the ${way}, so ${html(s.support)} is too ${off > 0 ? 'low' : 'high'}.${tempted} ${sums}` };
+    return { right: false, state: 'wrong', words: `It tips to the ${way}, so ${html(s.support)} is too ${off > 0 ? 'low' : 'high'}.${tempted} ${sums}` };
   }
-  if (p.hide === 'fineness') return { right: false, words: `It tips to the ${way}, so the ${p.weight} māṣas are ${off > 0 ? 'less fine' : 'finer'} than ${value}. ${sums}` };
-  return { right: false, words: `It tips to the ${way}, so there is too much of the ${off > 0 ? 'finer' : 'less fine'} gold.${at[0] === at[1] ? ' Equal weights balance only halfway between the two.' : ''} ${sums}` };
+  if (p.hide === 'fineness') return { right: false, state: 'wrong', words: `It tips to the ${way}, so the ${p.weight} māṣas are ${off > 0 ? 'less fine' : 'finer'} than ${value}. ${sums}` };
+  return { right: false, state: 'wrong', words: `It tips to the ${way}, so there is too much of the ${off > 0 ? 'finer' : 'less fine'} gold.${at[0] === at[1] ? ' Equal weights balance only halfway between the two.' : ''} ${sums}` };
 }
 export const pair = (at: readonly number[]) => `${at[0]} and ${at[1]}`;
 
@@ -227,14 +227,14 @@ export function method(p: Puzzle): readonly Step[] {
   if (p.hide === 'mix') {
     const m = mix(p.known)!, level = m.fineness, over = turning(p.known, level).right;
     const steps: Step[] = [
-      { art: columns(p.known.map(columnOf), null, LEGEND), caption: `Multiply each weight by its fineness: ${list(p.known.map((l, i) => keep(`${stacked(l.weight)} × ${stacked(l.fineness)} = ${stacked(m.products[i]!)}`)))}. Each lump is drawn as wide as its weight and as tall as its fineness. Its area stands for the gold in it.` },
-      { art: columns(p.known.map(columnOf), null, `${plus(m.products)} = ${text(m.sum)}`), caption: `Add them: <b>${html(m.sum)}</b>. Melting makes no gold and loses none, so the mix has all of this area.` },
-      { art: columns(p.known.map((l) => against(l, level)), level, `${text(m.sum)} ÷ ${text(m.weight)} = ${text(level)}`), caption: `Divide by the whole weight: ${keep(`${stacked(m.sum)} ÷ ${stacked(m.weight)} = <b>${stacked(level)}</b>`)}. The mix is ${html(m.weight)} wide, so it can only be ${html(level)} tall. What stands over that line (green), ${html(over)}, just fills what is missing under it (red).` },
+      { art: columns(p.known.map(columnOf), null, LEGEND), caption: `<b>Multiply weight by fineness.</b> ${list(p.known.map((l, i) => keep(`${stacked(l.weight)} × ${stacked(l.fineness)} = ${stacked(m.products[i]!)}`)))}. Each bar’s area is its gold.` },
+      { art: columns(p.known.map(columnOf), null, `${plus(m.products)} = ${text(m.sum)}`), caption: `<b>Add the areas.</b> Total = <b>${html(m.sum)}</b>. Melting neither creates nor loses gold.` },
+      { art: columns(p.known.map((l) => against(l, level)), level, `${text(m.sum)} ÷ ${text(m.weight)} = ${text(level)}`), caption: `<b>Divide by total weight.</b> ${keep(`${stacked(m.sum)} ÷ ${stacked(m.weight)} = <b>${stacked(level)}</b>`)}. Extra gold above the line (${html(over)}, green) fills the gap below (red).` },
     ];
     // Entry 103 goes with the book's lumps only.
     if (p === puzzles.mix[0]) {
       const f = refinedFineness(m, REFINED103.weight)!, w = refinedWeight(m, REFINED103.fineness)!;
-      steps.push({ art: refined(m.weight, level, REFINED103.weight, f, `${text(m.sum)} ÷ ${REFINED103.weight} = ${text(f)}`), caption: `Refining is different (103). It takes weight away, but no gold, so the area stays ${html(m.sum)}. If ${REFINED103.weight} māṣas are left, their fineness is ${html(f)}. If the gold is refined to fineness ${REFINED103.fineness}, ${mashas(w)} are left.` });
+      steps.push({ art: refined(m.weight, level, REFINED103.weight, f, `${text(m.sum)} ÷ ${REFINED103.weight} = ${text(f)}`), caption: `<b>Refining (entry 103).</b> Area stays ${html(m.sum)}. If ${REFINED103.weight} māṣas are left, their fineness is ${html(f)}. If the gold is refined to fineness ${REFINED103.fineness}, ${mashas(w)} are left.` });
     }
     return steps;
   }
@@ -242,19 +242,19 @@ export function method(p: Puzzle): readonly Step[] {
     const u = unknownFineness(p.known, p.weight, p.mixed)!, all = mix([...p.known, { weight: p.weight, fineness: u.answer }])!.weight;
     const last = { weight: p.weight, fineness: u.answer };
     return [
-      { art: columns([{ w: all, f: p.mixed, inside: text(u.whole) }], null, LEGEND), caption: `Multiply the fineness of the mix by the whole weight: ${keep(`${p.mixed} × ${stacked(all)} = ${stacked(u.whole)}`)}. This area stands for all the gold in the mix, and melting has not changed it.` },
-      { art: columns([...p.known.map(columnOf), { w: p.weight, f: 16, inside: text(u.left), open: true }], null, `${text(u.whole)} − ${text(u.known)} = ${text(u.left)}`), caption: `Take away the lumps you know: ${list(p.known.map(times))}, together ${html(u.known)}. The other lump must have brought the rest, ${keep(`${stacked(u.whole)} − ${stacked(u.known)} = ${stacked(u.left)}`)}.` },
-      { art: columns([...p.known, last].map((l) => against(l, p.mixed)), p.mixed, `${text(u.left)} ÷ ${p.weight} = ${text(u.answer)}`), caption: `Divide that by its weight: ${keep(`${stacked(u.left)} ÷ ${p.weight} = <b>${stacked(u.answer)}</b>`)}. The lump is ${p.weight} wide, so it is ${html(u.answer)} tall. What is over the line of the mix (green) fills what is missing under it (red).` },
+      { art: columns([{ w: all, f: p.mixed, inside: text(u.whole) }], null, LEGEND), caption: `<b>Find the total gold.</b> ${keep(`${p.mixed} × ${stacked(all)} = ${stacked(u.whole)}`)}. Melting keeps this total area fixed.` },
+      { art: columns([...p.known.map(columnOf), { w: p.weight, f: 16, inside: text(u.left), open: true }], null, `${text(u.whole)} − ${text(u.known)} = ${text(u.left)}`), caption: `<b>Subtract the known lumps.</b> ${list(p.known.map(times))}, together ${html(u.known)}. Remaining gold: ${keep(`${stacked(u.whole)} − ${stacked(u.known)} = ${stacked(u.left)}`)}.` },
+      { art: columns([...p.known, last].map((l) => against(l, p.mixed)), p.mixed, `${text(u.left)} ÷ ${p.weight} = ${text(u.answer)}`), caption: `<b>Divide by its weight.</b> ${keep(`${stacked(u.left)} ÷ ${p.weight} = <b>${stacked(u.answer)}</b>`)}. The surplus above the mix (green) fills the gap below (red).` },
     ];
   }
   const w = twoWeights(p.high, p.low, p.mixed)!, over = p.high - p.mixed, under = p.mixed - p.low, both = mul(w.low, under);
   const two = (low: Num, high: Num, foot: string, span?: Num) => columns([{ weight: low, fineness: p.low }, { weight: high, fineness: p.high }].map((l) => against(l, p.mixed)), p.mixed, foot, span), wide = mul(add(w.low, w.high), 2);
   const [a, b, c, d] = [2, frac(1, 2)].flatMap((t) => { const x = twoWeights(p.high, p.low, p.mixed, t)!; return [x.low, x.high]; }) as [Frac, Frac, Frac, Frac];
   return [
-    { art: two(1, 1, `${p.high} − ${p.mixed} = ${over}`), caption: `Subtract the mix from the finer gold: ${keep(`${p.high} − ${p.mixed} = ${over}`)}. Each māṣa of it has ${over} too much (green). This will be the weight of the <b>less fine</b> gold.` },
-    { art: two(1, 1, `${p.mixed} − ${p.low} = ${under}`), caption: `Subtract the less fine gold from the mix: ${keep(`${p.mixed} − ${p.low} = ${under}`)}. Each māṣa of it has ${under} too little (red). This will be the weight of the <b>finer</b> gold.` },
-    { art: two(w.low, w.high, `${text(w.low)} × ${under} = ${text(w.high)} × ${over}`, wide), caption: `So take ${mashas(w.low)} of ${p.low} and ${html(w.high)} of ${p.high}. That is why the numbers change places: ${keep(`${stacked(w.low)} × ${under}`)} is missing and ${keep(`${stacked(w.high)} × ${over}`)} is over, both ${html(both)}.` },
-    { art: two(a, b, `twice as wide: ${text(mul(both, 2))} and ${text(mul(both, 2))}`, wide), caption: `Multiply both by any number you like. Twice as much gives ${html(a)} and ${html(b)}, and half as much gives ${html(c)} and ${html(d)}. Both areas grow alike, so there is no end of answers. Only the ratio is fixed.` },
+    { art: two(1, 1, `${p.high} − ${p.mixed} = ${over}`), caption: `<b>Measure the surplus.</b> ${keep(`${p.high} − ${p.mixed} = ${over}`)} per māṣa (green) — this becomes the weight of the <b>less fine</b> gold.` },
+    { art: two(1, 1, `${p.mixed} − ${p.low} = ${under}`), caption: `<b>Measure the deficit.</b> ${keep(`${p.mixed} − ${p.low} = ${under}`)} per māṣa (red) — this becomes the weight of the <b>finer</b> gold.` },
+    { art: two(w.low, w.high, `${text(w.low)} × ${under} = ${text(w.high)} × ${over}`, wide), caption: `<b>Swap the gaps.</b> Take ${mashas(w.low)} of ${p.low} and ${html(w.high)} of ${p.high}: ${keep(`${stacked(w.low)} × ${under}`)} under cancels ${keep(`${stacked(w.high)} × ${over}`)} over (both ${html(both)}).` },
+    { art: two(a, b, `twice as wide: ${text(mul(both, 2))} and ${text(mul(both, 2))}`, wide), caption: `<b>Scale by any factor.</b> Twice gives ${html(a)} and ${html(b)}; half gives ${html(c)} and ${html(d)}. Only the ratio is fixed.` },
   ];
 }
 /** The mix before refining as an outline, and what is left of it: narrower and taller, with the same area. */

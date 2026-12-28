@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { frac } from '../maths/fraction.ts';
 import { picksFor } from '../maths/whole-triangles.ts';
 import { corners, outside, words } from './drawn.ts';
-import { FIRST, FIT_HIGH, HIGH, MOST, WHY_HIGH, drawing, fitDrawing, fitGoal, fitGuess, fits, fitted, goalWords, goals, guess, method, pairName, wholePicks, why, whySteps, wide } from './whole-triangles.ts';
+import { FIRST, FIT_HIGH, HIGH, MOST, WHY_HIGH, drawing, fitDrawing, fitGoal, fitGuess, fits, fitted, goalWords, goals, guess, method, pairName, spokenFit, spokenPicks, wholePicks, why, whySteps, wide } from './whole-triangles.ts';
 
 const each = Array.from({ length: MOST }, (_, i) => i + 1), pairs = each.flatMap((p) => each.map((q) => [p, q] as const));
 interface Label { x: number; y: number; w: number; size: number; words: string }
@@ -23,7 +23,7 @@ describe('two picks', () => {
   it('entry 146: opens on 1 and 2, wrong for every goal, and 2 and 3 give 13', () => {
     for (const g of goals) expect(guess(...FIRST, g, none).right).toBe(false);
     expect(words(guess(1, 2, goals[0]!, none).words)).toBe('The hypotenuse is 5, and you want 13. It is too short. Try larger picks.');
-    for (const [p, q] of [[2, 3], [3, 2]] as const) expect(words(guess(p, q, goals[0]!, new Set([pairName(p, q)])).words)).toBe(`That’s it. The picks ${p} and ${q} give sides of 5, 12 and 13, all whole.`);
+    for (const [p, q] of [[2, 3], [3, 2]] as const) expect(words(guess(p, q, goals[0]!, new Set([pairName(p, q)])).words)).toBe(`✓ Solved! Picks ${p} and ${q} give sides of 5, 12 and 13, all whole.`);
   });
   it('is right exactly for the pairs that reach the goal, in either order', () => {
     expect(goals.map((g) => picksFor(g.length, g.wanted, MOST))).toEqual([[[2, 3]], [[1, 6]], [[2, 9], [6, 7]]]);
@@ -59,7 +59,7 @@ describe('why it always works', () => {
       expect(s + u).toBeCloseTo(h, 6);
     }
   });
-  it('writes one row and more', () => { expect(why(1, 2, 1).caption).toContain('1 row,'); expect(why(3, 2, 1).caption).toContain('2 rows,'); });
+  it('writes one row and more', () => { expect(why(1, 2, 1).caption).toContain('1 row'); expect(why(3, 2, 1).caption).toContain('2 rows'); });
   it('stops at once for equal picks', () => { expect(whySteps(3, 3)).toBe(1); expect(why(3, 3, 0).caption).toContain('Nothing is left in the middle'); });
 });
 
@@ -91,4 +91,9 @@ describe('a length that is given', () => {
     expect(last(method(2, hypotenuse))).toEqual(['340', '68', '136', '51']);
   });
   it('draws every pick inside, with no labels crossing', () => { for (const f of fits) for (const n of each) sound(fitDrawing(n, f).art, 400, FIT_HIGH, `${n}, ${f.length}`); });
+  it('speaks scenes without Unicode fractions', () => {
+    expect(spokenPicks(2, 3, goals[0]!)).toContain('side 5, upright 12, and hypotenuse 13');
+    expect(spokenFit(4, side)).toBe('Pick 4 fits side 12 with side 12, upright 6 and 2/5, and hypotenuse 13 and 3/5.');
+    expect(spokenFit(1, side)).toContain('side of 0');
+  });
 });

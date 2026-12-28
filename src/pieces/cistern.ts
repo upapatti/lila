@@ -61,14 +61,22 @@ export const averageAt = (times: readonly Frac[]) => {
 };
 
 /** How the guess went. */
-export function judge(at: number, times: readonly Frac[]): { right: boolean; words: string } {
+export function judge(at: number, times: readonly Frac[]): { right: boolean; state: 'wrong' | 'right'; words: string } {
   const guess = guessAt(at), { quotients, sum: all, time } = together(times)!, fast = quickest(times)!, name = NAMES[times.indexOf(fast)]!;
-  if (equal(guess, time)) return { right: true, words: `Just full, after <b>${inDays(time)}</b>. In a whole day the four would fill ${sum(`${plus(quotients)} = ${html(all)}`)} cisterns, so one cistern takes ${sum(`1 ÷ ${html(all)} = ${html(time)}`)} of a day.` };
+  if (equal(guess, time)) return { right: true, state: 'right', words: `✓ Solved! Just full, after <b>${inDays(time)}</b>. In a whole day the four would fill ${sum(`${plus(quotients)} = ${html(all)}`)} cisterns, so one cistern takes ${sum(`1 ÷ ${html(all)} = ${html(time)}`)} of a day.` };
   const hint = 'How many cisterns would each fountain fill in a whole day?';
   const alone = `the ${name} fountain alone needs ${equal(guess, fast) ? 'just that long' : `only ${inDays(fast)}`}`;
-  if (at === averageAt(times)) return { right: false, words: `Too long. ${inDays(guess)} is ${equal(guess, average(times)!) ? '' : 'close to '}the average of the four times, but ${alone}. ${hint}` };
-  if (sign(sub(guess, fast)) >= 0) return { right: false, words: `Too long. After ${inDays(guess)} the cistern has run over. ${alone.replace('t', 'T')}, and more fountains can only be quicker.` };
-  return { right: false, words: sign(sub(guess, time)) > 0 ? `Too long. After ${inDays(guess)} the cistern has run over. ${hint}` : `Too short. After ${inDays(guess)} the cistern isn’t full yet. ${hint}` };
+  if (at === averageAt(times)) return { right: false, state: 'wrong', words: `Too long. ${inDays(guess)} is ${equal(guess, average(times)!) ? '' : 'close to '}the average of the four times, but ${alone}. ${hint}` };
+  if (sign(sub(guess, fast)) >= 0) return { right: false, state: 'wrong', words: `Too long. After ${inDays(guess)} the cistern has run over. ${alone.replace('t', 'T')}, and more fountains can only be quicker.` };
+  return { right: false, state: 'wrong', words: sign(sub(guess, time)) > 0 ? `Too long. After ${inDays(guess)} the cistern has run over. ${hint}` : `Too short. After ${inDays(guess)} the cistern isn’t full yet. ${hint}` };
+}
+
+/** Screen-reader summary of the cistern scene, without Unicode fractions. */
+export function spokenScene(times: readonly Frac[], open: readonly boolean[], gone: number | null, guess: Num): string {
+  const active = NAMES.filter((_, i) => open[i]);
+  const taps = active.length ? `Open: ${list(active)}.` : 'All four fountains are closed.';
+  const tank = gone === null ? 'The cistern is covered.' : gone === 0 ? 'The cistern is empty.' : 'Water is in the cistern.';
+  return `Four fountains with fill times ${times.map((t) => inDays(t, plain)).join(', ')}. ${taps} ${tank} Current guess: ${inDays(guess, plain)}.`;
 }
 
 const INK = '#2a1f2d', WATER = '#3f8fa8', STONE = '#c9a88c', DARK = '#8d6b58';
@@ -136,17 +144,17 @@ export function method(times: readonly Frac[], step: number): { art: string; cap
       const y = 8 + i * 37;
       return label(4, y + 17, `${text(times[i]!)} day`, COLOURS[i], 'start', 15) + Array.from({ length: Number(q.n) }, (_, j) => icon(82 + j * 30, y, COLOURS[i]!)).join('') + label(316, y + 17, text(q), COLOURS[i], 'end', 17);
     }).join('');
-    return { art, caption: `Divide each denominator by its numerator: ${list(quotients.map((q) => html(q)))}. These are the cisterns that each fountain would fill in a whole day. The second needs ${inDays(times[1]!)} for one, so a whole day is enough for ${html(quotients[1]!)}.` };
+    return { art, caption: `<b>Find each speed.</b> Divide denominator by numerator: ${list(quotients.map((q) => html(q)))} cisterns per day. The second takes ${inDays(times[1]!)} for one, so a full day fills ${html(quotients[1]!)}.` };
   }
   if (step === 1) {
     const each = quotients.flatMap((q, i) => Array<string>(Number(q.n)).fill(COLOURS[i]!)), x0 = 160 - (Math.min(12, each.length) * 26 - 4) / 2;
     const art = each.map((colour, j) => icon(x0 + (j % 12) * 26, (each.length > 12 ? 24 : 46) + Math.floor(j / 12) * 34, colour)).join('') + label(160, 122, `${quotients.map((q) => text(q)).join(' + ')} = ${text(all)}`, INK, 'middle', 18) + label(160, 146, 'cisterns in one day', INK, 'middle', 14);
-    return { art, caption: `Add them. The fountains run side by side, so in one day they fill ${sum(`${plus(quotients)} = <b>${html(all)}</b>`)} cisterns. Adding the times gives ${sign(sub(total(times), 1)) > 0 ? `${html(total(times))} days` : inDays(total(times))}. That is how long they take to fill one cistern each, one after another.` };
+    return { art, caption: `<b>Add the speeds.</b> Together they fill ${sum(`${plus(quotients)} = <b>${html(all)}</b>`)} cisterns in a day. (Adding the times gives ${sign(sub(total(times), 1)) > 0 ? `${html(total(times))} days` : inDays(total(times))}, which is one after another.)` };
   }
   const n = Number(all.n), w = 300 / n;
   const art = label(10, 26, 'one day', INK, 'start', 14) + Array.from({ length: n }, (_, j) => rect(10 + j * w, 38, w, 40, `fill="${j ? '#d5e8ec' : WATER}" stroke="${INK}" stroke-width="1.2"`)).join('')
     + line(10 + w / 2, 82, 10 + w / 2, 94, `stroke="${INK}" stroke-width="2"`) + label(10, 114, 'one cistern', INK, 'start', 14) + label(10, 140, `1 ÷ ${text(all)} = ${text(time)} of a day`, INK, 'start', 18);
-  return { art, caption: `Divide 1 by the sum. One day is time enough for ${cisterns(all)}, and each one takes equally long. So one cistern takes ${sum(`1 ÷ ${html(all)} = <b>${html(time)}</b>`)} of a day.` };
+  return { art, caption: `<b>Divide 1 by the sum.</b> One day fills ${cisterns(all)}, so one cistern takes ${sum(`1 ÷ ${html(all)} = <b>${html(time)}</b>`)} of a day.` };
 }
 
 /** For tests: the whole amount in the cistern after a guess. */

@@ -1,7 +1,7 @@
 /** The bow, its string and its arrow, entries 206 to 208: two lengths are given, and the third is found by making the bow fit. */
 import { type Num, div, frac, mul, sub, toNumber } from '../maths/fraction.ts';
 import { arrowOf, chordOf, diameterOf, fit, halfTriangle } from '../maths/chord-and-arrow.ts';
-import { html, text } from './show.ts';
+import { html, spoken, text } from './show.ts';
 
 type Point = readonly [number, number];
 export type Part = 'arrow' | 'string' | 'circle';
@@ -35,18 +35,28 @@ export function solve(q: Question): Record<Part, Num> {
 }
 
 const said = (q: Question, g: string) => (q.find === 'circle' ? `${g} across` : `${g} long`);
-export const reading = (at: number, q: Question) => ({ label: `Your ${q.find}:`, words: said(q, text(frac(at, q.parts))), spoken: said(q, String(at / q.parts)) });
+export const reading = (at: number, q: Question) => ({ label: `Your ${q.find}:`, words: said(q, text(frac(at, q.parts))), spoken: said(q, spoken(frac(at, q.parts))) });
+export const sceneSpoken = (at: number, q: Question) => {
+  const l = lengths(at, q);
+  return `Circle ${spoken(l.circle)} across, string ${spoken(l.string)}, arrow ${spoken(l.arrow)}.`;
+};
 
 const nowrap = (s: string) => `<span style="white-space:nowrap">${s}</span>`;
 
-export function guess(at: number, q: Question): { right: boolean; words: string } {
+export function guess(at: number, q: Question, idle = false): { right: boolean; state: 'idle' | 'wrong' | 'right'; words: string } {
   const l = lengths(at, q), f = fit(l.circle, l.string, l.arrow);
   if (f === 0) {
     const t = halfTriangle(l.circle, l.string, l.arrow);
-    return { right: true, words: `It fits! The ${q.find} is <b>${said(q, html(l[q.find]))}</b>. The shaded triangle has half the string, ${html(t.half)}, the rest of a radius, ${html(t.upright)}, and a whole radius, ${nowrap(`${html(t.radius)}.`)}` };
+    return { right: true, state: 'right', words: `✓ Solved! The ${q.find} is <b>${said(q, html(l[q.find]))}</b>. Shaded right triangle: half string ${html(t.half)}, radius minus arrow ${html(t.upright)}, radius ${nowrap(`${html(t.radius)}.`)}` };
   }
-  if (q.find === 'circle') return { right: false, words: f > 0 ? 'Not yet. The arrow stops short of the circle.' : 'Not yet. The arrow pokes out of the circle.' };
-  return { right: false, words: f < 0 ? 'Not yet. The ends of the string don’t reach the circle.' : 'Not yet. The ends of the string stick out of the circle.' };
+  const state = idle ? 'idle' : 'wrong';
+  if (q.find === 'circle') {
+    return { right: false, state, words: f > 0 ? 'The arrow stops short of the circle. Try a smaller circle.' : 'The arrow pokes past the circle. Try a bigger circle.' };
+  }
+  if (q.find === 'arrow') {
+    return { right: false, state, words: f < 0 ? 'The string ends stop inside the circle. Try a smaller arrow.' : 'The string ends stick outside the circle. Try a larger arrow.' };
+  }
+  return { right: false, state, words: f < 0 ? 'The string ends don’t reach the circle. Make the string longer.' : 'The string ends stick out of the circle. Make the string shorter.' };
 }
 
 const INK = 'var(--ink)', RING = '#2458a0', STRING = '#2f6e49', WOOD = '#7a4a26', ARROW = '#983f10';
@@ -133,15 +143,15 @@ export function method(q: Question, step: number): { art: string; caption: strin
     const lines = line(top, far, INK, 2.5) + line(far, end, RING, 3.5) + string + arrow + dot(O, 3.5, `fill="${INK}"`) + label((cx + far[0]) / 2 - 8, cy + h / 2 - 6, text(l.circle), INK, 'end') + label(x - 9, cy + h / 2 + 5, text(l.string), STRING, 'end');
     if (step === 0) return {
       art: base + lines + label(cx, far[1] + 19, '?', RING),
-      caption: `Take a line from the top of the string through the centre to the far side. It is a diameter, ${C}. Join its far end to the bottom of the string. The small triangle has a right angle, because the arrow’s line crosses the string squarely. The large one is the same shape, twice the size. So it has a right angle too, between the string, ${S}, and the blue line.`,
+      caption: `<b>Build a double triangle.</b> Draw diameter ${C} from the string’s top through the centre. The big triangle doubles the small right triangle, so it has a right angle between ${S} and the blue line.`,
     };
     if (step === 1) return {
       art: base + lines + label(cx, far[1] + 19, text(m.root!), RING),
-      caption: `In a right triangle, take the square of the string from the square of the diameter, and the square of the blue line is left. A difference of squares is a sum times a difference: ${nowrap(`(${C} + ${S}) × (${C} − ${S})`)} = ${nowrap(`${html(m.sum)} × ${html(m.difference)} = ${html(m.product)}.`)} Its square root is <b>${root}</b>, the blue line.`,
+      caption: `<b>Find the blue line.</b> Difference of squares = sum × difference: ${nowrap(`(${C} + ${S}) × (${C} − ${S}) = ${html(m.sum)} × ${html(m.difference)} = ${html(m.product)}.`)} Square root: <b>${root}</b>.`,
     };
     return {
       art: base + lines + line([far[0], cy - h], [far[0], cy + h], STRING, 2, 'stroke-dasharray="6 5"') + row([cx - r, far[0], x, cx + r], [text(l.arrow), text(m.root!), text(l.arrow)], [ARROW, RING, ARROW]),
-      caption: `The blue line is as long as the middle of the diameter, from this string to a matching one on the other side. The two ends left over are equal, and each is an arrow. So ${nowrap(`${C} − ${root} = ${html(m.remainder!)}`)} is two arrows, and half of it is <b>${html(m.arrow!)}</b>.`,
+      caption: `<b>Split the leftover.</b> Two equal arrows sit on either side of ${root}. Subtract from diameter: ${nowrap(`${C} − ${root} = ${html(m.remainder!)}`)} for two arrows, so one arrow is <b>${html(m.arrow!)}</b>.`,
     };
   }
 
@@ -153,15 +163,15 @@ export function method(q: Question, step: number): { art: string; caption: strin
     const art = inside + onRadius(text(t.radius)) + label((cx + x) / 2, cy + 20, text(t.upright), RING);
     if (step === 0) return {
       art: art + half('?'),
-      caption: `Draw a radius to the top of the string. It is half of ${C}, which is ${R}. From the centre to the string is a radius less the arrow: ${nowrap(`${R} − ${A} = ${U}.`)} The arrow’s line crosses the string squarely, in the middle. So these two and half the string make a right triangle.`,
+      caption: `<b>Find the right triangle.</b> Radius is ${R} (half of ${C}). Centre to string is ${nowrap(`${R} − ${A} = ${U}.`)} Together with half the string, they form a right triangle.`,
     };
     if (step === 1) return {
       art: art + half('?') + rest,
-      caption: `The square of half the string is the square of ${R} less the square of ${U}. A difference of squares is a sum times a difference: ${nowrap(`(${R} + ${U}) × (${R} − ${U})`)} = ${nowrap(`${html(m.rest)} × ${A} = <b>${html(m.product)}</b>.`)} The ${html(m.rest)} is the diameter less the arrow, and the ${A} is the arrow. That is why the rule multiplies those two.`,
+      caption: `<b>Square half the string.</b> Difference of squares = sum × difference: ${nowrap(`(${R} + ${U}) × (${R} − ${U}) = ${html(m.rest)} × ${A} = <b>${html(m.product)}</b>.`)} That is (diameter − arrow) × arrow.`,
     };
     return {
       art: art + half(text(m.half!)) + label(x + 8, cy + h / 2 + 12, text(m.half!), STRING, 'start') + rest,
-      caption: `The square root of ${html(m.product)} is ${html(m.half!)}. That is half the string. The other half is equal to it, so the whole string is ${nowrap(`2 × ${html(m.half!)} = <b>${html(m.chord!)}</b>.`)}`,
+      caption: `<b>Take root and double.</b> Square root of ${html(m.product)} is ${html(m.half!)} (half the string). Double it for the full string: ${nowrap(`2 × ${html(m.half!)} = <b>${html(m.chord!)}</b>.`)}`,
     };
   }
 
@@ -169,14 +179,14 @@ export function method(q: Question, step: number): { art: string; caption: strin
   const art = inside + onRadius('radius') + half(text(m.half));
   if (step === 0) return {
     art: art + label(x - 6, cy + 21, `radius − ${text(l.arrow)}`, RING, 'end'),
-    caption: `Draw a radius to the top of the string. We don’t know its length. From the centre to the string is a radius less the arrow. The arrow’s line crosses the string squarely, so these two and half the string make a right triangle. The square of half the string, ${nowrap(`${H} × ${H} = <b>${html(m.squared)}</b>`)}, is the difference between their squares.`,
+    caption: `<b>Square half the string.</b> Radius, (radius − arrow), and half the string (${H}) form a right triangle. So ${nowrap(`${H} × ${H} = <b>${html(m.squared)}</b>`)} equals the difference of their squares.`,
   };
   if (step === 1) return {
     art: art + rest,
-    caption: `A difference of squares is a sum times a difference. The radius and the shorter line differ by the arrow, ${A}. Added together, they make the rest of the diameter, from the string to the far side. So divide by the arrow to find it: ${nowrap(`${html(m.squared)} ÷ ${A} = <b>${html(m.rest)}</b>.`)}`,
+    caption: `<b>Divide by the arrow.</b> Radius and (radius − arrow) differ by ${A}, and sum to the rest of the diameter: ${nowrap(`${html(m.squared)} ÷ ${A} = <b>${html(m.rest)}</b>.`)}`,
   };
   return {
     art: art + rest,
-    caption: `The diameter is the rest and the arrow together: ${nowrap(`${html(m.rest)} + ${A} = <b>${html(m.diameter)}</b>.`)} You can check it. The radius is ${html(div(m.diameter, 2))}, and less the arrow it is ${html(t.upright)}. Their squares are ${html(mul(t.radius, t.radius))} and ${html(mul(t.upright, t.upright))}, and they differ by ${html(m.squared)}.`,
+    caption: `<b>Add the arrow.</b> Diameter = ${nowrap(`${html(m.rest)} + ${A} = <b>${html(m.diameter)}</b>.`)} Check: radius ${html(div(m.diameter, 2))} and ${html(t.upright)} have squares ${html(mul(t.radius, t.radius))} and ${html(mul(t.upright, t.upright))}, differing by ${html(m.squared)}.`,
   };
 }

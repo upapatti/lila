@@ -17,18 +17,31 @@ const longs = mul(2, f.longSlant), shadows = mul(2, f.long);
 ---
 <Page theme="dusk" heading="Two shadows" title="Two shadows · Līlāvatī" description="Two shadows of one stick differ by 19 fingers, and their slanting lines by 13. Slide them into place, and see why the rule finds them.">
   <Dusk slot="scene" />
-  <div class="problem">
-    <p>A stick of 12 fingers has two shadows, which differ by 19. The slanting lines from its top to their tips differ by 13. Whoever can tell the shadows, says Bhāskara, knows all of algebra as well as arithmetic.</p>
+  <div class="problem" id="entry-239">
+    <p>An upright shadow stick (gnomon) 12 fingers tall casts two shadows that differ by 19 fingers. The slanting lines from its top to their tips differ by 13. Find both shadows—Bhāskara says whoever can knows all of algebra and arithmetic.</p>
   </div>
+  <p class="goal">Your goal: Slide both shadow tips together until the slanting lines differ by 13 fingers.</p>
   <TwoShadows />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 239, retold from Colebrooke’s 1817 translation. Think of one lamp put at two distances, as John Taylor’s translation of 1816 explains.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 239. Retold from Colebrooke (1817). · <a href={link('/book/11#entry-239')}>From the book: Chapter 11, entry 239 →</a></p>
 
-  <p>Sliding finds the place. To find it without sliding, leave the stick out at first.</p>
+  <h2>Finding the shadows without sliding</h2>
+  <p>Sliding finds the answer by trial. To calculate it directly, leave the stick height free at first.</p>
   <TwoShadowsStick />
 
-  <p><strong>The rule</strong> is entry 238. Square both differences, and take the smaller square from the larger. Divide 576 by what is left, and add 1. Take the square root, and multiply it by the difference of the slanting lines. Add the difference of the shadows to this product, and also take it away. Half of each result is a shadow.</p>
+  <details>
+    <summary>Read Bhāskara’s rule without playing (entry 238)</summary>
+    <ol class="rule-steps">
+      <li><strong>Subtract the squared differences:</strong> 19² − 13² = {text(r.between)}.</li>
+      <li><strong>Divide 576 and add 1:</strong> divide 576 (twice the 12-finger stick, squared) by {text(r.between)} ({text(r.quotient)}), then add 1 ({text(r.more)}).</li>
+      <li><strong>Take the root and multiply:</strong> √{text(r.more)} = {text(f.root)}; multiply by the ray difference 13 to get {text(f.sum)} (the sum of the shadows).</li>
+      <li><strong>Find both shadows:</strong> add 19 and divide by 2 for the long shadow ({text(f.long)}); subtract 19 from {text(f.sum)} and divide by 2 for the short shadow ({text(f.short)}).</li>
+    </ol>
+  </details>
 
-  <p><strong>Why it works.</strong> Both triangles share the stick, so there are as many 13s in the two shadows as 19s in the two lines. The larger that number, the taller the stick, and the root finds the one number for a stick of 12. The equal products behind this are in Gaṇeśa’s note to entry 238. Counting in 13s and 19s, and the growing stick, are ours.</p>
+  <h2>Why it works</h2>
+  <p>Both right triangles share the same stick, so their squared lines and squared shadows differ by the same amount. That forces the two shadows to hold as many 13s as the two lines hold 19s.</p>
+  <p>Increasing that shared count makes the stick taller. The square-root step finds the exact count that gives a stick of 12 fingers.</p>
+  <p class="credit">Equal-products idea: commentator Gaṇeśa (1545); counting in 13s and 19s and the growing stick are ours—see Sources below.</p>
 
   <details>
     <summary>The solution in words</summary>

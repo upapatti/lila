@@ -97,16 +97,19 @@ export const shadowsOf = (s: State, show = text) => { const p = lengths(s); retu
 export const spokenShadows = (s: State) => shadowsOf(s, aloud);
 
 export const goal = ({ set }: State) => `Slide the two tips until the slanting lines differ by ${SETS[set]!.slants} fingers.`;
-export function verdict(s: State): { right: boolean; words: string } {
+export function verdict(s: State, idle = false): { right: boolean; words: string; state: 'idle' | 'wrong' | 'right' } {
   const p = lengths(s), { shadows, slants: aim } = SETS[s.set]!, now = side(s);
   if (now === 0) {
     const [long, short] = slants(s, html);
-    return { right: true, words: `Right: the shadows are <b>${html(p.short)}</b> and <b>${html(p.long)}</b>. The slanting lines are ${short} and ${long}, and differ by exactly ${aim}. Only this place will do: farther out they differ by more, closer in by less.` };
+    return { right: true, state: 'right', words: `✓ Right: the shadows are <b>${html(p.short)}</b> and <b>${html(p.long)}</b>. The slanting lines are ${short} and ${long}, and differ by exactly ${aim}. Only this place will do: farther out they differ by more, closer in by less.` };
+  }
+  if (idle) {
+    return { right: false, state: 'idle', words: `Starting at shadows ${html(p.short)} and ${html(p.long)}, the slanting lines differ by <b>${gapOf(s, html)}</b>. Slide the tips until they differ by ${aim}.` };
   }
   const why = now > 0
     ? `That is too much. Slide <b>left</b>, nearer the stick. Farther out the lines lie flatter, and their difference comes closer to that of the shadows, ${shadows}.`
     : `That is too little. Slide <b>right</b>, away from the stick. There the lines lie flatter, and their difference comes closer to that of the shadows, ${shadows}.`;
-  return { right: false, words: `The slanting lines differ by <b>${gapOf(s, html)}</b>. ${why}` };
+  return { right: false, state: 'wrong', words: `The slanting lines differ by <b>${gapOf(s, html)}</b>. ${why}` };
 }
 
 // The second piece: the stick is left out at first. Any number of 13s for both shadows, with as many 19s for both lines, keeps the two differences.
@@ -164,15 +167,15 @@ export function standGoal(s: Stand): string {
 }
 export const ask = ({ set }: Stand) => `Shadows and lines all get longer, but ${SETS[set]!.shadows} and ${SETS[set]!.slants} stay. What does the stick do?`;
 export const manyOf = ({ set }: Stand) => `How many ${SETS[set]!.slants}s and ${SETS[set]!.shadows}s:`;
-export function standVerdict(s: Stand): { right: boolean; words: string } {
+export function standVerdict(s: Stand): { right: boolean; words: string; state: 'idle' | 'wrong' | 'right' } {
   const { shadows: D, slants: H } = SETS[s.set]!, now = against12(s), p = pairOf(s);
-  if (s.guess === null) return { right: false, words: 'Take a guess. One try, right or wrong, opens the slider.' };
+  if (s.guess === null) return { right: false, state: 'idle', words: 'Take a guess. One try, right or wrong, opens the slider.' };
   if (!s.slid) {
     const right = s.guess === 0;
-    return { right, words: `${right ? 'Yes, it must grow.' : 'No, it must grow.'} For every ${H} that the shadows gain, the lines gain ${D}. Lines that outgrow their shadows need a taller stick. Slide and see.` };
+    return { right, state: right ? 'right' : 'wrong', words: `${right ? '✓ Yes, it must grow.' : 'No, it must grow.'} For every ${H} that the shadows gain, the lines gain ${D}. Lines that outgrow their shadows need a taller stick. Slide and see.` };
   }
-  if (now === 0) return { right: true, words: `Right: only <b>${numberOf(s)}</b> gives a stick of ${STICK}. So the shadows together are ${nowrap(`${numberOf(s)} × ${H} = ${text(p.sum)}`)}. They differ by ${D}, so they are <b>${html(p.short)}</b> and <b>${html(p.long)}</b>.` };
-  return { right: false, words: `The stick is <b>${stickOf(s)}</b>: too ${now < 0 ? 'short. Slide <b>right</b>' : 'tall. Slide <b>left</b>'}. ${now < 0 ? 'A larger number makes it taller' : 'A smaller number makes it shorter'}, and the differences are still ${D} and ${H}.` };
+  if (now === 0) return { right: true, state: 'right', words: `✓ Right: only <b>${numberOf(s)}</b> gives a stick of ${STICK}. So the shadows together are ${nowrap(`${numberOf(s)} × ${H} = ${text(p.sum)}`)}. They differ by ${D}, so they are <b>${html(p.short)}</b> and <b>${html(p.long)}</b>.` };
+  return { right: false, state: 'wrong', words: `The stick is <b>${stickOf(s)}</b>: too ${now < 0 ? 'short. Slide <b>right</b>' : 'tall. Slide <b>left</b>'}. ${now < 0 ? 'A larger number makes it taller' : 'A smaller number makes it shorter'}, and the differences are still ${D} and ${H}.` };
 }
 
 export const STEPS = 5;

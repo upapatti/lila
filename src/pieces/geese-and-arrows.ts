@@ -3,7 +3,7 @@ import { type Frac, type Num, add, equal, floor, frac, sign, sub, toNumber } fro
 import { solve, trial } from '../maths/geese-and-arrows.ts';
 import { type RootProblem, solve68, swarm68 } from '../maths/root.ts';
 import { type Place, spot } from './scene.ts';
-import { html as stacked, text } from './show.ts';
+import { html as stacked, spoken as spokenNum, text } from './show.ts';
 
 const nowrap = (s: string) => `<span style="white-space:nowrap">${s}</span>`;
 /** Mixed, for counting rows: 3 1/2. */
@@ -37,7 +37,8 @@ export interface Problem {
 export const problems: readonly Problem[] = [
   {
     entry: 64, button: 'Geese on the lake', rule: { given: 2, coefficient: frac(7, 2), kind: 'subtracted' },
-    story: '', goal: 'Stand the geese in a square, and one row is the square root of the flock. 3½ rows walk ashore. Change the flock until only 2 stay in the water.',
+    story: 'A flock of geese is playing in the water. Three and a half times the square root of the flock grow tired and walk ashore. One pair stays in the water. How many geese are in the flock?',
+    goal: 'One row is the square root of the flock, and 3½ rows walk ashore. Adjust the flock until 2 stay in the water.',
     whole: 'The flock', unit: 'geese', low: 2, high: 8, start: 6, cell: 27,
     bands: [
       { part: 'result', art: 'swim', fill: WATER, rows: 5, words: ['stay in the water'] },
@@ -46,8 +47,8 @@ export const problems: readonly Problem[] = [
   },
   {
     entry: 66, button: 'Geese and a cloud', rule: { given: 6, coefficient: 10, fraction: frac(1, 8), kind: 'subtracted' },
-    story: 'A cloud comes near. Ten times the square root of a flock of geese leave for Lake Mānasa, and an eighth of the flock goes to a forest. Three pairs are left playing among the lotuses. How many geese are in the flock?',
-    goal: 'Change the flock until only 6 geese stay in the water.',
+    story: 'A cloud nears. Ten times the square root of a flock of geese leave for Lake Mānasa, and an eighth fly to a forest. Three pairs stay playing among the lotuses. How many geese are in the flock?',
+    goal: 'Adjust the flock until 6 geese stay in the water.',
     whole: 'The flock', unit: 'geese', low: 8, high: 16, start: 16, cell: 15.2,
     bands: [
       { part: 'roots', art: 'fly', fill: '#d5e4ec', rows: 10, words: ['leave for', 'Lake Mānasa,', '10 rows'] },
@@ -57,31 +58,31 @@ export const problems: readonly Problem[] = [
   },
   {
     entry: 67, button: 'Arjuna’s arrows', rule: { given: 10, coefficient: 4, fraction: frac(1, 2), kind: 'subtracted' },
-    story: 'In battle, Arjuna shoots a quiver of arrows at Karṇa. Half of them stop Karṇa’s own arrows. Four times the square root of them kill his horses. Six kill Śalya, his charioteer. Three bring down his umbrella, standard and bow, and one cuts off his head. How many arrows were there?',
-    goal: 'Six, three and one make 10. Change the quiver until just 10 arrows are left for them.',
+    story: 'In the Mahābhārata, Arjuna shoots a quiver of arrows at Karṇa. Half stop Karṇa’s arrows; four times the square root stop his horses; six defeat Śalya, his charioteer; three knock down his umbrella, standard, and bow; and one ends the duel. How many arrows were there?',
+    goal: 'Six, three, and one make 10. Adjust the quiver until 10 arrows are left for them.',
     whole: 'The quiver', unit: 'arrows', low: 4, high: 14, start: 14, cell: 17.4,
     bands: [
       { part: 'share', art: 'arrow', fill: '#f0dbae', rows: 7, words: ['stop Karṇa’s', 'arrows, half', 'of the quiver'] },
-      { part: 'roots', art: 'arrow', fill: '#e6c3a0', rows: 4, words: ['kill the horses,', '4 rows'] },
+      { part: 'roots', art: 'arrow', fill: '#e6c3a0', rows: 4, words: ['stop the horses,', '4 rows'] },
       { part: 'result', art: 'arrow', fill: '#f7ead0', rows: 3, words: ['are left'] },
     ],
   },
   {
     entry: 68, button: 'Bees at night', rule: { given: 1, coefficient: frac(1, 2), fraction: frac(8, 9), kind: 'subtracted' },
-    story: 'The square root of half a swarm of bees has gone to a jasmine shrub, and so have eight ninths of the whole swarm. One male is shut inside a lotus, where its scent drew him at night, and a female buzzes to him from outside. How many bees are there?',
-    goal: 'Half the swarm is a square, so the slider stops only where half has a whole square root. Change the swarm until only 2 bees are left at the lotus.',
+    story: 'The square root of half a swarm of bees and eight ninths of the whole swarm fly to a jasmine shrub. One bee is trapped inside a lotus at night while another buzzes outside. How many bees are there?',
+    goal: 'Half the swarm is a square, so the slider stops where half has a whole square root. Adjust the swarm until only 2 bees are left at the lotus.',
     whole: 'The swarm', unit: 'bees', low: 1, high: 12, start: 9, cell: 0, halfSwarm: true, wants: [2, 9, 20],
   },
   {
     entry: 65, button: 'A root added', rule: { given: 1240, coefficient: 9, kind: 'added' },
-    story: 'A number and nine times its square root make 1240 together. What is the number?',
-    goal: 'The number is a square of tiles. Each strip is one tile wide and as long as the side, so it is the square root. Change the square until all the tiles together are 1240.',
+    story: 'A number plus nine times its square root equals 1240. What is the number?',
+    goal: 'The number is a square of tiles, plus 9 strips as long as its side. Adjust the square until the total is 1240.',
     whole: 'The square', unit: 'tiles', low: 20, high: 36, start: 26, cell: 6.4,
   },
   {
     entry: 69, button: 'A root and a third', rule: { given: 1200, coefficient: 18, fraction: frac(1, 3), kind: 'added' },
-    story: 'A number, a third of it, and eighteen times its square root make 1200 together. What is the number?',
-    goal: 'The number is a square of tiles. A third of it is put on, and then 18 strips as long as its side. Change the square until all the tiles together are 1200.',
+    story: 'A number, a third of it, and eighteen times its square root equal 1200. What is the number?',
+    goal: 'The number is a square of tiles, plus a third and 18 strips. Adjust the square until the total is 1200.',
     whole: 'The square', unit: 'tiles', low: 18, high: 30, start: 27, cell: 6.4,
   },
 ];
@@ -110,29 +111,43 @@ export const spoken = (p: Problem, root: number) => p.halfSwarm
   ? `half the swarm is ${root} rows of ${root}, ${over(swarm68(root).swarm)} ${p.unit} in all`
   : `${root} rows of ${root}, ${over(trial(p.rule, root).number)} ${p.unit}`;
 
-export function guess(p: Problem, root: number, want = 2): { right: boolean; words: string } {
+export function guess(p: Problem, root: number, want = 2, idle = false): { right: boolean; state: 'idle' | 'wrong' | 'right'; words: string } {
+  const st = idle ? 'idle' : 'wrong';
   if (p.halfSwarm) {
     const s = swarm68(root), n = over(s.swarm), short = sign(s.left) < 0, right = equal(s.left, want);
     const cut = s.eightNinths.d === 1n ? '' : ' And no bee can be cut up.';
-    if (right) return { right, words: `That’s it: <b>${n} bees</b>. ${text(s.root)} and ${text(s.eightNinths)} go to the jasmine, and exactly ${want} stay at the lotus.` };
-    if (short) return { right, words: `Too few bees. ${n} is not enough: the jasmine calls for ${mixed(sub(0, s.left))} more than there are.${cut}` };
+    if (right) return { right, state: 'right', words: `✓ Solved! <b>${n} bees</b>. ${text(s.root)} and ${text(s.eightNinths)} go to the jasmine, and exactly ${want} stay at the lotus.` };
+    if (short) return { right, state: st, words: `Too few bees. ${n} is not enough: the jasmine calls for ${mixed(sub(0, s.left))} more than there are.${cut}` };
     const way = sign(sub(s.left, want)) > 0 ? 'Too many' : 'Too few';
-    return { right, words: `${way} bees. ${text(s.root)} and ${text(s.eightNinths)} go to the jasmine, and ${over(s.left) === '0' ? 'none' : mixed(s.left)} stay at the lotus, not ${want}.${cut}` };
+    return { right, state: st, words: `${way} bees. ${text(s.root)} and ${text(s.eightNinths)} go to the jasmine, and ${over(s.left) === '0' ? 'none' : mixed(s.left)} stay at the lotus, not ${want}.${cut}` };
   }
   const t = trial(p.rule, root), right = t.close === 'on', wantText = over(p.rule.given), n = `${over(t.number)} ${p.unit}`;
   const roots = mixed(t.roots), share = mixed(t.share), left = mixed(t.result);
   if (p.rule.kind === 'added') {
     const sum = `${over(t.number)} + ${p.rule.fraction ? `${share} + ` : ''}${roots} = ${left}`;
-    return { right, words: right ? `That’s it. <b>${sum}</b>. The number is <b>${over(t.number)}</b>.` : `${t.close === 'under' ? 'Too few' : 'Too many'} tiles. ${sum}, not ${wantText}.` };
+    return { right, state: right ? 'right' : st, words: right ? `✓ Solved! <b>${sum}</b>. The number is <b>${over(t.number)}</b>.` : `${t.close === 'under' ? 'Too few' : 'Too many'} tiles. ${sum}, not ${wantText}.` };
   }
   const uses: Record<number, string> = {
-    64: `${roots} walk ashore`, 66: `${roots} leave for the lake and ${share} go to the forest`, 67: `${share} stop arrows and ${roots} kill the horses`,
+    64: `${roots} walk ashore`, 66: `${roots} leave for the lake and ${share} go to the forest`, 67: `${share} stop arrows and ${roots} stop the horses`,
   };
   const where = p.entry === 67 ? 'are left' : 'stay in the water';
   const cut = t.whole ? '' : ` And no ${p.unit === 'geese' ? 'goose' : 'arrow'} can be cut up.`;
-  if (right) return { right, words: `That’s it: <b>${n}</b>. ${uses[p.entry]}, and exactly ${wantText} ${where}.` };
-  if (t.short) return { right, words: `Too few ${p.unit}. ${n} are not enough, because ${mixed(add(t.roots, t.share))} should go.${cut}` };
-  return { right, words: `${t.close === 'over' ? 'Too many' : 'Too few'} ${p.unit}. ${uses[p.entry]}, and ${over(t.result) === '0' ? 'none' : left} ${where}, not ${wantText}.${cut}` };
+  if (right) return { right, state: 'right', words: `✓ Solved! <b>${n}</b>. ${uses[p.entry]}, and exactly ${wantText} ${where}.` };
+  if (t.short) return { right, state: st, words: `Too few ${p.unit}. ${n} are not enough, because ${mixed(add(t.roots, t.share))} should go.${cut}` };
+  return { right, state: st, words: `${t.close === 'over' ? 'Too many' : 'Too few'} ${p.unit}. ${uses[p.entry]}, and ${over(t.result) === '0' ? 'none' : left} ${where}, not ${wantText}.${cut}` };
+}
+
+/** Screen-reader summary of the scene, without Unicode fractions. */
+export function spokenScene(p: Problem, root: number, want = 2): string {
+  if (p.halfSwarm) {
+    const s = swarm68(root);
+    return `Swarm of ${spokenNum(s.swarm)} bees: ${spokenNum(s.root)} and ${spokenNum(s.eightNinths)} on the jasmine, ${sign(s.left) < 0 ? 'none' : spokenNum(s.left)} left at the lotus (target ${want}).`;
+  }
+  const t = trial(p.rule, root);
+  if (p.rule.kind === 'added') {
+    return `${spokenNum(t.number)} tiles in the square, total ${spokenNum(t.result)} with strips (target ${spokenNum(p.rule.given)}).`;
+  }
+  return `${spokenNum(t.number)} ${p.unit} in rows of ${root}: ${spokenNum(t.roots)} in root rows${p.rule.fraction ? `, ${spokenNum(t.share)} in fraction share` : ''}, ${t.short ? 'none' : spokenNum(t.result)} left (target ${spokenNum(p.rule.given)}).`;
 }
 
 /** `count` things in rows of `row`, of which only `real` are there. The others are drawn as dashed rings. */
@@ -264,23 +279,23 @@ function halfSwarmMethod(want: number) {
         + tick(y + left / 2, 28) + label(x + S + 13, 32, `${over(s.given)} left`, { anchor: 'start', size: 13 })
         + tick(y + left + taken / 2, 46) + label(x + S + 13, 50, `${over(s.coefficient)} row`, { anchor: 'start', size: 13 })
         + beside(y + S - share / 2 + 5, over(f)),
-      caption: `The root is of <em>half</em> the swarm, so work with half. Halve the one root to ${top(s.coefficient)} and the ${want} left to ${top(s.given)}; ${top(f)} stays ${top(f)}. Set aside ${top(f)}: the remaining ${top(s.unity)} is ${top(s.coefficient)} row and ${top(s.given)} more. Divide both by ${top(s.unity)}, and half the swarm is <b>${a} rows and ${b} more</b>.`,
+      caption: `<b>Work with half the swarm.</b> Halve the root (${top(s.coefficient)}) and ${want} left (${top(s.given)}). Set aside ${top(f)}; dividing the leftover ${top(s.unity)} gives <b>${a} rows and ${b} more</b>.`,
     },
     {
       art: row + box(x, y + strip, S, S - strip, solid(SAND)) + box(x, y, S, strip, solid(WATER)) + beside(y + strip / 2 + 5, `${over(s.dividedGiven)} left`) + label(x + S / 2, y + strip + (S - strip) / 2 + 5, `${over(s.dividedCoefficient)} rows`),
-      caption: `So take ${a} rows away from the square that is half the swarm, which leaves ${b}.`,
+      caption: `<b>Remove ${a} rows.</b> Taking ${a} rows from the half-swarm square leaves ${b}.`,
     },
     {
       art: row + inner + strips + cross + widths + label(x + rest + w / 2, y + rest + w / 2 + 5, 'both', { size: cSize }),
-      caption: `Take them in two equal strips instead, one from the bottom and one from the side, each ${half} wide. A column is as long as a row, so that is still ${a} rows. But the strips cross, and the corner belongs to both.`,
+      caption: `<b>Split into two strips.</b> Take one strip from the bottom and one from the side, each ${half} wide. They cross at the corner.`,
     },
     {
       art: row + inner + strips + cross + label(x + rest / 2, y + rest / 2 + 6, over(s.sum), { size: 18 }) + label(x + rest + w / 2, y + rest + w / 2 + 5, over(s.halfSquared), { size: cSize }) + label(x + rest / 2, y + rest / 2 + 26, `side ${over(s.rootOfSum)}`, { size: 14 }),
-      caption: `The strips overlap in the corner, ${half} × ${half} = ${corner}. So together they take away one corner less than ${a} rows, and one corner more is left: ${b} + ${corner} = <b>${sum}</b>. That is the small square, and its side is the square root, <b>${side}</b>.`,
+      caption: `<b>Add the overlap corner.</b> Corner = ${half} × ${half} = ${corner}. Inner square: ${b} + ${corner} = <b>${sum}</b>, side <b>${side}</b>.`,
     },
     {
       art: row + box(x, y, S, S, solid('#d3e8c0')) + rows(s.halfSwarm, s.halfSwarm, n, x, y, c, 'bee20') + `<path d="M${n1(x + rest)} ${y}V${y + S}M${x} ${n1(y + rest)}H${x + S}" stroke="var(--mark)" stroke-width="2" stroke-dasharray="5 4"/>` + beside(y + rest / 2 + 5, over(s.rootOfSum)) + beside(y + rest + w / 2 + 5, over(s.half)),
-      caption: `Put one strip’s width back: ${side} + ${half} = ${root}. Half the swarm is ${root} × ${root} = ${over(s.halfSwarm)}. Double it, and the whole swarm is <b>${over(s.swarm)} bees</b>.`,
+      caption: `<b>Rebuild and double.</b> Side = ${side} + ${half} = ${root}, so half is ${root} × ${root} = ${over(s.halfSwarm)}. Double it: <b>${over(s.swarm)} bees</b>.`,
     },
   ];
 }
@@ -296,29 +311,29 @@ function takenOff(p: Problem) {
     out.push({
       art: row + box(x, y, S, left, solid(WATER)) + box(x, y + left, S, taken, solid(SAND)) + box(x, y + S - share, S, share, solid(GREEN))
         + beside(y + left / 2 + 5, `${over(p.rule.given)} left`) + beside(y + left + taken / 2 + 5, `${over(p.rule.coefficient)} rows`) + beside(y + S - share / 2 + 5, `${over(fraction)}`),
-      caption: `The ${flock} is a square, and its side is one row, the root. Set aside ${f} of it. The other ${top(s.unity)} is ${over(p.rule.coefficient)} rows and ${given} more. Divide both by ${top(s.unity)}, and the whole ${flock} is <b>${a} rows and ${b} more</b>.`,
+      caption: `<b>Clear the fraction.</b> Set aside ${f}; the remaining ${top(s.unity)} holds ${over(p.rule.coefficient)} rows and ${given}. Divide by ${top(s.unity)}: the whole ${flock} is <b>${a} rows and ${b} more</b>.`,
     });
   }
   const strip = toNumber(s.dividedGiven) / toNumber(s.root) * k;
   out.push({
     art: row + box(x, y + strip, S, S - strip, solid(SAND)) + box(x, y, S, strip, solid(WATER)) + beside(y + strip / 2 + 5, `${over(s.dividedGiven)} left`) + label(x + S / 2, y + strip + (S - strip) / 2 + 5, `${over(s.dividedCoefficient)} rows`),
-    caption: fraction ? `So take ${a} rows away from the whole square, which leaves ${b}.`
-      : `The flock is a square. Its side is one row, and that is the root we want. Take away ${a} rows, and ${b} ${unit} are left.`,
+    caption: fraction ? `<b>Remove ${a} rows.</b> Taking ${a} rows from the whole square leaves ${b}.`
+      : `<b>Draw the square.</b> One row is the root. Take away ${a} rows, and ${b} ${unit} are left.`,
   });
   const strips = box(x + rest, y, w, S, solid(SAND)) + box(x, y + rest, S, w, solid(SAND));
   const cross = box(x + rest, y + rest, w, w, solid(CLAY)), inner = box(x, y, rest, rest, solid(WATER));
   const widths = label(x + rest + w / 2, y + rest / 2 + 5, over(s.half)) + label(x + rest / 2, y + rest + w / 2 + 5, over(s.half));
   out.push({
     art: row + inner + strips + cross + widths + label(x + rest + w / 2, y + rest + w / 2 + 5, 'both'),
-    caption: `Take them in two equal strips instead, one from the bottom and one from the side, each ${half} wide. A column is as long as a row, so that is still ${a} rows. But the strips cross, and the corner belongs to both.`,
+    caption: `<b>Split into two strips.</b> Take one strip from the bottom and one from the side, each ${half} wide. They cross at the corner.`,
   }, {
     art: row + inner + strips + cross + label(x + rest / 2, y + rest / 2 + 6, over(s.sum), { size: 18 }) + label(x + rest + w / 2, y + rest + w / 2 + 5, over(s.halfSquared)) + label(x + rest / 2, y + rest / 2 + 26, `side ${over(s.rootOfSum)}`, { size: 14 }),
-    caption: `The strips overlap in the corner, ${half} × ${half} = ${corner}. So together they take away one corner less than ${a} rows, and one corner more is left: ${b} + ${corner} = <b>${sum}</b>. That is the small square, and its side is the square root, <b>${side}</b>.`,
+    caption: `<b>Add the overlap corner.</b> Corner = ${half} × ${half} = ${corner}. Inner square: ${b} + ${corner} = <b>${sum}</b>, side <b>${side}</b>.`,
   });
   const n = Number(s.root.n), c = S / n;
   out.push({
     art: row + box(x, y, S, S, solid(p.bands![0]!.fill)) + rows(s.answer, s.answer, n, x, y, Math.round(c * 1000) / 1000, p.bands![0]!.art) + `<path d="M${n1(x + rest)} ${y}V${y + S}M${x} ${n1(y + rest)}H${x + S}" stroke="var(--mark)" stroke-width="2" stroke-dasharray="5 4"/>` + beside(y + rest / 2 + 5, over(s.rootOfSum)) + beside(y + rest + w / 2 + 5, over(s.half)),
-    caption: `Put one strip’s width back: ${side} + ${half} = ${root}. One row is ${root}, so the ${flock} is ${root} × ${root} = <b>${over(s.answer)} ${unit}</b>.${toNumber(s.root) === toNumber(p.rule.given) ? ` It is only by chance that ${root} were also left.` : ''}${fraction ? '' : ` ${over(t.roots)} walk ashore and ${given} stay.`}`,
+    caption: `<b>Put one strip back.</b> Side = ${side} + ${half} = ${root}, so the ${flock} is ${root} × ${root} = <b>${over(s.answer)} ${unit}</b>.${toNumber(s.root) === toNumber(p.rule.given) ? ` (${root} matching the leftover is coincidence.)` : ''}`,
   });
   return out;
 }
@@ -331,23 +346,23 @@ function putOn(p: Problem) {
   const out: { art: string; caption: string }[] = [];
   if (fraction) out.push({
     art: across + square + name + box(x + R, y, extra * k, R, solid(GREEN)) + label(x + R + (extra * k) / 2, y + R / 2 + 5, over(fraction)) + box(x + R + extra * k, y, a0 * k, R, solid(CLAY)) + label(x + R + (extra + a0 / 2) * k, 17, `${a0} strips`) + label(x, y + R + 24, `${over(p.rule.given)} in all`, { anchor: 'start' }),
-    caption: `The number is a square, and its side is the root. With a third more, it is ${top(s.unity)} of itself. Add ${a0} strips, and it all makes ${total}. Divide both by ${top(s.unity)}: the number itself and <b>${a} strips</b> make <b>${b}</b>.`,
+    caption: `<b>Clear the third.</b> With a third added, the square is ${top(s.unity)} of itself. Divide everything by ${top(s.unity)}: the square and <b>${a} strips</b> make <b>${b}</b>.`,
   });
   out.push({
     art: across + square + name + box(x + R, y, 2 * w, R, solid(CLAY)) + label(x + R + w, 17, `${over(s.dividedCoefficient)} strips`) + label(x, y + R + 24, `${over(s.dividedGiven)} in all`, { anchor: 'start' }),
-    caption: fraction ? `So the square and ${a} strips, each 1 wide and as long as its side, make ${b}.` : `The number is a square, and its side is the root we want. Put ${a} strips beside it, each 1 wide and as long as the side. Together they make ${b}.`,
+    caption: fraction ? `<b>Set up the strips.</b> The square plus ${a} strips make ${b}.` : `<b>Set up the strips.</b> The square plus ${a} strips as long as its side make ${b}.`,
   });
   const strips = box(x + R, y, w, R, solid(CLAY)) + box(x, y + R, R, w, solid(CLAY)) + label(x + R + w / 2, y + R / 2 + 5, over(s.half)) + label(x + R / 2, y + R + w / 2 + 5, over(s.half));
   const beside = (words: string) => label(x + R + w + 10, y + R / 2 + 5, words, { anchor: 'start', size: 14 });
   out.push({
     art: across + square + name + strips + box(x + R, y + R, w, w, empty),
-    caption: `Move half of the strips to the bottom. Now there are two bands, each ${half} wide. Together it still makes ${b}, and it is nearly a bigger square. Only the corner is missing.`,
+    caption: `<b>Split the strips.</b> Move half to the bottom so two bands of width ${half} frame the square, leaving one empty corner.`,
   }, {
     art: across + square + name + strips + box(x + R, y + R, w, w, solid(GREEN)) + beside(`side ${over(s.rootOfSum)}`) + label(x + R + w + 10, y + R + w / 2 + 5, `+ ${over(s.halfSquared)}`, { anchor: 'start', size: 14 }),
-    caption: `Fill the corner: ${half} × ${half} = ${corner}. The bigger square is ${b} + ${corner} = <b>${sum}</b>. Its side is the square root of that, <b>${side}</b>.`,
+    caption: `<b>Fill the corner.</b> Corner = ${half} × ${half} = ${corner}. Total square: ${b} + ${corner} = <b>${sum}</b>, side <b>${side}</b>.`,
   }, {
     art: label(x + R / 2, 17, root) + square + lines(x, y, r, r, k) + label(x + R / 2, y + R / 2 + 6, over(s.answer), { size: 18 }) + box(x + R, y, w, R, empty) + box(x, y + R, R + w, w, empty),
-    caption: `Take one band’s width off again: ${side} − ${half} = ${root}. That is the root, so the number is ${root} × ${root} = <b>${over(s.answer)}</b>.`,
+    caption: `<b>Subtract one band.</b> Side = ${side} − ${half} = ${root}, so the number is ${root} × ${root} = <b>${over(s.answer)}</b>.`,
   });
   return out;
 }

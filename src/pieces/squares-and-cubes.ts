@@ -97,11 +97,15 @@ export function sideAt(n: number, x: number): number {
   return Math.min(max, Math.max(min, Math.round((x - left) / u)));
 }
 
-export function guess(n: number, side: number): { right: boolean; words: string } {
-  const p = pour(n, side), r = rule(n)!;
-  if (p.over) return { right: false, words: 'Too small. The frame is full, and the cubes above it, outlined in red, are left over.' };
-  if (p.empty) return { right: false, words: 'Too large. Every small cube is used, and the white places at the top are still empty.' };
-  return { right: true, words: `It fits: ${sum(`${side} × ${side} = <b>${r.cubes}</b>`)} small cubes. Sorted by colour, each cube is an L round the smaller ones, as wide as the cube itself. So the side is as long as all the cubes in a row: ${sum(`${addUp(n)} = ${r.sum}`)}.` };
+export function guess(n: number, side: number, idle = false): { right: boolean; state: 'idle' | 'wrong' | 'right'; words: string } {
+  const p = pour(n, side), r = rule(n)!, st = idle ? 'idle' : 'wrong';
+  if (p.over) return { right: false, state: st, words: 'Too small. The frame is full, and the cubes above it, outlined in red, are left over.' };
+  if (p.empty) return { right: false, state: st, words: 'Too large. Every small cube is used, and the white places at the top are still empty.' };
+  return { right: true, state: 'right', words: `✓ Solved! It fits: ${sum(`${side} × ${side} = <b>${r.cubes}</b>`)} small cubes. Sorted by colour, each cube is an L round the smaller ones, as wide as the cube itself. So the side is as long as all the cubes in a row: ${sum(`${addUp(n)} = ${r.sum}`)}.` };
+}
+export function spokenFrame(n: number, side: number): string {
+  const p = pour(n, side);
+  return `Cubes 1 to ${n} poured into a ${side} by ${side} square frame: ${p.over ? 'cubes overflow the top' : p.empty ? 'empty spaces remain at the top' : 'exact fit'}.`;
 }
 
 // ---- Cube by cube ----
@@ -181,7 +185,7 @@ export function squares(step: number): { art: string; caption: string } {
     art += label(200, 46, `${upTo(n).map((i) => (i + 1) ** 2).join(' + ')} = ?`, 15);
     art += label(x0 + 44, y0 + 58, 'one set') + label(x0 + 44, y1 - 46, 'another');
     art += label(right, y0 + (n / 2) * u + 5, n) + label(right, y0 + (n + 0.5) * u + 5, 1) + label(right, y1 - (n / 2) * u + 5, n);
-    return { art, caption: `Lay the squares of 1 to ${n} in a row, and a second set facing them. Where the two squares of ${n} meet, leave one place between. The oblong is then ${sum(`${n} + 1 + ${n} = <b>${across}</b>`)} across: twice the last number, plus 1.` };
+    return { art, caption: `<b>Frame two sets of squares.</b> Lay squares 1 to ${n} facing another set with 1 space between the ${n}-squares: height is ${sum(`${n} + 1 + ${n} = <b>${across}</b>`)} (twice the last number plus 1).` };
   }
   art += label(right, y0 + (across / 2) * u + 5, across);
   if (step === 1) {
@@ -190,8 +194,8 @@ export function squares(step: number): { art: string; caption: string } {
     art += grid(a, top, SHOWN, SHOWN, k);
     art += `<path d="M168 ${top + 28}h22m-7-6 7 6-7 6" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
     for (const i of upTo(SHOWN)) art += box(b, top + i * k, (2 * i + 1) * k, k, `fill="${colour(SHOWN)}" stroke="${INK}" stroke-width="2"`) + grid(b, top + i * k, 2 * i + 1, 1, k) + label(b + (2 * i + 1) * k + 11, top + i * k + 11.5, 2 * i + 1, 13);
-    return { art, caption: `Cut each square of a third set into strips of 1, 3, 5 and so on, as the square of ${SHOWN} shows. The gap needs one strip of 17, two of 15, three of 13, down to nine of 1. That is just what the ${n} squares give: only the square of 9 has a strip of 17, only 9 and 8 have one of 15, and so on. So the gap is filled exactly.` };
+    return { art, caption: `<b>Fill the gap with a third set.</b> Slice each square into odd strips (1, 3, 5, …, as square ${SHOWN} shows): 1 strip of 17, 2 of 15, down to 9 of 1 fill the gap exactly.` };
   }
   art += label(200, 46, `${across} ÷ 3 × ${long} = ${r.squares}`, 17) + label(mid, y1 + 19, `${addUp(n)} = ${long}`);
-  return { art, caption: `The oblong now holds three equal sets, so one set is a third of it. A third of ${across} is ${sum(`${across} ÷ 3 = <b>${html(r.third)}</b>`)}. The length is the sum of 1 to ${n}, which is ${long}. So the squares add up to ${sum(`${html(r.third)} × ${long} = <b>${r.squares}</b>`)}.` };
+  return { art, caption: `<b>Take one third of the rectangle.</b> A third of ${across} is ${sum(`${across} ÷ 3 = <b>${html(r.third)}</b>`)}. Width is the sum of 1 to ${n}, which is ${long}, so one set totals ${sum(`${html(r.third)} × ${long} = <b>${r.squares}</b>`)}.` };
 }

@@ -48,29 +48,29 @@ export function status(q: Question, m: Made): string {
   return `<b>${now}.</b> A new rhythm. You have found ${n}${q === 'three' ? ' with three long' : ''}.`;
 }
 
-export const PROMPT = { right: false, words: 'Type your guess and press Check. You don’t have to find them all first.' };
-export const NOT_WHOLE = { right: false, words: `Type a whole number from 1 to ${HIGHEST}.` };
+export const PROMPT = { right: false, state: 'idle' as const, words: 'Type your guess and press Check. You don’t have to find them all first.' };
+export const NOT_WHOLE = { right: false, state: 'wrong' as const, words: `Type a whole number from 1 to ${HIGHEST}.` };
 
-export function guess(q: Question, n: number): { right: boolean; words: string } {
+export function guess(q: Question, n: number): { right: boolean; state: 'wrong' | 'right'; words: string } {
   const right = answer(q), g = BigInt(n);
   if (q === 'any') {
-    if (g === right) return { right: true, words: `Yes, <b>${right}</b>. Each syllable is long or short, so each one doubles the number: ${Array.from({ length: SYLLABLES }, (_, i) => every(i + 1)).join(', ')}.` };
+    if (g === right) return { right: true, state: 'right', words: `✓ Solved! Yes, <b>${right}</b>. Each syllable is long or short, so each one doubles the number: ${Array.from({ length: SYLLABLES }, (_, i) => every(i + 1)).join(', ')}.` };
     const other = Array.from({ length: 12 }, (_, i) => i + 1).find((k) => every(k) === g);
-    if (other) return { right: false, words: `Too ${g < right ? 'few' : 'many'}. ${n} is the number for a line of ${other === 1 ? 'one syllable' : `${other} syllables`}. This line has six.` };
-    if (n === SYLLABLES + 1) return { right: false, words: `Too few. ${n} counts how many are long, from none to six. It matters which ones are long, too.` };
-    if (n === 2 * SYLLABLES) return { right: false, words: `Too few. ${n} is 2 for each syllable, added up. But either sort of first syllable can go with either sort of second.` };
-    if (n === SYLLABLES ** 2) return { right: false, words: `Too few. ${n} is 6 × 6, but each syllable has only two choices.` };
-    if (g === right - 1n) return { right: false, words: 'Only one too few. Did you leave out the line with all six short, or all six long?' };
-    return { right: false, words: g < right ? `${n} is too few. Look at the first two syllables alone. How many rhythms do they have? And the first three?` : `${n} is too many. A line of one syllable has only 2 rhythms. How many are there with a second syllable?` };
+    if (other) return { right: false, state: 'wrong', words: `Too ${g < right ? 'few' : 'many'}. ${n} is the number for a line of ${other === 1 ? 'one syllable' : `${other} syllables`}. This line has six.` };
+    if (n === SYLLABLES + 1) return { right: false, state: 'wrong', words: `Too few. ${n} counts how many are long, from none to six. It matters which ones are long, too.` };
+    if (n === 2 * SYLLABLES) return { right: false, state: 'wrong', words: `Too few. ${n} is 2 for each syllable, added up. But either sort of first syllable can go with either sort of second.` };
+    if (n === SYLLABLES ** 2) return { right: false, state: 'wrong', words: `Too few. ${n} is 6 × 6, but each syllable has only two choices.` };
+    if (g === right - 1n) return { right: false, state: 'wrong', words: 'Only one too few. Did you leave out the line with all six short, or all six long?' };
+    return { right: false, state: 'wrong', words: g < right ? `${n} is too few. Look at the first two syllables alone. How many rhythms do they have? And the first three?` : `${n} is too many. A line of one syllable has only 2 rhythms. How many are there with a second syllable?` };
   }
   const steps = run(SYLLABLES, THREE)!, line = sum(steps.map((s) => s.left).join(' × ')), ordered = steps.reduce((p, s) => p * s.left, 1), orders = BigInt(ordered) / right;
-  if (g === right) return { right: true, words: `Yes, <b>${right}</b>. ${line} = ${ordered} picks the long ones in order. The same three can be picked in ${orders} orders, so divide: ${sum(`${ordered} ÷ ${orders} = ${right}`)}.` };
-  if (n === ordered) return { right: false, words: `Too many. ${n} is ${line}, which picks the long ones one after another. The same three, picked in another order, give the same rhythm.` };
+  if (g === right) return { right: true, state: 'right', words: `✓ Solved! Yes, <b>${right}</b>. ${line} = ${ordered} picks the long ones in order. The same three can be picked in ${orders} orders, so divide: ${sum(`${ordered} ÷ ${orders} = ${right}`)}.` };
+  if (n === ordered) return { right: false, state: 'wrong', words: `Too many. ${n} is ${line}, which picks the long ones one after another. The same three, picked in another order, give the same rhythm.` };
   const same = byLong(SYLLABLES)!.map((w, k) => (w === g ? k : -1)).filter((k) => k >= 0);
-  if (same.length) return { right: false, words: `Too few. ${n} is the number with ${same.map(word).join(' long, and also with ')} long.` };
-  if (g * 2n === right) return { right: false, words: `Too few. ${n} is the number with three long when the first syllable is one of them. It can also be short.` };
-  if (g * 2n === every(SYLLABLES)) return { right: false, words: `Too many. ${n} is half of all the rhythms. Three is half of six, but many rhythms have more long than short, or fewer.` };
-  return { right: false, words: g < right ? `${n} is too few. Leave the first syllable long, and see how many ways there are to place the other two.` : `${n} is too many. Did you count the same three long syllables more than once, picked in another order?` };
+  if (same.length) return { right: false, state: 'wrong', words: `Too few. ${n} is the number with ${same.map(word).join(' long, and also with ')} long.` };
+  if (g * 2n === right) return { right: false, state: 'wrong', words: `Too few. ${n} is the number with three long when the first syllable is one of them. It can also be short.` };
+  if (g * 2n === every(SYLLABLES)) return { right: false, state: 'wrong', words: `Too many. ${n} is half of all the rhythms. Three is half of six, but many rhythms have more long than short, or fewer.` };
+  return { right: false, state: 'wrong', words: g < right ? `${n} is too few. Leave the first syllable long, and see how many ways there are to place the other two.` : `${n} is too many. Did you count the same three long syllables more than once, picked in another order?` };
 }
 
 const INK = '#2d2216', RED = '#8c3320', NEW = '#d9731f', BLUE = '#1b6480', PALE = '#ead9b4', LEAF = '#f6e6c0', FAINT = '#7a6647';

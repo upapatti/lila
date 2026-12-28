@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { type Num, equal, frac, toNumber } from '../maths/fraction.ts';
 import { sidesOf } from '../maths/four-rods.ts';
 import { corners, outside, words } from './drawn.ts';
-import { FALLING, FITS, RIGHT, RISING, ROOM, SIZE, type Point, type Stage, baseOf, follows, goals, guess, heights, judge, method, question, results, rods, slide, sliding, stopAt, table, tip } from './needle.ts';
+import { FALLING, FITS, RIGHT, RISING, ROOM, SIZE, type Point, type Stage, baseOf, follows, goals, guess, heights, judge, method, question, results, rods, sceneSpoken, slide, sliding, stopAt, table, tip } from './needle.ts';
 
 const stops = Array.from({ length: slide.high - slide.low + 1 }, (_, i) => slide.low + i);
 const NOT = /NaN|undefined|Infinity|null/;
@@ -41,9 +41,12 @@ describe('making the small needle', () => {
 
 describe('the height of the whole needle', () => {
   it('one choice is right, the whole number nearest to 6048/17', () => {
+    expect(guess(slide.start)).toMatchObject({ right: false, state: 'idle' });
     expect(RIGHT).toBe(Math.round(6048 / 17));
     expect(heights.filter((h) => judge(h).right)).toEqual([RIGHT]);
-    expect(words(judge(RIGHT).words)).toBe('Yes. 300 is 1 15/17 times 159 3/8. The shape is the same, so the height is 1 15/17 times 189. That is exactly 355 13/17.');
+    expect(judge(RIGHT)).toMatchObject({ right: true, state: 'right' });
+    expect(words(judge(RIGHT).words)).toBe('✓ Yes! 300 is 1 15/17 times 159 3/8. The shape is the same, so the height is 1 15/17 times 189. That is exactly 355 13/17.');
+    expect(sceneSpoken(baseOf(FITS), 'small')).toContain('159 and 3/8');
   });
   it('a wrong choice is what its words say, and doesn’t give the answer', () => {
     expect(heights[0]).toBe(Math.round(189 + 300 - 1275 / 8));

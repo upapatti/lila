@@ -1,7 +1,7 @@
 /** Four hinged rods, entries 161, 162 and 167 to 172: push them for the largest area, then see why four sides don't fix it. */
 import { type Frac, type Num, add, equal, frac, mul, sign, sqrt, sub, toNumber } from '../maths/fraction.ts';
 import { type Rods, type Shape, type Spot, corners, largest, oldRule, pushed, rootsNear, sidesOf } from '../maths/four-rods.ts';
-import { html, text } from './show.ts';
+import { html, spoken, text } from './show.ts';
 
 /** A set of rods. The slider counts how far the left rod leans to the right, in halves, from `low` to `high`. */
 export interface Choice { rods: Rods; name: string; low: number; high: number; /** Never the largest. */ start: number }
@@ -38,20 +38,30 @@ export const fuller = (a: number, b: number, c: Choice) => {
   return sign(sub(size(b), size(a))) > 0 ? b : a;
 };
 
+export function sceneSpoken(at: number, best: number, c: Choice): string {
+  const area = areaOf(shape(at, c), spoken), top = areaOf(shape(best, c), spoken);
+  const pos = at === 0 ? 'stands upright' : `leans ${spoken(lean(Math.abs(at)))} to the ${at > 0 ? 'right' : 'left'}`;
+  return `Four rods (${c.name}). The left rod ${pos}. Area is ${area.exact ? '' : 'about '}${area.number}; largest area found so far is ${top.exact ? '' : 'about '}${top.number}.`;
+}
+
 /** How the push went. `best` is the setting with the most area so far, this one included. */
-export function guess(at: number, best: number, c: Choice): { right: boolean; words: string } {
+export function guess(at: number, best: number, c: Choice, idle = false): { right: boolean; words: string; state: 'idle' | 'wrong' | 'right' } {
   const area = areaOf(shape(at, c)), equalRods = c !== choices[0], rule = oldRule(sidesOf(c.rods))!;
   if (isLargest(at, c)) return {
     right: true,
+    state: 'right',
     words: equalRods
-      ? `The area is exactly <b>${area.number}</b>, the most these rods can hold. They make a square. The old rule gives ${html(rule.area!)} too, but it gives that for every other shape as well.`
-      : `The area is about <b>${area.number}</b>, the most these rods can hold. The old rule says √${html(rule.product)}, also about ${rooted([rule.product]).number}. But it says so for every shape, and all the others hold less.`,
+      ? `✓ The area is exactly <b>${area.number}</b>, the most these rods can hold. They make a square. The old rule gives ${html(rule.area!)} too, but it gives that for every other shape as well.`
+      : `✓ The area is about <b>${area.number}</b>, the most these rods can hold. The old rule says √${html(rule.product)}, also about ${rooted([rule.product]).number}. But it says so for every shape, and all the others hold less.`,
   };
+  if (idle) {
+    return { right: false, state: 'idle', words: `The area starts at ${about(area, 'exactly ')}. No rod can stretch or shrink—push the corner to see if the area can grow.` };
+  }
   const now = !equalRods && at === 0 ? `The figure is now 12 high, as in the book, and the area is exactly <b>${area.number}</b>.` : `The area is ${about(area, 'exactly ')}.`;
   const end = at !== c.low && at !== c.high ? '' : equalRods ? ' The rods are almost folded flat.' : at === c.low ? ' The 9 and the 13 are almost in one line, so this is as far as they go.' : ' The 12 and the 9 are almost in one line. Any further and that corner caves in.';
   const so = best === at ? 'That is the most so far.' : `The most so far is ${about(areaOf(shape(best, c))).replace(/<\/?b>/g, '')}.`;
-  if (isLargest(best, c)) return { right: false, words: `${now}${end} The most these rods can hold is ${about(areaOf(shape(best, c)), 'exactly ').replace(/<\/?b>/g, '')}.` };
-  return { right: false, words: `${now}${end} ${at === c.start && best === at ? 'No rod can stretch or shrink. Can the area?' : `${so} Can it hold more?`}` };
+  if (isLargest(best, c)) return { right: false, state: 'wrong', words: `${now}${end} The most these rods can hold is ${about(areaOf(shape(best, c)), 'exactly ').replace(/<\/?b>/g, '')}.` };
+  return { right: false, state: 'wrong', words: `${now}${end} ${at === c.start && best === at ? 'No rod can stretch or shrink. Can the area?' : `${so} Can it hold more?`}` };
 }
 
 const INK = '#33221a', BASE = '#5b4030', RIGHT = '#2f6e49', TOP = '#2458a0', LEFT = '#a13d14', FIRST = '#8a2f6b', SECOND = '#17697a', GRAIN = '#f2bf55';
@@ -133,7 +143,7 @@ export function method(c: Choice, step: number): { art: string; caption: string 
       + sidesOf(c.rods).map((x, i) => label(160, 54 + i * 25, `${half} − ${text(x)} = ${text(rule.left[i]!)}`, colours[i])).join('')
       + line([60, 142], [260, 142], `stroke="${INK}" stroke-width="1.5"`)
       + label(160, 166, `${rule.left.map((x) => text(x)).join(' × ')} = ${text(rule.product)}`) + label(160, 193, `√${text(rule.product)} ${rule.area ? '=' : '≈'} ${rooted([rule.product], text).number}`);
-    return { art, caption: `The old rule: halve the sum of the sides, take each side from the half, multiply what is left, and take the square root. Here it gives ${oldArea}${rule.area ? '' : `, about ${rooted([rule.product]).number}`}. Only the four sides go in. So it gives the same answer for every shape, and that can’t be right.` };
+    return { art, caption: `The old rule: divide the sum of the sides by 2, subtract each side from that half, multiply what is left, and take the square root. Here it gives ${oldArea}${rule.area ? '' : `, about ${rooted([rule.product]).number}`}. Only the four sides go in. So it gives the same answer for every shape, and that can’t be right.` };
   }
   if (step === 1) {
     const k = equalRods ? 14 : 12.5, x0 = 160 - (toNumber(c.rods.base) * k) / 2, to = ([x, y]: Spot): Point => [x0 + x * k, G - y * k], p = round(c.rods, up).map(to), foot: Point = [p[2]![0], G];
@@ -143,7 +153,7 @@ export function method(c: Choice, step: number): { art: string; caption: string 
         + figure(c.rods, p, 5) + label((p[0]![0] + foot[0]) / 2, G - 70, '108') + label(foot[0] + 20, G - 26, '30');
     return { art, caption: equalRods
       ? `Stand the left rod upright, and equal rods make a square. Its area is ${sum('10 × 10 = <b>100</b>')}. For this one shape the old rule is right.`
-      : `The book gives a height too: 12, so the left rod stands upright. An upright line then cuts the figure into an oblong, ${sum('9 × 12 = 108')}, and a right triangle, ${sum('half of 5 × 12 = 30')}. Together they make <b>138</b>. The old rule says about ${rooted([rule.product]).number}, so it is too large here.` };
+      : `The book gives a height too: 12, so the left rod stands upright. An upright line then cuts the figure into a rectangle, ${sum('9 × 12 = 108')}, and a right triangle, ${sum('half of 5 × 12 = 30')}. Together they make <b>138</b>. The old rule says about ${rooted([rule.product]).number}, so it is too large here.` };
   }
   if (step === 2) {
     const k = equalRods ? 8 : 7.6, one = (s: Shape, x0: number, middle: number) => {

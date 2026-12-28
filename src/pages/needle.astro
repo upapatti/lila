@@ -16,19 +16,32 @@ const polesSum = add(results.poles.left, results.poles.right);
 ---
 <Page theme="court" heading="The needle" title="The needle · Līlāvatī" description="Two sides of a figure meet in a point high above it. Make a small copy whose height you know, and find how high the point is.">
   <Court slot="scene" />
-  <div class="problem">
-    <p>A figure has a base of 300 and sides of 195 and 260. Uprights of 189 and 224 stand under its two top corners. Stretch both sides until they meet in a point, the needle. How high is it?</p>
+  <div class="problem" id="entry-193">
+    <p>A four-sided shape has base 300, sides 195 and 260, and uprights of 189 and 224 under its top corners. Stretch both sides upward until they meet at a point—the <strong>needle</strong>. How high is it?</p>
   </div>
+  <p class="goal">Your goal: Slide the right side inward without turning it until it meets the left corner, then estimate the needle’s height.</p>
 
   <Needle />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entries 193 and 194, retold and shortened from Colebrooke’s 1817 translation. The left side is the 195, as in the book’s figure. He asks for <a href="#crossings">the crossings</a> too.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entries 193–194. Retold from Colebrooke (1817). · <a href={link('/book/6#entry-193')}>From the book: Chapter 6, entry 193 →</a></p>
 
-  <p><strong>The rule</strong> is in entries 198 to 200. The piece of the base between an upright and the corner beside it is called the link. Take one link, multiply it by the other upright, and divide by its own upright. That is the mean. Add the other link, and you have the divisor. The other upright times the base, divided by the divisor, is the needle’s height.</p>
-  <p><strong>Why it works.</strong> The verse says only that all of this is done with the rule of three. The commentator Gaṇeśa fills in the picture. From the top of one side, draw a line parallel to the other side. It cuts off a small needle inside the great one, with the same shape. Its base is the divisor, and its height is an upright that you know already. One proportion does the rest. Sliding the side in is our way to draw his line.</p>
+  <details>
+    <summary>Read Bhāskara’s rule without playing (entries 198–200)</summary>
+    <ol class="rule-steps">
+      <li><strong>Find the links:</strong> each link is the base segment between a corner and its upright’s foot ({text(left.link)} and {text(right.link)}).</li>
+      <li><strong>Find the mean:</strong> multiply one link by the other upright and divide by its own upright ({text(right.link)} × 189 ÷ 224 = {text(tip.mean)}).</li>
+      <li><strong>Find the divisor:</strong> add the other link to that mean ({text(left.link)} + {text(tip.mean)} = {text(tip.divisor)}).</li>
+      <li><strong>Scale to the needle:</strong> multiply that other upright by the base and divide by the divisor (189 × 300 ÷ {text(tip.divisor)} = {text(tip.height)}).</li>
+    </ol>
+  </details>
+
+  <h2>Why it works</h2>
+  <p>Draw a line from the top of one side parallel to the opposite side. It cuts off a miniature needle inside the big one with the exact same shape.</p>
+  <p>Its base is the divisor, and its height is an upright you already know. Scaling its base up to 300 scales its height in the exact same proportion.</p>
+  <p class="credit">Proof idea: the commentator Gaṇeśa (1545); sliding-side figure and round glass are ours—see Sources below.</p>
 
   <h2 id="crossings">Where the lines cross on the way</h2>
-  <p>Bhāskara also gives the top, {rods.top}, and the diagonals, {RISING} and {FALLING}, and asks where the diagonals cross the uprights and each other (entries 193 to 197).</p>
-  <p>Each crossing uses two right triangles of the same shape, just as the needle does. Carry the two diagonals on to upright poles at the ends of the base, and they become <a href={link('/crossing-strings')}>two strings between two poles</a>, which has a rule of its own. The question gives more than it needs: the four sides and one diagonal already fix <a href={link('/two-diagonals')}>the other diagonal and both uprights</a>.</p>
+  <p>Bhāskara also gives top {rods.top} and diagonals {RISING} and {FALLING}, asking where the diagonals cross the uprights and each other (entries 193–197).</p>
+  <p>Each crossing uses similar right triangles, just like the needle. Extending both diagonals to upright poles at the base ends turns them into <a href={link('/crossing-strings/')}>crossing strings</a>. The four sides and one diagonal already fix <a href={link('/two-diagonals/')}>the other diagonal and both uprights</a>.</p>
   <details>
     <summary>The crossing proportions (entries 195–197)</summary>
     <p><strong>Links and complements (195).</strong> The left upright stands {text(left.link)} from its corner, leaving a complement of {text(left.complement)} along the base of {rods.base}. The right upright stands {text(right.link)} from its corner, leaving a complement of {text(right.complement)}.</p>
@@ -37,7 +50,7 @@ const polesSum = add(results.poles.left, results.poles.right);
   </details>
 
   <h2>When there is no needle</h2>
-  <p>If the two sides are parallel, they never meet. The rule shows it too. One side then leans in as much as the other leans out, or both stand straight. Either way the divisor, the mean and the link together, is nothing. Sides that spread apart as they rise have no needle above them either. Bhāskara doesn’t mention this. Chaturveda, writing on Brahmagupta’s book, says that a figure with four equal sides has no needle, and neither has an oblong. The step from there to other figures is ours.</p>
+  <p>Parallel sides never meet, and the rule catches it: the divisor becomes 0. Sides that spread apart upward have no needle above them either. Commentator Chaturveda notes this for rhombuses and rectangles, and it holds for every parallel pair.</p>
   <details>
     <summary>The solution in words</summary>
     <p>The left upright stands {text(left.link)} from its corner, because 195² − 189² = 48². The right one stands {text(right.link)} from its corner, because 260² − 224² = 132². Those are the links.</p>

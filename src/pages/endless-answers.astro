@@ -22,16 +22,28 @@ const none = pulveriser(5, 13, 0) as Solved, sixtyFive = pulveriser(5, 13, 65) a
 ---
 <Page theme="mill" heading="Endless answers" title="Endless answers · Līlāvatī" description="Take something off one side of a true sum, and find what must come off the other. Bhāskara’s way from one answer to all the others.">
   <Mill slot="scene" numbered={true} />
-  <div class="problem">
-    <p>Multiply 17 by a whole number and add 5. The total must divide by 15 with nothing left over. The number {plus.scaled.multiplier} works: 17 × {plus.scaled.multiplier} + 5 = 15 × {plus.scaled.quotient}. Does a smaller one work too?</p>
+  <div class="problem" id="entry-263">
+    <p>Multiply 17 by a whole number and add 5 so the total divides evenly by 15 (remainder 0). The pair {plus.scaled.multiplier} and {plus.scaled.quotient} works: 17 × {plus.scaled.multiplier} + 5 = 15 × {plus.scaled.quotient}. Can a smaller pair work too?</p>
   </div>
+  <p class="goal">Your goal: Click Take 15 off to unbalance the bars, then find what must come off the bottom bar to re-level them.</p>
   <EndlessAnswers />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 263, retold from Colebrooke’s 1817 translation. There it is a worked example. Asking it as a question is our choice.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 263. Retold from Colebrooke (1817). · <a href={link('/book/12#entry-263')}>From the book: Chapter 12, entry 263 →</a></p>
 
-  <p><strong>The rule</strong> is entry 263. Solve the <a href={link('/pulveriser')}>pulveriser</a> once, with only 1 to be added or taken away. The number you multiply by is the multiplier, and the result of the division is the quotient. For any other number, multiply both by it. Then take the divisor off the multiplier and the dividend off the quotient, as often as you can. Entry 258 warns that both must be cut down equally often. Entry 262 goes the other way: add them, equally often, and there is always another answer.</p>
-  <p><strong>Why it works.</strong> Take 15 off the first number, and the left side loses 15 lots of 17. Take 17 off the second, and the right side loses 17 lots of 15. That is the same amount, so the sum stays true, however often you do it. Copies are safe too: five true sums, end to end, are still true.</p>
-  <p>The <cite>Līlāvatī</cite> gives no reason, and nor do the notes to these entries in the 1817 edition. The commentator Kṛṣṇa does, in his notes to the same rules in Bhāskara’s algebra book, the <cite>Vīja-gaṇita</cite>. For the steps, he says that a multiple of the divisor in the multiplier gives an equal multiple of the dividend in the quotient. For the multiplying, he uses proportion: if 1 gives this pair, what will the other number give? The bars and the block of dots are ours.</p>
-  <p><strong>What it is for.</strong> The entry ends by saying that the method is much used in computing the planets. Kṛṣṇa explains why: there the dividend and the divisor stay the same, and only the number added or taken away changes. So the long work is done once.</p>
+  <details>
+    <summary>Read Bhāskara’s rule without playing (entries 258, 262–263)</summary>
+    <ol class="rule-steps">
+      <li><strong>Solve once for +1 (or −1):</strong> use the <a href={link('/pulveriser/')}>pulveriser</a> to find one multiplier and quotient for additive 1.</li>
+      <li><strong>Scale up:</strong> multiply both multiplier and quotient by your actual additive (here 5).</li>
+      <li><strong>Step down together (entry 258):</strong> subtract the divisor from the multiplier and the dividend from the quotient equally often until one cannot shrink further.</li>
+      <li><strong>Step up for endless answers (entry 262):</strong> add the divisor to the multiplier and the dividend to the quotient equally often to generate every larger pair.</li>
+    </ol>
+  </details>
+
+  <h2>Why it works</h2>
+  <p>Subtracting 15 from the multiplier removes 15 lots of 17 from the top bar. Subtracting 17 from the quotient removes 17 lots of 15 from the bottom bar.</p>
+  <p>Because 15 × 17 equals 17 × 15, both bars shrink by the exact same amount and stay level. Laying five copies of the +1 solution end to end stays level too.</p>
+  <p><strong>What it is for:</strong> Bhāskara notes this saves work in planetary astronomy. Because dividend and divisor stay fixed while only the additive changes, you run the pulveriser just once.</p>
+  <p class="credit">Proof idea: the commentator Kṛṣṇa (<cite>Vīja-gaṇita</cite>); bars and dot-block diagram are ours—see Sources below.</p>
 
   <details>
     <summary>The solution in words</summary>
@@ -51,7 +63,7 @@ const none = pulveriser(5, 13, 0) as Solved, sixtyFive = pulveriser(5, 13, 65) a
     <p>One more rule follows, which Colebrooke notes is in only one copy of the text and explained by only one commentator, Gaṅgādhara: cut the 17 down by 15 (the 5 to be added is already less than 15, so it stays), find the multiplier {small.answer.multiplier} from the 2 that is left, and work out the quotient from the full numbers, as {17 * small.answer.multiplier + 5} ÷ 15 = {(17 * small.answer.multiplier + 5) / 15}. It is also in the <cite>Vīja-gaṇita</cite>, where Kṛṣṇa gives a reason: a multiple of the divisor leaves nothing over, so taking it away doesn’t change the multiplier.</p>
   </details>
   <Source entries={[258, 259, 261, 262, 263]}>
-    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 258 to 263, pages 117 to 120. The method that gives the answer for 1 is on <a href={link('/pulveriser')}>its own page</a>.</p>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 258 to 263, pages 117 to 120. Neither the <cite>Līlāvatī</cite> nor its 1817 notes prove these entries; entry 263 gives 17 and 15 as a worked example (framing it as a question is ours). The method that gives the answer for 1 is on <a href={link('/pulveriser/')}>its own page</a>.</p>
     <p>In entry 259 the quotient −6 comes twice. The 1817 edition marks it as negative with a dot over the 6 the first time, and has no dot the second time. A note there gives the sum, 1 less 7, and the 1893 edition prints −6 both times.</p>
     <p>Kṛṣṇa’s reasons are in notes to entries 64 and 71 of the <cite>Vīja-gaṇita</cite>, pages 162 and 166 of the same volume. What he says about the planets is in a note on page 167. The note on page 166 is signed with his name. The other two only say to see him, so their words may be Colebrooke’s summary. The rule found in one copy of the <cite>Līlāvatī</cite> is entry 62 there, page 161, in the main text, and Kṛṣṇa’s signed note is below it.</p>
     <p>The editor of the 1893 edition gives the reasons in algebra, in square brackets. The one for entry 262 is after entry 252 (pages 148 to 150). The others are after entries 259, 261 and 263 (pages 157 to 160).</p>

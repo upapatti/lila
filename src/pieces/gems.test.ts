@@ -21,8 +21,8 @@ describe('the guess', () => {
   });
   it('entry 100: is right at 24, 16, 1 and 96, with 96 left and 233 in all', () => {
     expect(right(sets[0]!)).toEqual([24, 16, 1, 96]);
-    expect(guess(sets[0]!, 'aside', [24, 16, 1, 96])).toEqual({ right: true, words: 'Equal! The 4 rubies together are worth <b>96</b>, and so are the 6 sapphires, the 96 pearls and the 1 diamond. Put the sets back, and the whole stocks are equal too.' });
-    expect(words(guess(sets[0]!, 'back', [24, 16, 1, 96]).words)).toBe('Equal! Each whole stock is worth 233: 137 for the set, and 96 for what is left.');
+    expect(guess(sets[0]!, 'aside', [24, 16, 1, 96])).toEqual({ right: true, state: 'right', words: '✓ Solved! Equal! The 4 rubies together are worth <b>96</b>, and so are the 6 sapphires, the 96 pearls and the 1 diamond. Put the sets back, and the whole stocks are equal too.' });
+    expect(words(guess(sets[0]!, 'back', [24, 16, 1, 96]).words)).toBe('✓ Solved! Equal! Each whole stock is worth 233: 137 for the set, and 96 for what is left.');
     expect(words(guess(sets[1]!, 'aside', [36, 3, 1, 9]).words)).toContain('The 1 ruby is worth 36, and so are the 12 sapphires, the 36 pearls and the 4 diamonds.');
   });
   it('has one right answer in the fields for every set, and never opens there or on two equal bars', () => {

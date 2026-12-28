@@ -17,27 +17,43 @@ const nine = squareOfParts(4, 5)!, tens = squareOfParts(10, 4)!, six = squareOfP
   <Leaves slot="scene" />
   <div class="problem">
     <p>Tell me, Līlāvatī, how much is 135 times 12? You may do it whole or in parts.</p>
+    <p class="goal">Cut 12 into two easy parts and find the total, then move a strip on a square to make a rounder multiplication.</p>
   </div>
   <ByParts part="rectangle" />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 16, retold from Colebrooke’s 1817 translation.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, c. 1150, entry 16 (<a href={link('/book/2#entry-16')}>read the original</a>).</p>
 
-  <p><strong>The rule</strong> is in entries 14 and 15. Split the multiplier into parts, multiply by each part, and add. The parts can be any you like. The same verses give other ways too: use the figures of the multiplier as parts, or one of its factors, or a rounder number, and put the difference right afterwards.</p>
-  <p><strong>Why it works.</strong> The strips are the same strips, wherever you cut. The verses give no reason, and nor do the notes of the 1817 edition. The editor of the 1893 edition writes it as algebra. The picture is ours.</p>
+  <h2>Bhāskara’s rule (entries 14–15)</h2>
+  <ol class="rule-steps">
+    <li>Split the multiplier into any convenient parts.</li>
+    <li>Multiply the first number by each part.</li>
+    <li>Add the partial products.</li>
+  </ol>
+  <p>The same verses also multiply by digits, by a factor, or by a rounder number adjusted afterwards.</p>
+
+  <h2>Why it works</h2>
+  <p>The rectangle keeps the same strips wherever you cut it. Splitting 12 into 10 and 2, or 8 and 4, leaves nothing out and counts nothing twice.</p>
 
   <h2>Cut a square</h2>
   <div class="problem">
     <p>What is the square of three hundred less three?</p>
   </div>
-  <p class="credit">Entry 20, retold from the same translation. The square of a number is the number times itself.</p>
+  <p class="credit">Entry 20 (<a href={link('/book/2#entry-20')}>read the original</a>). The square of a number is the number times itself.</p>
 
   <ByParts part="square" />
 
-  <p><strong>The rule</strong> is the last one in entries 18 and 19. Take any smaller number. Multiply your number less the smaller one by your number plus the smaller one, and add the square of the smaller one.</p>
-  <p><strong>Why it works.</strong> A strip has moved and nothing is lost. The 1817 edition gives no reason here. The editor of the 1893 edition gives algebra, and the moving strip is ours. But Bhāskara’s algebra book, the <cite>Vīja-gaṇita</cite>, draws the fact behind it in tiles: take a small square out of a large one, and what is left fills a rectangle, their sum by their difference. The page on <a href={link('/sum-and-difference')}>two hidden numbers</a> shows that drawing.</p>
+  <h3>Bhāskara’s rule (entries 18–19)</h3>
+  <ol class="rule-steps">
+    <li>Pick any smaller number.</li>
+    <li>Subtract it from your number, and add it to your number.</li>
+    <li>Multiply those two results, then add the square of the smaller number.</li>
+  </ol>
+
+  <h3>Why it works</h3>
+  <p>Cutting a strip off one side and laying it underneath moves area without losing any. A small square sticks out at the corner, so adding that corner restores the full square. Bhāskara’s <cite>Vīja-gaṇita</cite> draws this fact in tiles, shown on <a href={link('/sum-and-difference')}>two hidden numbers</a>.</p>
 
   <h2>Cut it both ways, and back</h2>
-  <p>The same verses have another rule. Split the number into two parts, and add the squares of the parts to twice their product. <strong>The reason</strong> is in a note by the commentator Raṅganātha. He takes it from a commentator on the <cite>Vāsanā</cite>, who calls the parts by letters and multiplies each part by each. That gives four products, and two of them are alike. Bhāskara’s <cite>Vīja-gaṇita</cite> draws the same cut in tiles, with 3 and 5 as the parts (entry 149). Our drawing has 10 and 4, as entry 20 does.</p>
-  <p>The square root (entry 21) takes the same kinds of pieces off again, the largest first. The working is in a note signed by the <cite>Manorañjana</cite> and Gaṅgādhara. The reasons taken from the drawing are ours.</p>
+  <p>Entries 18–19 also split a number into two parts. Add the squares of the parts to twice their product. Cutting a square both ways leaves two squares and two matching strips. Raṅganātha explains this in a note using lettered parts, and the <cite>Vīja-gaṇita</cite> draws the same tiles.</p>
+  <p>The square root (entry 21) peels off those same pieces in reverse, largest first. The worked example follows notes by <cite>Manorañjana</cite> and Gaṅgādhara.</p>
 
   <ByParts part="both-ways" />
 
@@ -70,9 +86,9 @@ const nine = squareOfParts(4, 5)!, tens = squareOfParts(10, 4)!, six = squareOfP
     <p>In the last line of entry 16, the 1817 edition takes away “eight times the multiplier”. That would be 8 × 12. The 1893 edition has “eight times the multiplicand”, 8 × 135, which is what the answer needs.</p>
     <p>The tiles are in the <cite>Vīja-gaṇita</cite> in the same volume, entry 148, page 223, in the main text. The example there takes a square of 5 out of a square of 7. Entry 149, page 224, also in the main text, cuts a square of 8 both ways into 3 and 5.</p>
     <p>Note 7 to entry 18 has two parts. The first, with the letters, is signed Raṅganātha. The second is signed Gaṇeśa, and splits a number into three parts. The 1893 edition leaves out the first.</p>
-    <p>The 1893 edition (pages 6 to 11) adds remarks in square brackets. They give the products and the squares in algebra. They also say that the rule for squaring by figures is translated slightly wrongly, and set the working of the root beside what they call the ordinary one.</p>
+    <p>The 1817 verses and notes give no proof for multiplying by parts or for the moving-strip square rule. The 1893 edition (pages 6 to 11) adds remarks in square brackets giving the products and squares in algebra. It also notes that the rule for squaring by figures is translated slightly wrongly, and sets the root working beside what it calls the ordinary one.</p>
     <p>Note 3 to entry 21 marks odd places with an upright stroke and even places with a level one. The stroke over the last figure of the remainder 49 is level in the 1817 edition. It should be upright, because that place is odd.</p>
-    <p>The strips, the moving cut, the strip laid underneath and the square taken apart are ours. So are 24 × 15, 45 × 18 and the square of 98. Bhāskara asks for the square of 10005, but doesn’t say how to find it. Cutting it by 5 is our choice.</p>
+    <p>The strips, the moving cut, the strip laid underneath, the square taken apart, and the geometric reasons from those drawings are ours. So are 24 × 15, 45 × 18 and the square of 98. Bhāskara asks for the square of 10005, but doesn’t say how to find it. Cutting it by 5 is our choice.</p>
     <p>Our retellings leave out “Beautiful and dear”, “whose eyes are like a fawn’s” and “auspicious woman” in entry 16, and “dear woman” in entries 20 and 22.</p>
   </Source>
 </Page>

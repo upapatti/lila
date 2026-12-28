@@ -5,6 +5,7 @@ import Page from '../layouts/Page.astro';
 import Source from '../layouts/Source.astro';
 import Lake from '../scenes/Lake.astro';
 import Cistern from '../pieces/Cistern.astro';
+import { link } from '../data/link.ts';
 import { together } from '../maths/cistern.ts';
 import { BOOK } from '../pieces/cistern.ts';
 import { text } from '../pieces/show.ts';
@@ -16,14 +17,24 @@ const each = all.quotients.map((q) => text(q));
 <Page theme="lake" heading="Four fountains" title="Four fountains · Līlāvatī" description="Four fountains fill a cistern at four speeds. Open them, and guess how long all four take together.">
   <Lake slot="scene" compact />
   <div class="problem">
-    <p>Four fountains run into a cistern. Alone, the first would fill it in a day, the second in half a day, the third in a third of a day, and the fourth in a sixth. Say quickly, friend: if all four are opened together, in what part of a day is it full?</p>
+    <p>Four fountains run into a cistern. Alone, they fill it in 1 day, ½ day, ⅓ day, and ⅙ day. Opened together, in what part of a day is it full?</p>
+    <p class="goal">Open fountains to test their speeds, then guess the time for all four together.</p>
   </div>
   <Cistern />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 95, retold from Colebrooke’s 1817 translation.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 95, adapted from Colebrooke (1817). <a href={link('/book/4#entry-95')}>From the book: Chapter 4, entry 95 →</a></p>
 
-  <p><strong>The rule</strong> is entry 94. Write each time as a fraction of a day. Divide each denominator by its numerator, and add the results. Then divide 1 by the sum.</p>
-  <p><strong>Why it works.</strong> Times don’t add, but speeds do. Turn a time upside down and it becomes a speed. A fountain that needs a third of a day for one cistern would fill three in a whole day. Fountains that run together add up what they fill, so the sum is what they all fill in a day. Dividing the day by that number gives the time for one. The verse has only the rule. This reasoning is in the 1893 edition, in algebra, and in an unsigned note in the 1817 edition.</p>
-  <p>All this takes the flow as steady: a fountain never slows down, not even when the others are open. The book doesn’t say so, but the rule needs it.</p>
+  <h2>Bhāskara’s rule (entry 94)</h2>
+  <ol class="rule-steps">
+    <li>Write each fill time as a fraction of a day.</li>
+    <li>Divide each denominator by its numerator to get cisterns filled per day.</li>
+    <li>Add those speeds, then divide 1 by the sum.</li>
+  </ol>
+
+  <h2>Why it works</h2>
+  <p>Times don’t add, but speeds do. Flipping a time turns it into a speed: a fountain taking ⅓ day fills 3 cisterns in a full day.</p>
+  <p>Running together, the fountains add what they fill in one day. Dividing 1 day by that total gives the time for a single cistern.</p>
+  <p>This assumes steady flow — no fountain slows down when the others open.</p>
+  <p class="credit">Entry 94 states the rule alone; the speed explanation is in an 1817 note and the 1893 edition (see Sources).</p>
 
   <details>
     <summary>The solution in words</summary>

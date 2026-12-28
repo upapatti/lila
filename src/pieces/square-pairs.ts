@@ -41,17 +41,24 @@ function counts(at: number, h: Hunt) {
   return { other, c, a: count(c.a), b: count(c.b), one: each, added: tiles(count(c.added)), taken: tiles(count(c.taken)) };
 }
 
+export function huntSpoken(at: number, h: Hunt): string {
+  const { other, added, taken } = counts(at, h);
+  const say = (t: typeof added) => t.count < 0 ? 'below zero' : t.perfect ? `${t.side} by ${t.side}, a square` : `${t.side} by ${t.side} with ${t.over} left over`;
+  return `Pair ${plain(h.larger)} and ${plain(other)}. Added less 1: ${say(added)}. Taken away less 1: ${say(taken)}.`;
+}
+
 /** `solved` says that the other hunt is done too. Then the same answer has come twice, and the reason is due. */
-export function huntGuess(at: number, h: Hunt, solved: boolean): { right: boolean; words: string } {
+export function huntGuess(at: number, h: Hunt, solved: boolean, idle = false): { right: boolean; words: string; state: 'idle' | 'wrong' | 'right' } {
   const { other, c, added, taken, a, b, one } = counts(at, h);
   if (c.both) {
     const next = hunts.find((o) => o !== h)!;
-    return { right: true, words: solved
-      ? `<b>${html(other)} again.</b> Why? Added, the ${html(other)} goes on and comes off again: ${a} + ${b} − ${one}. The square of ${html(h.larger)} is left, so that box can’t fail. Only the other box matters.`
-      : `That’s it: <b>${html(h.larger)} and ${html(other)}</b>. Both boxes are square. Now start from ${html(next.larger)}. Do you expect a different answer?` };
+    return { right: true, state: 'right', words: solved
+      ? `✓ <b>${html(other)} again.</b> Why? Added, the ${html(other)} goes on and comes off again: ${a} + ${b} − ${one}. The square of ${html(h.larger)} is left, so that box can’t fail. Only the other box matters.`
+      : `✓ That’s it: <b>${html(h.larger)} and ${html(other)}</b>. Both boxes are square. Now try ${html(next.larger)} in Change the starting number.` };
   }
   const say = (t: typeof added) => t.count < 0 ? 'less than nothing is left' : t.perfect ? `exactly ${t.side} × ${t.side}` : `${t.side} × ${t.side} and ${t.over} over`;
-  return { right: false, words: `${added.perfect || taken.perfect ? 'One of the two is a square' : 'Neither is a square'}. Added: ${say(added)}. Taken away: ${say(taken)}.` };
+  if (idle) return { right: false, state: 'idle', words: `Starting at ${html(other)}: Added is ${say(added)}; Taken away is ${say(taken)}. Slide to make both square.` };
+  return { right: false, state: 'wrong', words: `${added.perfect || taken.perfect ? 'One of the two is a square' : 'Neither is a square'}. Added: ${say(added)}. Taken away: ${say(taken)}.` };
 }
 
 export const HUNT_HIGH = 240;
@@ -90,12 +97,12 @@ export const bendGoal = (stage: Stage) => ({
 })[stage];
 export const QUESTION = 'Will any long side give a pair that fails?';
 export const answers = ['Yes, some will', 'No, none will'] as const;
-export function bendGuess(stage: Stage, at: number, answer = -1): { right: boolean; words: string } {
-  if (stage === 'flat') return { right: false, words: 'Cut at the red line. The part on the right turns down.' };
-  if (stage === 'bent') return { right: false, words: `The larger square has side ${html(sides(at).outer)}. That number goes with 1, and both checks pass.` };
+export function bendGuess(stage: Stage, at: number, answer = -1): { right: boolean; words: string; state: 'idle' | 'wrong' | 'right' } {
+  if (stage === 'flat') return { right: false, state: 'idle', words: 'Cut at the red line. The part on the right turns down.' };
+  if (stage === 'bent') return { right: false, state: 'idle', words: `The larger square has side ${html(sides(at).outer)}. That number goes with 1, and both checks pass.` };
   return answer === 1
-    ? { right: true, words: 'Right, none. The border is the same rectangle, so its area stays 2. The two squares always differ by 2, and that is all the check needs.' }
-    : { right: false, words: 'None does: try them all. The border is the same rectangle, so its area stays 2. The two squares always differ by 2, and that is all the check needs.' };
+    ? { right: true, state: 'right', words: '✓ Right, none. The border is the same rectangle, so its area stays 2. The two squares always differ by 2, and that is all the check needs.' }
+    : { right: false, state: 'wrong', words: 'None does: try them all. The border is the same rectangle, so its area stays 2. The two squares always differ by 2, and that is all the check needs.' };
 }
 
 const checkNames = ['Added', 'Taken away'] as const;
@@ -232,9 +239,9 @@ export function working(which: Recipe, pick: Num): { name: string; value: string
 export const recipeChecks = (which: Recipe, pick: Num) => { const r = recipe(which, pick); return checkLines(r.larger, r.smaller); };
 
 /** What the verdict says. `tried` is how many pairs have passed so far, this one among them. `again` says that it was one of them before. */
-export function outcome(which: Recipe, pick: Num, tried: number, again = false): { right: boolean; words: string } {
+export function outcome(which: Recipe, pick: Num, tried: number, again = false): { right: boolean; words: string; state: 'right' } {
   const under = low(which, pick) ? ` The first number is below zero, but its square is the same as that of ${html(sub(0, recipe(which, pick).first))}.` : '';
-  return { right: true, words: `Both are squares.${under} ${again ? 'You have had this pair before. Try another pick.' : tried > 1 ? `That is ${tried} pairs so far, and none has failed.` : 'Try to break it: change the pick or the recipe.'}` };
+  return { right: true, state: 'right', words: `✓ Both are squares.${under} ${again ? 'You have had this pair before. Try another pick.' : tried > 1 ? `That is ${tried} pairs so far, and none has failed.` : 'Try to break it: change the pick or the recipe.'}` };
 }
 
 export const whySteps: Record<Recipe, number> = { 1: 5, 2: 2, 3: 4 };

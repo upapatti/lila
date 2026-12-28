@@ -2,7 +2,7 @@
 import { type Frac, div, equal, frac, mul, sign, sub, toNumber } from '../maths/fraction.ts';
 import { byHypotenuse, bySide, fromPicks, picksFor, small } from '../maths/whole-triangles.ts';
 import type { Point } from '../maths/triangle.ts';
-import { html as stacked, text } from './show.ts';
+import { html as stacked, spoken, text } from './show.ts';
 
 /** A number that never breaks between its whole part and its fraction. */
 const html = (x: Frac | number) => `<span class="n">${stacked(x)}</span>`;
@@ -34,16 +34,23 @@ export const goalWords = (g: Goal) => `Two picks make a triangle. Change them un
 export const pairName = (p: number, q: number) => `${Math.min(p, q)} and ${Math.max(p, q)}`;
 
 /** `found` holds the right pairs so far, this one among them. */
-export function guess(p: number, q: number, g: Goal, found: ReadonlySet<string>): { right: boolean; words: string } {
+export function guess(p: number, q: number, g: Goal, found: ReadonlySet<string>, idle = false): { right: boolean; state: 'idle' | 'wrong' | 'right'; words: string } {
   const t = fromPicks(p, q), now = t[g.length], more = sign(sub(g.wanted, now));
-  if (t.flat) return { right: false, words: `Equal picks have equal squares, so the side is 0. The upright and the hypotenuse are both ${text(t.upright)}, and there is no triangle.` };
+  if (t.flat) return { right: false, state: 'wrong', words: `Equal picks have equal squares, so the side is 0. The upright and the hypotenuse are both ${text(t.upright)}, and there is no triangle.` };
   if (more === 0) {
     const all = picksFor(g.length, g.wanted, MOST), left = all.length - found.size;
     const rest = all.length === 1 ? '' : left > 0 ? ` Two other picks give ${g.wanted} as well. Can you find them?` : ` You have found both pairs that give ${g.wanted}.`;
-    return { right: true, words: `That’s it. The picks ${p} and ${q} give sides of <b>${text(t.side)}, ${text(t.upright)} and ${text(t.hypotenuse)}</b>, all whole.${rest}` };
+    return { right: true, state: 'right', words: `✓ Solved! Picks ${p} and ${q} give sides of <b>${text(t.side)}, ${text(t.upright)} and ${text(t.hypotenuse)}</b>, all whole.${rest}` };
   }
   const hint = g.length === 'hypotenuse' ? `Try ${more > 0 ? 'larger' : 'smaller'} picks.` : more > 0 ? 'Move the picks farther apart.' : 'Bring the picks closer together.';
-  return { right: false, words: `The ${g.length} is ${text(now)}, and you want ${g.wanted}. It is too ${more > 0 ? 'short' : 'long'}. ${hint}` };
+  return { right: false, state: idle ? 'idle' : 'wrong', words: `The ${g.length} is ${text(now)}, and you want ${g.wanted}. It is too ${more > 0 ? 'short' : 'long'}. ${hint}` };
+}
+
+/** Screen-reader summary of the two-picks scene. */
+export function spokenPicks(p: number, q: number, g: Goal): string {
+  const t = fromPicks(p, q);
+  if (t.flat) return `Picks ${p} and ${q} are equal, leaving a side of 0 and no triangle.`;
+  return `Picks ${p} and ${q} make a right triangle with side ${spoken(t.side)}, upright ${spoken(t.upright)}, and hypotenuse ${spoken(t.hypotenuse)}. Target: ${g.length} ${g.wanted}.`;
 }
 
 export const HIGH = 272;
@@ -107,8 +114,8 @@ export function why(p: number, q: number, step: number): { art: string; caption:
     const art = rect(x, y, A * k, B * k, look) + rect(x + A * k, y, B * k, A * k, look) + rect(x + B * k, y + A * k, A * k, B * k, look) + rect(x, y + B * k, B * k, A * k, look) +
       (t.flat ? '' : rect(x + B * k, y + B * k, s * k, s * k, `fill="${BLUE}" ${edge(s * k)}`)) + (s * k > 70 ? label(160, y + S / 2 + 5, times(t.side), SIDE) : '') +
       label(x + (A * k) / 2, y - 8, `${a} × ${a} = ${A}`, INK, 'middle', 13) + label(x + (A + B / 2) * k, y - 8, `${b} × ${b} = ${B}`, INK, 'middle', 13) + label(160, y + S + 20, `${text(t.a)} + ${text(t.b)} = ${text(t.hypotenuse)}`, HYPOTENUSE);
-    const edges = `This square is as wide as the hypotenuse, ${h}. That is ${a} × ${a} + ${b} × ${b} = ${A} + ${B}, the squares of your picks. So four rectangles of ${A} by ${B} fit round the edge.`;
-    return { art, caption: t.flat ? `${edges} Here they fill it, because the picks are equal. Nothing is left in the middle for the side.` : `${edges} The square left in the middle is ${A} − ${B} = <b>${s}</b> wide. It is the square of the <b>side</b>.` };
+    const edges = `<b>Frame the hypotenuse square.</b> Its width is ${A} + ${B} = ${h}, so four ${A}-by-${B} rectangles fit around the edge.`;
+    return { art, caption: t.flat ? `${edges} Equal picks fill it completely. Nothing is left in the middle for the side.` : `${edges} The inner square is ${A} − ${B} = <b>${s}</b> wide — the square of the <b>side</b>.` };
   }
   if (step < 3) {
     // The same tiles at the same scale, first as the rectangle and then as a square.
@@ -121,8 +128,8 @@ export function why(p: number, q: number, step: number): { art: string; caption:
     return {
       art,
       caption: step === 1
-        ? `Take one of the four rectangles, ${A} by ${B}. Cut it into tiles of ${a} by ${b}. There are ${a} tiles in a row, because ${a} × ${a} = ${A}, and ${rows(b)}, because ${b} × ${b} = ${B}.`
-        : `Lay the same tiles the other way: ${b} in a row, and ${rows(a)}. Now it is ${b} × ${a} wide and ${a} × ${b} high. Those are both ${ab}, so the rectangle has become a <b>square</b>.`,
+        ? `<b>Cut one rectangle into tiles.</b> Split the ${A}-by-${B} rectangle into ${a}-by-${b} tiles: ${a} across and ${rows(b)} down.`
+        : `<b>Retile into a square.</b> Stack the same tiles ${b} across and ${rows(a)} down. Both sides are ${ab}, making a <b>square</b>.`,
     };
   }
   if (step === 3) {
@@ -130,7 +137,7 @@ export function why(p: number, q: number, step: number): { art: string; caption:
     let art = '';
     for (const [i, j] of [[0, 0], [1, 0], [0, 1], [1, 1]] as const) art += rect(x + i * c, y + j * c, c, c, `fill="${(i + j) % 2 ? GOLD : CLAY}" ${edge(c)}`) + label(x + (i + 0.5) * c, y + (j + 0.5) * c + 5, times(t.product));
     art += label(x + c, y - 9, text(t.upright), UPRIGHT) + label(x + 2 * c + 8, y + c + 5, text(t.upright), UPRIGHT, 'start');
-    return { art, caption: `All four rectangles turn into squares like that. Together they make one square, 2 × ${ab} = <b>${text(t.upright)}</b> wide. It is the square of the <b>upright</b>.` };
+    return { art, caption: `<b>Combine all four squares.</b> Four ${ab}-by-${ab} squares form one square, 2 × ${ab} = <b>${text(t.upright)}</b> wide — the square of the <b>upright</b>.` };
   }
   const sizes = [t.hypotenuse, t.side, t.upright], k = 220 / sizes.reduce((sum, v) => sum + toNumber(v), 0), slots = sizes.map((v) => Math.max(toNumber(v) * k, 64));
   let x = (320 - slots.reduce((m, v) => m + v, 36)) / 2, art = '';
@@ -141,7 +148,7 @@ export function why(p: number, q: number, step: number): { art: string; caption:
     x += slots[i]! + 18;
   });
   const [H, S, U] = sizes.map((v) => text(mul(v, v)));
-  return { art, caption: `So nothing is lost: ${H} = ${S} + ${U}. The square of the hypotenuse is the squares of the two legs together, which is what a right triangle needs. The cuts work the same for any two different picks.` };
+  return { art, caption: `<b>Nothing is lost.</b> ${H} = ${S} + ${U}: the hypotenuse square equals the two leg squares together, for any two different picks.` };
 }
 
 // One pick, and a length that is given
@@ -165,16 +172,23 @@ export const wholePicks = (f: Fit) => Array.from({ length: MOST }, (_, i) => i +
 export const fitGoal = (f: Fit) => `The ${f.given} must be ${f.length}. Find a pick that makes the other two lengths whole. ${COUNT[wholePicks(f).length]} picks from 1 to ${MOST} do.`;
 
 /** `found` holds the picks that came out whole so far, this one among them. */
-export function fitGuess(pick: number, f: Fit, found: ReadonlySet<number>): { right: boolean; words: string } {
+export function fitGuess(pick: number, f: Fit, found: ReadonlySet<number>, idle = false): { right: boolean; state: 'idle' | 'wrong' | 'right'; words: string } {
   const t = fitted(pick, f);
-  if (!t) return { right: false, words: f.given === 'side'
+  if (!t) return { right: false, state: 'wrong', words: f.given === 'side'
     ? `A pick of 1 gives a side of 1 × 1 − 1 = 0. Nothing makes 0 into ${f.length}, so there is no triangle. The rule would divide by zero.`
     : `A pick of 1 gives a side of 1 × 1 − 1 = 0, and it stays 0. The upright is ${f.length}, the same as the hypotenuse, so there is no triangle.` };
   const others = f.given === 'side' ? [['upright', t.upright], ['hypotenuse', t.hypotenuse]] as const : [['side', t.side], ['upright', t.upright]] as const;
   const both = `the ${others[0][0]} is <b>${html(others[0][1])}</b> and the ${others[1][0]} <b>${html(others[1][1])}</b>`;
-  if (!whole(t)) return { right: false, words: `Exact, but not whole: ${both}. It is a right triangle all the same.` };
+  if (!whole(t)) return { right: false, state: idle ? 'idle' : 'wrong', words: `Exact, but not whole: ${both}. It is a right triangle all the same.` };
   const all = wholePicks(f).length, twin = [...found].find((n) => n !== pick && equal(fitted(n, f)!.side, t.upright) && equal(fitted(n, f)!.upright, t.side));
-  return { right: true, words: `All whole: ${both}.${twin ? ` That is the triangle from ${twin} with its legs changed over.` : ''} ${found.size === all ? `You have found all ${COUNT[all]!.toLowerCase()} picks from 1 to ${MOST}.` : `Picks found: ${found.size} of ${all}.`}` };
+  return { right: true, state: 'right', words: `✓ Solved! All whole: ${both}.${twin ? ` That is the triangle from ${twin} with its legs changed over.` : ''} ${found.size === all ? `You have found all ${COUNT[all]!.toLowerCase()} picks from 1 to ${MOST}.` : `Picks found: ${found.size} of ${all}.`}` };
+}
+
+/** Screen-reader summary of the fitted-triangle scene. */
+export function spokenFit(pick: number, f: Fit): string {
+  const t = fitted(pick, f);
+  if (!t) return `Pick ${pick} gives a side of 0, so no triangle fits ${f.given} ${f.length}.`;
+  return `Pick ${pick} fits ${f.given} ${f.length} with side ${spoken(t.side)}, upright ${spoken(t.upright)}, and hypotenuse ${spoken(t.hypotenuse)}.`;
 }
 
 export const FIT_HIGH = 214;

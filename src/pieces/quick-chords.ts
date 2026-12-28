@@ -1,7 +1,7 @@
 /** Quick chords, entries 213 to 216: a curve to bend through the three chords we know, the pictures of why it is the rule, and an arc to drag. */
 import { type Frac, type Num, add, equal, frac, mul, sub, toNumber } from '../maths/fraction.ts';
 import { bentChord, byProportion, gap, knownChord, quickChord, trueChord } from '../maths/quick-chords.ts';
-import { html as stacked, text } from './show.ts';
+import { html as stacked, spoken as spokenNum, text } from './show.ts';
 
 type Point = readonly [number, number];
 /** Keeps 42 6/97 on one line. */
@@ -53,15 +53,23 @@ export type Guess = (typeof guesses)[number]['key'];
 export const GROWING = 'Here come the seven true chords.';
 
 /** `told`: the hidden chords have been shown, after this guess. */
-export function judge(at: number, told: Guess | null): { right: boolean; words: string } {
+export function judge(at: number, told: Guess | null, idle = false): { right: boolean; state: 'idle' | 'wrong' | 'right'; words: string } {
   const by = toNumber(over(at)), w = worst(at);
   if (told && by === 0) return {
     right: true,
-    words: `${told === 'fit' ? 'Yes, they do.' : 'Not so: they do fit.'} All seven reach the curve, to <b>about ${tenth(w.by)}</b> at worst, in a circle ${ACROSS} across. So three chords gave all nine. The book prints ${PRINTED.slice(0, -1).join(', ')} and ${PRINTED.at(-1)}.`,
+    state: 'right',
+    words: `✓ Solved! ${told === 'fit' ? 'Yes, they do.' : 'Not so: they do fit.'} All seven reach the curve, to <b>about ${tenth(w.by)}</b> at worst, in a circle ${ACROSS} across. The book prints ${PRINTED.slice(0, -1).join(', ')} and ${PRINTED.at(-1)}.`,
   };
-  if (told) return { right: false, words: `Now it misses. The worst of the nine is out by about ${tenth(w.by)}, at arc ${w.arc}.` };
-  if (by === 0) return { right: true, words: 'It touches all three. Bending brought the sides down and left the top where it was. Now make the guess below.' };
-  return { right: false, words: `The curve touches the post at 9. At 3 and 15 it is ${by > 0 ? 'too high. Bend it more.' : 'too low now. Bend it back a little.'}` };
+  if (told) return { right: false, state: 'wrong', words: `Now it misses. The worst of the nine is out by about ${tenth(w.by)}, at arc ${w.arc}.` };
+  if (by === 0) return { right: true, state: 'right', words: 'It touches all three. Bending brought the sides down and held the top steady. Now make the prediction below.' };
+  return { right: false, state: idle ? 'idle' : 'wrong', words: `The curve touches the post at 9. At 3 and 15 it is ${by > 0 ? 'too high. Bend it more.' : 'too low now. Bend it back a little.'}` };
+}
+
+/** Screen-reader summary of the bend-the-curve scene. */
+export function bendSpoken(at: number, told: Guess | null): string {
+  const fit = missed(at), w = worst(at);
+  if (told) return `Curve at arcs 3 and 15: ${fit}. All nine chords shown; worst gap is about ${tenth(w.by)} at arc ${w.arc}.`;
+  return `Three known posts stand at arcs 3, 9, and 15 (heights 120, 240, and 120). Curve status: ${fit}.`;
 }
 
 export const HIGH = 254;
@@ -115,24 +123,24 @@ export function how(step: number): { art: string; caption: string } {
     const spot = (a: number, words: string, x: number, down: number, anchor: string) => dot([across(a), y(of(a))], 5, RULE) + label(x, y(of(a)) + down, words, anchor, RULE_INK);
     return {
       art: floor(marks) + foot + curve(of, y, RULE, 3) + spot(3, `3 × 15 = ${first}`, across(3) + 11, 18, 'start') + spot(9, `9 × 9 = ${text(top.first)}`, across(9), -11, 'middle') + spot(15, `15 × 3 = ${first}`, across(15) - 11, 18, 'end'),
-      caption: `A chord is 0 at both ends, greatest halfway, and the same from either side. So is the arc times the rest of the circle. Bhāskara calls it the first product. At arc 3 it is ${first}.`,
+      caption: `<b>Start with the first product.</b> Arc times rest of circle is 0 at both ends and peaks halfway, like a chord. At arc 3 it is ${first}.`,
     };
   }
   const plain = (a: Num) => bent(a, 0), rule = (a: Num) => bent(a, FITS), low = (a: Num) => toNumber(byProportion(a, ROUND, ACROSS).first);
   if (step === 1) return {
     art: floor(marks) + foot + post(LAST, ACROSS) + curve(low, up, '#b98f6f', 2, ' stroke-dasharray="4 4"') + curve(plain, up, RULE, 3) + label(across(9), up(ACROSS) - 9, String(ACROSS), 'middle', TRUE) + label(across(9) + 10, up(best) - 6, text(top.first), 'start', RULE_INK),
-    caption: `Halfway, the first product is ${text(top.first)} and the chord is ${ACROSS}. So divide every product by ${text(top.first)} and multiply by ${ACROSS}. That stretches the curve to the right height, and the ends stay at 0.`,
+    caption: `<b>Match the peak.</b> Halfway, the first product is ${text(top.first)} and the chord is ${ACROSS}. So divide every product by ${text(top.first)} and multiply by ${ACROSS}.`,
   };
   if (step === 2) return {
     art: floor(marks) + foot + known + curve(plain, up, RULE, 3) + [3, 15].map((a) => line([across(a), less], [across(a), up(plain(a))], RULE_INK, 3)).join('') + label(across(9), up(ACROSS) - 9, String(ACROSS), 'middle', TRUE) +
       label(across(3) - 9, up(plain(3)) - 6, text(six.plain), 'end', RULE_INK) + label(across(15) + 9, up(plain(15)) - 6, text(six.plain), 'start', RULE_INK) + label(across(3) + 9, less + 22, String(radius), 'start', TRUE) + label(across(15) - 9, less + 22, String(radius), 'end', TRUE),
-    caption: `At arc 3 the curve gives ${html(six.plain)}, but the chord is ${radius}. Arc 15 is wrong in the same way. So the sides must come down, and the top must stay where it is.`,
+    caption: `<b>Spot the overshoot.</b> At arc 3 the curve gives ${html(six.plain)}, but the chord is ${radius}. The sides must come down while the peak stays put.`,
   };
   const part = mul(six.added, frac(1, 4)), need = add(top.first, part);
   if (step === 3) return {
     art: floor(marks) + foot + known + curve(plain, up, '#b98f6f', 2, ' stroke-dasharray="4 4"') + curve(rule, up, ARC, 3) + line([across(3) + 6, BASE - 18], [across(9) - 6, BASE - 18], INK, 2) + label(across(6), BASE - 27, `${text(six.complement)} to halfway`, 'middle', INK, 14) +
       label(across(9), up(ACROSS) - 9, String(ACROSS), 'middle', TRUE) + label(across(3) - 10, less - 5, String(radius), 'end', TRUE) + label(across(15) + 10, less - 5, String(radius), 'start', TRUE),
-    caption: `Divide by more, the farther you are from halfway. Arc 3 needs ${text(need)}, not ${text(top.first)}: <span style="white-space:nowrap">${first} × ${ACROSS} ÷ ${text(need)} = ${radius}</span>. The extra ${text(part)} is a quarter of <span style="white-space:nowrap">6 × 6</span>, the squared distance. Add such a quarter every time. Halfway it is nothing.`,
+    caption: `<b>Pull the sides down.</b> Arc 3 needs ${text(need)}, not ${text(top.first)}: <span style="white-space:nowrap">${first} × ${ACROSS} ÷ ${text(need)} = ${radius}</span>. The extra ${text(part)} is a quarter of <span style="white-space:nowrap">6 × 6</span>, vanishing at halfway.`,
   };
   const side = 62, tile = (i: number) => 29 + i * 70, y0 = 84, cut = (side * toNumber(six.first)) / best, left = text(six.added);
   let art = label(200, 40, 'What to divide by, at arc 3', 'middle', INK, 16);
@@ -141,7 +149,7 @@ export function how(step: number): { art: string; caption: string } {
   art += label(tile(4) + side / 2, y0 + 23, `− ${first}`, 'middle', RULE_INK, 15) + label(tile(4) + side / 2, y0 + 54, left, 'middle', ARC_INK, 15);
   art += label(165, y0 + side + 26, `four ${text(top.first)}s`, 'middle', INK, 15) + label(tile(4) + side / 2, y0 + side + 26, '6 × 6', 'middle', ARC_INK, 15);
   art += label(200, y0 + side + 60, `five ${text(top.first)}s, less the first product`, 'middle', INK, 16);
-  return { art, caption: `To lose the quarter, take everything four times, the diameter too. Divide by four ${text(top.first)}s plus the whole square, here ${left}. That square is always ${text(top.first)} less the first product. So Bhāskara divides by five ${text(top.first)}s, less the first product.` };
+  return { art, caption: `<b>Clear the quarter.</b> Multiply top and bottom by 4: divide by four ${text(top.first)}s plus the whole square, here ${left} — which is five ${text(top.first)}s minus the first product.` };
 }
 
 /** How far out the rule is, over the whole way round. */
@@ -160,6 +168,14 @@ const near = (x: number) => x.toFixed(2);
 const wrong = (arc: number) => { const g = gap(arc, ROUND, ACROSS); return g === 0 ? 'exact' : `about ${near(Math.abs(g))} too ${g > 0 ? 'long' : 'short'}`; };
 const truth = (arc: number) => { const k = knownChord(arc, ROUND, ACROSS); return k ? text(k) : `about ${near(real(arc))}`; };
 export const spoken = (arc: number) => `${arc} of ${ROUND} parts`;
+
+/** Screen-reader summary of the circle-and-bars scene, without Unicode fractions. */
+export function arcSpoken(arc: number): string {
+  const { chord } = quickChord(arc, ROUND, ACROSS), book = PRINTED[arc - 1]!;
+  const k = knownChord(arc, ROUND, ACROSS);
+  const trueStr = k ? spokenNum(k) : `about ${near(real(arc))}`;
+  return `Arc ${arc} of ${ROUND} on a circle ${ACROSS} across. Rule chord: ${spokenNum(chord)}. True chord: ${trueStr}. Book: ${book}.`;
+}
 
 /** What the drawing shows, in words. */
 export function said(arc: number): string {

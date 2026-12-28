@@ -16,26 +16,41 @@ const a = concurrence(101, 25)!, b = dissimilar(8, 400)!;
 <Page theme="leaf" heading="Two hidden numbers" title="Two hidden numbers · Līlāvatī" description="You know what two numbers add up to and how far apart they are. Cut a strip in two to find both.">
   <Leaves slot="scene" />
   <div class="problem">
-    <p>Two numbers add up to 101. One is 25 more than the other. What are they?</p>
+    <p>Two numbers add up to 101, and one is 25 larger than the other. What are the two numbers?</p>
+    <p class="goal">Drag the cut along the strip until the two pieces are 25 apart.</p>
   </div>
   <SumAndDifference part="strip" />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 56, retold from Colebrooke’s 1817 translation.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 56, adapted from Colebrooke (1817). <a href={link('/book/3#entry-56')}>From the book: Chapter 3, entry 56 →</a></p>
 
-  <p><strong>The rule</strong> is entry 55. Add the difference to the sum and halve it: that is the larger number. Take the difference from the sum and halve it: that is the smaller.</p>
-  <p><strong>Why it works.</strong> Add the difference to the shorter part and the two are level, so the new total is twice the longer. Cut it off the longer part instead, and the new total is twice the shorter. The entry gives no reason, and nor do the notes of the 1817 edition. The editor of the 1893 edition writes it as algebra. This picture of it is ours.</p>
-  <p>If the sum and the difference are both odd, or both even, the answers are whole numbers. If one is odd and the other even, both answers end in a half.</p>
+  <h2>Bhāskara’s rule (entry 55)</h2>
+  <ol class="rule-steps">
+    <li><strong>Larger number:</strong> add the difference to the sum, then halve it.</li>
+    <li><strong>Smaller number:</strong> subtract the difference from the sum, then halve it.</li>
+  </ol>
+
+  <h2>Why it works</h2>
+  <p>Adding the difference to the shorter strip makes both pieces match the longer one, so the new total is twice the larger number. Trimming the difference off the longer strip makes both match the shorter, giving twice the smaller.</p>
+  <p>When sum and difference are both odd or both even, both answers are whole numbers; otherwise both end in ½.</p>
+  <p class="credit">Entry 55 states the rule alone; the 1893 edition proves it by algebra and the strip picture is ours (see Sources).</p>
 
   <h2>When the squares are given</h2>
   <div class="problem">
-    <p>Two numbers are 8 apart. Their squares are 400 apart. What are they?</p>
+    <p>Two numbers are 8 apart, and their squares are 400 apart. What are they?</p>
+    <p class="goal">Drag the corner until the shaded L-shape holds 400 tiles.</p>
   </div>
-  <p class="credit">Entry 58, retold from the same translation.</p>
-
   <SumAndDifference part="corner" />
+  <p class="credit">Entry 58, adapted from Colebrooke (1817). <a href={link('/book/3#entry-58')}>From the book: Chapter 3, entry 58 →</a></p>
 
-  <p><strong>The rule</strong> is entry 57. Divide the difference of the squares by the difference of the numbers. That gives their sum, and the first rule does the rest.</p>
-  <p><strong>Why it works.</strong> The <cite>Līlāvatī</cite> states the fact behind it, that the sum times the difference is the difference of the squares (entry 135), but the verse gives no reason. The reason is in Bhāskara’s algebra book, the <cite>Vīja-gaṇita</cite> (entry 148). It draws a square of 7 in tiles and takes a square of 5 out of it. The 24 tiles left over make an L-shape, and the same 24 make a rectangle, 12 long and 2 wide: the sum by the difference.</p>
-  <p>The commentator Gaṇeśa adds that it works the other way too: divide by the sum, and you get the difference. That is how the <a href={link('/broken-bamboo')}>broken bamboo</a> is solved. The <a href={link('/lotus')}>lotus in the lake</a> divides by the difference, as here.</p>
+  <h3>Bhāskara’s rule (entry 57)</h3>
+  <ol class="rule-steps">
+    <li>Divide the difference of the squares by the difference of the numbers to get their sum.</li>
+    <li>Use the sum-and-difference rule above to find both numbers.</li>
+  </ol>
+
+  <h3>Why it works</h3>
+  <p>Removing the smaller square from the larger leaves an L-shaped border. Cut that L-shape in two and lay the pieces end to end. They form a rectangle whose length is the sum and whose width is the difference.</p>
+  <p>Dividing by the sum gives the difference just as easily. That idea solves the <a href={link('/broken-bamboo')}>broken bamboo</a>, while the <a href={link('/lotus')}>lotus in the lake</a> divides by the difference.</p>
+  <p class="credit">L-shape tile proof from Bhāskara’s <cite>Vīja-gaṇita</cite> (entry 148) and Gaṇeśa; our step adds the cut between them (see Sources).</p>
 
   <details>
     <summary>The solutions in words</summary>

@@ -48,12 +48,12 @@ export function afterSwap(now: readonly number[], a: number, b: number, before: 
 }
 
 /** How a guess for the sum went. */
-export function judge(tiles: readonly number[], guess: number): { right: boolean; words: string } {
+export function judge(tiles: readonly number[], guess: number): { right: boolean; state: 'wrong' | 'right'; words: string } {
   const t = addAll(tiles)!, g = BigInt(guess);
-  if (g === t.sum) return { right: true, words: `Yes, ${t.sum}. Every column has ${inColumn(tiles)}, so every column adds up to ${t.column}.` };
-  if (g === t.column) return { right: false, words: `${g} is right for one column. But only the last column counts ones. What are the others worth?` };
-  if (g === t.column * BigInt(tiles.length)) return { right: false, words: `${g} is what all the digits add up to. But a digit counts for more in the columns further left.` };
-  return { right: false, words: `${g} is too ${g < t.sum ? 'small' : 'large'}. Look down one column. Which digits stand there, and how many times each?` };
+  if (g === t.sum) return { right: true, state: 'right', words: `✓ Solved! Yes, ${t.sum}. Every column has ${inColumn(tiles)}, so every column adds up to ${t.column}.` };
+  if (g === t.column) return { right: false, state: 'wrong', words: `${g} is right for one column. But only the last column counts ones. What are the others worth?` };
+  if (g === t.column * BigInt(tiles.length)) return { right: false, state: 'wrong', words: `${g} is what all the digits add up to. But a digit counts for more in the columns further left.` };
+  return { right: false, state: 'wrong', words: `${g} is too ${g < t.sum ? 'small' : 'large'}. Look down one column. Which digits stand there, and how many times each?` };
 }
 export const NO_GUESS = 'Type a whole number from 1 to 99999 for the sum, then press Check.';
 

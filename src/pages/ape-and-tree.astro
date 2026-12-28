@@ -5,6 +5,7 @@ import Page from '../layouts/Page.astro';
 import Source from '../layouts/Source.astro';
 import Field from '../scenes/Field.astro';
 import ApeAndTree from '../pieces/ApeAndTree.astro';
+import { link } from '../data/link.ts';
 import { leap } from '../maths/ape-and-tree.ts';
 import { text } from '../pieces/show.ts';
 
@@ -13,15 +14,24 @@ const m = leap(100, 200);
 ---
 <Page theme="field" heading="The two apes" title="The two apes · Līlāvatī" description="One ape climbs down and walks to the pond. The other leaps up and goes straight there. Find the leap for equal paths, and see why Bhāskara’s rule works.">
   <Field slot="scene" />
-  <div class="problem">
-    <p>Two apes are at the top of a tree 100 cubits high. A pond is 200 cubits away. One ape climbs down and walks to the pond. The other leaps straight up from the top, then goes down in a straight line to the same pond. Both travel the same distance. How high was the leap?</p>
+  <div class="problem" id="entry-155">
+    <p>Two apes sit atop a tree 100 cubits tall, 200 cubits from a pond (a cubit is a forearm’s length, about 45 cm). One climbs down and walks to the pond; the other leaps straight up and glides straight there. Both travel the same total distance—how high was the leap?</p>
   </div>
+  <p class="goal">Your goal: Drag the top of the leap until both apes travel the same total distance.</p>
   <ApeAndTree />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 155, retold from Colebrooke’s 1817 translation.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 155. Retold from Colebrooke (1817). · <a href={link('/book/6#entry-155')}>From the book: Chapter 6, entry 155 →</a></p>
 
-  <p>The rule is entry 154. Multiply the height of the tree by its distance from the pond. Divide by twice the height of the tree plus that distance. The result is the height of the leap.</p>
+  <h2>Bhāskara’s rule (entry 154)</h2>
+  <ol class="rule-steps">
+    <li><strong>Multiply tree by distance:</strong> multiply the tree’s height by the distance to the pond (100 × 200 = 20,000).</li>
+    <li><strong>Find the divisor:</strong> double the tree’s height and add the distance (2 × 100 + 200 = {text(m.divisor)}).</li>
+    <li><strong>Divide:</strong> divide 20,000 by {text(m.divisor)} to get {text(m.leap)} cubits for the leap.</li>
+  </ol>
 
-  <p><strong>Why it works.</strong> The <cite>Līlāvatī</cite> gives the rule without a reason. But Bhāskara put the same question in his algebra, the <cite>Vīja-gaṇita</cite>, and there he sets it up. Each ape goes 300. Call the leap the unknown. The upright is then 100 and the leap, and the slant is 300 less the leap. The square of the slant equals the squares of the upright and the ground together. He then gives the answer, 50, without the steps between. The editor of the 1893 edition works them out for this rule. The square of the leap is on both sides, so it cancels, and one division is left. The squares and strips in the figure are our way of drawing this.</p>
+  <h2>Why it works</h2>
+  <p>Each ape travels 300 cubits in all. The leaper’s straight glide is the hypotenuse of a <a href={link('/triangle/')}>right triangle</a> whose upright is the tree plus the leap.</p>
+  <p>Writing that hypotenuse squared in two ways puts the leap’s square on both sides, so it cancels out. Only one division remains.</p>
+  <p class="credit">Equation setup: Bhāskara’s <cite>Vīja-gaṇita</cite> (section 126); square-and-strip proof diagram is ours—see Sources below.</p>
 
   <details>
     <summary>The solution in words</summary>

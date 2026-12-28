@@ -16,17 +16,27 @@ const near = legs(17, 24, 'sum'), over = legs(17, 25, 'sum');
 ---
 <Page theme="court" heading="The diagonal and the sum" title="The diagonal and the sum · Līlāvatī" description="You know the diagonal of a right triangle and the total of its two legs. Share out the total until the diagonal fits.">
   <Court slot="scene" />
-  <div class="problem">
-    <p>The diagonal of a right triangle is 17. The two legs add up to 23. How long is each leg?</p>
+  <div class="problem" id="entry-157">
+    <p>A <a href={link('/triangle/')}>right triangle</a> has a hypotenuse (longest side, called the diagonal) of 17. Its two legs add up to 23. How long is each leg?</p>
   </div>
-  <p>The diagonal is the longest side of a <a href={link('/triangle')}>right triangle</a>, the one opposite the right angle. The legs are the two sides that meet at the right angle: the side and the upright.</p>
+  <p class="goal">Your goal: Drag either corner to split 23 into two legs so the 17-unit hypotenuse fits.</p>
 
   <SumOfLegs />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 157, retold from Colebrooke’s 1817 translation.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entries 157–158. Retold from Colebrooke (1817). · <a href={link('/book/6#entry-157')}>From the book: Chapter 6, entry 157 →</a></p>
 
-  <p><strong>The rule</strong> is entry 156. Double the square of the diagonal, and take away the square of the total. The square root of what is left is the difference of the legs. Take it from the total and halve, then add it to the total and halve. Those are the two legs.</p>
-  <p><strong>Why it works.</strong> The reason is in a note signed by the commentators Gaṇeśa and Sūryadāsa. The square of the diagonal is the squares of the two legs together. Add twice the product of the legs, and it becomes the square of their sum. Take the same amount away instead, and it becomes the square of their difference. So the two squares, of the sum and of the difference, make twice the square of the diagonal. The note says this in words. The picture of it is ours, put together from two figures in Bhāskara’s algebra book.</p>
-  <p><strong>When the difference is given.</strong> In entry 158 the diagonal is 13 and the legs differ by 7. Gaṇeśa says that the same rule applies. The note he shares with Sūryadāsa adds that the root is then the total. So it is the larger of the two numbers: take the difference from the root, not the root from the difference.</p>
+  <h2>Bhāskara’s rule (entry 156)</h2>
+  <ol class="rule-steps">
+    <li><strong>Double the hypotenuse’s square:</strong> square 17 ({text(a.square)}) and double it ({text(a.twice)}).</li>
+    <li><strong>Subtract the total squared:</strong> subtract 23 × 23 ({text(a.givenSquare)}) to get {text(a.rest)}.</li>
+    <li><strong>Take the square root:</strong> the square root of {text(a.rest)} is {text(a.root!)}, the difference between the legs.</li>
+    <li><strong>Find both legs:</strong> subtract {text(a.root!)} from 23 and divide by 2 ({text(x.shorter)}); add {text(a.root!)} to 23 and divide by 2 ({text(x.longer)}).</li>
+  </ol>
+  <p><strong>When the difference is given (entry 158):</strong> with hypotenuse 13 and leg difference 7, the same steps give the sum of the legs ({text(b.root!)}). Subtract 7 from {text(b.root!)} and add 7 to {text(b.root!)}, then divide each by 2.</p>
+
+  <h2>Why it works</h2>
+  <p>The hypotenuse’s square equals the two leg squares added together. Adding twice the legs’ product turns that into the square of their sum.</p>
+  <p>Subtracting the same amount turns it into the square of their difference. So the sum-square and difference-square together always equal twice the hypotenuse’s square.</p>
+  <p class="credit">Proof idea: commentators Gaṇeśa and Sūryadāsa; the combined square diagram adapts Bhāskara’s <cite>Vīja-gaṇita</cite>—see Sources below.</p>
 
   <details>
     <summary>The solutions in words</summary>

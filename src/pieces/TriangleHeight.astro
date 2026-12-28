@@ -10,26 +10,29 @@ interface Props { part: 'inside' | 'outside' }
 const { part } = Astro.props;
 const choices = part === 'inside' ? inside : outside, first = choices[0]!, id = part === 'inside' ? 'height-in' : 'height-out';
 ---
-<section class="piece" id={id} aria-label={part === 'inside' ? 'Find where the upright line stands' : 'Find where the upright line stands in a second triangle'}>
-  <p class="ask" data-goal>{goal(first)}</p>
+<section class="piece split" id={id} aria-label={part === 'inside' ? 'Find where the upright line stands' : 'Find where the upright line stands in a second triangle'}>
+  <p class="ask split-top" data-goal hidden>{goal(first)}</p>
   <svg class="scene" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true">
     <rect width="400" height={Y} fill="#dbe9f5" />
     <path d={`M0 ${Y}V92H20V84H40V76H60V84H80V92H120V84H140V76H160V84H180V92H220V84H240V76H260V84H280V92H320V84H340V76H360V84H380V92H400V${Y}Z`} fill="#f2e2c4" />
     <rect y={Y} width="400" height={SIZE.h - Y} fill="#e3e9f1" /><path d={`M0 ${Y}H400`} stroke="#9fb0c8" stroke-width="2" />
     <g data-art></g>
-    <path data-hint d="M-15 -6L-22 0 -15 6M15 -6L22 0 15 6" fill="none" stroke="var(--mark)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-    <DragPoint name="pole" fill="var(--mark)" />
+    <DragPoint name="pole" fill="var(--mark)" arrows="x" />
   </svg>
+  <p class="sr" data-th-spoken></p>
   <div class="controls">
     <Slider id={`${id}-foot`} min={first.low} max={first.high} value={first.start} less="Move the pole left" more="Move the pole right">The pole is <output data-out></output></Slider>
     <Verdict />
-    <div>
-      <p class="ask" id={`${id}-other`}>{part === 'inside' ? 'Try another triangle' : 'Lean the same rods apart'}</p>
-      <div class="choices" role="group" aria-labelledby={`${id}-other`}>
-        {choices.map((c, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}><span>{name(c)[0]}</span> <span>{name(c)[1]}</span></button>)}
+    <Reveal panel={`${id}-how`} nudge="Try bringing both rod tips together on the pole first." />
+    <details class="puzzle-edit">
+      <summary>Change the puzzle</summary>
+      <div class="controls">
+        <p class="ask" id={`${id}-other`}>{part === 'inside' ? 'Try another triangle' : 'Lean the same rods apart'}</p>
+        <div class="choices" role="group" aria-labelledby={`${id}-other`}>
+          {choices.map((c, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}><span>{name(c)[0]}</span> <span>{name(c)[1]}</span></button>)}
+        </div>
       </div>
-    </div>
-    <Reveal panel={`${id}-how`} nudge />
+    </details>
   </div>
   <div class="how" id={`${id}-how`} hidden>
     <svg viewBox={`0 0 ${ROOM.w} ${ROOM.h}`} data-method aria-hidden="true"></svg>
@@ -50,26 +53,26 @@ const choices = part === 'inside' ? inside : outside, first = choices[0]!, id = 
 
 <script>
   import { dragPoint, reveal, slider, stepThrough, verdict } from './controls/controls.ts';
-  import { STEPS, drawing, footAt, goal, guess, inside, method, outside, place, type Choice } from './triangle-height.ts';
+  import { STEPS, drawing, footAt, goal, guess, inside, method, outside, place, sceneSpoken, type Choice } from './triangle-height.ts';
 
   function connect(id: string, choices: readonly Choice[]) {
     const root = document.querySelector<HTMLElement>(`#${id}`)!;
     const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
-    const say = verdict(root), panel = $<HTMLElement>('.how'), hint = $('[data-hint]');
-    let c = choices[0]!;
+    const say = verdict(root), panel = $<HTMLElement>('.how');
+    let c = choices[0]!, touched = false;
 
     function update() {
       const foot = bar.input.valueAsNumber, d = drawing(foot, c);
       $('[data-art]').innerHTML = d.art;
-      hint.setAttribute('transform', `translate(${d.handle})`);
       point.place(...d.handle);
       $('[data-out]').textContent = place(foot, c);
+      $('[data-th-spoken]').textContent = sceneSpoken(foot, c);
       bar.input.setAttribute('aria-valuetext', place(foot, c));
-      say(guess(foot, c));
+      say(guess(foot, c, !touched));
     }
 
-    const bar = slider(root, `${id}-foot`, update);
-    const point = dragPoint(root, 'pole', (x) => { bar.input.valueAsNumber = footAt(x, c); update(); });
+    const bar = slider(root, `${id}-foot`, () => { touched = true; update(); });
+    const point = dragPoint(root, 'pole', (x) => { touched = true; bar.input.valueAsNumber = footAt(x, c); bar.sync(); update(); });
     const steps = stepThrough(root, (i) => { const m = method(c, i); $('[data-method]').innerHTML = m.art; return m.caption; });
     const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-choice]')];
     buttons.forEach((b) => b.addEventListener('click', () => {
@@ -78,7 +81,10 @@ const choices = part === 'inside' ? inside : outside, first = choices[0]!, id = 
       bar.input.min = String(c.low);
       bar.input.max = String(c.high);
       bar.input.valueAsNumber = c.start;
+      bar.sync();
+      touched = false;
       $('[data-goal]').textContent = goal(c);
+      $<HTMLElement>('[data-goal]').hidden = c === choices[0];
       // A new triangle is a new guess, so the method closes again.
       if (!panel.hidden) $<HTMLButtonElement>('[data-reveal]').click();
       steps.start(STEPS);

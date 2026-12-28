@@ -12,31 +12,34 @@ const { part } = Astro.props;
 const hunt = hunts[0]!;
 ---
 {part === 'hunt' ? (
-  <section class="piece square-pairs" id="pair-hunt" aria-label="Hunt for a pair by hand">
-    <p class="ask" data-goal set:html={huntGoal(hunt)} />
+  <section class="piece split square-pairs" id="pair-hunt" aria-label="Hunt for a pair by hand">
+    <p class="ask split-top" data-goal set:html={huntGoal(hunt)} />
     <svg class="scene" viewBox={`0 0 400 ${HUNT_HIGH}`} aria-hidden="true">
       <rect width="400" height={HUNT_HIGH} fill="#f3e3bd" /><path d={`M200 0V${HUNT_HIGH}`} stroke="#dcc28c" stroke-width="2" />
       <g data-art></g>
     </svg>
+    <p class="sr" data-hunt-spoken></p>
     <div class="controls">
       <Slider id="pair-other" min={1} max={LAST} value={hunt.start} less="Make the other number smaller" more="Make the other number larger">The other number: <output data-other></output> <small data-tile>{tileWords(hunt)}</small></Slider>
       <Verdict />
-      <div>
-        <p class="ask" id="pair-larger">Start from another number</p>
-        <div class="choices" role="group" aria-labelledby="pair-larger">
-          {hunts.map((h, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}>{text(h.larger)}</button>)}
+      <details class="puzzle-edit">
+        <summary>Change the starting number</summary>
+        <div class="controls">
+          <p class="ask" id="pair-larger">Start from another number</p>
+          <div class="choices" role="group" aria-labelledby="pair-larger">
+            {hunts.map((h, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}>{text(h.larger)}</button>)}
+          </div>
         </div>
-      </div>
+      </details>
     </div>
   </section>
 ) : part === 'bend' ? (
-  <section class="piece square-pairs" id="pair-bend" aria-label="Bend a rectangle into the border between two squares">
-    <p class="ask" data-goal aria-live="polite">{bendGoal('flat')}</p>
+  <section class="piece split square-pairs" id="pair-bend" aria-label="Bend a rectangle into the border between two squares">
+    <p class="ask split-top" data-goal aria-live="polite">{bendGoal('flat')}</p>
     <svg class="scene" viewBox={`0 0 400 ${BEND_HIGH}`} data-stage="flat" style={`--drop:${DROP}px`} aria-hidden="true">
       <rect width="400" height={BEND_HIGH} fill="#f3e3bd" />
       <g data-art></g>
-      <path data-hint d="M-15 -6L-22 0 -15 6M15 -6L22 0 15 6" fill="none" stroke="var(--mark)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-      <DragPoint name="long" fill="var(--mark)" />
+      <DragPoint name="long" fill="var(--mark)" arrows="x" />
     </svg>
     <p class="sr" data-words></p>
     <div class="controls">
@@ -50,7 +53,7 @@ const hunt = hunts[0]!;
       </div>
       <dl class="checks" data-checks></dl>
       <Verdict />
-      <Reveal panel="pair-method" />
+      <Reveal panel="pair-method" locked="Cut, bend, and answer the question above to unlock the method." />
     </div>
     <div class="how" id="pair-method" hidden>
       <svg viewBox={`0 0 ${FIG.w} ${FIG.h}`} data-figure aria-hidden="true"></svg>
@@ -132,6 +135,7 @@ const hunt = hunts[0]!;
   #pair-recipes .work small { display: block; }
   #pair-recipes .checks > div { min-height: 3.4rem; }
   .square-pairs .verdict { min-height: 5.7rem; }
+  @media (min-width: 60rem) { .square-pairs.split > svg.scene { width: 100%; margin: 0; border-radius: 10px; } }
   @media (max-width: 36rem) { .square-pairs .verdict { min-height: 7.5rem; } #pair-recipes .checks dd { font-size: 0.92rem; } }
   @media (max-width: 22rem) { .square-pairs .verdict { min-height: 9rem; } #pair-recipes .checks > div { min-height: 5.2rem; } }
   @media (prefers-reduced-motion: reduce) { #pair-bend :is(.copy, .arm, .after) { transition: none; } }
@@ -142,7 +146,7 @@ const hunt = hunts[0]!;
   import { type Recipe, recipe } from '../maths/square-pairs.ts';
   import { dragPoint, numberFields, reveal, slider, stepThrough, verdict } from './controls/controls.ts';
   import {
-    BEND_STEPS, MOST, OPENING, type Hunt, type Stage, bendDrawing, bendGoal, bendGuess, html, huntDrawing, huntGoal, huntGuess, hunts, longAt, longChecks, method, outcome,
+    BEND_STEPS, MOST, OPENING, type Hunt, type Stage, bendDrawing, bendGoal, bendGuess, html, huntDrawing, huntGoal, huntGuess, huntSpoken, hunts, longAt, longChecks, method, outcome,
     picks, recipeChecks, text, tileWords, why, whySteps, working,
   } from './square-pairs.ts';
 
@@ -154,21 +158,24 @@ const hunt = hunts[0]!;
     const root = document.querySelector<HTMLElement>('#pair-hunt')!;
     const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
     const say = verdict(root), choices = [...root.querySelectorAll<HTMLButtonElement>('[data-choice]')], solved = new Set<Hunt>();
-    let hunt = hunts[0]!;
+    let hunt = hunts[0]!, touched = false;
     const update = () => {
-      const at = bar.input.valueAsNumber, d = huntDrawing(at, hunt), told = huntGuess(at, hunt, hunts.every((h) => h === hunt || solved.has(h)));
+      const at = bar.input.valueAsNumber, d = huntDrawing(at, hunt), told = huntGuess(at, hunt, hunts.every((h) => h === hunt || solved.has(h)), !touched);
       if (told.right) solved.add(hunt);
       $('[data-art]').innerHTML = d.art;
       $('[data-other]').textContent = d.other;
+      $('[data-hunt-spoken]').textContent = huntSpoken(at, hunt);
       bar.input.setAttribute('aria-valuetext', d.spoken);
       say(told);
     };
-    const bar = slider(root, 'pair-other', update);
+    const bar = slider(root, 'pair-other', () => { touched = true; update(); });
     choices.forEach((b, i) => b.addEventListener('click', () => {
       if (pressed(b)) return;
       hunt = hunts[i]!;
+      touched = false;
       press(choices, (o) => o === b);
       bar.input.valueAsNumber = hunt.start;
+      bar.sync();
       $('[data-goal]').innerHTML = huntGoal(hunt);
       $('[data-tile]').textContent = tileWords(hunt);
       update();
@@ -183,9 +190,10 @@ const hunt = hunts[0]!;
     const answers = [...root.querySelectorAll<HTMLButtonElement>('[data-answer]')];
     let stage: Stage = 'flat', answer = -1;
     const tell = () => {
+      const d = bendDrawing(bar.input.valueAsNumber);
       $('[data-goal]').textContent = bendGoal(stage);
       $('[data-checks]').innerHTML = rows(longChecks(stage, bar.input.valueAsNumber));
-      $('[data-words]').textContent = stage === 'flat' ? '' : bendDrawing(bar.input.valueAsNumber).words;
+      $('[data-words]').textContent = stage === 'flat' ? `Rectangle of area 2: ${d.spoken}.` : d.words;
       button.classList.toggle('off', stage !== 'flat');
       question.classList.toggle('off', stage === 'flat');
       say(bendGuess(stage, bar.input.valueAsNumber, answer));
@@ -196,7 +204,6 @@ const hunt = hunts[0]!;
       $('[data-long]').textContent = d.long;
       $('[data-short]').textContent = d.short;
       bar.input.setAttribute('aria-valuetext', d.spoken);
-      $('[data-hint]').setAttribute('transform', `translate(${d.end})`);
       point.place(...d.end);
       steps.refresh();
       tell();
@@ -207,7 +214,7 @@ const hunt = hunts[0]!;
       return s.caption;
     });
     const bar = slider(root, 'pair-long', update);
-    const point = dragPoint(root, 'long', (x) => { const to = longAt(x); if (to !== bar.input.valueAsNumber) { bar.input.valueAsNumber = to; update(); } });
+    const point = dragPoint(root, 'long', (x) => { const to = longAt(x); if (to !== bar.input.valueAsNumber) { bar.input.valueAsNumber = to; bar.sync(); update(); } });
     // The drawing is left as it is, so that its parts move to their new places.
     button.addEventListener('click', () => {
       if (stage !== 'flat') return;

@@ -5,8 +5,8 @@ import Verdict from './controls/Verdict.astro';
 import { FIG, HIGH, QUESTION, REACH, START, WIDE, dividerName, drawing, goal, options, spoken } from './digit-sum.ts';
 const first = START[13];
 ---
-<section class="piece" id="digit-sum" aria-label="Move dividers in a row of beads to make numbers, and count the numbers">
-  <p class="ds-goal" data-goal aria-live="polite">{goal('guess', 13)}</p>
+<section class="piece split" id="digit-sum" aria-label="Move dividers in a row of beads to make numbers, and count the numbers">
+  <p class="ds-goal split-top" data-goal aria-live="polite">{goal('guess', 13)}</p>
   <div class="ds-stage">
     <div role="group" aria-label="Dividers">
       {first.map((gap, i) => <input type="range" class="sr" id={`ds-divider-${i + 1}`} data-divider={i} min="1" max="12" value={gap} aria-label={`${dividerName[i]} divider`} aria-valuetext={spoken(first, i, 13)} />)}
@@ -28,20 +28,21 @@ const first = START[13];
     </div>
     <Verdict />
     <Reveal panel="ds-how" />
+    <div class="ds-sums" role="group" aria-labelledby="ds-sums">
+      <span id="ds-sums">Beads in the row</span>
+      {[13, 14].map((s, i) => <button type="button" data-sum={s} aria-pressed={i === 0 ? 'true' : 'false'} disabled={i > 0} data-first={i > 0 || undefined}>{i > 0 ? `then ${s}` : s}</button>)}
+      <span class="ds-sum-hint" data-sum-hint>Unlocks after your guess — see where the rule breaks.</span>
+    </div>
   </div>
-  <div class="ds-how" id="ds-how" hidden>
+  <div class="how ds-how" id="ds-how" hidden>
     <svg viewBox={`0 0 ${FIG.w} ${FIG.h}`} data-figure aria-hidden="true"></svg>
     <StepThrough room="var(--ds-room)" counted />
-  </div>
-  <div class="ds-sums" role="group" aria-labelledby="ds-sums">
-    <span id="ds-sums">Beads in the row</span>
-    {[13, 14].map((s, i) => <button type="button" data-sum={s} aria-pressed={i === 0 ? 'true' : 'false'} disabled={i > 0} data-first={i > 0 || undefined}>{i > 0 ? `then ${s}` : s}</button>)}
   </div>
 </section>
 
 <style is:global>
   #digit-sum .ds-goal { margin: 0 0 0.75rem; font-weight: 600; min-height: 1.5rem; }
-  #digit-sum .ds-stage { position: relative; width: min(calc(100% + 2rem), 33rem); margin: 0 max(-1rem, calc((100% - 33rem) / 2)) 0.75rem; }
+  #digit-sum .ds-stage { position: relative; width: calc(100% + 2rem); margin: 0 -1rem 0.75rem; }
   #digit-sum .ds-reach { cursor: ew-resize; touch-action: pan-y; display: block; } /* inline, it would ignore touch-action */
   #digit-sum .ds-divider { transition: transform 0.12s ease-out; }
   #digit-sum .ds-ring { fill: none; stroke: none; }
@@ -50,10 +51,14 @@ const first = START[13];
   #digit-sum .ds-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
   #digit-sum .ds-choices button { padding: 0.3rem 0.1rem; }
   #digit-sum [aria-pressed='true'] { background: var(--good); box-shadow: inset 0 0 0 1px var(--leaf); }
-  #digit-sum .ds-how { --ds-room: 6.2rem; max-width: 30rem; margin: 1rem auto 0; }
-  #digit-sum .ds-sums { display: flex; gap: 0.5rem; align-items: center; margin-top: 1rem; font-weight: 600; }
-  #digit-sum .ds-sums span { margin-right: 0.25rem; }
+  #digit-sum .ds-how { --ds-room: 6.2rem; max-width: 30rem; margin: 1rem auto 0; width: 100%; }
+  #digit-sum .ds-sums { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.25rem; font-weight: 600; }
+  #digit-sum .ds-sums span:first-child { margin-right: 0.25rem; }
+  #digit-sum .ds-sum-hint { flex-basis: 100%; font-weight: 400; font-size: 0.88rem; color: var(--soft); }
   #digit-sum .n { white-space: nowrap; }
+  @media (min-width: 60rem) {
+    #digit-sum .ds-stage { grid-column: 1; width: 100%; margin: 0; border-radius: 10px; overflow: hidden; }
+  }
   @media (max-width: 36rem) {
     #digit-sum .ds-goal { min-height: 3rem; }
     #digit-sum .verdict { min-height: 7.2rem; }
@@ -108,7 +113,7 @@ const first = START[13];
     if (!how.hidden) $<HTMLButtonElement>('[data-reveal]').click();
     open.enable(false, sum === 13 ? 'Make a guess to see the method' : 'Make a group of ten to see the method');
     walk.start(steps.length);
-    say({ right: false, words: opening(sum) });
+    say({ right: false, state: 'idle', words: opening(sum) });
     draw();
   }
 
@@ -146,6 +151,7 @@ const first = START[13];
     $('[data-goal]').textContent = goal(stage, sum);
     open.enable(true);
     for (const c of choices) { c.disabled = false; c.textContent = c.dataset.sum!; }
+    $<HTMLElement>('[data-sum-hint]').hidden = true;
   }));
   choices.forEach((b) => b.addEventListener('click', () => {
     if (b.getAttribute('aria-pressed') === 'true') return;

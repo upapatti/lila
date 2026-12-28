@@ -5,6 +5,7 @@ import Page from '../layouts/Page.astro';
 import Source from '../layouts/Source.astro';
 import Court from '../scenes/Court.astro';
 import EightDoors from '../pieces/EightDoors.astro';
+import { link } from '../data/link.ts';
 import { inOrder, run, total, ways } from '../maths/eight-doors.ts';
 
 const tex = (s: string) => katex.renderToString(s, { displayMode: true });
@@ -15,19 +16,24 @@ const line = doors.slice(0, 4).map((s, i) => `${i ? `${doors[i - 1]!.ways} \\tim
 <Page theme="court" heading="Eight doors, six tastes" title="Eight doors, six tastes · Līlāvatī" description="Open the doors of Bhāskara’s palace, guess how many ways there are, then count them with one running rule instead of a list.">
   <Court slot="scene" />
   <div class="problem">
-    <p>A king’s palace has eight sides and eight doors. In how many ways can one door be open and the rest shut? In how many ways two doors, or three, and so on up to all eight?</p>
-    <p>And there are six tastes: sweet, pungent, astringent, sour, salt and bitter. How many dishes can be made with one of them, with two, with three, and so on?</p>
+    <p>A king’s octagonal palace has eight doors. In how many ways can 1, 2, 3, … or all 8 doors stand open?</p>
+    <p class="goal">Tap doors to test combinations, then guess how many ways exist and press Check.</p>
   </div>
   <EightDoors />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 114, retold from Colebrooke’s 1817 translation.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 114, adapted from Colebrooke (1817). <a href={link('/book/4#entry-114')}>From the book: Chapter 4, entry 114 →</a></p>
 
-  <p><strong>The rule</strong> is in entries 110 to 112. Write the numbers in a row, from the number of doors down to 1. Under them write the same numbers from 1 upwards. Divide each number by the one below it. Then multiply the second result by the first, the third by what that gives, and so on. After each step you have the number of ways for one door, for two, for three, and so on. For the six tastes, start from 6 instead of 8.</p>
-  <p>Bhāskara divides first and then multiplies. The steps above multiply first. The results are the same, and no fractions come up on the way.</p>
-  <p>He calls it a general rule. He names four uses: the patterns of long and short syllables in verse, the openings of a building, music, and the mixing of tastes in medicine.</p>
+  <h2>Bhāskara’s rule (entries 110–112)</h2>
+  <ol class="rule-steps">
+    <li>Write the numbers from 8 down to 1 in the top row, and from 1 up to 8 underneath.</li>
+    <li>Step across: multiply by the top number and divide by the bottom number to get the running count for 1, 2, 3, … doors.</li>
+    <li>For the six tastes of entry 114 (sweet, pungent, astringent, sour, salt, bitter), start from 6 instead of 8.</li>
+  </ol>
+  <p>Bhāskara divides first and then multiplies; multiplying first gives the same counts without fractions. He applies this general rule to verse metres, building openings, music, and medical tastes.</p>
 
   <h2>Why it works</h2>
-  <p>This reason is ours. Open the doors one after another, and each step has one door fewer to choose from. That is the upper row. But each later step also counts the same doors more than once. Say every pair has been counted once. Add a third door to each pair, and every set of three comes up three times, because any of its three doors can be the last. So you divide by 3. That is the lower row. Dividing by 2 and then by 3 takes care of all 6 orders in which the same three doors can be opened.</p>
-  <p>The notes of 1817 give no such reason. One of them reports that, for Gaṇeśa, the rule has no proof beyond acceptance and experience, and that Raṅganātha explained it by adding up progressions. It doesn’t say how. The 1893 edition does give a reason, in modern notation. It counts the orders of six syllables when some are alike.</p>
+  <p>Opening doors one by one leaves one fewer choice each step — that gives the top row. Adding a third door to every pair hits each trio three times, since any of the three could come last.</p>
+  <p>Dividing by 2, then by 3, cancels all 6 orders in which the same three doors can open — that is the bottom row.</p>
+  <p class="credit">Step-by-step counting proof is ours; historical notes on Gaṇeśa, Raṅganātha, and the 1893 edition are in Sources.</p>
 
   <details>
     <summary>The solution in words</summary>

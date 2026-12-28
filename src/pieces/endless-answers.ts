@@ -54,32 +54,38 @@ export function ask(q: Question, { stage }: Now): string {
   return `One step takes ${b} off the ${scaled.multiplier} and ${a} off the ${scaled.quotient}. There is room for ${count[free.multiplier]} ${b}s, but for ${count[free.quotient]} ${a}s. How many steps?`;
 }
 
+export function sceneSpoken(q: Question, now: Now): string {
+  const p = pairNow(q, now), t = sides(q.sum, p);
+  const level = t.left === t.right ? 'Both bars are level.' : `Bottom bar is ${Math.abs(t.right - t.left)} ${t.right > t.left ? 'longer' : 'shorter'}.`;
+  return `Top bar ${left(q.sum, p.multiplier)} equals ${t.left}. Bottom bar ${right(q.sum, p.quotient)} equals ${t.right}. ${level}`;
+}
+
 /** What the piece says about the last move. */
-export function verdict(q: Question, now: Now): { right: boolean; words: string } {
+export function verdict(q: Question, now: Now): { right: boolean; words: string; state: 'idle' | 'wrong' | 'right' } {
   const { sum, scaled, unit, answer, free, cuts } = q, { dividend: a, divisor: b } = sum, p = pairNow(q, now), t = sides(sum, p);
   const from = `${two(scaled)} are ${sum.additive} times the pair in ${line(both({ ...sum, additive: 1 }, unit))}.`;
-  if (now.stage === 'start') return { right: false, words: from };
+  if (now.stage === 'start') return { right: false, state: 'idle', words: from };
   if (now.pick < 0 && now.stage === 'ask') return q.first
-    ? { right: false, words: `The top bar lost ${b} lots of ${a}, which is ${a * b}. The bottom bar is made of ${b}s.` }
-    : { right: false, words: `New sum: ${a} times a number, plus ${sum.additive}, must divide by ${b}. <b>${scaled.multiplier}</b> works, and gives <b>${scaled.quotient}</b>.` };
+    ? { right: false, state: 'idle', words: `The top bar lost ${b} lots of ${a}, which is ${a * b}. The bottom bar is made of ${b}s.` }
+    : { right: false, state: 'idle', words: `New sum: ${a} times a number, plus ${sum.additive}, must divide by ${b}. <b>${scaled.multiplier}</b> works, and gives <b>${scaled.quotient}</b>.` };
   if (now.pick >= 0) {
     const { off } = q.options[now.pick]!, { lost, gap } = takenOff(sum, scaled, off);
     if (!q.first) {
-      if (p.multiplier < 0) return { right: false, words: `Level, but ${count[free.quotient]} ${b}s are ${off.multiplier}, and the ${scaled.multiplier} hasn’t got that many. It would end below zero, at ${minus(p.multiplier)}.` };
-      if (gap) return { right: false, words: `That leaves ${two(p)}. But ${line(`${left(sum, p.multiplier)} = ${t.left}`)}, and ${line(`${right(sum, p.quotient)} = ${t.right}`)}. The bottom bar took more steps, so it is ${-gap} too short.` };
-      return { right: true, words: `Right: ${two(p)}. ${line(both(sum, p))}, both ${t.left}. The ${scaled.quotient} had room for ${free.quotient - cuts} more steps, but the ${scaled.multiplier} did not. Both must take the same number.` };
+      if (p.multiplier < 0) return { right: false, state: 'wrong', words: `Level, but ${count[free.quotient]} ${b}s are ${off.multiplier}, and the ${scaled.multiplier} hasn’t got that many. It would end below zero, at ${minus(p.multiplier)}.` };
+      if (gap) return { right: false, state: 'wrong', words: `That leaves ${two(p)}. But ${line(`${left(sum, p.multiplier)} = ${t.left}`)}, and ${line(`${right(sum, p.quotient)} = ${t.right}`)}. The bottom bar took more steps, so it is ${-gap} too short.` };
+      return { right: true, state: 'right', words: `✓ Right: ${two(p)}. ${line(both(sum, p))}, both ${t.left}. The ${scaled.quotient} had room for ${free.quotient - cuts} more steps, but the ${scaled.multiplier} did not. Both must take the same number.` };
     }
-    if (gap > 0) return { right: false, words: `Too little. ${off.quotient} lots of ${b} are ${lost.right}, but the top bar lost ${lost.left}. The bottom bar is still ${gap} too long.` };
-    if (gap < 0) return { right: false, words: `Too much. ${off.quotient} lots of ${b} are ${lost.right}, but the top bar lost only ${lost.left}. Now the bottom bar is ${-gap} too short.` };
-    return { right: true, words: `Level again! The top bar lost ${b} lots of ${a}. The bottom bar lost ${a} lots of ${b}. Both are ${a * b}. So ${two(p)} work too: ${line(both(sum, p))}.` };
+    if (gap > 0) return { right: false, state: 'wrong', words: `Too little. ${off.quotient} lots of ${b} are ${lost.right}, but the top bar lost ${lost.left}. The bottom bar is still ${gap} too long.` };
+    if (gap < 0) return { right: false, state: 'wrong', words: `Too much. ${off.quotient} lots of ${b} are ${lost.right}, but the top bar lost only ${lost.left}. Now the bottom bar is ${-gap} too short.` };
+    return { right: true, state: 'right', words: `✓ Level again! The top bar lost ${b} lots of ${a}. The bottom bar lost ${a} lots of ${b}. Both are ${a * b}. So ${two(p)} work too: ${line(both(sum, p))}.` };
   }
   const said = `${line(both(sum, p))}, both ${t.left}.`;
   if (now.k === 0) {
     const spare = room(sum, answer).quotient;
-    return { right: true, words: `${two(p)} are the smallest pair. ${said} ${spare ? `The ${p.multiplier} has no room for another ${b}, so the ${p.quotient} must stop too.` : `There is no room for another ${b} or ${a}. Next, try 5 and 3 below.`}` };
+    return { right: true, state: 'right', words: `✓ ${two(p)} are the smallest pair. ${said} ${spare ? `The ${p.multiplier} has no room for another ${b}, so the ${p.quotient} must stop too.` : `There is no room for another ${b} or ${a}. Next, try 5 and 3 in Change the puzzle.`}` };
   }
-  if (now.k === q.most) return { right: false, words: `${said} Only the slider stops here. The next pairs are ${spoken(pairAt(q, now.k + 1))}, then ${spoken(pairAt(q, now.k + 2))}, and so on for ever.` };
-  return { right: false, words: `${two(p)} work: ${said} A step is ${b} lots of ${a} on top and ${a} lots of ${b} below. Both are ${a * b}, so the bars stay level.` };
+  if (now.k === q.most) return { right: false, state: 'idle', words: `${said} Only the slider stops here. The next pairs are ${spoken(pairAt(q, now.k + 1))}, then ${spoken(pairAt(q, now.k + 2))}, and so on for ever.` };
+  return { right: false, state: 'idle', words: `${two(p)} work: ${said} A step is ${b} lots of ${a} on top and ${a} lots of ${b} below. Both are ${a * b}, so the bars stay level.` };
 }
 
 /** What the bars are made of. */

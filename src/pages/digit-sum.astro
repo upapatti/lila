@@ -18,24 +18,32 @@ const table = sizes.map((ways) => { const of = sets.filter((s) => s.ways === way
 <Page theme="leaf" heading="Digits that make 13" title="Digits that make 13 · Līlāvatī" description="Move four dividers in a row of 13 beads to make numbers whose digits add up to 13. Guess how many there are, then count them all without a list.">
   <Leaves slot="scene" />
   <div class="problem">
-    <p>A number has five digits, and they add up to 13. None of them is zero. How many such numbers are there?</p>
+    <p>A five-digit number has digits adding up to 13, with no zeros. How many such numbers are there?</p>
+    <p class="goal">Drag dividers to explore a few numbers, then estimate how many exist in all.</p>
   </div>
   <DigitSum />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 275, retold from Colebrooke’s 1817 translation. The words about zero are ours, for a reason given below.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 275, adapted from Colebrooke (1817). <a href={link('/book/13#entry-275')}>From the book: Chapter 13, entry 275 →</a></p>
 
-  <p><strong>The rule</strong> is in entry 274. Take one less than the sum of the digits. Write down that number, then the one below it, and so on, until you have one number fewer than there are places. Divide the first by 1, the second by 2, the third by 3, and so on. Multiply the results together.</p>
-  <p>The entry ends by saying that this is only a summary, because calculation is an ocean without bounds.</p>
+  <h2>Bhāskara’s rule (entry 274)</h2>
+  <ol class="rule-steps">
+    <li>Start at one less than the digit sum (12) and count down until you have one fewer number than places (12, 11, 10, 9).</li>
+    <li>Divide them in order by 1, 2, 3, and 4, then multiply the results together.</li>
+  </ol>
+  <p>Bhāskara closes the rule by calling calculation “an ocean without bounds”.</p>
 
   <h2>Why it works</h2>
-  <p>A digit is a group of beads, and a number is a row of groups. The beads never change. Only the dividers do, and each stands in a gap of its own. So to count the numbers is to count the ways to choose gaps. That is the same count as choosing which of <a href={link('/eight-doors')}>eight doors</a> to open, and it has the same rule: multiply by what is left to choose from, and divide so that the order makes no difference.</p>
-  <p>The editor of the 1893 edition has the same idea in algebra, in square brackets after entry 274. Each digit is written there as a row of ones, and the first 1 of each digit is marked. One marked 1 must stand at the very front. The other marked ones and the plain ones can follow in any order, and each order is another number. The notes of the 1817 edition give no reason. The beads, the dividers and the step from doors to gaps are ours.</p>
+  <p>Picture each digit as a group of beads separated by four dividers. Moving dividers never changes the 13 beads, so counting numbers is the same as choosing 4 gaps out of 12.</p>
+  <p>That is the same problem as choosing which <a href={link('/eight-doors')}>eight doors</a> to open: multiply available choices, then divide out duplicate divider orders.</p>
+  <p class="credit">Beads-and-dividers view is ours; the 1893 edition proves the same count using rows of ones (see Sources).</p>
 
   <h2>Zeros are left out</h2>
-  <p>The book doesn’t say so, neither in the rule nor in the question. But the count is right only without them. A zero would be an empty group: two dividers in one gap, or a divider after the last bead. A note to entry 275 lists the digits that can be used, and there is no zero among them. If zeros were allowed after the first digit, there would be {trueCount(5, 13, 0)} numbers, more than three times as many.</p>
+  <p>Neither the rule nor the question mentions zero, but the count holds only without it. A zero would mean an empty bead group (two dividers in one gap).</p>
+  <p>A note to entry 275 lists digits 1–9 only. Allowing zeros after the first digit would give {trueCount(5, 13, 0)} numbers — over three times as many.</p>
 
   <h2>Where the rule stops</h2>
-  <p>Entry 274 has a limit: the sum must be less than the number of places added to nine. For five places that means less than 14, so 13 is the largest sum it allows. With 14, the rule gives {over.count}. But {wrong} of those settings have ten beads in one group, and there are only {trueCount(5, 14)} numbers. The 1893 edition explains the limit: if all the digits but one are 1, what is left must still be a digit.</p>
-  <p>For five places, the error grows with every step from 14 up to 45. Five digits that add up to 45 must all be 9, so there is one number, 99999. The rule would give {far.count}. The examples with 14 and 45 are ours.</p>
+  <p>Entry 274 requires the sum to be less than places plus 9 — for five places, under 14, so 13 is the maximum. At 14, the rule gives {over.count}, but {wrong} settings put ten beads in one group, leaving {trueCount(5, 14)} valid numbers.</p>
+  <p>The error grows up to sum 45: only 99999 works, yet the rule gives {far.count}.</p>
+  <p class="credit">The 1893 edition explains the places + 9 limit; the 14 and 45 examples are ours (see Sources).</p>
 
   <details>
     <summary>The solution in words</summary>

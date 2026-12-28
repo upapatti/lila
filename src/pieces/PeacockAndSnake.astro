@@ -8,7 +8,8 @@ import StepThrough from './controls/StepThrough.astro';
 import Verdict from './controls/Verdict.astro';
 import { pillars, snakes } from './peacock-and-snake.ts';
 ---
-<section class="piece" id="peacock" aria-label="Guess where they meet">
+<section class="piece split" id="peacock" aria-label="Guess where they meet">
+  <p class="ask split-top" data-setting hidden></p>
   <svg class="scene" viewBox="0 0 400 356" aria-hidden="true">
     <rect width="400" height="222" fill="#dcebf7" />
     <path d="M0 150H400V222H0Z" fill="#f3e3c6" /><path d="M0 144H400V153H0Z" fill="#e6cfa6" />
@@ -24,21 +25,27 @@ import { pillars, snakes } from './peacock-and-snake.ts';
     <g data-peacock>
       <Peacock />
     </g>
-    <DragPoint name="meet" fill="var(--leaf)" />
+    <DragPoint name="meet" fill="var(--leaf)" arrows="x" />
   </svg>
+  <p class="sr" data-peacock-spoken></p>
   <div class="controls">
-    <Slider id="peacock-at" min={0} max={27} value={18} less="One step nearer the hole" more="One step farther from the hole">Drag the point to where they meet: <output data-at>18 cubits</output> from the hole</Slider>
+    <Slider id="peacock-at" min={0} max={27} value={18} less="One step nearer the hole" more="One step farther from the hole">Meeting point: <output data-at>18 cubits</output> from the hole</Slider>
     <Verdict />
     <p class="parts" data-parts hidden></p>
-    <fieldset class="choice">
-      <legend>Pillar, in cubits:</legend>
-      {pillars.map((k) => <label><input type="radio" name="peacock-pillar" value={k} checked={k === 9} />{k}</label>)}
-    </fieldset>
-    <fieldset class="choice">
-      <legend>Snake’s distance, in cubits:</legend>
-      {snakes.map((k) => <label><input type="radio" name="peacock-snake" value={k} checked={k === 27} />{k}</label>)}
-    </fieldset>
-    <Reveal panel="peacock-how" nudge />
+    <Reveal panel="peacock-how" nudge="Try matching the two path lengths first." />
+    <details class="puzzle-edit">
+      <summary>Change the puzzle</summary>
+      <div class="controls">
+        <fieldset class="choice">
+          <legend>Pillar, in cubits:</legend>
+          {pillars.map((k) => <label><input type="radio" name="peacock-pillar" value={k} checked={k === 9} />{k}</label>)}
+        </fieldset>
+        <fieldset class="choice">
+          <legend>Snake’s distance, in cubits:</legend>
+          {snakes.map((k) => <label><input type="radio" name="peacock-snake" value={k} checked={k === 27} />{k}</label>)}
+        </fieldset>
+      </div>
+    </details>
   </div>
   <div id="peacock-how" hidden>
     <ol class="steps" data-steps></ol>
@@ -49,21 +56,23 @@ import { pillars, snakes } from './peacock-and-snake.ts';
 </section>
 
 <style is:global>
+  #peacock .ask { margin: 0 0 0.5rem; font-weight: 600; }
   #peacock .verdict { min-height: 4.2rem; }
   @media (max-width: 30rem) { #peacock .verdict { min-height: 7.3rem; } }
   #peacock output { white-space: nowrap; }
   #peacock .parts { margin: 0; color: var(--soft); font-size: 0.95rem; }
+  #peacock-how { max-width: 30rem; margin: 1rem auto 0; }
 </style>
 
 <script>
   import { dragPoint, reveal, slider, stepThrough, verdict } from './controls/controls.ts';
-  import { PICTURES, cubits, drawing, guess, method, placeOf, reason, stepAt, steps } from './peacock-and-snake.ts';
+  import { PICTURES, cubits, cubitsSpoken, drawing, guess, method, placeOf, reason, sceneSpoken, setting, stepAt, steps } from './peacock-and-snake.ts';
 
   const root = document.querySelector<HTMLElement>('#peacock')!;
   const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
   const chosen = (name: string) => Number($<HTMLInputElement>(`input[name=peacock-${name}]:checked`).value);
   const say = verdict(root);
-  let pillar = chosen('pillar'), snake = chosen('snake'), parts = 1;
+  let pillar = chosen('pillar'), snake = chosen('snake'), parts = 1, touched = false;
 
   function update() {
     const at = placeOf(place.input.valueAsNumber, parts), d = drawing(pillar, snake, at);
@@ -73,8 +82,9 @@ import { pillars, snakes } from './peacock-and-snake.ts';
     $('[data-snake]').setAttribute('transform', `translate(${d.start})`);
     point.place(...d.point);
     $('[data-at]').textContent = cubits(at);
-    place.input.setAttribute('aria-valuetext', `${cubits(at)} from the hole`);
-    say(guess(pillar, snake, at));
+    $('[data-peacock-spoken]').textContent = sceneSpoken(pillar, snake, at);
+    place.input.setAttribute('aria-valuetext', `${cubitsSpoken(at)} from the hole`);
+    say(guess(pillar, snake, at, !touched));
   }
 
   /** A new pair of numbers is a new puzzle: the point goes back to a wrong place and the method closes. */
@@ -84,6 +94,10 @@ import { pillars, snakes } from './peacock-and-snake.ts';
     parts = s.parts;
     place.input.max = String(s.max);
     place.input.valueAsNumber = s.start;
+    place.sync();
+    touched = false;
+    $('[data-setting]').textContent = setting(pillar, snake);
+    $<HTMLElement>('[data-setting]').hidden = pillar === 9 && snake === 27;
     const note = $<HTMLElement>('[data-parts]');
     note.textContent = s.words;
     note.hidden = !s.words;
@@ -93,8 +107,8 @@ import { pillars, snakes } from './peacock-and-snake.ts';
     update();
   }
 
-  const place = slider(root, 'peacock-at', update);
-  const point = dragPoint(root, 'meet', (x) => { place.input.valueAsNumber = stepAt(x, parts); update(); });
+  const place = slider(root, 'peacock-at', () => { touched = true; update(); });
+  const point = dragPoint(root, 'meet', (x) => { touched = true; place.input.valueAsNumber = stepAt(x, parts); place.sync(); update(); });
   const pictures = stepThrough(root, (at) => {
     const r = reason(pillar, snake, at);
     const svg = $('[data-reason]');

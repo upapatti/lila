@@ -3,7 +3,7 @@ import { type Frac, type Num, add, div, equal, frac, mul, sign, sub, toNumber } 
 import { PALA, direct, grain, inUnits, inverse, saffron } from '../maths/rule-of-three.ts';
 import { BACK89, TERMS89, byProducts, bySupposition, comesBack, interest } from '../maths/loan.ts';
 import { AMOUNT93, TRADERS93, gains, share, shareProfit } from '../maths/fair-shares.ts';
-import { html as stacked, text } from './show.ts';
+import { html as stacked, spoken, text } from './show.ts';
 
 type Point = readonly [number, number];
 /** Keeps a number and its fraction on one line. */
@@ -31,13 +31,18 @@ export const PURSE = 9;
 
 export const buy = (heaps: number) => ({ palas: mul(HEAP, heaps), cost: mul(PRICE, heaps) });
 export const bought = (heaps: number) => `${text(buy(heaps).palas)} palas in ${heaps} ${heaps === 1 ? 'heap' : 'heaps'}`;
-export const goal = `Does more money buy more saffron, or less? Pull the handle until you have spent ${PURSE} nishkas. Each heap is ${text(HEAP)} palas and costs ${text(PRICE)} of a nishka.`;
+export const boughtSpoken = (heaps: number) => `${spoken(buy(heaps).palas)} palas in ${heaps} ${heaps === 1 ? 'heap' : 'heaps'}`;
+export const saffronSpoken = (heaps: number) => {
+  const { palas: got, cost } = buy(heaps);
+  return `${spoken(got)} palas of saffron for ${nishkas(cost, spoken)} out of ${PURSE} nishkas.`;
+};
+export const goal = `Each heap is ${text(HEAP)} palas and costs ${text(PRICE)} of a nishka. Buy saffron until you spend all ${PURSE} nishkas.`;
 
-export function guess(heaps: number): { right: boolean; words: string } {
+export function guess(heaps: number, idle = false): { right: boolean; state: 'idle' | 'wrong' | 'right'; words: string } {
   const { palas: got, cost } = buy(heaps), left = sub(PURSE, cost), start = `${html(got)} palas cost <b>${nishkas(cost, html)}</b>`;
-  if (sign(left) > 0) return { right: false, words: `${start}. You still have ${html(left)} to spend.` };
-  if (sign(left) < 0) return { right: false, words: `${start}. That is ${html(sub(0, left))} more than you have.` };
-  return { right: true, words: `That’s it. ${start}. That is ${heaps} heaps: ${heaps} times ${html(PRICE)} of a nishka, and ${heaps} times ${html(HEAP)} palas.` };
+  if (sign(left) > 0) return { right: false, state: idle ? 'idle' : 'wrong', words: `${idle ? 'Starting at ' : ''}${start}. You still have ${html(left)} to spend—buy more saffron.` };
+  if (sign(left) < 0) return { right: false, state: 'wrong', words: `${start}. That is ${html(sub(0, left))} over budget—buy less saffron.` };
+  return { right: true, state: 'right', words: `✓ Solved! ${start} (${heaps} heaps). Open Show the working below.` };
 }
 
 export const SHOP = { x: 0, y: 0, w: 400, h: 208 };
@@ -75,7 +80,7 @@ export function method(step: number): { art: string; caption: string } {
     return {
       art: card(6, text(PRICE), 'nishka', '#fbe9b4', RIM) + card(126, text(HEAP), 'palas', '#f8cf9c', RUST) + card(246, String(PURSE), 'nishkas', '#fbe9b4', RIM)
         + label(60, 108, 'first', 'middle', 14) + label(180, 108, 'middle', 'middle', 14) + label(300, 108, 'last', 'middle', 14),
-      caption: `Set the three numbers in a row. The first and last must be the same kind of thing, because we compare them. Here both are nishkas. The saffron goes in the middle, because the answer will be saffron too.`,
+      caption: `<b>Set three numbers in a row.</b> First and last share the same unit (nishkas). Saffron goes in the middle because the answer is saffron.`,
     };
   }
   const boxes = Array.from({ length: PURSE }, (_, i) => box(FX + i * BOX, 34, BOX, 40, `fill="#fbe9b4" stroke="${RIM}" stroke-width="1.5"`)).join('');
@@ -84,19 +89,19 @@ export function method(step: number): { art: string; caption: string } {
     const art = over + boxes + Array.from({ length: PURSE }, (_, i) => label(FX + (i + 0.5) * BOX, 60, text(HEAP), 'middle', 14)).join('');
     return {
       art: art + label(FX, 98, `${text(product)} palas, at a nishka a heap`),
-      caption: `Multiply the middle by the last: ${html(HEAP)} × ${PURSE} = <b>${html(product)}</b>. That would be the answer if ${html(HEAP)} palas cost a whole nishka.`,
+      caption: `<b>Multiply middle by last.</b> ${html(HEAP)} × ${PURSE} = <b>${html(product)}</b>—what you would get if each heap cost 1 full nishka.`,
     };
   }
   const n = Number(times.n), w = (PURSE * BOX) / n;
   const heaps = Array.from({ length: n }, (_, i) => heap(FX + i * w, 73, w, 17)).join('');
   if (step === 2) return {
     art: over + boxes + heaps + label(FX, 98, `${text(answer)} palas`),
-    caption: `But they cost only ${html(PRICE)} of a nishka, and that goes into each nishka ${html(each)} times. So there is more saffron than that. Divide by the first: ${html(product)} ÷ ${html(PRICE)} = <b>${html(answer)}</b> palas.`,
+    caption: `<b>Divide by the first.</b> Each heap costs only ${html(PRICE)} nishka (${html(each)} heaps per nishka): ${html(product)} ÷ ${html(PRICE)} = <b>${html(answer)}</b> palas.`,
   };
   const [whole, karshas] = inUnits(answer, PALA) as [Num, Num];
   return {
     art: over + boxes + heaps + label(FX, 98, `${n} × ${text(PRICE)} = ${PURSE} nishkas`) + label(FX, 116, `${n} × ${text(HEAP)} = ${text(answer)} palas`),
-    caption: `To check: ${PURSE} nishkas are ${n} times ${html(PRICE)}, and ${html(answer)} palas are ${n} times ${html(HEAP)}. Both grew in step, so the ratio is the same. A pala is 4 karshas, so this is ${text(whole)} palas and ${text(karshas)} karshas, as the book says.`,
+    caption: `<b>Check the ratio.</b> ${PURSE} nishkas buy ${n} heaps = ${html(answer)} palas (${text(whole)} palas, ${text(karshas)} karshas, as in entry 71).`,
   };
 }
 
@@ -116,18 +121,24 @@ export const BIN = { x: 0, y: 0, w: 400, h: 292 };
 export const LEFT = 100, WIDE = 17, FLOOR = 222, HIGH = 1.02;
 export const measureAt = (x: number) => Math.min(LARGE, Math.max(SMALL, Math.round((x - LEFT) / WIDE)));
 
+export const grainSpoken = (size: number) => {
+  const { answer: count, product } = grain(size);
+  return `Scoop of ${size} āḍhakas fills ${spoken(count)} times. Total grain: ${spoken(product)} āḍhakas.`;
+};
+
 /** `tried` is true once the wall has been at 5. */
-export function answer(pick: Pick | null, size: number, tried: boolean): { right: boolean; words: string } {
-  if (!pick) return { right: false, words: 'Pick an answer first. Then you can move the wall and see.' };
+export function answer(pick: Pick | null, size: number, tried: boolean): { right: boolean; state: 'idle' | 'wrong' | 'right'; words: string } {
+  if (!pick) return { right: false, state: 'idle', words: 'Pick a prediction above first. Then move the wall to 5 and see.' };
   const { answer: count, product } = grain(size), sum = `${size} × ${html(count)} = ${html(product)}`;
   if (!tried) return {
     right: false,
-    words: size === OLD ? `Now find out. Move the wall to ${NEW}, and watch the top of the grain.` : `A measure of ${size} fills ${html(count)} times. Now move the wall to ${NEW}.`,
+    state: 'idle',
+    words: size === OLD ? `Now test it: move the wall down to ${NEW} and watch the grain rise.` : `A scoop of ${size} fills ${html(count)} times. Keep moving the wall to ${NEW}.`,
   };
   const right = pick === 'more';
-  if (size !== NEW) return { right, words: `A measure of ${size} fills <b>${html(count)}</b> times. The heap is the same: ${sum} āḍhakas.` };
-  const seen = { fewer: 'It isn’t fewer.', same: 'It isn’t 100 again.', more: 'That’s it.' }[pick];
-  return { right, words: `${seen} The smaller measure fills <b>${html(count)}</b> times. Each one holds less, so the same grain fills more of them: ${sum} āḍhakas, and ${OLD} × ${COUNT} = ${html(grain(OLD).product)} too.` };
+  if (size !== NEW) return { right, state: right ? 'right' : 'wrong', words: `A scoop of ${size} fills <b>${html(count)}</b> times (${sum} āḍhakas).` };
+  const seen = { fewer: 'Not fewer:', same: 'Not 100 again:', more: '✓ Right!' }[pick];
+  return { right, state: right ? 'right' : 'wrong', words: `${seen} A ${NEW}-āḍhaka scoop fills <b>${html(count)}</b> times (${sum} āḍhakas, matching ${OLD} × ${COUNT} = ${html(grain(OLD).product)}).` };
 }
 
 export function bin(size: number): { art: string; handle: Point } {
@@ -190,38 +201,43 @@ export const LOAN_WRONG = sub(BACK89, interest(TERMS89, BACK89));
 export const LOAN_SLIDER = { min: 10, max: 40, first: 16, step: 25 } as const;
 export const loanLentAt = (stop: number): Frac => frac(stop * LOAN_SLIDER.step);
 export const loanOutput = (stop: number) => `${text(loanLentAt(stop))} coins`;
-export const loanAsk = `At ${text(TERMS89.rate)} in the hundred a month, a loan and its interest come back after a year as ${BACK89}. Why not take ${text(loanProducts.products[1])} in the hundred off ${BACK89}? Slide what was lent until ${BACK89} comes back.`;
+export const loanAsk = `At ${text(TERMS89.rate)}% a month (${text(loanProducts.products[1])}% a year), a loan plus interest comes back as ${BACK89}. Slide the amount lent until ${BACK89} comes back.`;
 
-export function loanVerdict(stop: number): { right: boolean; words: string } {
+export function loanVerdict(stop: number, idle = false): { right: boolean; state: 'idle' | 'wrong' | 'right'; words: string } {
   const lent = loanLentAt(stop), earned = interest(TERMS89, lent), back = comesBack(TERMS89, lent), short = sub(BACK89, back);
   const yearRate = text(loanProducts.products[1]);
   if (equal(lent, loanSup.lent)) {
     return {
       right: true,
-      words: `That’s it. <b>${html(lent)}</b> earns <b>${html(earned)}</b>, which makes ${BACK89}. Every 1 lent comes back as ${top(loanSup.becomes)}, so the loan is ${keep(`${BACK89} ÷ ${top(loanSup.becomes)} = <b>${html(loanSup.lent)}</b>`)}.`,
+      state: 'right',
+      words: `✓ Solved! <b>${html(lent)}</b> earns <b>${html(earned)}</b>, returning ${BACK89} (${keep(`${BACK89} ÷ ${top(loanSup.becomes)} = <b>${html(loanSup.lent)}</b>`)}).`,
     };
   }
   if (equal(lent, LOAN_WRONG)) {
     return {
       right: false,
-      words: `Taking ${yearRate} in the hundred off ${BACK89} leaves ${html(lent)}. But the ${yearRate} is counted on what was lent, not on what came back. ${html(lent)} earns only ${html(earned)}, so only ${html(back)} comes back — ${html(short)} short.`,
+      state: idle ? 'idle' : 'wrong',
+      words: `Subtracting ${yearRate}% of ${BACK89} gives ${html(lent)}, which earns only ${html(earned)}—returning ${html(back)} (${html(short)} short). Try a larger loan.`,
     };
   }
   if (equal(lent, BACK89)) {
     return {
       right: false,
-      words: `Too much. A loan of ${BACK89} earns ${html(earned)} in a year, so ${html(back)} would come back.`,
+      state: 'wrong',
+      words: `Too high: lending ${BACK89} earns ${html(earned)}, returning ${html(back)}. Try a smaller loan.`,
     };
   }
   if (sign(short) > 0) {
     return {
       right: false,
-      words: `Too little. ${html(lent)} earns ${html(earned)} in ${text(TERMS89.months)} months, so only ${html(back)} comes back — ${html(short)} short.`,
+      state: 'wrong',
+      words: `Too low: ${html(lent)} earns ${html(earned)}, returning ${html(back)} (${html(short)} short). Try a larger loan.`,
     };
   }
   return {
     right: false,
-    words: `Too much. ${html(lent)} earns ${html(earned)} in ${text(TERMS89.months)} months, so ${html(back)} comes back — ${html(sub(0, short))} over ${BACK89}.`,
+    state: 'wrong',
+    words: `Too high: ${html(lent)} earns ${html(earned)}, returning ${html(back)} (${html(sub(0, short))} over ${BACK89}). Try a smaller loan.`,
   };
 }
 
@@ -257,7 +273,7 @@ export function loanScene(stop: number): string {
 
 export function loanSpoken(stop: number): string {
   const lent = loanLentAt(stop);
-  return `At ${text(TERMS89.rate)} in the hundred a month for ${text(TERMS89.months)} months: lent ${text(lent)}, interest ${text(interest(TERMS89, lent))}, comes back ${text(comesBack(TERMS89, lent))}. Target is ${BACK89}.`;
+  return `At ${spoken(TERMS89.rate)}% a month for ${spoken(TERMS89.months)} months: lent ${spoken(lent)}, interest ${spoken(interest(TERMS89, lent))}, returns ${spoken(comesBack(TERMS89, lent))}. Target is ${BACK89}.`;
 }
 
 export function loanSteps(): string[] {
@@ -296,20 +312,22 @@ export const sharesIsFair = (stop: number): boolean => sharesRates(stop).every((
 export const sharesOutput = (stop: number) => `${text(sharesSplit(stop)[0])} coins`;
 export const sharesSummary = (stop: number) =>
   `Gains: ${sharesSplit(stop).map(text).join(', ')} · Shares: ${sharesTotals(stop).map(text).join(', ')}`;
-export const sharesAsk = `Three traders put in ${TRADERS93.join(', ')} and their pool grew to ${AMOUNT93} — a profit of ${text(PROFIT93)}. Why not split ${text(PROFIT93)} equally as ${text(sharesFair[1]!)} each? Shift the first trader’s gain until every coin earns the same.`;
+export const sharesAsk = `Three traders put in ${TRADERS93.join(', ')} coins and made ${text(PROFIT93)} profit (${AMOUNT93} total). Slide the first trader’s gain until every coin earns the same.`;
 
-export function sharesVerdict(stop: number): { right: boolean; words: string } {
+export function sharesVerdict(stop: number, idle = false): { right: boolean; state: 'idle' | 'wrong' | 'right'; words: string } {
   const split = sharesSplit(stop), totals = sharesTotals(stop), rates = sharesRates(stop);
   if (sharesIsFair(stop)) {
     return {
       right: true,
-      words: `Fair! ${list(split.map((g, i) => over(g.n, TRADERS93[i]!)))} are all <b>${html(sharesProfit.scale)}</b>, so every coin in the pool earns the same. The shares are <b>${list(totals.map((x) => html(x)))}</b>.`,
+      state: 'right',
+      words: `✓ Fair! Every coin earns <b>${html(sharesProfit.scale)}</b>. Final shares: <b>${list(totals.map((x) => html(x)))}</b>.`,
     };
   }
   if (equal(split[0], split[1]) && equal(split[1], split[2])) {
     return {
       right: false,
-      words: `Everyone gains ${html(split[0])} — equal gains, not equal earnings per coin. A coin of the first trader earns ${over(split[0].n, TRADERS93[0])}, while a coin of the third earns only ${over(split[2].n, TRADERS93[2])}.`,
+      state: idle ? 'idle' : 'wrong',
+      words: `Equal gains (${html(split[0])} each) pay ${over(split[0].n, TRADERS93[0])} per coin to trader 1 vs. ${over(split[2].n, TRADERS93[2])} to trader 3. Lower trader 1’s gain.`,
     };
   }
   let most = 0, least = 0;
@@ -317,9 +335,11 @@ export function sharesVerdict(stop: number): { right: boolean; words: string } {
     if (sign(sub(r, rates[most]!)) > 0) most = i;
     if (sign(sub(r, rates[least]!)) < 0) least = i;
   });
+  const dir = most === 0 ? 'Lower trader 1’s gain.' : 'Raise trader 1’s gain.';
   return {
     right: false,
-    words: `Not level yet: a coin of the ${TRADER_NAMES[most]} trader earns ${over(split[most]!.n, TRADERS93[most]!)}, and a coin of the ${TRADER_NAMES[least]} earns ${over(split[least]!.n, TRADERS93[least]!)}. All ${text(sharesAll.pool)} coins traded in one pool.`,
+    state: 'wrong',
+    words: `Not level yet: trader ${most + 1} earns ${over(split[most]!.n, TRADERS93[most]!)} per coin vs. ${over(split[least]!.n, TRADERS93[least]!)} for trader ${least + 1}. ${dir}`,
   };
 }
 
@@ -348,7 +368,7 @@ export function sharesScene(stop: number): string {
 export function sharesSpoken(stop: number): string {
   const split = sharesSplit(stop), totals = sharesTotals(stop), rates = sharesRates(stop), fair = sharesIsFair(stop);
   return TRADERS93.map((put, i) =>
-    `The ${TRADER_NAMES[i]} trader put in ${put}, gains ${text(split[i]!)} for ${text(totals[i]!)} in all, earning ${split[i]!.n}/${put} per coin${fair ? ` (${text(rates[i]!)})` : ''}.`,
+    `The ${TRADER_NAMES[i]} trader put in ${put}, gains ${spoken(split[i]!)} for ${spoken(totals[i]!)} in all, earning ${split[i]!.n}/${put} per coin${fair ? ` (${spoken(rates[i]!)})` : ''}.`,
   ).join(' ');
 }
 

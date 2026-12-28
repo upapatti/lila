@@ -2,7 +2,7 @@
 import { type Num, div, mul, sign, sqrt, sub, toNumber } from '../maths/fraction.ts';
 import { equalSided, levelArea, sideSquared, threeParts } from '../maths/cut-the-field.ts';
 import { rootsNear } from '../maths/four-rods.ts';
-import { html, text } from './show.ts';
+import { html, spoken, text } from './show.ts';
 
 type Point = readonly [number, number];
 export const SIDE = 25;
@@ -16,18 +16,25 @@ export const choices: readonly Choice[] = [
 const solve = (c: Choice) => { const r = equalSided(SIDE, c.given)!; return { ...r, other: r.other!, area: r.area! }; };
 /** Keeps a sum on one line. */
 const sum = (s: string) => `<span style="white-space:nowrap">${s}</span>`;
-const near = (square: Num) => { const r = sqrt(square); return r ? html(r) : `about ${toNumber(rootsNear([square])).toFixed(1)}`; };
+const near = (square: Num, write: (x: Num) => string = html) => { const r = sqrt(square); return r ? write(r) : `about ${toNumber(rootsNear([square])).toFixed(1)}`; };
 
 export const goal = (c: Choice) => `Four sides of ${SIDE}, and one diagonal of ${c.given}. Pull the marked corner until the sides just meet there. How long is the other diagonal?`;
 export const other = (at: number) => String(2 * at);
 
+export function sceneSpoken(at: number, c: Choice): string {
+  const off = miss(at, c), dist = near(sideSquared(c.given, 2 * at), spoken);
+  const state = !off ? 'all four sides meet exactly' : off < 0 ? 'the sides run past the corner' : 'the sides fall short of the corner';
+  return `Four sides of ${SIDE}, given diagonal ${c.given}, other diagonal ${2 * at}. Corner distance is ${dist}; ${state}.`;
+}
+
 /** Does the corner stand where the sides of 25 end? Less than nothing when they go past it, more when they fall short. */
 export const miss = (at: number, c: Choice) => sign(sub(sideSquared(c.given, 2 * at), SIDE * SIDE));
-export function guess(at: number, c: Choice): { right: boolean; words: string } {
+export function guess(at: number, c: Choice, idle = false): { right: boolean; words: string; state: 'idle' | 'wrong' | 'right' } {
   const off = miss(at, c);
-  if (!off) return { right: true, words: `The sides meet. The other diagonal is <b>${2 * at}</b>. How much ground is inside? Cut it up and see.` };
+  if (!off) return { right: true, state: 'right', words: `✓ The sides meet! The other diagonal is <b>${2 * at}</b>. Cut it up below to find the area.` };
+  if (idle) return { right: false, state: 'idle', words: `Starting with diagonal ${2 * at} and sides of ${SIDE}. Pull the corner until the sides meet.` };
   const far = `With ${2 * at}, the corner is ${near(sideSquared(c.given, 2 * at))} from each end of the ${c.given}.`;
-  return { right: false, words: off < 0 ? `${far} The sides are ${SIDE}, so they run past it.` : `${far} The sides are only ${SIDE}, so they don’t reach it.` };
+  return { right: false, state: 'wrong', words: off < 0 ? `${far} The sides are ${SIDE}, so they run past it. Try pulling out.` : `${far} The sides are only ${SIDE}, so they don’t reach it. Try pushing in.` };
 }
 
 const INK = '#262a17', ROD = '#7a4a22', GIVEN = '#8a2f6b', FOUND = '#17697a', NEAR = '#e9c75a', FAR = '#b9cf8a', CUT = '#fffaf0';
@@ -110,7 +117,7 @@ export function method(c: Choice, step: number): Picture {
   };
   if (step === 3) return {
     under: '', tiles, over: '',
-    caption: `Now cut along both diagonals. You have four right triangles, each with sides of ${a}, ${b} and ${SIDE}. How could they make an oblong? Think, then press Next.`,
+    caption: `Now cut along both diagonals. You have four right triangles, each with sides of ${a}, ${b} and ${SIDE}. How could they make a rectangle? Think, then press Next.`,
   };
   const round = polygon([[C - w, m - h], [C + w, m - h], [C + w, m + h], [C - w, m + h]], `fill="none" stroke="${INK}" stroke-width="1.5" stroke-dasharray="4 4"`);
   return {
@@ -118,7 +125,7 @@ export function method(c: Choice, step: number): Picture {
     over: line(left, [C, m - h], `stroke="${CUT}" stroke-width="2"`) + line(left, [C, m + h], `stroke="${CUT}" stroke-width="2"`) + line(left, centre, `stroke="${CUT}" stroke-width="2"`)
       + polygon([[C - w, m - h], top, foot, [C - w, m + h]], `fill="none" stroke="${INK}" stroke-width="2.5"`)
       + label(C - w - 6, m + 5, text(c.given), GIVEN, 'end') + label(C - w / 2, m + h + 18, text(div(s.other, 2)), FOUND) + label(C, m - h - 8, text(s.other), FOUND) + label(C - w / 2, m + 5, text(s.area)),
-    caption: `The two green pieces slide across from the right, without turning, and fill an oblong ${b} by ${g}. So the area is ${sum(`${b} × ${g} = <b>${html(s.area)}</b>`)}. That is half of the oblong round the whole figure, ${o} by ${g}. So the rule takes half the product of the diagonals.`,
+    caption: `The two green pieces slide across from the right, without turning, and fill a rectangle ${b} by ${g}. So the area is ${sum(`${b} × ${g} = <b>${html(s.area)}</b>`)}. That is half of the rectangle round the whole figure, ${o} by ${g}. So the rule takes half the product of the diagonals.`,
   };
 }
 
@@ -149,8 +156,8 @@ export function level(step: number): Picture {
     return {
       under: '', tiles, over: uprights + outline + flanks + parts,
       caption: step === 0
-        ? `Two uprights, each ${h} high, cut the figure into an oblong and two right triangles. A long side of ${FIELD.left} and an upright of ${h} leave ${n(mul(p.leftFoot, -1))} along the top (${sum('169 − 144 = 25')}, and its root is 5). A long side of ${FIELD.right} leaves ${n(p.rightFoot)} along the base (${sum('400 − 144 = 256')}, and its root is 16). The oblong is ${sum(`${top} − ${n(mul(p.leftFoot, -1))} = ${n(p.middle)}`)} wide. How much does each part hold?`
-        : `The oblong holds ${sum(`${n(p.middle)} × ${h} = ${n(two)}`)}. A right triangle is half an oblong: half of ${sum(`${n(mul(p.leftFoot, -1))} × ${h}`)} is ${n(one)}, and half of ${sum(`${n(p.rightFoot)} × ${h}`)} is ${n(three)}. Together they make ${sum(`${n(one)} + ${n(two)} + ${n(three)} = <b>${n(p.area)}</b>`)}. This is the true area.`,
+        ? `Two uprights, each ${h} high, cut the figure into a rectangle and two right triangles. A long side of ${FIELD.left} and an upright of ${h} leave ${n(mul(p.leftFoot, -1))} along the top (${sum('169 − 144 = 25')}, and its root is 5). A long side of ${FIELD.right} leaves ${n(p.rightFoot)} along the base (${sum('400 − 144 = 256')}, and its root is 16). The rectangle is ${sum(`${top} − ${n(mul(p.leftFoot, -1))} = ${n(p.middle)}`)} wide. How much does each part hold?`
+        : `The rectangle holds ${sum(`${n(p.middle)} × ${h} = ${n(two)}`)}. A right triangle is half a rectangle: half of ${sum(`${n(mul(p.leftFoot, -1))} × ${h}`)} is ${n(one)}, and half of ${sum(`${n(p.rightFoot)} × ${h}`)} is ${n(three)}. Together they make ${sum(`${n(one)} + ${n(two)} + ${n(three)} = <b>${n(p.area)}</b>`)}. This is the true area.`,
     };
   }
   const from = l / 2, whole = [at(from, 0), at(base - r / 2, 0), at(base - r / 2, h), at(from, h)], w = rule.width;
@@ -158,6 +165,6 @@ export function level(step: number): Picture {
   return {
     under: '', tiles, over: polygon(shape, `fill="none" stroke="${ROD}" stroke-width="2" stroke-dasharray="5 4"`) + solid
       + label(at(from + toNumber(w) / 2, 0)[0], ground + 19, n(w)) + label(at(from, 0)[0] - 7, at(0, h / 3)[1] + 5, String(h), INK, 'end') + label(at(inner / 2, 0)[0], at(0, h / 2)[1] + 5, n(rule.area)),
-    caption: `Now find it in one go. Halfway along each sloping side, cut off the tip with an upright line and turn it half round. It fills the gap, and an oblong is left. It is as wide as half of ${sum(`${top} + ${base}`)}, because each side now stands midway between its two ends. ${sum(`${html(w)} × ${h} = <b>${n(rule.area)}</b>`)}.`,
+    caption: `Now find it in one go. Halfway along each sloping side, cut off the tip with an upright line and turn it half round. It fills the gap, and a rectangle is left. It is as wide as half of ${sum(`${top} + ${base}`)}, because each side now stands midway between its two ends. ${sum(`${html(w)} × ${h} = <b>${n(rule.area)}</b>`)}.`,
   };
 }

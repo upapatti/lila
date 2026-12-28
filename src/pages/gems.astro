@@ -5,6 +5,7 @@ import Page from '../layouts/Page.astro';
 import Source from '../layouts/Source.astro';
 import Market from '../scenes/Market.astro';
 import Gems from '../pieces/Gems.astro';
+import { link } from '../data/link.ts';
 import { STOCKS100, leastWhole, prices, product, remainders, worths } from '../maths/gems.ts';
 import { text } from '../pieces/show.ts';
 
@@ -16,14 +17,23 @@ const p = prices(left, least), q = prices(left, whole);
 <Page theme="market" heading="The gift of gems" title="The gift of gems · Līlāvatī" description="Four jewellers give each other gems and end up equally rich. Find what each gem is worth, in a problem from Bhāskara's Līlāvatī.">
   <Market slot="scene" />
   <div class="problem">
-    <p>Four jewellers have 8 rubies, 10 sapphires, 100 pearls and 5 diamonds. They are glad to meet, so each gives one of his own gems to each of the others. Now their stocks are worth exactly the same. What was the price of each gem?</p>
+    <p>Four jewellers hold 8 rubies, 10 sapphires, 100 pearls, and 5 diamonds. Each gives one of their gems to every other jeweller, leaving all four stocks worth the same. What is each gem’s price?</p>
+    <p class="goal">Step through the gift exchange, then set prices so all four totals match.</p>
   </div>
   <Gems />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 100, retold from Colebrooke’s 1817 translation.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 100, adapted from Colebrooke (1817). <a href={link('/book/4#entry-100')}>From the book: Chapter 4, entry 100 →</a></p>
 
-  <p>The rule (entry 99): multiply the gift by the number of persons, and take that from each stock. Choose any number, and divide it by each remainder. The quotients are the prices. To be sure of whole numbers, choose the product of the remainders.</p>
-  <p><strong>Why it works.</strong> Bhāskara gives the reason in his algebra book, the <cite>Vīja-gaṇita</cite>, where he sets the same problem. Equals stay equal when you take the same from each. So take one gem of every kind from each stock, and what remains is still equal. The commentator Raṅganātha explains it in the same way, without algebra, in a note to entry 99.</p>
-  <p><strong>Many right answers.</strong> Double every price, and the stocks are still equal. So one price can be chosen freely, and in the piece we set the pearl at 1.</p>
+  <h2>Bhāskara’s rule (entry 99)</h2>
+  <ol class="rule-steps">
+    <li>Multiply the gift size by the number of people, and subtract that from each stock.</li>
+    <li>Pick any number and divide it by each remainder to get the gem prices.</li>
+    <li>To guarantee whole numbers, pick the product (or a common multiple) of the remainders.</li>
+  </ol>
+
+  <h2>Why it works</h2>
+  <p>Equals stay equal when you take the same amount from each. After the exchange, every jeweller holds one full set of all four gems plus leftover gems of their own kind.</p>
+  <p>Setting aside those four identical sets leaves four equal-worth remainders. Because doubling every price keeps them equal, one price is free — we set the pearl to 1.</p>
+  <p class="credit">Equal-set proof from Bhāskara’s <cite>Vīja-gaṇita</cite> and Raṅganātha (see Sources).</p>
 
   <details>
     <summary>The solution in words</summary>

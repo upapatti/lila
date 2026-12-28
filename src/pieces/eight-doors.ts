@@ -54,23 +54,23 @@ export function status(q: Question, p: Palace): string {
   return `${now}. You had ${n === 1 ? 'that one' : `those ${word(n)}`} before, so it isn’t a new way.${n > 1 ? ' The order you open them in makes no difference.' : ''}`;
 }
 
-export const PROMPT = { right: false, words: 'Type your guess and press Check. You don’t have to find every way first.' };
-export const NOT_WHOLE = { right: false, words: `Type a whole number from 1 to ${HIGHEST}.` };
+export const PROMPT = { right: false, state: 'idle' as const, words: 'Type your guess and press Check. You don’t have to find every way first.' };
+export const NOT_WHOLE = { right: false, state: 'wrong' as const, words: `Type a whole number from 1 to ${HIGHEST}.` };
 
-export function guess(q: Question, n: number): { right: boolean; words: string } {
+export function guess(q: Question, n: number): { right: boolean; state: 'wrong' | 'right'; words: string } {
   const right = answer(q), g = BigInt(n);
   if (q === 'any') {
-    if (g === right) return { right: true, words: `Yes, <b>${right}</b>. Every door can be open or shut, so each door doubles the number. Eight doublings give ${right + 1n}, and one of those has every door shut.` };
-    if (g === right + 1n) return { right: false, words: `Only one too many. ${n} also counts the palace with every door shut, and here at least one is open.` };
-    return { right: false, words: g < right ? `${n} is too few. Think of the ways with one door open, with two, with three, and so on up to all eight. Together they make more than that.` : `${n} is too many. Every door is either open or shut. How many ways does that make?` };
+    if (g === right) return { right: true, state: 'right', words: `✓ Solved! Yes, <b>${right}</b>. Every door can be open or shut, so each door doubles the number. Eight doublings give ${right + 1n}, and one of those has every door shut.` };
+    if (g === right + 1n) return { right: false, state: 'wrong', words: `Only one too many. ${n} also counts the palace with every door shut, and here at least one is open.` };
+    return { right: false, state: 'wrong', words: g < right ? `${n} is too few. Think of the ways with one door open, with two, with three, and so on up to all eight. Together they make more than that.` : `${n} is too many. Every door is either open or shut. How many ways does that make?` };
   }
   const k = word(q), ordered = inOrder(DOORS, q)!, line = sum(Array.from({ length: q }, (_, i) => DOORS - i).join(' × '));
-  if (g === right) return { right: true, words: `Yes, <b>${right}</b>. ${line} = ${ordered} counts each set of ${k} doors ${q === 2 ? 'twice' : `${ordered / right} times`}, once for each order they can be opened in. ${ordered} ÷ ${ordered / right} = ${right}.` };
-  if (g === ordered) return { right: false, words: `Too many. ${n} is ${line}, which counts N then E${q > 2 ? ' then S' : ''}, and ${q > 2 ? 'S then E then N' : 'E then N'}, as two ways. They leave the same ${k} doors open.` };
-  if (g === BigInt(DOORS) ** BigInt(q)) return { right: false, words: `Too many. ${n} is ${sum(Array(q).fill(DOORS).join(' × '))}, but a door that is open already can’t be the next one to open.` };
-  if (g > right) return { right: false, words: `${n} is too many. Did you count the same ${k} doors more than once, opened in another order?` };
+  if (g === right) return { right: true, state: 'right', words: `✓ Solved! Yes, <b>${right}</b>. ${line} = ${ordered} counts each set of ${k} doors ${q === 2 ? 'twice' : `${ordered / right} times`}, once for each order they can be opened in. ${ordered} ÷ ${ordered / right} = ${right}.` };
+  if (g === ordered) return { right: false, state: 'wrong', words: `Too many. ${n} is ${line}, which counts N then E${q > 2 ? ' then S' : ''}, and ${q > 2 ? 'S then E then N' : 'E then N'}, as two ways. They leave the same ${k} doors open.` };
+  if (g === BigInt(DOORS) ** BigInt(q)) return { right: false, state: 'wrong', words: `Too many. ${n} is ${sum(Array(q).fill(DOORS).join(' × '))}, but a door that is open already can’t be the next one to open.` };
+  if (g > right) return { right: false, state: 'wrong', words: `${n} is too many. Did you count the same ${k} doors more than once, opened in another order?` };
   const each = Array.from({ length: q }, (_, i) => `the ${ORDINAL[i + 1]} any of ${DOORS - i}`).join(', ').replace('the first any', 'The first door can be any');
-  return { right: false, words: `${n} is too few. ${each}. But ${line} counts the same ${k} doors more than once.` };
+  return { right: false, state: 'wrong', words: `${n} is too few. ${each}. But ${line} counts the same ${k} doors more than once.` };
 }
 
 const INK = '#1a2436', BLUE = '#2458a0', PALE = '#9db4d3', DEEP = '#983f10', WALL = '#b98a5c', LIGHT = '#ffd98a', WOOD = '#8a5a34', NEW = '#e07b39';
@@ -133,32 +133,32 @@ export function method(q: Question, i: number): { art: string; caption: string }
   if (q === 'any') {
     if (i === 0) return {
       art: rows(DOORS, false) + all.map((s) => small([column(s.chosen), 122], 12, Array.from({ length: s.chosen }, (_, d) => d))).join('') + label(160, 168, 'one door open, two, and so on to all eight'),
-      caption: `Carry the rule on to the end of the row. Each step adds one more door, then divides by the number of doors that could have come last. The results are the ways to have one door open, two, three, and so on: ${list(all.map((s) => String(s.ways)))}.`,
+      caption: `<b>Run the row to the end.</b> Each step adds one door and divides by duplicate orders, giving counts for 1 to 8 doors: ${list(all.map((s) => String(s.ways)))}.`,
     };
     if (i === 1) {
       const top = 112, foot = 206, most = Math.max(...all.map((s) => Number(s.ways)));
       return {
         art: rows(DOORS, false) + all.map((s) => { const h = ((foot - top) * Number(s.ways)) / most; return `<rect x="${column(s.chosen) - 13}" y="${(foot - h).toFixed(2)}" width="26" height="${h.toFixed(2)}" fill="${LIGHT}" stroke="${INK}"/>`; }).join('') + label(160, 98, `together ${total(DOORS)}`, DEEP, 15),
-        caption: `A palace has only one number of doors open at a time, so no way is counted twice. Add the results: ${sum(all.slice(0, 4).map((s) => s.ways).join(' + '))} ${sum(`+ ${all.slice(4).map((s) => s.ways).join(' + ')}`)} = <b>${total(DOORS)}</b>.`,
+        caption: `<b>Add all counts.</b> No state is counted twice: ${sum(all.slice(0, 4).map((s) => s.ways).join(' + '))} ${sum(`+ ${all.slice(4).map((s) => s.ways).join(' + ')}`)} = <b>${total(DOORS)}</b>.`,
       };
     }
     const every = total(DOORS)! + 1n, wide = 32, k = 9.5, x0 = 8, y0 = 52;
     return {
       art: Array.from({ length: Number(every) }, (_, n) => `<rect x="${x0 + (n % wide) * k + 0.75}" y="${y0 + Math.floor(n / wide) * k + 0.75}" width="8" height="8" rx="1.5" ${n ? `fill="${LIGHT}" stroke="#a9762a" stroke-width="0.6"` : `fill="${NEW}" stroke="${INK}" stroke-width="1.2"`}/>`).join('')
         + label(x0, 38, 'every door shut', DEEP, 14, 'start') + label(160, 156, `${total(DOORS)} with a door open, and 1 without`),
-      caption: `You can check the total another way. Each door is open or shut, so each door doubles the number: ${sum(Array(4).fill(2).join(' × '))} ${sum(`× ${Array(4).fill(2).join(' × ')}`)} = ${every}. One of these has every door shut. Leave it out, and <b>${total(DOORS)}</b> are left.`,
+      caption: `<b>Check by doubling.</b> Each door is open or shut: ${sum(Array(4).fill(2).join(' × '))} ${sum(`× ${Array(4).fill(2).join(' × ')}`)} = ${every}. Subtract the 1 all-shut state for <b>${total(DOORS)}</b>.`,
     };
   }
   const s = all[i]!, j = s.chosen, before = all[i - 1]?.ways, open = EXAMPLE.slice(0, j), had = open.slice(0, -1);
   if (j === 1) return {
     art: rows(1) + door.map((_, d) => small([24 + d * 38.8, 128], 12, [], [d])).join('') + label(160, 172, `${DOORS} ways to open the first door`),
-    caption: `Write the numbers from ${DOORS} down to 1, and under them the numbers from 1 up to ${DOORS}. The first door can be any of the eight, so there are ${DOORS} ways: ${sum(`${s.left} ÷ ${j} = <b>${s.ways}</b>`)}.`,
+    caption: `<b>Start the two rows.</b> Write ${DOORS} down to 1 over 1 up to ${DOORS}. The first door has ${DOORS} choices: ${sum(`${s.left} ÷ ${j} = <b>${s.ways}</b>`)}.`,
   };
   const rest = door.map((_, d) => d).filter((d) => !had.includes(d as (typeof EXAMPLE)[number]));
   const gap = 216 / j, x = (n: number) => 100 + gap * (n + 0.5);
   return {
     art: rows(j) + small([46, 142], 26, had, rest) + label(46, 190, `${s.left} to add`, DEEP)
       + open.map((d, n) => small([x(n), 142], 22, open, [d]) + label(x(n), 190, `${door[d]} last`, DEEP)).join('') + label(208, 106, `the same ${word(j)} doors`),
-    caption: `${j === 2 ? 'Any' : `To each set of ${word(j - 1)}, you can add any`} of the other ${s.left} doors${j === 2 ? ' can be next' : ''}, the orange ones on the left: ${sum(`${before} × ${s.left} = ${s.counted}`)}. But this counts ${names(open)} ${j === 2 ? 'twice' : `${word(j)} times`}, because ${j === 2 ? 'either' : `any of the ${word(j)}`} can be the one opened last. The same goes for every set of ${word(j)}, so divide by ${j}: ${sum(`${s.counted} ÷ ${j} = <b>${s.ways}</b>`)}.`,
+    caption: `<b>Add one door and divide out order.</b> Pick from ${s.left} shut doors: ${sum(`${before} × ${s.left} = ${s.counted}`)}. But this counts ${names(open)} ${j === 2 ? 'twice' : `${word(j)} times`} (any door could come last), so divide by ${j}: ${sum(`${s.counted} ÷ ${j} = <b>${s.ways}</b>`)}.`,
   };
 }

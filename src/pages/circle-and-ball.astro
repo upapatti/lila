@@ -5,6 +5,7 @@ import Page from '../layouts/Page.astro';
 import Source from '../layouts/Source.astro';
 import Mill from '../scenes/Mill.astro';
 import CircleAndBall from '../pieces/CircleAndBall.astro';
+import { link } from '../data/link.ts';
 import { acrossOf, aroundInside, measures, oneIn, roughBall } from '../maths/circle-and-ball.ts';
 import { div } from '../maths/fraction.ts';
 import { html, text } from '../pieces/show.ts';
@@ -17,26 +18,40 @@ const inside = aroundInside(1250, 6), half = div(7 ** 3, 2);
 ---
 <Page theme="mill" heading="The circle and the ball" title="The circle and the ball · Līlāvatī" description="Roll a wheel, then cut a circle into slices and lay them pointing down and up in turn. They show where the rule for its area comes from.">
   <Mill slot="scene" />
-  <div class="problem">
-    <p>A circle measures 7 across, friend. How far is it round the edge? And how much space is inside?</p>
+  <div class="problem" id="entry-202">
+    <p>A circle measures 7 across. How far is it around the rim, and how much area lies inside?</p>
   </div>
+  <p class="goal">Your goal: Place the flag where the painted wheel stops after one turn, then roll it.</p>
   <CircleAndBall part="wheel" />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entries 202 and 204, retold from Colebrooke’s 1817 translation.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entries 202 and 204. Retold from Colebrooke (1817). · <a href={link('/book/6#entry-202')}>From the book: Chapter 6, entry 202 →</a></p>
 
-  <p><strong>The way round</strong> grows in step with the way across, as the commentator Gaṇeśa says. So a wheel half as wide rolls half as far, and the same two numbers serve every circle. Bhāskara gives them in entry 201. Multiply the way across by 3927 and divide by 1250. For everyday use, multiply by 22 and divide by 7. To go back from the way round to the way across, swap the two numbers. Entry 202 asks that too: a circle 22 round is <span style="white-space:nowrap" set:html={html(back)} /> across, or roughly 7.</p>
-  <p>Now for the space inside. A circle has no straight sides to multiply, so give it some.</p>
+  <h2>Bhāskara’s rule: Around the circle (entry 201)</h2>
+  <p>Circumference scales with diameter: a wheel half as wide rolls half as far. Bhāskara gives two ratios:</p>
+  <ol class="rule-steps">
+    <li><strong>Closer ratio (off by ~1 part in {closeIn}):</strong> multiply the diameter by 3927 and divide by 1250.</li>
+    <li><strong>Everyday ratio (off by ~1 part in {roughIn}):</strong> multiply the diameter by 22 and divide by 7.</li>
+    <li><strong>Going backwards (entry 202):</strong> swap the two numbers. A circle 22 around is <span style="white-space:nowrap" set:html={html(back)} /> across, or roughly 7.</li>
+  </ol>
 
+  <h2>Area of a circle (entry 203)</h2>
+  <p class="goal">Your goal: Increase the slices until they approach a rectangle, then pick how long its long side is.</p>
   <CircleAndBall part="slices" />
+  <details>
+    <summary>Read Bhāskara’s rule without playing (entry 203)</summary>
+    <p>Multiply a quarter of the diameter by the circumference: (7 ÷ 4) × 22 = {text(rough.area)} (everyday) or {text(close.area)} (closer).</p>
+  </details>
 
-  <p><strong>The rule</strong> for the space inside is in entry 203: a quarter of the way across, times the way round.</p>
-  <p><strong>Why it works.</strong> The rule comes without a reason. Gaṇeśa gives this one. He cuts the circle into two halves, cuts each into slices, opens them out and pushes the two rows together. The slices never make a perfect oblong, because each keeps a little curve of the rim. But the thinner they are, the closer it comes. Those last two remarks are ours.</p>
+  <h2>Why it works</h2>
+  <p>Cut the circle into two halves, slice each into thin wedges, open them out, and slide both rows together. The wedges interlock into a near-rectangle: half the diameter tall and half the circumference long.</p>
+  <p>Multiplying half by half gives a quarter of diameter times circumference. Each rim stays slightly curved, but thinner slices come arbitrarily close to a true rectangle.</p>
+  <p class="credit">Proof idea: the commentator Gaṇeśa (1545); interactive slices and wheel are ours—see Sources below.</p>
 
-  <h2>The ball</h2>
-  <p>Take a ball 7 across. How much net would cover it, and how much does it hold? Entry 203 goes on from the circle. Four times the space inside the circle is the net “all around the ball”. The net times the way across, divided by six, is what the ball holds.</p>
+  <h2>The ball (entries 203–204)</h2>
+  <p>For a ball 7 across, Bhāskara gives its surface net as four times the circle’s area. Multiply that net by the diameter and divide by 6 for the volume.</p>
 
   <CircleAndBall part="ball" />
 
-  <p><strong>What is proved here, and what is not.</strong> For the inside of the ball, Gaṇeśa cuts it into thin needles. Each has its point at the centre and its base on the skin, and a needle holds a third of a straight block with the same base and height. The height is half the way across, and a third of a half is a sixth. So all the needles together hold the net times a sixth of the way across. That the net is exactly four circles is <em>not</em> proved on this page. The notes only point to another of Bhāskara’s works, on the sphere, for that.</p>
+  <p><strong>What is proved here, and what is not:</strong> Gaṇeśa cuts the ball into thin pyramid-like needles meeting at the centre. Each needle holds a third of a prism with the same base and height (half the diameter), giving one sixth of net times diameter. That the surface net equals four circles is <em>not</em> proved here; the notes point to Bhāskara’s work on the sphere.</p>
 
   <details>
     <summary>The solution in words</summary>
@@ -52,7 +67,7 @@ const inside = aroundInside(1250, 6), half = div(7 ** 3, 2);
     <p>Gaṇeśa shows how 3927 can be found. Start with a figure of six equal sides inside a circle. Its sides are half the way across. Double the number of sides again and again, up to {inside.sides}, and the figure almost hugs the circle. We worked this again for a circle 1250 across. The {inside.sides} sides come to about {inside.around.toFixed(2)}, and the nearest whole number is 3927.</p>
   </details>
   <Source entries={[201, 202, 203, 204, 205]}>
-    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 201 to 205, pages 87 to 89. The slices are in note 3 to entry 203, on page 88. So are the needles, which run on to page 89. For the third part, that note points forward to entry 221. The many-sided figure is in note 4 to entry 201, on page 87.</p>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 201 to 205, pages 87 to 89. Entry 203 states only the rule; Gaṇeśa’s slices are in note 3 on page 88 (his “oblong” is our rectangle). The needles follow on pages 88–89, pointing forward to entry 221 for the third part. The many-sided figure is in note 4 to entry 201, on page 87.</p>
     <p>In entry 205 the 1817 edition prints the area as 38 2423/50. Two noughts are missing under the line. Entry 204 and the 1893 edition (page 118) have 2423/5000, and the sum confirms it.</p>
     <p>Entry 202 prints the way across for a circle 22 round as 7 11/3927. That is the same as {text(back)}, in smaller numbers.</p>
     <p>Gaṇeśa’s note uses a circle 14 across, so his oblong is 7 by 22. We cut Bhāskara’s circle of 7 instead. The picture is the same, half as large.</p>

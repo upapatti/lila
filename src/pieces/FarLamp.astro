@@ -37,10 +37,13 @@ const stars = [[22, 26], [70, 60], [132, 22], [196, 52], [252, 18], [300, 74], [
       <Slider id="far-up" min={UP.min} max={UP.max} value={UP.start} less="Lower the flame" more="Raise the flame">Flame: <output data-out="up"></output></Slider>
     </div>
     <Verdict />
-    <div class="far-sets" role="group" aria-label="The two shadows, in fingers">
-      {SETS.map((x, i) => <button type="button" data-set={i} aria-pressed={i === 0 ? 'true' : 'false'}>{x.first}, then {x.second}<small>after {cubits(x.moved)}</small></button>)}
-    </div>
-    <Reveal panel="far-how" nudge />
+    <Reveal panel="far-how" nudge="Try placing the lamp so both shadows match first." />
+    <details class="puzzle-edit">
+      <summary>Change the puzzle</summary>
+      <div class="far-sets" role="group" aria-label="The two shadows, in fingers">
+        {SETS.map((x, i) => <button type="button" data-set={i} aria-pressed={i === 0 ? 'true' : 'false'}>{x.first}, then {x.second}<small>after {cubits(x.moved)}</small></button>)}
+      </div>
+    </details>
   </div>
   <div id="far-how" hidden>
     <svg data-figure viewBox={`0 0 ${FIGURE.w} ${FIGURE.h}`} aria-hidden="true"></svg>
@@ -81,7 +84,7 @@ const stars = [[22, 26], [70, 60], [132, 22], [196, 52], [252, 18], [300, 74], [
 
 <script>
   import { dragPoint, reveal, slider, stepThrough, verdict as verdictBox } from './controls/controls.ts';
-  import { STEPS, type State, closeUp, flameOf, goal, handleAt, method, moveTo, opening, placeAt, scene, spoken, spokenUp, verdict } from './far-lamp.ts';
+  import { STEPS, type State, closeUp, flameOf, goal, handleAt, method, moveTo, opening, placeAt, scene, spoken, spokenCubits, spokenUp, verdict } from './far-lamp.ts';
   import { cubits } from './lamp.ts';
 
   const root = document.querySelector<HTMLElement>('#far-lamp')!;
@@ -97,6 +100,7 @@ const stars = [[22, 26], [70, 60], [132, 22], [196, 52], [252, 18], [300, 74], [
     const to = placeAt(x, y);
     if (to.away === s.away && to.up === s.up) return;
     away.input.valueAsNumber = to.away; up.input.valueAsNumber = to.up;
+    away.sync(); up.sync();
     moved();
   });
   const steps = stepThrough(root, (at) => {
@@ -112,10 +116,10 @@ const stars = [[22, 26], [70, 60], [132, 22], [196, 52], [252, 18], [300, 74], [
     $('[data-scene]').innerHTML = scene(s);
     for (const i of [0, 1] as const) $(`[data-close="${i}"]`).innerHTML = closeUp(s, i);
     $('[data-spoken]').textContent = spoken(s);
-    say(verdict(s));
+    say(verdict(s, !movedOnce));
     $('[data-out=away]').textContent = cubits(s.away);
     $('[data-out=up]').textContent = `${cubits(flameOf(s))} up`;
-    away.input.setAttribute('aria-valuetext', cubits(s.away));
+    away.input.setAttribute('aria-valuetext', spokenCubits(s.away));
     up.input.setAttribute('aria-valuetext', spokenUp(s.up));
     const [x, y] = handleAt(s);
     lamp.place(x, y);
@@ -127,6 +131,7 @@ const stars = [[22, 26], [70, 60], [132, 22], [196, 52], [252, 18], [300, 74], [
     s = opening(set);
     movedOnce = false;
     away.input.valueAsNumber = s.away; up.input.valueAsNumber = s.up;
+    away.sync(); up.sync();
     for (const b of sets) b.setAttribute('aria-pressed', String(Number(b.dataset.set) === set));
     if (!panel.hidden) $<HTMLButtonElement>('[data-reveal]').click();
     shown = 0;

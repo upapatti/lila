@@ -2,7 +2,7 @@
 import { type Frac, type Num, div, mul, sign, sqrt, sub, toNumber } from '../maths/fraction.ts';
 import { nearRoot } from '../maths/triangle.ts';
 import { judge, leanOn, triangleHeight } from '../maths/triangle-height.ts';
-import { html, text } from './show.ts';
+import { html, spoken, text } from './show.ts';
 
 type Point = readonly [number, number];
 
@@ -41,7 +41,17 @@ export function place(foot: number, c: Choice): string {
 /** Where one rod touches the pole. A rod as long as the way to the pole lies flat, and only just gets there. */
 const touch = (side: number, square: Frac) => (sign(square) ? `The ${side} touches the pole at ${rooted(square)}` : `The ${side} only just reaches the foot of the pole`);
 
-export function guess(foot: number, c: Choice): { right: boolean; words: string } {
+export function sceneSpoken(foot: number, c: Choice): string {
+  const j = judge(c.base, c.left, c.right, foot), at = leanOn(c.base, c.left, c.right, foot);
+  const pos = `Base ${c.base}, rods ${c.left} and ${c.right}. Pole ${place(foot, c)}.`;
+  if (j === 'meet') return `${pos} Both rods meet at ${rooted(at.left, 'about ', spoken)}.`;
+  if (j === 'both short') return `${pos} Neither rod reaches the pole.`;
+  if (j === 'left short') return `${pos} Rod ${c.left} cannot reach; rod ${c.right} reaches ${rooted(at.right, 'about ', spoken)}.`;
+  if (j === 'right short') return `${pos} Rod ${c.right} cannot reach; rod ${c.left} reaches ${rooted(at.left, 'about ', spoken)}.`;
+  return `${pos} Rod ${c.left} touches at ${rooted(at.left, 'about ', spoken)}, rod ${c.right} at ${rooted(at.right, 'about ', spoken)}.`;
+}
+
+export function guess(foot: number, c: Choice, idle = false): { right: boolean; words: string; state: 'idle' | 'wrong' | 'right' } {
   const j = judge(c.base, c.left, c.right, foot), at = leanOn(c.base, c.left, c.right, foot), t = solve(c);
   if (j === 'meet') {
     const measured = t.area
@@ -49,17 +59,25 @@ export function guess(foot: number, c: Choice): { right: boolean; words: string 
       : `The height is √${html(t.heightSquared)}, about <b>${rooted(t.heightSquared, '')}</b>, and the area about <b>${rooted(t.areaSquared, '')}</b>.`;
     return {
       right: true,
+      state: 'right',
       words: t.footIs === 'outside'
-        ? `They meet, but not over the base! The pole is ${-foot} outside it, so that part counts as <b>−${-foot}</b>. The other part, from the pole to the far end, is <b>${c.base - foot}</b>. ${measured}`
-        : `They meet. The parts of the base are <b>${foot}</b> and <b>${c.base - foot}</b>. ${measured}`,
+        ? `✓ They meet, outside the base! The pole is ${-foot} outside, so that part is <b>−${-foot}</b> and the far part <b>${c.base - foot}</b>. ${measured}`
+        : `✓ They meet! The parts of the base are <b>${foot}</b> and <b>${c.base - foot}</b>. ${measured}`,
     };
   }
-  if (j === 'both short') return { right: false, words: 'Neither rod can reach the pole.' };
-  if (j === 'left short') return { right: false, words: `The ${c.left} is too short to reach the pole, so it lies on the ground. ${touch(c.right, at.right)}.` };
-  if (j === 'right short') return { right: false, words: `The ${c.right} is too short to reach the pole, so it lies on the ground. ${touch(c.left, at.left)}.` };
+  if (idle) {
+    return {
+      right: false,
+      state: 'idle',
+      words: `Starting ${place(foot, c)}: the ${c.left} reaches ${rooted(at.left)}, the ${c.right} reaches ${rooted(at.right)}. Slide the pole until they meet.`,
+    };
+  }
+  if (j === 'both short') return { right: false, state: 'wrong', words: 'Neither rod can reach the pole.' };
+  if (j === 'left short') return { right: false, state: 'wrong', words: `The ${c.left} is too short to reach the pole, so it lies on the ground. ${touch(c.right, at.right)}.` };
+  if (j === 'right short') return { right: false, state: 'wrong', words: `The ${c.right} is too short to reach the pole, so it lies on the ground. ${touch(c.left, at.left)}.` };
   const both = sign(at.left) && sign(at.right) ? `The ${c.left} touches the pole at ${rooted(at.left)}, the ${c.right} at ${rooted(at.right)}.` : `${touch(c.left, at.left)}. ${touch(c.right, at.right)}.`;
   const end = foot === 0 ? toNumber(t.leftPart) < 0 : foot === c.base && toNumber(t.rightPart) < 0;
-  return { right: false, words: end ? `${both} The base ends here, and they still don’t meet. Does the pole have to stop?` : `${both} They don’t meet.` };
+  return { right: false, state: 'wrong', words: end ? `${both} The base ends here, and they still don’t meet. Does the pole have to stop?` : `${both} They don’t meet.` };
 }
 
 const LEFT = '#2458a0', RIGHT = '#2f6e49', INK = '#1a2436';

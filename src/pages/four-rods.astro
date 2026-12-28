@@ -5,7 +5,7 @@ import Page from '../layouts/Page.astro';
 import Source from '../layouts/Source.astro';
 import Mill from '../scenes/Mill.astro';
 import FourRods from '../pieces/FourRods.astro';
-import { sub } from '../maths/fraction.ts';
+import { link } from '../data/link.ts';
 import { largest, oldRule, pushed, sidesOf } from '../maths/four-rods.ts';
 import { passageOf } from '../text/corpus.ts';
 import { text } from '../pieces/show.ts';
@@ -18,19 +18,30 @@ const devil = passageOf(172).text.split('. ').slice(0, 2).join('. ') + '.';
 ---
 <Page theme="mill" heading="Four rods" title="Four rods · Līlāvatī" description="Join four rods at the ends and push. The sides stay the same, but the area doesn’t. Bhāskara’s case against an old rule.">
   <Mill slot="scene" />
-  <div class="problem">
-    <p>A four-sided figure has a base of 14, a top of 9, and sides of 13 and 12. It is 12 high. What is its area by the rule of the ancients? And is that the true area?</p>
+  <div class="problem" id="entry-168">
+    <p>A four-sided shape has base 14, top 9, and sides 13 and 12, with height 12. What area does the old rule give—and is it the true area?</p>
   </div>
+  <p class="goal">Your goal: Push the marked corner to see how the area changes while all four sides stay fixed.</p>
   <FourRods />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 168, retold from Colebrooke’s 1817 translation. The second question is ours: the book answers it without asking.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 168. Retold from Colebrooke (1817). · <a href={link('/book/6#entry-168')}>From the book: Chapter 6, entry 168 →</a></p>
 
-  <p><strong>The old rule</strong> is entry 167. Add all the sides and halve. Write the half down in four places, and take one side from each. Multiply the four results together, and take the square root. Bhāskara says that this area is exact for a triangle, but inexact for a figure with four sides.</p>
-  <p><strong>Why four sides are not enough.</strong> Entries 169 and 170 give the reason. Push two opposite corners together, and the diagonal between them gets shorter. The other two corners move apart, and their diagonal gets longer. The sides are the same, but there are other diagonals, so there are other areas. Three rods can’t be pushed like this, so three sides do fix a triangle. The book doesn’t say so here, but the 1893 edition does.</p>
-  <p>So a question that gives only the four sides has no single answer. It must also give an upright or a diagonal (171). Bhāskara has no patience with anyone who forgets this (172):</p>
+  <h2>The old rule (entry 167)</h2>
+  <ol class="rule-steps">
+    <li><strong>Find half the perimeter:</strong> add all four sides ({text(rule.sum)}) and divide by 2 ({text(rule.half)}).</li>
+    <li><strong>Subtract each side:</strong> subtract 14, 13, 9, and 12 from {text(rule.half)} to get {rule.left.map((x) => text(x)).join(', ')}.</li>
+    <li><strong>Multiply and take the root:</strong> multiply those four numbers ({text(rule.product)}) and take the square root (about 140.7).</li>
+  </ol>
+  <p>Bhāskara warns that this rule is exact for triangles, but inexact for four-sided shapes. Here the true area is {text(book.area!)} (about 2.7 smaller), and four equal rods folded flat hold nearly 0.</p>
+
+  <h2>Why four sides are not enough</h2>
+  <p>Push two opposite corners closer: one diagonal shrinks while the other stretches. All four sides stay fixed, yet the enclosed area changes.</p>
+  <p>Three rods lock rigidly into one triangle, so three sides fix a unique area. Four sides need one diagonal or height as well (entry 171).</p>
+  <p>Bhāskara has no patience with anyone who forgets this (entry 172):</p>
   <blockquote>{devil}</blockquote>
+  <p class="credit">Bhāskara’s own proof (entries 169–170); hinged rods and max-area search are ours—see Sources below.</p>
 
   <h2>When there is no figure at all</h2>
-  <p>Someone proposes a figure with sides of 2, 3, 6 and 12, or a triangle with sides of 3, 6 and 9. Neither exists (161 and 162). The first three rods make 2 + 3 + 6 = 11, too short to reach from one end of the 12 to the other. The 3 and the 6 make exactly 9, so they lie flat along the third rod and hold nothing. Each side must be shorter than all the others together. The book’s advice is to lay straight rods on the ground and see.</p>
+  <p>Sides of 2, 3, 6, and 12—or a triangle of 3, 6, and 9—cannot close (entries 161–162). Because 2 + 3 + 6 = 11, three rods cannot span 12. Meanwhile 3 + 6 = 9 lies flat with zero area. Every side must be shorter than all the others combined.</p>
 
   <details>
     <summary>The solution in words</summary>
@@ -49,7 +60,7 @@ const devil = passageOf(172).text.split('. ').slice(0, 2).join('. ') + '.';
     <p>In the book’s figure the old rule is too large by only about 2.7. Push the rods until two of them are nearly in line, and it gives more than one and a half times the true area. Four equal rods can be folded flat, until they hold almost nothing. The old rule still gives the area of the square.</p>
   </details>
   <Source entries={[161, 162, 167, 168, 169, 171, 172]}>
-    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 161 and 162, page 69, and entries 167 to 172, pages 72 and 73. Entry 175 is on page 74.</p>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 161 and 162, page 69, and entries 167 to 172, pages 72 and 73. Entry 175 is on page 74. Asking whether the old rule gives the true area is ours; entry 168 states it without asking.</p>
     <p>The verse of 169 and 170 says that the diagonals are not fixed. The reason, with the corners pushed together, is in the prose that follows it. The 1817 edition doesn’t say who wrote that prose. The book speaks of corners, not of rods with hinges. Rods come from the working of entry 162. The lengths of the diagonals and the fifth rod of 15 are not in the book either.</p>
     <p>A note by Sūryadāsa explains the rule for a triangle: the product in the rule is the square of the height times the square of half the base. He doesn’t show why the two are equal. The editor of the 1893 edition adds that step in algebra. For four sides, Sūryadāsa says that the root is not the true area, because dividing it by the height should give half the sum of the base and the top, and it doesn’t. The 1893 edition answers that this test needs a level top.</p>
     <p>The 1893 edition also draws why the figure is not fixed. Hold one side still, and the far end of the next can be anywhere on a circle. It says that the old rule doesn’t apply to four sides, but not that it gives the largest area.</p>

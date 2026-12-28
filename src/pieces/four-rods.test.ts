@@ -3,7 +3,7 @@ import { equal, frac, toNumber } from '../maths/fraction.ts';
 import { largest, oldRule, rootsNear, sidesOf } from '../maths/four-rods.ts';
 import { corners, outside, words } from './drawn.ts';
 import { spokenOf } from './show.ts';
-import { ROOM, SIZE, STEPS, board, choices, drawing, fuller, goal, guess, isLargest, leanAt, method, otherDiagonal, place, shape } from './four-rods.ts';
+import { ROOM, SIZE, STEPS, board, choices, drawing, fuller, goal, guess, isLargest, leanAt, method, otherDiagonal, place, sceneSpoken, shape } from './four-rods.ts';
 
 const [book, tens] = choices as [typeof choices[0] & object, typeof choices[0] & object];
 const range = (c: typeof book) => Array.from({ length: c.high - c.low + 1 }, (_, i) => c.low + i);
@@ -16,9 +16,12 @@ describe('the push', () => {
     for (const c of choices) { expect(isLargest(c.start, c)).toBe(false); expect(c.start).not.toBe(0); }
   });
   it('entry 168: 138 with the left rod upright, and the old rule’s number only at the largest', () => {
+    expect(guess(book.start, book.start, book, true)).toMatchObject({ right: false, state: 'idle' });
     expect(said(0, book, 1)).toContain('The figure is now 12 high, as in the book, and the area is exactly 138.');
-    expect(said(4)).toBe('The area is about 140.7, the most these rods can hold. The old rule says √19800, also about 140.7. But it says so for every shape, and all the others hold less.');
+    expect(guess(4, 4, book)).toMatchObject({ right: true, state: 'right' });
+    expect(said(4)).toBe('✓ The area is about 140.7, the most these rods can hold. The old rule says √19800, also about 140.7. But it says so for every shape, and all the others hold less.');
     expect(said(0, tens)).toContain('exactly 100');
+    expect(sceneSpoken(13, 13, book)).toContain('leans 6 and 1/2 to the right');
   });
   it('has one right place for each set of rods, and it is the fullest', () => {
     for (const c of choices) {

@@ -30,7 +30,7 @@ function plan(n: number) {
   const u = Math.min(25, 360 / (n + FAR - OVER)), left = (400 - (n + FAR - OVER) * u) / 2 + FAR * u, floor = 139 + ((n + 1) * u) / 2 - 2;
   return { u, left, floor };
 }
-export const goal = 'Push the turned staircase to the right. Stop when the two make an oblong with no gap.';
+export const goal = 'Push the turned staircase to the right. Stop when the two make a rectangle with no gap.';
 
 export function drawing(n: number, gap: number) {
   const { u, left, floor } = plan(n), m = meeting(n, gap), top = floor - (n + 1) * u;
@@ -52,20 +52,21 @@ export function gapAt(n: number, x: number): number {
   return Math.min(FAR, Math.max(OVER, Math.round((left + 1.5 * u - x) / u)));
 }
 
-export function guess(n: number, gap: number): { right: boolean; words: string } {
-  const m = meeting(n, gap), r = rule(n)!;
-  if (m.apart) return { right: false, words: `Not yet. An empty gap ${several(gap, 'column')} wide runs between the staircases.` };
-  if (m.over) return { right: false, words: `Too far. The staircases overlap by ${several(-gap, 'column')}, so the red squares are covered twice.` };
-  return { right: true, words: `An oblong, ${n} wide and ${r.next} high: ${sum(`${n} × ${r.next} = ${BigInt(n) * r.next}`)} squares. Every column is full, because ${n} stands over 1, ${n - 1} over 2, and so on: always ${r.next}. One staircase is half of it, so 1 to ${n} add up to <b>${r.sum}</b>.` };
+export function guess(n: number, gap: number, idle = false): { right: boolean; state: 'idle' | 'wrong' | 'right'; words: string } {
+  const m = meeting(n, gap), r = rule(n)!, st = idle ? 'idle' : 'wrong';
+  if (m.apart) return { right: false, state: st, words: `Not yet. An empty gap ${several(gap, 'column')} wide runs between the staircases.` };
+  if (m.over) return { right: false, state: st, words: `Too far. The staircases overlap by ${several(-gap, 'column')}, so the red squares are covered twice.` };
+  return { right: true, state: 'right', words: `✓ Solved! A rectangle, ${n} wide and ${r.next} high: ${sum(`${n} × ${r.next} = ${BigInt(n) * r.next}`)} squares. Every column is full, because ${n} stands over 1, ${n - 1} over 2, and so on: always ${r.next}. One staircase is half of it, so 1 to ${n} add up to <b>${r.sum}</b>.` };
 }
 export const said = (gap: number) => (gap > 0 ? `${several(gap, 'column')} apart` : gap < 0 ? 'overlapping' : 'just touching');
+export const spokenStairs = (n: number, gap: number) => `Two staircases for 1 to ${n}, currently ${said(gap)}.`;
 
 /** Bhaskara's steps for the first sum. */
 export function sumSteps(n: number): string[] {
   const r = rule(n)!;
   return [
-    `Halve the last number: ${sum(`${n} ÷ 2 = <b>${html(r.half)}</b>`)}. One staircase is half of the oblong, so it is worth half of the width.`,
-    `Add 1 to the last number: ${sum(`${n} + 1 = <b>${r.next}</b>`)}. That is the height of the oblong, because each column of one staircase meets a column of the other, and together they have ${r.next} squares.`,
+    `Halve the last number: ${sum(`${n} ÷ 2 = <b>${html(r.half)}</b>`)}. One staircase is half of the rectangle, so it is worth half of the width.`,
+    `Add 1 to the last number: ${sum(`${n} + 1 = <b>${r.next}</b>`)}. That is the height of the rectangle, because each column of one staircase meets a column of the other, and together they have ${r.next} squares.`,
     `Multiply the two: ${sum(`${html(r.half)} × ${r.next} = <b>${r.sum}</b>`)}, the sum of 1 to ${n}.`,
   ];
 }
@@ -121,17 +122,18 @@ export function blockDrawing(n: number, count: number): string {
   return art;
 }
 
-export function blockGuess(n: number, count: number): { right: boolean; words: string } {
+export function blockGuess(n: number, count: number, idle = false): { right: boolean; state: 'idle' | 'wrong' | 'right'; words: string } {
   const b = block(n), r = rule(n)!;
-  if (count === MOST) return { right: true, words: `Full. The block has ${sum(`${b.x} × ${b.y} × ${b.z} = ${b.bricks}`)} places, and six equal piles fill them all, with no brick over. So one pile is a sixth: <b>${r.summed}</b> bricks. That is the sum of the sums.` };
-  return { right: false, words: `Not full yet. ${[
+  if (count === MOST) return { right: true, state: 'right', words: `✓ Solved! Full. The block has ${sum(`${b.x} × ${b.y} × ${b.z} = ${b.bricks}`)} places, and six equal piles fill them all, with no brick over. So one pile is a sixth: <b>${r.summed}</b> bricks. That is the sum of the sums.` };
+  return { right: false, state: idle ? 'idle' : 'wrong', words: `Not full yet. ${[
     'The first pile stands on the floor.',
-    'The second stands on the floor too. It is the mirror image of the first, with just as many bricks. Their bottom layers make an oblong.',
+    'The second stands on the floor too. It is the mirror image of the first, with just as many bricks. Their bottom layers make a rectangle.',
     'The third lies on its side. It is a mirror image too.',
     'The fourth lies on its side, facing the third. It is the first pile again, turned.',
     'The fifth hangs upside down from the top. It is the first pile again, turned.',
   ][count - 1]}` };
 }
+export const spokenBlock = (n: number, count: number) => `${piles(count)} of ${MOST} placed in the ${n} by ${n + 1} by ${n + 2} block.`;
 
 export const STEPS = 3;
 export const ROOM = { x: 0, y: 0, w: 400, h: 190 };

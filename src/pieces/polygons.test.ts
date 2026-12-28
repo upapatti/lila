@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { corners, outside, words } from './drawn.ts';
-import { C, FIRST, HIGH, LOW, R, ROOM, SIZE, START, STEP, STEPS, TIMES, drawing, goal, guess, lengthAt, method, name, shapes } from './polygons.ts';
+import { C, FIRST, HIGH, LOW, R, ROOM, SIZE, START, STEP, STEPS, TIMES, drawing, goal, guess, lengthAt, method, name, sceneSpoken, shapes } from './polygons.ts';
 
 const lengths = Array.from({ length: (HIGH - LOW) / STEP + 1 }, (_, i) => LOW + i * STEP);
 const all = shapes.flatMap((n) => lengths.map((l) => [n, l] as const));
@@ -16,8 +16,11 @@ describe('the guess', () => {
     for (const n of shapes) expect(guess(n, START).right).toBe(false);
   });
   it('closes exactly only for the hexagon', () => {
+    expect(guess(FIRST, START, true)).toMatchObject({ right: false, state: 'idle' });
     for (const [n, l] of all) expect(guess(n, l).words.includes('close exactly'), `${n}, ${l}`).toBe(n === 6 && l === 1000);
-    expect(words(guess(7, 870).words)).toBe('Yes, to the nearest ten it is 870. Seven sticks of 870 still pass the start by about 17, measured along the rim. Bhāskara gives a finer number. Does his close?');
+    expect(guess(7, 870)).toMatchObject({ right: true, state: 'right' });
+    expect(words(guess(7, 870).words)).toBe('✓ Yes, to the nearest ten it is 870. Seven sticks of 870 still pass the start by about 17, measured along the rim. Bhāskara gives a finer number. Does his close?');
+    expect(sceneSpoken(6, 1000)).toContain('close around the circle');
   });
   it('counts the turns when the sticks are far too long', () => {
     expect(guess(6, 1800).words).toContain('more than twice round');

@@ -3,7 +3,7 @@ import { crossing, groundParts } from '../maths/crossing-strings.ts';
 import { type Num, mul, toNumber } from '../maths/fraction.ts';
 import type { Rods } from '../maths/four-rods.ts';
 import { below, heightOn, leg, missAt, needle, pole, timesAsLarge, uprights } from '../maths/needle.ts';
-import { html, text } from './show.ts';
+import { html, spoken, text } from './show.ts';
 
 /** Entry 193. `RISING` is the diagonal from the left end of the base, `FALLING` the one down to its right end. */
 export const rods: Rods = { base: 300, right: 260, top: 125, left: 195 };
@@ -37,13 +37,19 @@ export const goals: Record<Stage, string> = {
   grown: 'Slide the side again. Base and height change together.',
 };
 
+export function sceneSpoken(base: Num, stage: Stage): string {
+  const miss = toNumber(missAt(base, tip)), pos = miss === 0 ? 'meets the top of the left side at height 189' : miss > 0 ? 'still stands above the left corner' : 'has dropped below the left corner';
+  if (stage === 'grown') return `Shaded needle on base ${spoken(base)} has height ${spoken(heightOn(base, left, tip))}.`;
+  return `Shaded needle on base ${spoken(base)}: the sliding side ${pos}.`;
+}
+
 const near = (stop: number) => stop !== FITS && Math.abs(toNumber(missAt(baseOf(stop), tip))) < 8;
 /** While looking for the small needle. No height is said before it fits. */
-export function guess(stop: number): { right: boolean; words: string } {
-  if (stop === FITS) return { right: true, words: `It fits. This small needle is <b>${text(left.height)}</b> high, like the upright. Its base is <b style="white-space:nowrap">${html(tip.divisor)}</b>. (The slider moves in fives. Its nearest stop is ${FITS * STEP}, so we set the side exactly.)` };
-  if (stop === slide.high) return { right: false, words: 'The point is far above the top of the left side. Slide, and it comes down.' };
+export function guess(stop: number): { right: boolean; words: string; state: 'idle' | 'wrong' | 'right' } {
+  if (stop === FITS) return { right: true, state: 'right', words: `✓ It fits! This small needle is <b>${text(left.height)}</b> high, like the upright. Its base is <b style="white-space:nowrap">${html(tip.divisor)}</b>. (The slider moves in fives. Its nearest stop is ${FITS * STEP}, so we set the side exactly.)` };
+  if (stop === slide.high) return { right: false, state: 'idle', words: 'The point is far above the top of the left side. Slide left, and it comes down.' };
   const close = near(stop), glass = close ? ' The round glass shows the gap from close up.' : '';
-  return { right: false, words: (stop > FITS ? `${close ? 'Nearly. ' : ''}The point is still above the top of the left side.` : `${close ? 'A little too far' : 'Too far'}. The point is now below the top of the left side.`) + glass };
+  return { right: false, state: 'wrong', words: (stop > FITS ? `${close ? 'Nearly. ' : ''}The point is still above the top of the left side.` : `${close ? 'A little too far' : 'Too far'}. The point is now below the top of the left side.`) + glass };
 }
 
 export const question = 'Once it fits: about how high is the whole needle?';
@@ -51,22 +57,22 @@ export const question = 'Once it fits: about how high is the whole needle?';
 export const heights = [330, 356, 378] as const;
 export const RIGHT = 356;
 const more = timesAsLarge(BASE, tip), added = missAt(BASE, tip);
-export function judge(height: number): { right: boolean; words: string } {
-  if (height === RIGHT) return { right: true, words: `Yes. 300 is <b style="white-space:nowrap">${html(more)}</b> times ${html(tip.divisor)}. The shape is the same, so the height is ${html(more)} times 189. That is exactly <b style="white-space:nowrap">${html(tip.height)}</b>.` };
-  if (height === heights[0]) return { right: false, words: `That adds the same ${html(added)} to the base and to the height. But ${html(tip.divisor)} along gave 189 up, so the height grows faster than the base.` };
-  return { right: false, words: `That is twice 189. But twice ${html(tip.divisor)} is ${html(mul(2, tip.divisor))}, and the base is only 300.` };
+export function judge(height: number): { right: boolean; words: string; state: 'wrong' | 'right' } {
+  if (height === RIGHT) return { right: true, state: 'right', words: `✓ Yes! 300 is <b style="white-space:nowrap">${html(more)}</b> times ${html(tip.divisor)}. The shape is the same, so the height is ${html(more)} times 189. That is exactly <b style="white-space:nowrap">${html(tip.height)}</b>.` };
+  if (height === heights[0]) return { right: false, state: 'wrong', words: `That adds the same ${html(added)} to the base and to the height. But ${html(tip.divisor)} along gave 189 up, so the height grows faster than the base.` };
+  return { right: false, state: 'wrong', words: `That is twice 189. But twice ${html(tip.divisor)} is ${html(mul(2, tip.divisor))}, and the base is only 300.` };
 }
 export const GROWING = 'Watch the base and the height grow together.';
 
 /** What sliding does once the needle is known. Nothing here is right or wrong. */
-export function follows(stop: number): { right: boolean; words: string } {
+export function follows(stop: number): { right: boolean; words: string; state: 'idle' } {
   const base = baseOf(stop), says = `On a base of ${html(base)} the needle is <b style="white-space:nowrap">${html(heightOn(base, left, tip))}</b> high.`;
   const more = stop === FITS ? 'This is the small needle again.'
     : base === BASE ? 'This is Bhāskara’s own figure.'
     : base === BASE / 2 ? 'Half the base, and exactly half the height.'
     : base === BASE / 3 ? 'A third of the base, and exactly a third of the height.'
     : 'Divide the height by the base, and you always get the same number.';
-  return { right: false, words: `${says} ${more}` };
+  return { right: false, state: 'idle', words: `${says} ${more}` };
 }
 
 const INK = '#1a2436', SIDE = '#6b4a2f', MORE = '#8a2f6b', MISS = '#c22a1e', HIT = '#23794a', UP = '#17697a';

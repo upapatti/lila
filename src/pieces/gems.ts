@@ -38,16 +38,16 @@ export const goal = (stage: Stage) => stage === 'start' ? 'Four jewellers meet. 
     : 'A pearl is worth 1. Change the other three prices until all four bars are equal.';
 
 /** `tried` is true once a wrong price has been entered, and `valid` is false while a field has no usable number. */
-export function guess(stocks: readonly number[], stage: Stage, price: readonly number[], { tried = false, valid = true } = {}): { right: boolean; words: string } {
+export function guess(stocks: readonly number[], stage: Stage, price: readonly number[], { tried = false, valid = true } = {}): { right: boolean; state: 'idle' | 'wrong' | 'right'; words: string } {
   const left = leftOf(stocks), rest = restWorth(stocks, price), pearls = rest[2]!, set = price.reduce((a, b) => a + b, 0);
-  if (!open(stage)) return { right: false, words: stage === 'start' ? 'After the gifts, the four stocks are worth the same. What must each gem be worth?' : 'The brown part of each bar is the set. It is the same in all four stocks.' };
-  if (!valid) return { right: false, words: `Each price must be a whole number from 1 to ${MOST}. The bars still show the last good prices.` };
+  if (!open(stage)) return { right: false, state: 'idle', words: stage === 'start' ? 'After the gifts, the four stocks are worth the same. What must each gem be worth?' : 'The brown part of each bar is the set. It is the same in all four stocks.' };
+  if (!valid) return { right: false, state: 'wrong', words: `Each price must be a whole number from 1 to ${MOST}. The bars still show the last good prices.` };
   const wrong = rest.findIndex((w) => w !== pearls);
-  if (wrong < 0) return { right: true, words: stage === 'back'
-    ? `Equal! Each whole stock is worth <b>${set + pearls}</b>: ${set} for the set, and ${pearls} for what is left.`
-    : `Equal! T${lot(0, left[0]!).slice(1)} worth <b>${pearls}</b>, and so are ${list(others(left))}. Put the sets back, and the whole stocks are equal too.` };
-  if (tried) return { right: false, words: `Not equal yet. ${count(wrong, left[wrong]!)} must be worth as much as ${count(2, left[2]!)}. At your price ${left[wrong] === 1 ? 'it comes' : 'they come'} to <b>${rest[wrong]}</b>.` };
-  return { right: false, words: stage === 'back' ? 'Not equal yet. The brown parts are the same, so the difference is in what is left.' : 'Not equal yet. The sets were worth the same, so what is left must be worth the same too.' };
+  if (wrong < 0) return { right: true, state: 'right', words: stage === 'back'
+    ? `✓ Solved! Equal! Each whole stock is worth <b>${set + pearls}</b>: ${set} for the set, and ${pearls} for what is left.`
+    : `✓ Solved! Equal! T${lot(0, left[0]!).slice(1)} worth <b>${pearls}</b>, and so are ${list(others(left))}. Put the sets back, and the whole stocks are equal too.` };
+  if (tried) return { right: false, state: 'wrong', words: `Not equal yet. ${count(wrong, left[wrong]!)} must be worth as much as ${count(2, left[2]!)}. At your price ${left[wrong] === 1 ? 'it comes' : 'they come'} to <b>${rest[wrong]}</b>.` };
+  return { right: false, state: 'idle', words: stage === 'back' ? 'Not equal yet. The brown parts are the same, so the difference is in what is left.' : 'Not equal yet. The sets were worth the same, so what is left must be worth the same too.' };
 }
 
 const held = (stocks: readonly number[], stage: Stage, k: number) => {
@@ -129,19 +129,19 @@ export function method(stocks: readonly number[]): { art: string; caption: strin
   return [
     {
       art: row((k, y) => say(X, y + 15, `${stocks[k]} − 4 = <tspan ${bold}>${left[k]}</tspan>`) + tray(y + 20) + four(y + 20) + rest(k, left[k]!, y + 20)),
-      caption: `Take 4 from each stock: the gift, 1, times the 4 persons. Three gems were given away, and the fourth is the jeweller’s own gem in the set of one of each. That leaves ${list(left.map(String))}.`,
+      caption: `<b>Subtract 4 from each stock.</b> Three gems go to the others, and one enters the jeweller’s own set. That leaves ${list(left.map(String))}.`,
     },
     {
       art: row((k, y) => say(X, y + 15, count(k, left[k]!), bold) + tray(y + 20, 'fill-opacity="0" stroke-dasharray="4 3"') + rest(k, left[k]!, y + 20)),
-      caption: `Now put the four sets aside. They are the same, so each stock loses the same worth, and equal stocks stay equal. So ${lot(0, left[0]!)} worth as much as ${others(left).slice(0, -1).join(', ')} or ${others(left).at(-1)}.`,
+      caption: `<b>Set the four sets aside.</b> Removing equal sets keeps equal stocks equal. So ${lot(0, left[0]!)} worth as much as ${others(left).slice(0, -1).join(', ')} or ${others(left).at(-1)}.`,
     },
     {
       art: shared(least),
-      caption: `How much is that? The problem doesn’t say, so choose a number. ${ours ? `We take ${least}` : `The book takes ${least}`}, because every remainder divides it. Share it among the gems that are left, and the prices are ${said(least)}. Each stock, with its set, is worth ${stock(least)}.`,
+      caption: `<b>Pick a shared value.</b> ${ours ? `We take ${least}` : `The book takes ${least}`}, divisible by every remainder. Dividing gives prices ${said(least)}. Each stock, with its set, is worth ${stock(least)}.`,
     },
     {
       art: shared(whole),
-      caption: `Or multiply the remainders: ${left.join(' × ')} = ${whole}. Each of them divides that, so the prices must be whole: ${said(whole)}. All are ${whole / least} times as much as before, so the stocks are still equal, at ${stock(whole)}. Any number can take the place of ${least}, because only the ratio of the prices is fixed.`,
+      caption: `<b>Multiply for whole prices.</b> ${left.join(' × ')} = ${whole} gives ${said(whole)}. All are ${whole / least} times as much as before, so the stocks are still equal, at ${stock(whole)}. Any number can take the place of ${least}, because only the ratio of the prices is fixed.`,
     },
   ];
 }

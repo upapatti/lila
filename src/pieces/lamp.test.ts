@@ -18,10 +18,13 @@ describe('the shadow', () => {
     expect(HALVES.start / HALVES.parts).toBe(toNumber(first.flame));
   });
   it('is right at 12 fingers only, and close at 10 and 14', () => {
+    expect(verdict(first)).toMatchObject({ right: false, state: 'idle' });
     const lit = marks.map((s) => ({ ...s, lit: true }));
     expect(lit.filter((s) => verdict(s).right).map((s) => s.mark)).toEqual([12]);
     expect(lit.filter((s) => said(s).startsWith('Close')).map((s) => s.mark)).toEqual([10, 14]);
-    expect(said({ ...first, lit: true, mark: 12 })).toBe('Right, the shadow is 12 fingers, as long as the stick, but only because the flame is 3 cubits away and also 3 above the stick’s top. The ray falls as steeply after the stick as before it.');
+    expect(verdict({ ...first, lit: true, mark: 12 })).toMatchObject({ right: true, state: 'right' });
+    expect(said({ ...first, lit: true, mark: 12 })).toBe('✓ Right, the shadow is 12 fingers, as long as the stick, but only because the flame is 3 cubits away and also 3 above the stick’s top. The ray falls as steeply after the stick as before it.');
+    expect(spoken(first)).toContain('3 and 1/2 cubits up');
   });
   it('gives no answer away while the lamp is out', () => {
     for (const s of marks) if (s.mark !== 12) {
@@ -51,7 +54,7 @@ describe('the height of the flame', () => {
     const lit = flames.map((s) => ({ ...s, lit: true }));
     expect(lit.filter((s) => verdict(s).right).map((s) => toNumber(s.flame))).toEqual([2.75]);
     expect(toNumber(second.flame)).not.toBe(2.75);
-    expect(said({ ...second, lit: true, flame: frac(11, 4) })).toContain('Right, 2 3/4 cubits. The ray falls 12 fingers over the 16 of the shadow. At the same slope it falls 2 1/4 cubits over the 3');
+    expect(said({ ...second, lit: true, flame: frac(11, 4) })).toContain('✓ Right, 2 3/4 cubits. The ray falls 12 fingers over the 16 of the shadow. At the same slope it falls 2 1/4 cubits over the 3');
   });
   it('sends the flame the right way', () => {
     for (const s of flames.map((f) => ({ ...f, lit: true }))) {

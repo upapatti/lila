@@ -7,8 +7,8 @@ import Verdict from './controls/Verdict.astro';
 import { ROOM, SIZE, Y, choices, goal } from './four-rods.ts';
 const first = choices[0]!;
 ---
-<section class="piece" id="four-rods" aria-label="Push four hinged rods to change the area">
-  <p class="ask" data-goal>{goal(first)}</p>
+<section class="piece split" id="four-rods" aria-label="Push four hinged rods to change the area">
+  <p class="ask split-top" data-goal hidden>{goal(first)}</p>
   <svg class="scene" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true">
     <rect width="400" height={Y + 22} fill="#f3e0bd" /><g data-board></g>
     <rect y={Y + 22} width="400" height={SIZE.h - Y - 22} fill="#e2c496" /><path d={`M0 ${Y + 22}H400`} stroke="#a87648" stroke-width="2" />
@@ -16,16 +16,20 @@ const first = choices[0]!;
     <path data-hint d="M-15 -6L-22 0 -15 6M15 -6L22 0 15 6" fill="none" stroke="var(--leaf)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
     <DragPoint name="corner" fill="var(--leaf)" />
   </svg>
+  <p class="sr" data-rods-spoken></p>
   <div class="controls">
     <Slider id="rods-lean" min={first.low} max={first.high} value={first.start} less="Push the corner left" more="Push the corner right">The left rod <output data-out></output></Slider>
     <Verdict />
-    <Reveal panel="rods-how" show="Test the old rule" hide="Hide the old rule" nudge />
-    <div>
-      <p class="ask" id="rods-other">Try other rods</p>
-      <div class="choices" role="group" aria-labelledby="rods-other">
-        {choices.map((c, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}>{c.name}</button>)}
+    <Reveal panel="rods-how" show="Test the old rule" hide="Hide the old rule" nudge="Try pushing the corner to change the area first." />
+    <details class="puzzle-edit">
+      <summary>Change the puzzle</summary>
+      <div class="controls">
+        <p class="ask" id="rods-other">Try other rods</p>
+        <div class="choices" role="group" aria-labelledby="rods-other">
+          {choices.map((c, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}>{c.name}</button>)}
+        </div>
       </div>
-    </div>
+    </details>
   </div>
   <div class="how" id="rods-how" hidden>
     <svg viewBox={`0 0 ${ROOM.w} ${ROOM.h}`} data-method aria-hidden="true"></svg>
@@ -49,12 +53,12 @@ const first = choices[0]!;
 <script>
   import { dragPoint, reveal, slider, stepThrough, verdict } from './controls/controls.ts';
   import { spokenOf } from './show.ts';
-  import { STEPS, board, choices, drawing, fuller, goal, guess, leanAt, method, place } from './four-rods.ts';
+  import { STEPS, board, choices, drawing, fuller, goal, guess, leanAt, method, place, sceneSpoken } from './four-rods.ts';
 
   const root = document.querySelector<HTMLElement>('#four-rods')!;
   const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
   const say = verdict(root), panel = $<HTMLElement>('.how'), hint = $('[data-hint]');
-  let c = choices[0]!, best = c.start;
+  let c = choices[0]!, best = c.start, touched = false;
 
   function update() {
     const at = bar.input.valueAsNumber;
@@ -64,23 +68,27 @@ const first = choices[0]!;
     hint.setAttribute('transform', `translate(${d.handle}) rotate(${d.turn})`);
     point.place(...d.handle);
     $('[data-out]').innerHTML = words;
+    $('[data-rods-spoken]').textContent = sceneSpoken(at, best, c);
     bar.input.setAttribute('aria-valuetext', spokenOf(words));
-    say(guess(at, best, c));
+    say(guess(at, best, c, !touched));
   }
 
-  const bar = slider(root, 'rods-lean', update);
-  const point = dragPoint(root, 'corner', (x, y) => { bar.input.valueAsNumber = leanAt(x, y, c); update(); });
+  const bar = slider(root, 'rods-lean', () => { touched = true; update(); });
+  const point = dragPoint(root, 'corner', (x, y) => { touched = true; bar.input.valueAsNumber = leanAt(x, y, c); bar.sync(); update(); });
   const steps = stepThrough(root, (i) => { const m = method(c, i); $('[data-method]').innerHTML = m.art; return m.caption; });
   const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-choice]')];
   buttons.forEach((b, i) => b.addEventListener('click', () => {
     if (choices[i] === c) return;
     c = choices[i]!;
     best = c.start;
+    touched = false;
     buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
     bar.input.min = String(c.low);
     bar.input.max = String(c.high);
     bar.input.valueAsNumber = c.start;
+    bar.sync();
     $('[data-goal]').textContent = goal(c);
+    $<HTMLElement>('[data-goal]').hidden = c === choices[0];
     $('[data-board]').innerHTML = board(c);
     // New rods are a new guess, so the old rule closes again.
     if (!panel.hidden) $<HTMLButtonElement>('[data-reveal]').click();

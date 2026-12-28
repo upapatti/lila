@@ -14,23 +14,26 @@ const a = arrowOf(10, 6)!, c = chordOf(10, a.arrow!)!, d = diameterOf(c.chord!, 
 ---
 <Page theme="court" heading="The chord and the arrow" title="The chord and the arrow · Līlāvatī" description="A bow, its string and its arrow, inside a circle. Know any two of string, arrow and circle, and find the third.">
   <Court slot="scene" />
-  <div class="problem">
-    <p>A circle is 10 across, and a chord in it is 6 long. Tell me, friend, how long is the arrow? Then find the chord from the arrow, and the circle from the chord and the arrow.</p>
+  <div class="problem" id="entry-208">
+    <p>A circle is 10 across. A straight line across it—a <strong>chord</strong> (like a bowstring)—is 6 long. How long is the <strong>arrow</strong> from the middle of the string to the rim?</p>
   </div>
-  <p>A line straight across part of a circle cuts off a bow. The line is the bow’s string, and its other name is the <strong>chord</strong>. The <strong>arrow</strong> runs from the middle of the string to the bow. The commentators Gaṇeśa and Sūryadāsa explain the names this way.</p>
+  <p class="goal">Your goal: Slide the string until both ends touch the circle.</p>
 
   <ChordAndArrow />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 208, retold from Colebrooke’s 1817 translation.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 208. Retold from Colebrooke (1817). · <a href={link('/book/6#entry-208')}>From the book: Chapter 6, entry 208 →</a></p>
 
-  <p><strong>The rule</strong> (entries 206 and 207) has three parts, one for each length that can be missing.</p>
-  <ul>
-    <li>For the arrow, multiply the sum of the diameter and the chord by their difference. Take the square root away from the diameter, and halve what is left.</li>
-    <li>For the chord, multiply the diameter less the arrow by the arrow. Take the square root and double it.</li>
-    <li>For the diameter, divide the square of half the chord by the arrow, and add the arrow.</li>
-  </ul>
-  <p>The arrow is the shorter piece of the diameter, but the longer piece obeys the same rule. Put either one in for the arrow, and the chord comes out the same.</p>
-  <p><strong>Why it works.</strong> The rule comes without a reason. The commentator Sūryadāsa gives one, with <a href={link('/triangle')}>right triangles</a>. For the chord and the diameter he uses the triangle made of half the chord, the radius less the arrow, and a whole radius. For the arrow he uses a triangle twice that size, with the whole chord and a whole diameter for sides. The method above starts from his triangles. Each time a difference of two squares is needed, and that is the <a href={link('/sum-and-difference')}>sum times the difference</a>. He says so for the arrow. Using it for the other two is ours.</p>
-  <p>You may have met this figure before. When <a href={link('/lotus')}>the lotus</a> leans over, its stalk is a radius, the part that stood above the water is the arrow, and the distance to where it goes under is half the chord. The commentator Chaturveda, writing on Brahmagupta, solves a lotus problem in just this way.</p>
+  <h2>Bhāskara’s rule (entries 206–207)</h2>
+  <ol class="rule-steps">
+    <li><strong>Arrow:</strong> multiply (diameter + chord) by (diameter − chord), take the square root, subtract it from the diameter, and divide by 2.</li>
+    <li><strong>Chord:</strong> multiply (diameter − arrow) by the arrow, take the square root, and double it.</li>
+    <li><strong>Diameter:</strong> square half the chord, divide by the arrow, and add the arrow.</li>
+  </ol>
+  <p>The arrow is the shorter piece of the diameter, though putting in the longer piece gives the exact same chord.</p>
+
+  <h2>Why it works</h2>
+  <p>Half the string, the radius minus the arrow, and a full radius form a <a href={link('/triangle')}>right triangle</a>. For the arrow rule, doubling that triangle uses the full chord and full diameter instead. Each step uses the <a href={link('/sum-and-difference')}>difference of two squares</a>: sum times difference.</p>
+  <p>This is the <a href={link('/lotus')}>lotus in the lake</a> turned on its side. The stalk is a radius, the part above water is the arrow, and the surface distance is half the chord.</p>
+  <p class="credit">Proof idea: the commentator Sūryadāsa; the stepped diagrams are ours—see Sources below.</p>
 
   <details>
     <summary>The solution in words</summary>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { corners, outside, words } from './drawn.ts';
-import { CX, CY, FITS, GAP_HIGH, HIDDEN, HIGH, HOW, HOW_HIGH, LAST, MOST, PRINTED, ROUND_HIGH, arcAt, bending, circle, gaps, guesses, how, judge, method, missed, over, said, spoken, wide, worst } from './quick-chords.ts';
+import { CX, CY, FITS, GAP_HIGH, HIDDEN, HIGH, HOW, HOW_HIGH, LAST, MOST, PRINTED, ROUND_HIGH, arcAt, arcSpoken, bendSpoken, bending, circle, gaps, guesses, how, judge, method, missed, over, said, spoken, wide, worst } from './quick-chords.ts';
 import { frac } from '../maths/fraction.ts';
 
 const BAD = /NaN|undefined|Infinity|null/;
@@ -102,5 +102,11 @@ describe('the nine arcs', () => {
   it('entry 213: the steps for an arc of 1', () => {
     expect(method(1).map(words).join(' ')).toMatch(/18 − 1 = 17\..*1 × 17 = 17\..*= 324\. Take a quarter, 81, and multiply by five: 405\..*405 − 17 = 388\..*17 × 960 = 16320\..*16320 ÷ 388 = 42 6\/97\./);
     for (const a of ARCS) expect(method(a).join()).not.toMatch(BAD);
+  });
+  it('speaks scenes without Unicode fractions', () => {
+    expect(bendSpoken(0, null)).toContain('about 13.3 too high');
+    expect(bendSpoken(FITS, 'fit')).toContain('about 0.4 at arc 1');
+    expect(arcSpoken(1)).toBe('Arc 1 of 18 on a circle 240 across. Rule chord: 42 and 6/97. True chord: about 41.68. Book: 42.');
+    expect(arcSpoken(3)).toContain('Rule chord: 120. True chord: 120.');
   });
 });

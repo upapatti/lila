@@ -12,14 +12,15 @@ const { part } = Astro.props;
 const product = products[0]!, square = squares[0]!;
 ---
 {part === 'rectangle' && (
-  <section class="piece by-parts" id="by-rectangle" aria-label="Multiply by cutting a rectangle in two">
-    <p class="ask" data-goal>{productGoal(product)}</p>
+  <section class="piece split by-parts" id="by-rectangle" aria-label="Multiply by cutting a rectangle in two">
+    <p class="ask split-top" data-goal>{productGoal(product)}</p>
     <svg class="scene" viewBox={`0 0 400 ${RECT_HIGH}`} aria-hidden="true">
       <rect width="400" height={RECT_HIGH} fill="#f3e3bd" />
       <g data-art></g>
       <path data-hint d="M-15 -6L-22 0 -15 6M15 -6L22 0 15 6" fill="none" stroke="var(--mark)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
       <DragPoint name="cut" fill="var(--mark)" />
     </svg>
+    <p class="sr" data-spoken></p>
     <div class="controls">
       <Slider id="rectangle-cut" min={1} max={product.strips - 1} value={product.start} less="Move the cut left" more="Move the cut right">Cut the strips into <output data-out></output></Slider>
       <form class="total" data-total>
@@ -27,13 +28,13 @@ const product = products[0]!, square = squares[0]!;
         <button type="submit" class="main">Check</button>
       </form>
       <Verdict />
-      <div>
-        <p class="ask" id="rectangle-other">Try other numbers</p>
-        <div class="choices" role="group" aria-labelledby="rectangle-other">
+      <details class="puzzle-edit">
+        <summary>Try other numbers</summary>
+        <div class="choices" role="group" aria-label="Try other numbers">
           {products.map((c, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}>{c.by} × {c.strips}</button>)}
         </div>
-      </div>
-      <Reveal panel="rectangle-how" nudge />
+      </details>
+      <Reveal panel="rectangle-how" nudge="Try cutting the strips into two easy parts and checking the total first." />
     </div>
     <div class="how" id="rectangle-how" hidden>
       <svg viewBox={`0 0 ${PRODUCT_ROOM.w} ${PRODUCT_ROOM.h}`} data-method aria-hidden="true"></svg>
@@ -42,25 +43,28 @@ const product = products[0]!, square = squares[0]!;
   </section>
 )}
 {part === 'square' && (
-  <section class="piece by-parts" id="by-square" aria-label="Square a number by moving a strip">
-    <p class="ask" data-goal>{squareGoal(square)}</p>
-    <svg class="scene" viewBox={`0 0 400 ${SQUARE_HIGH}`} aria-hidden="true">
-      <rect x="-400" width="1200" height={SQUARE_HIGH} fill="#f3e3bd" />
-      <g data-art></g>
-      <path data-hint d="M-15 -6L-22 0 -15 6" fill="none" stroke="var(--mark)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-      <DragPoint name="edge" fill="var(--mark)" />
-    </svg>
-    <p class="note">The strip is drawn much wider than it really is, so that you can see it. The numbers are the true sizes.</p>
+  <section class="piece split by-parts" id="by-square" aria-label="Square a number by moving a strip">
+    <p class="ask split-top" data-goal>{squareGoal(square)}</p>
+    <div class="square-visual">
+      <svg class="scene" viewBox={`0 0 400 ${SQUARE_HIGH}`} aria-hidden="true">
+        <rect x="-400" width="1200" height={SQUARE_HIGH} fill="#f3e3bd" />
+        <g data-art></g>
+        <path data-hint d="M-15 -6L-22 0 -15 6" fill="none" stroke="var(--mark)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <DragPoint name="edge" fill="var(--mark)" />
+      </svg>
+      <p class="sr" data-spoken></p>
+      <p class="note">The strip is drawn much wider than it really is, so that you can see it. The numbers are the true sizes.</p>
+    </div>
     <div class="controls">
       <Slider id="square-strip" min={1} max={WIDEST} value={square.start} less="Make the strip narrower" more="Make the strip wider">Strip <output data-width></output> wide: <span class="nowrap"><output data-out></output></span></Slider>
       <Verdict />
-      <div>
-        <p class="ask" id="square-other">Try another square</p>
-        <div class="choices" role="group" aria-labelledby="square-other">
+      <details class="puzzle-edit">
+        <summary>Try another square</summary>
+        <div class="choices" role="group" aria-label="Try another square">
           {squares.map((c, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}>{c.side} × {c.side}</button>)}
         </div>
-      </div>
-      <Reveal panel="square-how" nudge />
+      </details>
+      <Reveal panel="square-how" nudge="Try choosing a strip that makes one side end in 00 first." />
     </div>
     <div class="how" id="square-how" hidden>
       <svg viewBox={`50 0 310 ${SQUARE_HIGH - 24}`} data-method aria-hidden="true"></svg>
@@ -85,16 +89,17 @@ const product = products[0]!, square = squares[0]!;
   .by-parts .total .number { font-weight: 600; }
   .by-parts .total input { width: 6.5rem; }
   .by-parts .nowrap { white-space: nowrap; }
-  .by-parts .note { margin: -0.5rem 0 0.75rem; font-size: 0.9rem; color: var(--soft); }
+  .by-parts .note { margin: 0.35rem 0 0.75rem; font-size: 0.9rem; color: var(--soft); }
   .by-parts .verdict { min-height: 7.2rem; }
-  .by-parts .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+  .by-parts .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-top: 0.5rem; }
   .by-parts .choices button { padding: 0.3rem 0.25rem; font-size: 0.95rem; line-height: 1.25; }
   .by-parts .choices [aria-pressed='true'] { background: var(--good); border-width: 2px; }
-  .by-parts .how { max-width: 26rem; margin: 1rem auto 0; }
-  /* Until the total is right, Check is the main button. */
-  #by-rectangle:not([data-solved]) [data-reveal] { background: var(--card); color: var(--leaf); }
-  #by-square svg.scene { max-height: 25rem; }
+  .by-parts .how { max-width: 30rem; margin: 1rem auto 0; }
   @media (min-width: 36rem) { .by-parts .verdict { min-height: 4.2rem; } }
+  @media (min-width: 60rem) {
+    #by-square .square-visual { grid-column: 1; }
+    #by-square .square-visual svg.scene { width: 100%; margin: 0; }
+  }
 </style>
 
 <script>
@@ -137,12 +142,13 @@ const product = products[0]!, square = squares[0]!;
       hint.setAttribute('transform', `translate(${d.cut})`);
       point.place(...d.cut);
       $('[data-out]').textContent = cutWords(first, c);
+      $('[data-spoken]').textContent = d.spoken;
       bar.input.setAttribute('aria-valuetext', d.spoken);
       root.toggleAttribute('data-solved', guess.right);
       say(guess);
     }
     const bar = slider(root, 'rectangle-cut', () => update());
-    const point = dragPoint(root, 'cut', (x) => { bar.input.valueAsNumber = cutAt(x, c); update(); });
+    const point = dragPoint(root, 'cut', (x) => { bar.input.valueAsNumber = cutAt(x, c); bar.sync(); update(); });
     // A changed total has not been checked yet.
     const total = numberFields(root, ['total'], () => { field.removeAttribute('aria-invalid'); solved = null; update(); });
     const clear = () => { field.value = ''; field.removeAttribute('aria-invalid'); solved = null; };
@@ -151,12 +157,13 @@ const product = products[0]!, square = squares[0]!;
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const typed = total.read();
-      if (typed) update(typed.total); else say({ right: false, words: 'Type a whole number first.' });
+      if (typed) update(typed.total); else say({ right: false, state: 'wrong', words: 'Type a whole number first.' });
     });
     method(piece, products, PRODUCT_STEPS, productMethod, (next) => {
       c = next;
       bar.input.max = String(c.strips - 1);
       bar.input.valueAsNumber = c.start;
+      bar.sync();
       $('[data-goal]').textContent = productGoal(c);
       clear();
       update();
@@ -176,14 +183,16 @@ const product = products[0]!, square = squares[0]!;
       point.place(...d.edge);
       $('[data-width]').textContent = String(strip);
       $('[data-out]').textContent = stripWords(strip, c);
+      $('[data-spoken]').textContent = d.spoken;
       bar.input.setAttribute('aria-valuetext', d.spoken);
       say(squareGuess(strip, c));
     }
     const bar = slider(root, 'square-strip', update);
-    const point = dragPoint(root, 'edge', (x) => { bar.input.valueAsNumber = stripAt(x); update(); });
+    const point = dragPoint(root, 'edge', (x) => { bar.input.valueAsNumber = stripAt(x); bar.sync(); update(); });
     method(piece, squares, SQUARE_STEPS, squareMethod, (next) => {
       c = next;
       bar.input.valueAsNumber = c.start;
+      bar.sync();
       $('[data-goal]').textContent = squareGoal(c);
       update();
     });

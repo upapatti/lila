@@ -16,26 +16,35 @@ const second = recipe(2, 2), third = recipe(3, 1), whole = check(third.larger, t
 ---
 <Page theme="leaf" heading="Squares, less one" title="Squares, less one · Līlāvatī" description="Add two squares and take away 1, or subtract them and take away 1. Both results must be squares. Bhāskara has three recipes that never fail.">
   <Leaves slot="scene" />
-  <div class="problem">
-    <p>Find two numbers. Add their squares, then take away 1. Subtract their squares, then take away 1. Both results must be squares.</p>
+  <div class="problem" id="entry-59">
+    <p>Find two numbers. Add their squares and subtract 1; subtract their squares and subtract 1. Both results must be perfect squares (fractions count too: ⁴⁄₉ = ²⁄₃ × ²⁄₃).</p>
   </div>
+  <p class="goal">Your goal: Slide the second number until the tiles in both boxes fill exact squares.</p>
   <SquarePairs part="hunt" />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entries 59 to 61, retold from Colebrooke’s 1817 translation. A fraction can be a square too: ⁴⁄₉ is ²⁄₃ × ²⁄₃.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entries 59–61. Retold from Colebrooke (1817). · <a href={link('/book/3#entry-59')}>From the book: Chapter 3, entry 59 →</a></p>
 
   <h2>Two squares that differ by 2</h2>
-  <p>Did you get the same number twice? It makes the Added box safe. The other box then needs two squares that differ by 2. The border between them has area 2, so start with that.</p>
+  <p>Did you land on 1 twice? Using 1 makes the Added box automatic. The Taken-away box then needs two squares that differ by 2, so start from a border of area 2.</p>
 
   <SquarePairs part="bend" />
 
-  <p>Bhāskara’s algebra book, the <cite>Vīja-gaṇita</cite>, draws such a border and its rectangle, for squares of 7 and 5. The difference of two squares is <a href={link('/sum-and-difference')}>the sum of the sides times their difference</a>. Using that on this problem is ours. The same book solves the problem another way.</p>
+  <p>Bhāskara’s <cite>Vīja-gaṇita</cite> draws this border and its rectangle for 7² − 5², using <a href={link('/sum-and-difference/')}>sum times difference</a>.</p>
 
-  <h2>Bhāskara’s three recipes</h2>
-  <p><strong>The rule.</strong> Each recipe turns a number you pick into a pair. Two are in entry 59, the third in entry 61. The second is the rectangle above: your pick is half its long side.</p>
+  <h2>Bhāskara’s three recipes (entries 59, 61)</h2>
+  <p>Each recipe turns any pick <em>n</em> into a working pair:</p>
+  <ol class="rule-steps">
+    <li><strong>Recipe 1 (entry 59):</strong> first number = (8n² − 1) ÷ 2n; second = half its square plus 1.</li>
+    <li><strong>Recipe 2 (entry 59):</strong> first number = n + 1 ÷ (2n); second = 1 (from the bent rectangle above).</li>
+    <li><strong>Recipe 3 (entry 61):</strong> first number = 8n⁴ + 1; second = 8n³ (gives whole numbers from whole picks).</li>
+  </ol>
 
   <SquarePairs part="recipes" />
 
-  <p><strong>Why they work.</strong> The 1817 edition gives no reason for the first two recipes. Ours is the rectangle. For the third, the commentator Raṅganātha has a note. The larger square must be 1 and two more squares. Twice the product of their roots must be the smaller square. The note stops there. The <cite>Vīja-gaṇita</cite> says that two squares, with twice the product of their sides added or taken away, make a square. The pictures are ours.</p>
-  <p><strong>Below zero.</strong> In the first recipe, picks below about 0.354 make the first number negative. From ¹⁄₃ you get {text(low.first)} and {text(low.second)}. The checks still pass, because {text(low.first)} and ¹⁄₆ have the same square. The book doesn’t mention this. Its smallest pick is ¹⁄₂.</p>
+  <h2>Why it works</h2>
+  <p>Bending any rectangle of area 2 around a corner turns it into the L-shaped border between two squares that differ by 2. That guarantees both checks for Recipes 1 and 2.</p>
+  <p>Recipe 3 splits the larger square into 1 plus two smaller squares, and makes the smaller square twice the product of their sides. Adding or subtracting gives a square either way.</p>
+  <p><strong>Below zero:</strong> in Recipe 1, picks below about 0.354 make the first number negative (¹⁄₃ gives {text(low.first)} and {text(low.second)}). Both checks still pass because {text(low.first)} and ¹⁄₆ share the same square.</p>
+  <p class="credit">Recipe 3 proof idea: commentator Raṅganātha; bent-rectangle construction for Recipes 1–2 is ours—see Sources below.</p>
 
   <details>
     <summary>The solution in words</summary>
@@ -60,7 +69,7 @@ const second = recipe(2, 2), third = recipe(3, 1), whole = check(third.larger, t
     <p>With whole picks, only the third recipe gives two whole numbers. The commentators Gaṇeśa and Sūryadāsa say that this is what it is for, because the first two give fractions.</p>
   </details>
   <Source entries={[59, 61]}>
-    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 59 to 61, pages 27–28. Raṅganātha’s note is note 1 on page 28. The remark by Gaṇeśa and Sūryadāsa is note 3 on page 27.</p>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 59 to 61, pages 27–28. The 1817 edition gives no proof for the first two recipes; Raṅganātha’s note for the third is note 1 on page 28. The remark by Gaṇeśa and Sūryadāsa is note 3 on page 27.</p>
     <p>The two editions number this passage differently. The 1817 edition prints “59–60” on the rule and no number on the question, “Tell me, my friend”. The 1893 edition (H. C. Banerji) gives 59 to the rule and 60 to the question. A note in both says that the question is found only in some copies of the text. The page takes the problem from the rule, which states the same two checks.</p>
     <p>The 1893 edition also shows in algebra, in square brackets, that the recipes work (pages 31 and 33). For the first recipe its editor works out the sum, by way of the same step as ours: a quarter of the first number’s square, plus 2, is a square. The difference is only said to be similar. The editor checks the recipes there, and doesn’t say where they come from. There is no rectangle, and the two squares of Raṅganātha’s note are not used.</p>
     <p>The border between the squares of 7 and 5, and the rectangle equal to it, 12 by 2, are drawn in the main text of the <cite>Vīja-gaṇita</cite>, entry 148 (page 223 of the 1817 volume). That the difference of two squares is the sum times the difference is also entry 135 of the <cite>Līlāvatī</cite>.</p>

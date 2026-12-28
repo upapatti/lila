@@ -44,12 +44,12 @@ const money = coins(total.n), amounts = (Object.keys(COINS) as Coin[]).map((c) =
 export const moneyWords = `${amounts.slice(0, -1).join(', ')} and ${amounts.at(-1)}`;
 
 /** Right when the guess has as many digits as the total. */
-export function judge(g: number): { right: boolean; words: string } {
+export function judge(g: number): { right: boolean; state: 'wrong' | 'right'; words: string } {
   const day = passed(g), right = g + 1 === String(total.n).length;
   const how = right ? `Good guess: it has the right number of digits. The total passed it on day ${day}`
     : day === undefined ? 'Too high. Even thirty days don’t get there'
       : `${day <= 24 ? 'Far too low' : 'Too low'}. The total passed your guess on day ${day}`;
-  return { right, words: `${how}. In all he gives <b>${total.n}</b> shells. As money that is ${moneyWords}.` };
+  return { right, state: right ? 'right' : 'wrong', words: `${how}. In all he gives <b>${total.n}</b> shells. As money that is ${moneyWords}.` };
 }
 
 export const SIZE = { x: 0, y: 0, w: 400, h: 206 };
@@ -117,14 +117,14 @@ function did(c: Choice, trail: readonly Press[]): string {
     ? `<b>${was} × ${was} = ${is}</b>. ${capital(twice(before, c.by))} times ${twice(before, c.by)} makes ${twice(last.count, c.by)}.`
     : `<b>${was} × ${c.by} = ${is}</b>. One more ${things(c.by, 1)} makes ${twice(last.count, c.by)}.`;
 }
-export function climbed(c: Choice, trail: readonly Press[]): { right: boolean; done: boolean; words: string } {
+export function climbed(c: Choice, trail: readonly Press[]): { right: boolean; done: boolean; state: 'idle' | 'wrong' | 'right'; words: string } {
   const at = now(trail), n = trail.length, best = fewest(c.days);
-  if (!n) return { right: false, done: false, words: `Why ${c.days} ${things(c.by, 2)}? They take the first gift to the gift of day ${c.days + 1}, and the total is a short step from there. You start with a single ${c.by}. Each bead is one ${things(c.by, 1)}.` };
-  if (at < c.days) return { right: false, done: false, words: did(c, trail) + (2 * at > c.days ? ` Squaring again would go past ${c.days}.` : '') };
-  if (n > best) return { right: false, done: true, words: `${did(c, trail)} You are there, in ${n} presses. It can be done in ${best}. Take some back, or start again.` };
+  if (!n) return { right: false, done: false, state: 'idle', words: `Why ${c.days} ${things(c.by, 2)}? They take the first gift to the gift of day ${c.days + 1}, and the total is a short step from there. You start with a single ${c.by}. Each bead is one ${things(c.by, 1)}.` };
+  if (at < c.days) return { right: false, done: false, state: 'idle', words: did(c, trail) + (2 * at > c.days ? ` Squaring again would go past ${c.days}.` : '') };
+  if (n > best) return { right: false, done: true, state: 'wrong', words: `${did(c, trail)} You are there, in ${n} presses. It can be done in ${best}. Take some back, or start again.` };
   const made = `Yes, ${n} presses, the fewest with these two buttons. ${c.days} ${things(c.by, 2)} multiplied together make <b>${text(power(c.by, c.days).value)}</b>.`, sum = text(progression(c.first, c.by, c.days)!.sum);
   // Bhaskara's first gift is 2, so with doubling it counts as one of the twos.
-  return { right: true, done: true, words: c.by === 2
+  return { right: true, done: true, state: 'right', words: c.by === 2
     ? `${made} That is the gift of day ${c.days}, because the first gift is itself a two. Double it for the gift of day ${c.days + 1}, take off the first gift, 2, and you have the total: <b>${sum}</b>.`
     : `${made} Times the first gift, 2, that is the gift of day ${c.days + 1}. Take off the first gift, halve the rest, and you have the total: <b>${sum}</b>.` };
 }

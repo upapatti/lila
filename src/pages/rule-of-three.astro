@@ -25,37 +25,49 @@ const list = (x: readonly Parameters<typeof text>[0][]) => `${x.slice(0, -1).map
 ---
 <Page theme="market" heading="The rule of three" title="The rule of three · Līlāvatī" description="Buy saffron, measure grain, and test two trade traps on loans and shared profit with Bhāskara's Līlāvatī.">
   <Market slot="scene" />
-  <div class="problem">
-    <p>Two and a half palas of saffron cost three sevenths of a nishka. Say quickly, best of merchants: how much saffron do you get for nine nishkas?</p>
+  <div class="problem" id="entry-71">
+    <p>Two and a half palas of saffron (a pala is a weight, about 40 g) cost 3/7 of a nishka (a gold coin). Say quickly, best of merchants: how much saffron do you get for 9 nishkas?</p>
   </div>
-  <p class="credit">A pala is a weight, and a nishka is a sum of money.</p>
+  <p class="goal">Your goal: Drag the handle or slide until you spend all 9 nishkas.</p>
 
   <RuleOfThree part="saffron" />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 71, retold from Colebrooke’s 1817 translation.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 71. Retold from Colebrooke (1817). · <a href={link('/book/3#entry-71')}>From the book: Chapter 3, entry 71 →</a></p>
 
-  <p><strong>The rule</strong> is entry 70. Set three numbers in a row. The first and last are the same kind of thing, in the same unit, and the middle one is what the first brings. Multiply the middle by the last, then divide by the first.</p>
-  <p><strong>Why it works.</strong> The money and the saffron grow in step. Twice the money buys twice the saffron, so the two always keep the same ratio. The book and the notes of the 1817 edition give no reason for this rule. The commentator Gaṇeśa only says when to use it: when the result grows or shrinks along with the last number (note 2 to 74). The editor of the 1893 edition writes 71 as an equation between two ratios, and calls the reason obvious. The rows of coins and heaps in the picture are ours. They need a steady price, with nothing off for buying more.</p>
+  <h2>Bhāskara’s rule (entry 70)</h2>
+  <ol class="rule-steps">
+    <li><strong>Set three numbers in a row:</strong> put matching units first and last (both in nishkas), and the quantity you want in the middle (saffron).</li>
+    <li><strong>Multiply the middle by the last:</strong> 2½ × 9 = {text(s.product)}.</li>
+    <li><strong>Divide by the first:</strong> {text(s.product)} ÷ 3/7 = {text(s.answer)} palas.</li>
+  </ol>
 
-  <h2>Now measure some grain</h2>
-  <p>Ask the same question again before any sum. This time, does a smaller measure fill more times, or fewer?</p>
-  <div class="problem">
-    <p>A heap of grain was measured out with a measure that holds seven āḍhakas, and filled it a hundred times. How many times will it fill a measure of five?</p>
+  <h2>Why it works</h2>
+  <p>At a steady price, doubling the money doubles the saffron. Both quantities stay in the same ratio, so scaling the cost scales the saffron by the exact same factor. (This breaks if bulk discounts change the unit price.)</p>
+  <p class="credit">Our explanation and coin-heap diagram; Bhāskara states only the rule—see Sources below.</p>
+
+  <h2>Inverse proportion: measuring grain</h2>
+  <div class="problem" id="entry-78">
+    <p>A heap of grain filled a scoop holding 7 āḍhakas (a grain measure) exactly 100 times. How many times will that same heap fill a smaller scoop holding 5 āḍhakas?</p>
   </div>
-  <p class="credit">Entry 78. An āḍhaka is a measure of grain.</p>
+  <p class="goal">Your goal: Predict whether the smaller scoop fills more or fewer times, then move the wall to 5.</p>
 
   <RuleOfThree part="grain" />
+  <p class="credit">Entry 78, retold from Colebrooke (1817). · <a href={link('/book/3#entry-78')}>From the book: Chapter 3, entry 78 →</a></p>
 
-  <p><strong>The inverse rule</strong> is entry 74. If the result gets smaller as the last number gets larger, or larger as it gets smaller, turn the rule round. That test is Bhāskara’s own. The commentator Sūryadāsa spells it out: multiply the middle by the first, then divide by the last.</p>
-  <p><strong>Why it turns round.</strong> Bhāskara lists three cases for the inverse rule (75): working animals priced by age, gold when weight and fineness are compared, and heaps that are measured out again (entry 76’s original wording is adapted here; see Sources). Grain measured again with a larger measure gives a smaller number, and with a smaller measure a larger one. The walls in the picture show what stays the same: not a ratio but a product—the size of the measure times the number of measures, which is the heap.</p>
+  <h3>Bhāskara’s inverse rule (entry 74)</h3>
+  <p>First check which way the answer moves. When a smaller input makes the answer larger, reverse the rule. Multiply the middle by the <strong>first</strong> (100 × 7 = {text(h.product)}), then divide by the <strong>last</strong> ({text(h.product)} ÷ 5 = {text(h.answer)}).</p>
+  <h3>Why it turns round</h3>
+  <p>Here the total heap of grain never changes. Doubling the scoop size cuts the count in half, so the product (scoop size × count) stays fixed at 700 āḍhakas. Entry 75 lists three inverse cases: working animals by age, gold weight vs. purity, and re-measuring grain (see Sources).</p>
+  <p class="credit">Inverse wording: Sūryadāsa; the sliding-wall picture is ours—see Sources below.</p>
 
   <h2>Two traps in proportion</h2>
-  <p>Even when you know which way a proportion goes, two trade questions catch people out: taking a percentage off what came back instead of what went out, and splitting a joint profit equally instead of by what each trader put in.</p>
+  <p>Two trade puzzles still trip people up. One takes a percentage off the final total instead of the loan. The other splits joint profit equally instead of by stake.</p>
 
   <RuleOfThree part="traps" />
-  <p class="credit">Entries 89 and 93, retold from Colebrooke’s 1817 translation. The rules are <a href={link('/book/4#entry-87')}>entry 87</a> and <a href={link('/book/4#entry-92')}>entry 92</a>.</p>
+  <p class="credit">Entries 89 and 93, retold from Colebrooke (1817). Rules: <a href={link('/book/4#entry-87')}>entry 87</a> and <a href={link('/book/4#entry-92')}>entry 92</a>.</p>
 
-  <p><strong>Why not take {text(sixty)} in the hundred off {BACK89} (entry 89)?</strong> Five in the hundred a month is {text(sixty)} in the hundred a year. Take {text(sixty)} in the hundred off {BACK89}, and {text(loanWrong)} is left. But the {text(sixty)} is counted on what was lent, not on what came back: a loan of {text(loanWrong)} earns only {text(interest(TERMS89, loanWrong))} and comes back as {text(comesBack(TERMS89, loanWrong))}. <a href={link('/book/4#entry-87')}>Entry 87</a> gives two ways: share {BACK89} in proportion to 100 × 1 = {text(hundred)} and 5 × 12 = {text(sixty)}, or suppose 1 was lent, see that it comes back as 8/5, and divide {BACK89} by 8/5. (The remark on {text(loanWrong)} is ours.)</p>
-  <p><strong>Why not split the profit equally (entry 93)?</strong> Three traders put in {TRADERS93.join(', ')} and their joint pool grew to {AMOUNT93}. <a href={link('/book/4#entry-92')}>Entry 92</a> multiplies each stake by {AMOUNT93} and divides by the pool ({text(sh.pool)}), which Gaṇeśa calls simply the rule of three and Raṅganātha writes as one proportion (note 2 to 92). Entry 93 also works by sharing the whole profit ({text(profit93)}) in the same ratio. In one pool every coin earns the same ({text(sp.scale)}): equal gains of {text(sg[1]!)} each pay more for every coin of the trader who put in the least. (The comparison with equal gains and the bars are ours.)</p>
+  <p><strong>Why not subtract 60% of {BACK89} (entry 89)?</strong> Interest of 5% (5 for every 100) per month equals 60% per year. Subtracting 60% of {BACK89} leaves {text(loanWrong)}. But that 60% applies to the money lent, not what came back. A loan of {text(loanWrong)} earns only {text(interest(TERMS89, loanWrong))} and returns {text(comesBack(TERMS89, loanWrong))}. <a href={link('/book/4#entry-87')}>Entry 87</a> splits {BACK89} in the ratio 100 to 60, or divides {BACK89} by 8/5 (what 1 coin grows to).</p>
+  <p><strong>Why not split profit equally (entry 93)?</strong> Three traders put in {TRADERS93.join(', ')} coins, and their shared pool grew to {AMOUNT93} (profit: {text(profit93)}). Every coin in one pool earns the same ({text(sp.scale)}). Equal gains of {text(sg[1]!)} would pay far more per coin to the smallest stake. <a href={link('/book/4#entry-92')}>Entry 92</a> scales each stake by {AMOUNT93} ÷ {text(sh.pool)}, or splits the {text(profit93)} profit in the same ratio.</p>
+  <p class="credit">Rule-of-three proof: Gaṇeśa and Raṅganātha; the trap comparisons are ours—see Sources below.</p>
 
   <details>
     <summary>The solutions in words</summary>
@@ -78,7 +90,7 @@ const list = (x: readonly Parameters<typeof text>[0][]) => `${x.slice(0, -1).map
     <p>Asking “more or less?” rules out the wrong one of the two. It doesn’t prove that the other is right. A larger square has a larger area, but twice the side gives four times the area. The rule of three needs an exact ratio, or an exact product. This warning is ours.</p>
   </details>
   <Source entries={[70, 71, 72, 73, 74, 75, 76, 77, 78, 89, 93]}>
-    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 70 to 78 (pages 33–35), entry 89 (pages 39–40, under the rule of <a href={link('/book/4#entry-87')}>entry 87</a>), and entry 93 (page 41, under the rule of <a href={link('/book/4#entry-92')}>entry 92</a>). The 1817 spellings are nishca, carsha, pańa, cáciní, c’hárí, dróńa, ád’haca and gadyánaca.</p>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 70 to 78 (pages 33–35), entry 89 (pages 39–40, under the rule of <a href={link('/book/4#entry-87')}>entry 87</a>), and entry 93 (page 41, under the rule of <a href={link('/book/4#entry-92')}>entry 92</a>). The 1817 spellings are nishca, carsha, pańa, cáciní, c’hárí, dróńa, ád’haca and gadyánaca. Neither the book nor the 1817 notes give a proof for the direct rule of three; Gaṇeśa (note 2 to 74) states when to use it, and the 1893 edition writes entry 71 as an equation of two ratios.</p>
     <p>Entry 76 also prices an enslaved girl or young woman by her age. The book treats the sale of a person as an ordinary sum. The words are left as they are in the translation here. We don’t use that example on this page. We use the ox from the same entry instead.</p>
     <p>Sūryadāsa’s wording of the inverse rule is in note 2 to entry 74, on page 34. The remarks on age and on grain are notes 3 and 5 to entry 75, on the same page. Both are signed by Gaṅgādhara and Sūryadāsa. The heading of note 3 names slaves along with cattle.</p>
     <p>For entry 89, Gaṅgādhara works the products 100 and 60 in note 4 on page 39, while the text itself also solves it by supposing 1. For entry 93, Gaṇeśa and Raṅganātha explain the rule of 92 by the rule of three in note 2 on page 41, and the book gives both ways: sharing 300 or sharing the profit of 96.</p>

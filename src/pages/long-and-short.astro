@@ -20,23 +20,38 @@ const notes = power(2, 8).notes, up = [...notes].reverse().map((s) => s.value.n)
 <Page theme="leaf" heading="Long and short" title="Long and short · Līlāvatī" description="Tap six syllables between long and short, guess how many rhythms a line of verse can have, and see why each syllable doubles the number.">
   <Leaves slot="scene" />
   <div class="problem">
-    <p>In Sanskrit verse, every syllable is long or short. A line in the gāyatrī metre has six. How many rhythms can it have? How many with one long syllable, with two, and so on?</p>
+    <p>In Sanskrit verse, every syllable is long or short. A line in the gāyatrī metre has six syllables — how many rhythms can it form, in total and with 1, 2, … long syllables?</p>
+    <p class="goal">Tap syllables to test rhythms, then type your guess for the total and press Check.</p>
   </div>
   <LongAndShort />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 113, retold from Colebrooke’s 1817 translation. This is the gāyatrī of four lines. In sacred verse it has three, with the same 24 syllables (note 5 to 113).</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 113, adapted from Colebrooke (1817). <a href={link('/book/4#entry-113')}>From the book: Chapter 4, entry 113 →</a></p>
 
-  <p><strong>The rule.</strong> Bhāskara counts in two ways. To count by long syllables, entry 113 uses the rule of entries 110 to 112, the one that counts the <a href={link('/eight-doors')}>open doors of a palace</a>. Here it chooses which syllables are long. To count all the rhythms at once, the rule in entries 130 and 131 begins by multiplying twos together, one for each syllable. It takes the short way of entry 127, by <a href={link('/doubling')}>squaring and multiplying</a>.</p>
-  <p><strong>Why it works.</strong> The reason for the twos is in a note signed for Gaṇeśa and others: a syllable can be of two sorts, long and short. The note also says that both ways of counting give the same number. For the count by long syllables, the 1893 edition adds that it is the same as choosing some of six things. The pictures of the doubling are ours, and so are the steps that pick one syllable after another.</p>
-  <p>This counts every pattern there could be. It doesn’t count poems, and it doesn’t say which patterns poets use.</p>
+  <h2>Bhāskara’s rule (entries 113 &amp; 130–131)</h2>
+  <ol class="rule-steps">
+    <li><strong>By long syllables (113):</strong> apply the running row from <a href={link('/eight-doors')}>Eight doors</a> to pick which syllables are long.</li>
+    <li><strong>All rhythms at once (130–131):</strong> multiply 2 by itself for every syllable using the <a href={link('/doubling')}>squaring shortcut</a>.</li>
+  </ol>
+
+  <h2>Why it works</h2>
+  <p>Each syllable has two choices (long or short), so every added syllable doubles the count — matching the sum across all long-syllable counts. This counts every possible pattern, not which rhythms poets actually use.</p>
+  <p class="credit">Doubling reason from Gaṇeśa and others; rhythm columns and doubling diagrams are ours (see Sources).</p>
 
   <h2>A stanza of four lines</h2>
-  <p>The anuṣṭubh metre has four lines of eight syllables. How many stanzas have all four lines alike? In how many are only the alternate lines alike, the first with the third and the second with the fourth? And how many are unlike? (Entry 132.)</p>
+  <p>An anuṣṭubh stanza has four 8-syllable lines (entry 132). How many stanzas have all four lines alike, only alternate lines alike, or unlike?</p>
 
   <LongAndShort stanza />
 
-  <p><strong>The rule</strong> is in entries 130 and 131. Find the number for one line. Square it, and square the square. From each of the two squares take away its own root. The three results are the stanzas with all lines alike, with alternate lines alike, and unlike.</p>
-  <p><strong>Why it works.</strong> The same note gives this reason too. The grid of small stanzas is ours. Two free lines are like one line of twice as many syllables, and four free lines like one of four times as many. But each larger count includes the smaller kinds, so they are taken out.</p>
-  <p><strong>What “unlike” means.</strong> It is everything that is not in the first two kinds. Another note, unsigned, speaks of four lines that are all dissimilar, but the subtraction leaves more than that. In the top right corner of the grid, for example, lines 1 and 2 are the same. The 1893 edition points out such cases. By our count, {String(eight.different)} of the {String(eight.unlike)} have four different lines. In the other {String(eight.unlike - eight.different)}, at least two lines are alike.</p>
+  <h3>Bhāskara’s rule (entries 130–131)</h3>
+  <ol class="rule-steps">
+    <li>Find the rhythm count for one line (all four lines alike).</li>
+    <li>Square it and subtract its root (alternate lines alike).</li>
+    <li>Square that square and subtract its root (unlike).</li>
+  </ol>
+
+  <h3>Why it works</h3>
+  <p>Two free lines act like one double-length line, and four free lines act like a fourfold line. Each larger count includes the simpler kinds, so subtracting removes them.</p>
+  <p><strong>What “unlike” means:</strong> everything outside the first two kinds, even if two lines match (like the top-right corner of the grid). By our count, {String(eight.different)} of the {String(eight.unlike)} have four distinct lines; the other {String(eight.unlike - eight.different)} repeat at least one line.</p>
+  <p class="credit">Stanza counts from Gaṇeśa and others; four-line grid and distinct-line split are ours (see Sources).</p>
 
   <details>
     <summary>The solution in words</summary>

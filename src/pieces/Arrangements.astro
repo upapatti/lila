@@ -6,8 +6,8 @@ import Verdict from './controls/Verdict.astro';
 import { FIELDS, FIG, HIGH, WIDE, drawing, goal, numbersOf, placeNames, read, sets, tileStyle } from './arrangements.ts';
 const { tiles } = sets[0]!, fallback = sets[1]!.tiles;
 ---
-<section class="piece" id="arrangements" aria-label="Swap tiles to make numbers, and add the numbers up">
-  <p class="ar-goal" data-goal>{goal('find', numbersOf(tiles).length)}</p>
+<section class="piece split" id="arrangements" aria-label="Swap tiles to make numbers, and add the numbers up">
+  <p class="ar-goal split-top" data-goal>{goal('find', numbersOf(tiles).length)}</p>
   <div class="ar-stage" data-stage>
     <svg viewBox={`0 0 ${WIDE} ${HIGH}`} aria-hidden="true">
       <rect width={WIDE} height={HIGH} fill="#f6e6c0" /><path d={`M0 0H${WIDE}V70H0Z`} fill="#b07a4e" /><path d={`M0 64H${WIDE}V70H0Z`} fill="#8f5c36" />
@@ -23,19 +23,24 @@ const { tiles } = sets[0]!, fallback = sets[1]!.tiles;
       <NumberField name="sum" min={1} max={99999} value={0}>Sum of all the numbers:</NumberField>
       <button type="submit" class="main" data-check disabled>Check</button>
     </form>
+    <p class="ar-hint" data-sum-hint>Find every arrangement above to unlock the sum check.</p>
     <Verdict />
-    <div>
+    <Reveal panel="ar-how" locked="Check a sum to see the method" />
+    <details class="puzzle-edit">
+      <summary>Change the tiles</summary>
       <p class="ar-ask" id="ar-sets">Tiles to use</p>
       <div class="ar-choices" role="group" aria-labelledby="ar-sets">
         {sets.map((s, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}>{s.name}</button>)}
       </div>
-    </div>
-    <div class="ar-own" data-own hidden>
-      {FIELDS.map((f, i) => <NumberField name={f} min={1} max={9} value={sets[2]!.tiles[i]!}><span class="sr">{f} digit</span></NumberField>)}
-    </div>
-    <Reveal panel="ar-how" locked="Check a sum to see the method" />
+      <div class="ar-own-wrap" data-own hidden>
+        <p class="ar-hint">Choose three digits (1–9, not all the same):</p>
+        <div class="ar-own">
+          {FIELDS.map((f, i) => <NumberField name={f} min={1} max={9} value={sets[2]!.tiles[i]!}>{`${i + 1}${i === 0 ? 'st' : i === 1 ? 'nd' : 'rd'}`}</NumberField>)}
+        </div>
+      </div>
+    </details>
   </div>
-  <div class="ar-how" id="ar-how" hidden>
+  <div class="how ar-how" id="ar-how" hidden>
     <svg viewBox={`0 0 ${FIG.w} ${FIG.h}`} data-figure aria-hidden="true"></svg>
     <StepThrough room="var(--ar-room)" counted />
   </div>
@@ -43,7 +48,7 @@ const { tiles } = sets[0]!, fallback = sets[1]!.tiles;
 
 <style is:global>
   #arrangements .ar-goal { margin: 0 0 0.75rem; font-weight: 600; min-height: 1.5rem; }
-  #arrangements .ar-stage { position: relative; container-type: inline-size; width: min(calc(100% + 2rem), 33rem); margin: 0 max(-1rem, calc((100% - 33rem) / 2)) 1rem; }
+  #arrangements .ar-stage { position: relative; container-type: inline-size; width: calc(100% + 2rem); margin: 0 -1rem 1rem; }
   #arrangements .ar-tile { position: absolute; min-height: 0; padding: 0; border: 1.5px solid #5e3a1c; border-radius: 9px; color: #2d2216; font-size: 8.4cqw; font-weight: 700; line-height: 1; box-shadow: 0 3px 0 #5e3a1c; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
   #arrangements .ar-tile[aria-pressed='true'], #arrangements .ar-tile[data-over='true'] { outline: 3px solid #fff; outline-offset: 0; }
   #arrangements .ar-tile[aria-pressed='true'] { translate: 0 -5px; box-shadow: 0 8px 0 #5e3a1c; }
@@ -51,14 +56,19 @@ const { tiles } = sets[0]!, fallback = sets[1]!.tiles;
   #arrangements .ar-tile[data-held='true'] { z-index: 2; cursor: grabbing; }
   #arrangements .ar-sum { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; font-weight: 600; }
   #arrangements .ar-sum input { width: 6rem; }
+  #arrangements .ar-hint { margin: 0; font-size: 0.88rem; color: var(--soft); }
   #arrangements .ar-ask { margin: 0 0 0.5rem; font-weight: 600; }
   #arrangements .ar-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
   #arrangements .ar-choices button { padding: 0.3rem 0.1rem; font-size: 0.9rem; line-height: 1.25; }
   #arrangements .ar-choices [aria-pressed='true'] { background: var(--good); box-shadow: inset 0 0 0 1px var(--leaf); }
-  #arrangements .ar-own { display: flex; gap: 0.5rem; }
-  #arrangements .ar-own input { width: 4rem; }
-  #arrangements .ar-how { --ar-room: 7.5rem; max-width: 30rem; margin: 1rem auto 0; }
+  #arrangements .ar-own-wrap { margin-top: 0.65rem; display: grid; gap: 0.35rem; }
+  #arrangements .ar-own { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  #arrangements .ar-own input { width: 3.6rem; }
+  #arrangements .ar-how { --ar-room: 7.5rem; max-width: 30rem; margin: 1rem auto 0; width: 100%; }
   #arrangements .n { white-space: nowrap; }
+  @media (min-width: 60rem) {
+    #arrangements .ar-stage { grid-column: 1; width: 100%; margin: 0; border-radius: 10px; overflow: hidden; }
+  }
   @media (max-width: 36rem) {
     #arrangements .ar-how { --ar-room: 12rem; }
     #arrangements .ar-goal { min-height: 3rem; }
@@ -99,6 +109,7 @@ const { tiles } = sets[0]!, fallback = sets[1]!.tiles;
     // Checking the sum is the main thing to do until it is right, and the method after that.
     $('[data-reveal]').classList.toggle('main', solved);
     input.disabled = check.disabled = !playing || stageNow !== 'add';
+    $<HTMLElement>('[data-sum-hint]').hidden = !playing || stageNow !== 'find';
   }
 
   /** A new set of tiles is a new guess, so the method closes and is locked again. */
@@ -115,7 +126,7 @@ const { tiles } = sets[0]!, fallback = sets[1]!.tiles;
     if (!how.hidden) $<HTMLButtonElement>('[data-reveal]').click();
     open.enable(false);
     walk.start(steps.length);
-    say({ right: false, words: opening(tiles) });
+    say({ right: false, state: 'idle', words: opening(tiles) });
     draw();
   }
 
@@ -129,7 +140,7 @@ const { tiles } = sets[0]!, fallback = sets[1]!.tiles;
     const gap = buttons[b]!.offsetLeft - buttons[a]!.offsetLeft;
     tiles = swap(tiles, a, b);
     lifted = -1;
-    if (!solved) say({ right: false, words: afterSwap(tiles, a, b, found) });
+    if (!solved) say({ right: false, state: 'idle', words: afterSwap(tiles, a, b, found) });
     found.add(read(tiles));
     draw();
     slide(buttons[b]!, dropped - gap);
@@ -169,7 +180,7 @@ const { tiles } = sets[0]!, fallback = sets[1]!.tiles;
     e.preventDefault();
     if (check.disabled) return;
     const guess = sum.read();
-    if (!guess || !Number.isInteger(guess.sum)) { say({ right: false, words: NO_GUESS }); return; }
+    if (!guess || !Number.isInteger(guess.sum)) { say({ right: false, state: 'wrong', words: NO_GUESS }); return; }
     const told = judge(tiles, guess.sum);
     say(told);
     open.enable(true);
@@ -188,7 +199,7 @@ const { tiles } = sets[0]!, fallback = sets[1]!.tiles;
     if (!how.hidden) $<HTMLButtonElement>('[data-reveal]').click();
     open.enable(false);
     draw();
-    say({ right: false, words: OWN_WRONG });
+    say({ right: false, state: 'wrong', words: OWN_WRONG });
   }
 
   choices.forEach((b, i) => b.addEventListener('click', () => {

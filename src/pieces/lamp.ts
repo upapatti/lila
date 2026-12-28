@@ -1,7 +1,7 @@
 /** The lamp and the shadow, entries 240 to 244: the scene in lamplight, the two questions, and the two triangles behind the rule. */
 import { type Num, div, equal, frac, mul, sign, sub, toNumber } from '../maths/fraction.ts';
 import { flameOf, shadowOf, toCubits, toFingers } from '../maths/lamp.ts';
-import { html as stacked, text } from './show.ts';
+import { html as stacked, spoken as spokenNum, text } from './show.ts';
 
 type Point = readonly [number, number];
 const nowrap = (s: string) => `<span style="white-space:nowrap">${s}</span>`;
@@ -9,6 +9,8 @@ const html = (x: Num) => nowrap(stacked(x));
 const unitOf = (x: Num, one: string) => (sign(sub(x, 1)) > 0 ? `${one}s` : one);
 export const cubits = (x: Num) => `${text(x)} ${unitOf(x, 'cubit')}`;
 export const fingers = (x: Num) => `${text(x)} ${unitOf(x, 'finger')}`;
+export const cubitsSpoken = (x: Num) => `${spokenNum(x)} ${unitOf(x, 'cubit')}`;
+export const fingersSpoken = (x: Num) => `${spokenNum(x)} ${unitOf(x, 'finger')}`;
 const cubitsHtml = (x: Num) => nowrap(`${stacked(x)} ${unitOf(x, 'cubit')}`), fingersHtml = (x: Num) => nowrap(`${stacked(x)} ${unitOf(x, 'finger')}`);
 
 /** Entry 241: a stick of 12 fingers, 3 cubits from a flame 3 1/2 cubits up. The stick keeps its length throughout. */
@@ -97,11 +99,11 @@ export function scene(s: State, fresh = false, v = VIEW): string {
   const under = s.lit ? (foot + rayEnd(v, stick, s.distance, flame, reach)[0]) / 2 : (foot + (markX ?? foot)) / 2;
   return art + label(v, [under, v.y + 48], words, GOLD);
 }
-/** The same in words. */
+/** The same in words, using spoken fractions for screen readers. */
 export function spoken(s: State): string {
-  const shadow = cast(s), set = `The stick is ${fingers(STICK)} long and stands ${cubits(s.distance)} from the lamp. The flame is ${cubits(s.flame)} up.`;
-  if (!s.lit) return `${set} The lamp is out. ${s.ask === 'shadow' ? `Your mark is ${fingers(s.mark!)} from the stick.` : `The shadow must end ${fingers(GIVEN)} from the stick.`}`;
-  return `${set} The lamp is lit. ${shadow ? `The shadow is ${fingers(toFingers(shadow))} long.` : 'The shadow has no end.'}`;
+  const shadow = cast(s), set = `The stick is ${fingersSpoken(STICK)} long and stands ${cubitsSpoken(s.distance)} from the lamp. The flame is ${cubitsSpoken(s.flame)} up.`;
+  if (!s.lit) return `${set} The lamp is out. ${s.ask === 'shadow' ? `Your mark is ${fingersSpoken(s.mark!)} from the stick.` : `The shadow must end ${fingersSpoken(GIVEN)} from the stick.`}`;
+  return `${set} The lamp is lit. ${shadow ? `The shadow is ${fingersSpoken(toFingers(shadow))} long.` : 'The shadow has no end.'}`;
 }
 
 export const goal = (s: State) => s.ask === 'shadow'
@@ -114,24 +116,24 @@ function beside(s: State, shadow: Num): string {
   if (by) return `${by > 0 ? 'longer' : 'shorter'} than the stick`;
   return `as long as the stick, but only because the flame is ${cubitsHtml(s.distance)} away and also ${html(sub(s.flame, G))} above the stick’s top`;
 }
-export function verdict(s: State): { right: boolean; words: string } {
+export function verdict(s: State): { right: boolean; words: string; state: 'idle' | 'wrong' | 'right' } {
   const shadow = cast(s);
-  if (!s.lit) return { right: false, words: s.ask === 'shadow' ? `Your mark is ${fingers(s.mark!)} from the stick.` : `The flame is ${cubitsHtml(s.flame)} up. The shadow must be ${fingers(GIVEN)} long.` };
-  if (shadow === null) return { right: false, words: 'The flame is level with the stick’s top. The light runs level and never comes down to the ground, so the shadow has no end. The rule would have to divide by 0.' };
+  if (!s.lit) return { right: false, state: 'idle', words: s.ask === 'shadow' ? `Your mark is ${fingers(s.mark!)} from the stick. Light the lamp to test it.` : `The flame is ${cubitsHtml(s.flame)} up. The shadow must be ${fingers(GIVEN)} long.` };
+  if (shadow === null) return { right: false, state: 'wrong', words: 'The flame is level with the stick’s top. The light runs level and never comes down to the ground, so the shadow has no end. The rule would have to divide by 0.' };
   const long = toFingers(shadow), far = VIEW.x + (s.distance + toNumber(shadow)) * VIEW.unit > VIEW.w ? ' It runs out of the picture.' : '';
   if (s.ask === 'flame') {
     const by = sign(sub(long, GIVEN));
     if (by === 0) {
       const above = sub(s.flame, G);
-      return { right: true, words: `Right, <b>${cubitsHtml(s.flame)}</b>. The ray falls ${fingers(STICK)} over the ${GIVEN} of the shadow. At the same slope it falls ${html(above)} cubits over the ${s.distance} before the stick.` };
+      return { right: true, state: 'right', words: `✓ Right, <b>${cubitsHtml(s.flame)}</b>. The ray falls ${fingers(STICK)} over the ${GIVEN} of the shadow. At the same slope it falls ${html(above)} cubits over the ${s.distance} before the stick.` };
     }
-    return { right: false, words: `The shadow is ${fingersHtml(long)}, ${by > 0 ? 'longer' : 'shorter'} than ${GIVEN}.${far} The light comes in too ${by > 0 ? 'flat. Raise' : 'steeply. Lower'} the flame.` };
+    return { right: false, state: 'wrong', words: `The shadow is ${fingersHtml(long)}, ${by > 0 ? 'longer' : 'shorter'} than ${GIVEN}.${far} The light comes in too ${by > 0 ? 'flat. Raise' : 'steeply. Lower'} the flame.` };
   }
-  if (s.mark === null) return { right: false, words: `With the stick ${cubitsHtml(s.distance)} away and the flame ${cubitsHtml(s.flame)} up, the shadow is <b>${fingersHtml(long)}</b>, ${beside(s, shadow)}.${far}` };
+  if (s.mark === null) return { right: false, state: 'idle', words: `With the stick ${cubitsHtml(s.distance)} away and the flame ${cubitsHtml(s.flame)} up, the shadow is <b>${fingersHtml(long)}</b>, ${beside(s, shadow)}.${far}` };
   const off = Math.abs(toNumber(sub(long, s.mark)));
   const is = `the shadow is <b>${fingersHtml(long)}</b>, ${beside(s, shadow)}.`;
-  if (off === 0) return { right: true, words: `Right, ${is} The ray falls as steeply after the stick as before it.` };
-  return { right: false, words: `${off <= MARK.step ? 'Close. ' : ''}Your mark was at ${s.mark}, and ${is}` };
+  if (off === 0) return { right: true, state: 'right', words: `✓ Right, ${is} The ray falls as steeply after the stick as before it.` };
+  return { right: false, state: 'wrong', words: `${off <= MARK.step ? 'Close. ' : ''}Your mark was at ${s.mark}, and ${is}` };
 }
 /** For screen readers, which stumble over small fractions. */
 export const spokenCubits = (at: number, parts: number) => `${at / parts} ${unitOf(frac(at, parts), 'cubit')}`;

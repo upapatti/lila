@@ -6,10 +6,13 @@ import Verdict from './controls/Verdict.astro';
 import { SIZE, ask, choices, drawing, key, opening, question } from './endless-answers.ts';
 const q = question(0), now = opening(q);
 ---
-<section class="piece" id="endless" aria-label="Take some off one bar, and find what must come off the other">
-  <p class="ask" data-ask aria-live="polite">{ask(q, now)}</p>
-  <svg class="bars" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true" data-art set:html={drawing(q, now)} />
-  <p class="key" data-key>{key(q)}</p>
+<section class="piece split" id="endless" aria-label="Take some off one bar, and find what must come off the other">
+  <p class="ask split-top" data-ask aria-live="polite">{ask(q, now)}</p>
+  <div class="endless-visual">
+    <svg class="bars" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true" data-art set:html={drawing(q, now)} />
+    <p class="key" data-key>{key(q)}</p>
+  </div>
+  <p class="sr" data-endless-spoken></p>
   <div class="controls">
     <div class="moves">
       <button type="button" class="main" data-take>Take {q.first!.multiplier} off the {q.scaled.multiplier}</button>
@@ -22,17 +25,20 @@ const q = question(0), now = opening(q);
       </div>
     </div>
     <Verdict />
-    <Reveal panel="endless-how" />
+    <Reveal panel="endless-how" locked="Click Take 15 off and pick an answer to unlock the method." />
+    <details class="puzzle-edit">
+      <summary>Change the puzzle</summary>
+      <div class="other">
+        <span id="endless-other">Numbers</span>
+        <div class="row" role="group" aria-labelledby="endless-other">
+          {choices.map((c, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}>{c.dividend} and {c.divisor}</button>)}
+        </div>
+      </div>
+    </details>
   </div>
   <div class="how" id="endless-how" hidden>
     <svg class="bars" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} data-method aria-hidden="true"></svg>
     <StepThrough room="7.5rem" counted />
-  </div>
-  <div class="other">
-    <span id="endless-other">Numbers</span>
-    <div class="row" role="group" aria-labelledby="endless-other">
-      {choices.map((c, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}>{c.dividend} and {c.divisor}</button>)}
-    </div>
   </div>
 </section>
 
@@ -49,14 +55,19 @@ const q = question(0), now = opening(q);
   #endless .guess { row-gap: 0.25rem; }
   #endless .verdict { min-height: 5.7rem; }
   #endless .how { max-width: 34rem; margin: 1rem auto 0; }
-  #endless .other { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 1rem; font-weight: 600; }
+  #endless .other { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; font-weight: 600; }
+  @media (min-width: 60rem) {
+    #endless .endless-visual { grid-column: 1; }
+    #endless .endless-visual .bars { max-width: none; }
+    #endless > .ask { min-height: 1.5rem; }
+  }
   @media (max-width: 36rem) { #endless > .ask { min-height: 4.5rem; } #endless .key { min-height: 2.7em; } #endless .verdict { min-height: 7.3rem; } #endless .caption { min-height: 9.2rem !important; } }
   @media (max-width: 22rem) { #endless > .ask { min-height: 6rem; } #endless .key { min-height: 4.05em; } #endless .verdict { min-height: 10.2rem; } #endless .caption { min-height: 12rem !important; } }
 </style>
 
 <script>
   import { reveal, slider, stepThrough, verdict } from './controls/controls.ts';
-  import { type Lengths, type Now, type Step, ask, between, drawing, isRight, key, landed, lengths, method, opening, pairAt, question, spoken, verdict as judge } from './endless-answers.ts';
+  import { type Lengths, type Now, type Step, ask, between, drawing, isRight, key, landed, lengths, method, opening, pairAt, question, sceneSpoken, spoken, verdict as judge } from './endless-answers.ts';
 
   const root = document.querySelector<HTMLElement>('#endless')!;
   const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
@@ -89,8 +100,10 @@ const q = question(0), now = opening(q);
     options.forEach((b, i) => b.setAttribute('aria-pressed', String(i === now.pick)));
     const pair = spoken(pairAt(q, now.k));
     k.input.valueAsNumber = now.k;
+    k.sync();
     k.input.setAttribute('aria-valuetext', pair);
     $('[data-pair]').textContent = pair;
+    $('[data-endless-spoken]').textContent = sceneSpoken(q, now);
     say(judge(q, now));
     draw(move);
   }
@@ -107,7 +120,7 @@ const q = question(0), now = opening(q);
     q = question(which);
     now = opening(q);
     if (!panel.hidden) $<HTMLButtonElement>('[data-reveal]').click();
-    open.enable(false);
+    open.enable(false, q.first ? `Click Take ${q.first.multiplier} off and pick an answer to unlock the method.` : 'Pick a step count above to unlock the method.');
     $('[data-key]').textContent = key(q);
     $('#endless-asked').textContent = q.answers;
     options.forEach((b, i) => { b.hidden = !q.options[i]; b.textContent = q.options[i]?.name ?? ''; });

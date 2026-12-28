@@ -5,6 +5,7 @@ import Page from '../layouts/Page.astro';
 import Source from '../layouts/Source.astro';
 import Market from '../scenes/Market.astro';
 import Doubling from '../pieces/Doubling.astro';
+import { link } from '../data/link.ts';
 import { COINS, coins, daily, power, progression } from '../maths/doubling.ts';
 import { moneyWords } from '../pieces/doubling.ts';
 import { text } from '../pieces/show.ts';
@@ -17,14 +18,23 @@ const money = coins(book.sum.n), gifts = daily(2, 2, 30), same = daily(2, 1, 30)
 <Page theme="market" heading="Doubling every day" title="Doubling every day · Līlāvatī" description="Two shells today, four tomorrow, and double again for thirty days. Guess the total, then get there in a handful of steps by squaring.">
   <Market slot="scene" />
   <div class="problem">
-    <p>A man gives a beggar 2 cowry shells, and promises to give twice as much each day as the day before. How much money does he give in a month of 30 days?</p>
+    <p>A donor gives 2 cowry shells (the smallest coin) on day 1, and doubles the gift every day for 30 days. How many shells does he give in all?</p>
+    <p class="goal">Estimate the 30-day total, watch it grow, then reach day 30 in the fewest button presses.</p>
   </div>
   <Doubling />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 128, retold from Colebrooke’s 1817 translation. Cowry shells are the smallest money in the book.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 128, adapted from Colebrooke (1817). <a href={link('/book/5#entry-128')}>From the book: Chapter 5, entry 128 →</a></p>
 
-  <p><strong>The rule</strong> is entry 127. Write down the number of days. If it is odd, take 1 away and note “multiply”. If it is even, halve it and note “square”. Go on until nothing is left. Then follow the notes from the last back to the first. The last is always “multiply”: there, write down the daily multiplier. At each note above it, square, or multiply by the daily multiplier. Take 1 from the result. Divide by the multiplier less 1, and multiply by the first gift.</p>
-  <p><strong>Why squaring works.</strong> A number that is six twos multiplied together, times itself, is twelve twos multiplied together. So a square doubles the count, and a multiplication adds one to it. Going down, halving undoes a square and taking 1 away undoes a multiplication. This reason is in a note signed by the commentator Gaṇeśa. The beads are ours.</p>
-  <p><strong>Why the sum works.</strong> The 1817 edition gives no reason for this part. The 1893 edition writes it as a formula, but doesn’t show why it holds. This reason is ours. When gifts double, each gift is also the step up to the next one. So the first gift and all the steps together reach the gift that would come after the last. Take the first gift away, and what is left is the total. When gifts triple, each step is twice the gift, so what is left is twice the total, and must be halved. That is why the rule divides by the multiplier less 1.</p>
+  <h2>Bhāskara’s rule (entry 127)</h2>
+  <ol class="rule-steps">
+    <li>Start with the number of days. While above 0: if odd, subtract 1 and note <strong>multiply</strong>; if even, halve it and note <strong>square</strong>.</li>
+    <li>Read the notes from bottom to top, starting with the daily multiplier on the last note.</li>
+    <li>Subtract 1, divide by (multiplier − 1), and multiply by the first gift.</li>
+  </ol>
+
+  <h2>Why it works</h2>
+  <p><strong>Squaring:</strong> six twos multiplied together, times itself, makes twelve twos. Squaring doubles the count and multiplying adds one, undoing the halving and subtracting on the way down.</p>
+  <p><strong>The sum:</strong> when gifts double, each gift equals the jump to the next, so the first gift plus all 30 gifts equals day 31. Subtracting the first gift leaves the total; when gifts triple, each jump is twice the gift, so divide by 3 − 1.</p>
+  <p class="credit">Squaring proof from Gaṇeśa; sum proof, beads, and bar pictures are ours (see Sources).</p>
 
   <details>
     <summary>The solution in words</summary>

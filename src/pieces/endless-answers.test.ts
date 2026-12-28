@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { corners, outside, words } from './drawn.ts';
-import { type Now, SIZE, ask, between, choices, drawing, isRight, landed, lengths, method, notes, opening, pairAt, pairNow, question, spoken, verdict } from './endless-answers.ts';
+import { type Now, SIZE, ask, between, choices, drawing, isRight, landed, lengths, method, notes, opening, pairAt, pairNow, question, sceneSpoken, spoken, verdict } from './endless-answers.ts';
 import { sides } from '../maths/endless-answers.ts';
 
 const first = question(0), second = question(1), all = choices.map((_, i) => question(i));
@@ -26,7 +26,9 @@ describe('the first move and the question (263)', () => {
     expect(said(first, guess(1))).toContain('still 30 too long');
     expect(said(first, guess(3))).toContain('45 too short');
     expect(landed(first, 2)).toBe(1);
-    expect(said(first, { stage: 'step', pick: 2, k: 1 })).toBe('Level again! The top bar lost 15 lots of 17. The bottom bar lost 17 lots of 15. Both are 255. So 20 and 23 work too: 17 × 20 + 5 = 15 × 23.');
+    expect(verdict(first, opening(first))).toMatchObject({ right: false, state: 'idle' });
+    expect(sceneSpoken(first, opening(first))).toContain('Both bars are level');
+    expect(said(first, { stage: 'step', pick: 2, k: 1 })).toBe('✓ Level again! The top bar lost 15 lots of 17. The bottom bar lost 17 lots of 15. Both are 255. So 20 and 23 work too: 17 × 20 + 5 = 15 × 23.');
   });
   it('does not give the answer away before the guess', () => {
     for (const now of [opening(first), guess(-1)]) expect(`${ask(first, now)} ${said(first, now)} ${notes(first, now).bottom} ${words(drawing(first, now))}`).not.toMatch(/17 lots|\b23\b/);
@@ -41,7 +43,7 @@ describe('the number of steps (259)', () => {
     expect(ask(second, opening(second))).toContain('room for seven 3s, but for nine 5s');
     expect(said(second, guess(1))).toBe('That leaves 2 and 1. But 5 × 2 + 23 = 33, and 3 × 1 = 3. The bottom bar took more steps, so it is 30 too short.');
     expect(said(second, guess(2))).toBe('Level, but nine 3s are 27, and the 23 hasn’t got that many. It would end below zero, at −4.');
-    expect(said(second, { stage: 'step', pick: 0, k: 0 })).toBe('Right: 2 and 11. 5 × 2 + 23 = 3 × 11, both 33. The 46 had room for 2 more steps, but the 23 did not. Both must take the same number.');
+    expect(said(second, { stage: 'step', pick: 0, k: 0 })).toBe('✓ Right: 2 and 11. 5 × 2 + 23 = 3 × 11, both 33. The 46 had room for 2 more steps, but the 23 did not. Both must take the same number.');
     expect(notes(second, step(0))).toEqual({ top: 'no room for another 3', bottom: 'room for 2 more 5s' });
   });
 });
@@ -55,7 +57,7 @@ describe('both together (262)', () => {
       expect(v.right).toBe(k === 0);
       expect(words(v.words)).toContain(`both ${t.left}.`);
     }
-    expect(said(first, step(0))).toBe('5 and 6 are the smallest pair. 17 × 5 + 5 = 15 × 6, both 90. There is no room for another 15 or 17. Next, try 5 and 3 below.');
+    expect(said(first, step(0))).toBe('✓ 5 and 6 are the smallest pair. 17 × 5 + 5 = 15 × 6, both 90. There is no room for another 15 or 17. Next, try 5 and 3 in Change the puzzle.');
     expect(said(first, step(first.most))).toContain('The next pairs are 110 and 125, then 125 and 142');
   });
 });

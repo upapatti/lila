@@ -1,7 +1,7 @@
 /** Gifts that grow, entries 119 to 126: stairs to level, and the three questions that read them backwards. */
 import { type Frac, type Num, add, equal, sub, toNumber } from '../maths/fraction.ts';
 import { daysOf, firstOf, gift, increaseOf, level, lineAt, middleDays, progression, settings } from '../maths/growing-gifts.ts';
-import { html, text } from './show.ts';
+import { html, spoken, text } from './show.ts';
 
 export interface Numbers { first: number; increase: number; days: number }
 export interface Choice extends Numbers { name: string; own?: true }
@@ -101,12 +101,15 @@ export function waiting(c: Numbers, at: number): string {
   if (at === last(c.days)) return 'The line is at the last gift. There are no coins above it to fill the gaps.';
   return 'Will the red coins above the line exactly fill the gaps below it?';
 }
-export function judge(c: Numbers, at: number): { right: boolean; words: string } {
+export function judge(c: Numbers, at: number): { right: boolean; state: 'wrong' | 'right'; words: string } {
   const v = level(c, lineAt(c, at)), r = progression(c)!, n = c.days;
-  if (toNumber(v.left)) return { right: false, words: `Too low. ${at ? 'The gaps are full' : 'There are no gaps to fill'}, and ${coins(v.left)} ${equal(v.left, 1) ? 'is' : 'are'} still above the line.` };
-  if (toNumber(v.room)) return { right: false, words: `Too high. ${at < last(n) ? 'All the red coins are used' : 'No coin stands above the line'}, and the gaps have room for ${html(v.room)} more.` };
+  if (toNumber(v.left)) return { right: false, state: 'wrong', words: `Too low. ${at ? 'The gaps are full' : 'There are no gaps to fill'}, and ${coins(v.left)} ${equal(v.left, 1) ? 'is' : 'are'} still above the line.` };
+  if (toNumber(v.room)) return { right: false, state: 'wrong', words: `Too high. ${at < last(n) ? 'All the red coins are used' : 'No coin stands above the line'}, and the gaps have room for ${html(v.room)} more.` };
   const pairs = n < 4 ? `Day ${n} fills the gap of day 1.` : n < 6 ? `Day ${n} fills the gap of day 1, and day ${n - 1} that of day 2.` : `Day ${n} fills the gap of day 1, day ${n - 1} that of day 2, and so on.`;
-  return { right: true, words: `Level. ${pairs} The whole is ${sum(`${n} × ${html(r.mean)} = <b>${html(r.sum)}</b>`)} coins.` };
+  return { right: true, state: 'right', words: `Level. ${pairs} The whole is ${sum(`${n} × ${html(r.mean)} = <b>${html(r.sum)}</b>`)} coins.` };
+}
+export function spokenLevel(c: Numbers, at: number): string {
+  return `Stairs for ${c.days} days starting at ${c.first} with ${c.increase} more each day. Level line at ${spoken(lineAt(c, at))} coins a day.`;
 }
 
 /** Bhaskara's steps, entry 119. */
@@ -141,12 +144,16 @@ export function guessWords(q: Question, at: number): string {
 const reduced = (at: number): Frac => add(guessed(questions[1]!, at).increase, 0);
 export const sliderWords: Record<Kind, string> = { first: 'First gift:', increase: 'Each day:', days: 'He gives for' };
 
-export function told(q: Question, at: number): { right: boolean; words: string } {
+export function told(q: Question, at: number, idle = false): { right: boolean; state: 'idle' | 'wrong' | 'right'; words: string } {
   const s = guessed(q, at), r = progression(s)!, off = sub(r.sum, q.sum), n = toNumber(off), hold = q.kind === 'increase' ? 'This march covers' : 'These stairs hold';
-  if (n) return { right: false, words: `${hold} ${inUnits(q, r.sum)}. That is ${html(n < 0 ? sub(0, off) : off)} too ${n < 0 ? 'few' : 'many'}.` };
-  if (q.kind === 'first') return { right: true, words: `Yes, <b>${coins(at)}</b>. Levelled, 105 coins are ${html(r.mean)} a day, and that is day 4. Go down 3 steps of 3 from there, and you are at ${at}.` };
-  if (q.kind === 'increase') return { right: true, words: `Yes, <b>${html(reduced(at))}</b>, or ${sum('22 ÷ 7')}. Levelled, the way is ${html(r.mean)} a day, and that is day 4. It takes 3 equal steps to climb there from 2. (22/7 is exact here. It isn’t π.)` };
-  return { right: true, words: `Yes, <b>${at} days</b>. Levelled, 360 coins are ${html(r.mean)} a day, and ${sum(`${at} × ${html(r.mean)} = 360`)}.` };
+  if (n) return { right: false, state: idle ? 'idle' : 'wrong', words: `${hold} ${inUnits(q, r.sum)}. That is ${html(n < 0 ? sub(0, off) : off)} too ${n < 0 ? 'few' : 'many'}.` };
+  if (q.kind === 'first') return { right: true, state: 'right', words: `Yes, <b>${coins(at)}</b>. Levelled, 105 coins are ${html(r.mean)} a day, and that is day 4. Go down 3 steps of 3 from there, and you are at ${at}.` };
+  if (q.kind === 'increase') return { right: true, state: 'right', words: `Yes, <b>${html(reduced(at))}</b>, or ${sum('22 ÷ 7')}. Levelled, the way is ${html(r.mean)} a day, and that is day 4. It takes 3 equal steps to climb there from 2. (22/7 is exact here. It isn’t π.)` };
+  return { right: true, state: 'right', words: `Yes, <b>${at} days</b>. Levelled, 360 coins are ${html(r.mean)} a day, and ${sum(`${at} × ${html(r.mean)} = 360`)}.` };
+}
+export function spokenBack(q: Question, at: number): string {
+  const s = guessed(q, at), r = progression(s)!;
+  return `Stairs total ${spoken(r.sum)} against target ${q.sum}.`;
 }
 
 export const BACK = { x: 0, y: 0, w: 400, h: 246 };

@@ -2,15 +2,16 @@ import { describe, expect, it } from 'vitest';
 import { frac, mul, toNumber } from '../maths/fraction.ts';
 import { lotus } from '../maths/lotus.ts';
 import { corners, outside, words } from './drawn.ts';
-import { CUBIT, LEAST, MOST, SIZE, STANDS, WATER, depthWords, drawing, guess, lakes, method, quartersAt } from './lotus.ts';
+import { CUBIT, LEAST, MOST, SIZE, STANDS, WATER, depthSpoken, depthWords, drawing, guess, lakes, method, quartersAt, sceneSpoken } from './lotus.ts';
 
 const all = Array.from({ length: MOST - LEAST + 1 }, (_, i) => LEAST + i);
 const broken = /NaN|undefined|Infinity|null/;
 
 describe('the guess', () => {
   it('entry 153: is right at 15/4 and nowhere else', () => {
-    expect(guess(15, lakes[0]!)).toMatchObject({ right: true });
-    expect(words(guess(15, lakes[0]!).words)).toBe('The lotus goes under exactly at the flag. The water is 3 3/4 cubits deep.');
+    expect(guess(15, lakes[0]!)).toMatchObject({ right: true, state: 'right' });
+    expect(words(guess(15, lakes[0]!).words)).toBe('✓ The lotus goes under at the flag. The water is 3 3/4 cubits deep. Open Show the method below.');
+    expect(guess(6, lakes[0]!, true)).toMatchObject({ right: false, state: 'idle' });
     expect(guess(3, lakes[0]!).words).toContain('goes under 1 cubit away');
     expect(guess(14, lakes[0]!).words).toContain('Too shallow. The lotus goes under about 1.94 cubits away');
     expect(guess(16, lakes[0]!).words).toMatch(/Too deep.* about 2\.06 cubits away/);
@@ -23,7 +24,11 @@ describe('the guess', () => {
       expect(all).toContain(lake.first);
     }
   });
-  it('writes the depth', () => expect([3, 4, 5, 15].map(depthWords)).toEqual(['³⁄₄ cubit', '1 cubit', '1¹⁄₄ cubits', '3³⁄₄ cubits']));
+  it('writes the depth, with plain spoken fractions for screen readers', () => {
+    expect([3, 4, 5, 15].map(depthWords)).toEqual(['³⁄₄ cubit', '1 cubit', '1¹⁄₄ cubits', '3³⁄₄ cubits']);
+    expect([3, 4, 5, 15].map(depthSpoken)).toEqual(['3/4 cubit', '1 cubit', '1 and 1/4 cubits', '3 and 3/4 cubits']);
+    expect(sceneSpoken(15, lakes[0]!)).toContain('3 and 3/4 cubits');
+  });
 });
 
 describe('the lake', () => {

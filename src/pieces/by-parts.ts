@@ -60,16 +60,16 @@ export function productDrawing(first: number, c: Product, solved: boolean): { ar
 }
 
 /** What to say about a total. `typed` is null before anything is checked. */
-export function productGuess(first: number, typed: number | null, c: Product): { right: boolean; words: string } {
+export function productGuess(first: number, typed: number | null, c: Product): { right: boolean; state: 'idle' | 'wrong' | 'right'; words: string } {
   const second = c.strips - first, p = byParts(c.by, [first, second])!, [a, b] = p.products as [number, number];
-  if (typed === null) return { right: false, words: `Now it is ${c.by} × ${first} and ${c.by} × ${second}. Can you do both in your head?` };
-  if (typed === p.total) return { right: true, words: `<b>Yes, ${p.total}.</b> The pieces are ${a} and ${b}. Move the cut again: the pieces change, but the total doesn’t, because no strip is lost.` };
-  if (typed === a || typed === b) return { right: false, words: `${typed} is only one piece, ${c.by} × ${typed === a ? first : second}. Add the other piece to it.` };
+  if (typed === null) return { right: false, state: 'idle', words: `Now it is ${c.by} × ${first} and ${c.by} × ${second}. Can you do both in your head?` };
+  if (typed === p.total) return { right: true, state: 'right', words: `<b>Yes, ${p.total}.</b> The pieces are ${a} and ${b}. Move the cut again: the pieces change, but the total doesn’t, because no strip is lost.` };
+  if (typed === a || typed === b) return { right: false, state: 'wrong', words: `${typed} is only one piece, ${c.by} × ${typed === a ? first : second}. Add the other piece to it.` };
   const digits = byDigits(c.by, c.strips)!;
-  if (typed === digits.rows.reduce((s, x) => s + x.product, 0)) return { right: false, words: `Not ${typed}. The 1 in ${c.strips} stands for 10 strips, so its piece is ten times larger.` };
+  if (typed === digits.rows.reduce((s, x) => s + x.product, 0)) return { right: false, state: 'wrong', words: `Not ${typed}. The 1 in ${c.strips} stands for 10 strips, so its piece is ten times larger.` };
   const size = `${typed} is too ${typed < p.total ? 'small' : 'large'}.`;
-  if (first === 10 || second === 10) return { right: false, words: `${size} Ten strips are ${c.by} with a 0 at the end. Then add the other ${c.strips - 10}.` };
-  return { right: false, words: `${size} Try a cut that leaves 10 strips in one piece.` };
+  if (first === 10 || second === 10) return { right: false, state: 'wrong', words: `${size} Ten strips are ${c.by} with a 0 at the end. Then add the other ${c.strips - 10}.` };
+  return { right: false, state: 'wrong', words: `${size} Try a cut that leaves 10 strips in one piece.` };
 }
 
 export const PRODUCT_STEPS = 4, PRODUCT_ROOM = { w: 320, h: 152 } as const;
@@ -115,12 +115,12 @@ export function squareDrawing(strip: number, c: Square): { art: string; edge: re
 export const stripWords = (strip: number, c: Square) => { const s = squareByAssumed(c.side, strip)!; return `${s.less} by ${s.more}`; };
 
 const noughts = (n: number) => /0*$/.exec(String(n))![0].length;
-export function squareGuess(strip: number, c: Square): { right: boolean; words: string } {
+export function squareGuess(strip: number, c: Square): { right: boolean; state: 'idle' | 'wrong' | 'right'; words: string } {
   const s = squareByAssumed(c.side, strip)!, round = [s.less, s.more].find((n) => noughts(n) >= 2);
-  if (round) return { right: true, words: `<b>That’s it.</b> ${s.less} × ${s.more} = ${show(s.product)}, and the corner is ${strip} × ${strip} = ${s.corner}. Nothing was lost in the move, so ${c.side} × ${c.side} = <b>${show(s.total)}</b>.` };
+  if (round) return { right: true, state: 'right', words: `<b>That’s it.</b> ${s.less} × ${s.more} = ${show(s.product)}, and the corner is ${strip} × ${strip} = ${s.corner}. Nothing was lost in the move, so ${c.side} × ${c.side} = <b>${show(s.total)}</b>.` };
   const one = [s.less, s.more].find((n) => noughts(n) === 1);
-  if (one) return { right: false, words: `${one} ends in one 0. That helps, but another strip gives a side that ends in two.` };
-  return { right: false, words: `${s.less} × ${s.more} is no easier than ${c.side} × ${c.side}. Try another strip.` };
+  if (one) return { right: false, state: 'wrong', words: `${one} ends in one 0. That helps, but another strip gives a side that ends in two.` };
+  return { right: false, state: strip === c.start ? 'idle' : 'wrong', words: `${s.less} × ${s.more} is no easier than ${c.side} × ${c.side}. Try another strip.` };
 }
 
 export const SQUARE_STEPS = 4;

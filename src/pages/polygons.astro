@@ -5,6 +5,7 @@ import Page from '../layouts/Page.astro';
 import Source from '../layouts/Source.astro';
 import Court from '../scenes/Court.astro';
 import Polygons from '../pieces/Polygons.astro';
+import { link } from '../data/link.ts';
 import { CIRCLE, sideByRule, trueSide } from '../maths/polygons.ts';
 import { ACROSS, name, shapes } from '../pieces/polygons.ts';
 import { html, text } from '../pieces/show.ts';
@@ -18,17 +19,26 @@ const seven = sideByRule(7, ACROSS)!;
 ---
 <Page theme="court" heading="Shapes inside a circle" title="Shapes inside a circle · Līlāvatī" description="Lay equal sticks round a circle until they close, then test Bhāskara’s seven numbers for the sides, from the triangle to the nonagon.">
   <Court slot="scene" />
-  <div class="problem">
-    <p>A circle is 2000 across. Inside it stand a triangle, a square, a pentagon, a hexagon, a heptagon, an octagon and a nonagon, each with equal sides and with its corners on the circle. How long is a side of each?</p>
+  <div class="problem" id="entry-212">
+    <p>A circle is 2000 across. Inside it stand regular shapes from a triangle (3 sides) to a nonagon (9 sides), with every corner touching the rim. How long is a side of each?</p>
   </div>
+  <p class="goal">Your goal: Adjust the stick length until six equal sticks close around the circle.</p>
   <Polygons />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 212, retold from Colebrooke’s 1817 translation.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 212. Retold from Colebrooke (1817). · <a href={link('/book/6#entry-212')}>From the book: Chapter 6, entry 212 →</a></p>
 
-  <p><strong>The rule</strong> is in entries 209 to 211. Each shape has a number: {rows.map((r, i) => `${i === 0 ? '' : i === rows.length - 1 ? ' and ' : ', '}${r.number}`).join('')}, for three sides up to nine. Multiply the width of the circle by the number, and divide by {CIRCLE}.</p>
-  <p><strong>Why it works.</strong> The numbers are the sides in a circle {CIRCLE} across, one exactly and six very nearly. In a wider or narrower circle, every length grows or shrinks in the same proportion. The rule doesn’t say where the numbers come from. For the hexagon, six equal triangles show it, in a drawing of ours. The commentator Gaṇeśa reaches the same side by drawing equal circles through the centre. From the hexagon he finds the triangle, and from two lines that meet square at the centre he finds the square and then the octagon. He says that the other three can’t be shown in this way. For those, the last step above uses the modern sine.</p>
+  <h2>Bhāskara’s rule (entries 209–211)</h2>
+  <ol class="rule-steps">
+    <li><strong>Look up the shape’s table number:</strong> {rows.map((r, i) => `${i === 0 ? '' : i === rows.length - 1 ? ' and ' : ', '}${r.number}`).join('')} for 3 to 9 sides.</li>
+    <li><strong>Scale to your circle:</strong> multiply the circle’s diameter by that number, then divide by {CIRCLE}.</li>
+  </ol>
+
+  <h2>Why it works</h2>
+  <p>Each table number is the side length inside a circle of diameter {CIRCLE}—exact for the hexagon, very close for the other six. Scaling the circle scales every side in the exact same proportion.</p>
+  <p>For 6, 3, 4, and 8 sides, equal radii and right triangles give the sides directly. For 5, 7, and 9 sides, the last step uses modern trigonometry (sine).</p>
+  <p class="credit">Proof ideas for 3, 4, 6, 8 sides: commentator Gaṇeśa (1545); modern sine checks and hexagon drawing are ours—see Sources below.</p>
 
   <h2>How good are the numbers?</h2>
-  <p>Only the number for the hexagon is exact. In the other six shapes, the true side can’t be written as a fraction of the width, so no whole number could be exact. For the triangle, square, pentagon and octagon, Bhāskara’s number is the nearest whole number there is. For the heptagon and the nonagon it is about 11 too small. In a circle 2 metres across, all seven sides together would stop 1.4 millimetres short of closing, and all nine sides 1.8 millimetres.</p>
+  <p>Only the hexagon’s number is exact. For the other six shapes, no exact fraction exists. For 3, 4, 5, and 8 sides, Bhāskara gives the nearest whole number. For 7 and 9 sides, his number is about 11 too small—leaving a 1.4 mm or 1.8 mm gap in a 2-metre circle.</p>
   <div class="scroll">
     <table class="sides">
       <thead><tr><th scope="col">Sides</th><th scope="col">Bhāskara’s number</th><th scope="col">True number, about</th><th scope="col">The number is</th></tr></thead>
@@ -45,7 +55,7 @@ const seven = sideByRule(7, ACROSS)!;
     <div class="scroll" set:html={tex('s = \\frac{d \\times N}{120000}, \\qquad s_{\\text{true}} = d\\,\\sin\\frac{180^\\circ}{n}')} />
   </details>
   <Source entries={[209, 212]}>
-    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 209 to 212, pages 91 to 94. After the answers, Bhāskara adds that other chords can be found, and that he will show how in his book on spheres, where he makes his sines.</p>
+    <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 209 to 212, pages 91 to 94. The rule does not state how the table numbers were computed; after the answers, Bhāskara adds that other chords can be found, and that he will show how in his book on spheres, where he makes his sines.</p>
     <p>Note 2 to entry 209 starts with a general way: divide the circle into equal arcs, and find the chord of one. For this Sūryadāsa points to the quick rule in entry 213, and Gaṇeśa to the rule for chords in Bhāskara’s book on astronomy. The reasons for three, four, six and eight sides that follow are signed Gaṇeśa. The long rest of the note is signed Sūryadāsa.</p>
     <p>Sūryadāsa gives reasons for all seven shapes. Those for five, seven and nine sides don’t hold, so we don’t use them. For five and seven he assumes the length of another chord instead of finding it. For nine, his method gives a height of about 26125, and the note prints 21989. The note also puts the side of the pentagon in words, and read as they stand they give about 74164, not {rows[2]!.number}. We don’t know whether that slip is in his text or in the translation.</p>
     <p>The 1893 edition (pages 120 to 123) keeps Gaṇeśa’s reasons and leaves out Sūryadāsa’s. It calls the attempt at five, seven and nine a failure. Its editor gives the side for any shape with the modern sine, and compares it with each number. The editor finds the numbers for five, seven and nine a little too small and the one for four a little too large, and puts this down to small errors in Bhāskara’s own way of making sines. We have not checked that.</p>

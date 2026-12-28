@@ -1,7 +1,7 @@
 /** The lotus in the lake, entries 151 to 153: the lake whose depth is guessed, and the squares that give the rule. */
 import { type Frac, frac, toNumber } from '../maths/fraction.ts';
 import { judge, lotus, reach } from '../maths/lotus.ts';
-import { html, text } from './show.ts';
+import { html, spoken, text } from './show.ts';
 
 export interface Lake { above: Frac; side: Frac; /** The guess it opens on, in quarters of a cubit, well away from the answer. */ first: number }
 /** Bhaskara's lotus, then three of ours whose depths are also whole quarters. */
@@ -21,6 +21,8 @@ export const WATER = 100, STANDS = 120, HOLD = 318, CUBIT = 52;
 const depthOf = (quarters: number) => frac(quarters, 4);
 const cubits = (x: Frac) => `${html(x)} ${x.n <= x.d ? 'cubit' : 'cubits'}`;
 export const depthWords = (quarters: number) => `${text(depthOf(quarters))} ${quarters <= 4 ? 'cubit' : 'cubits'}`;
+export const depthSpoken = (quarters: number) => `${spoken(depthOf(quarters))} ${quarters <= 4 ? 'cubit' : 'cubits'}`;
+export const setting = ({ above, side }: Lake) => `Lotus ${text(above)} cubit above water, flag ${text(side)} cubits away. Drag the bed until the bud slips under at the flag.`;
 /** The depth that a dragged bed stands for. */
 export const quartersAt = (y: number) => Math.min(MOST, Math.max(LEAST, Math.round(((y - WATER) / CUBIT) * 4)));
 
@@ -30,16 +32,27 @@ const away = (quarters: number, above: Frac, write: (x: Frac) => string) => {
   return r.exact ? write(r.exact) : `about ${(r.hundredths / 100).toFixed(2)}`;
 };
 
-export function guess(quarters: number, { above, side }: Lake): { right: boolean; words: string } {
-  const j = judge(depthOf(quarters), above, side), at = away(quarters, above, html);
-  const exact = reach(depthOf(quarters), above).exact, unit = exact && exact.n <= exact.d ? 'cubit' : 'cubits';
+export function sceneSpoken(quarters: number, { above, side }: Lake): string {
+  const d = depthOf(quarters), r = reach(d, above);
+  const unit = r.exact && r.exact.n <= r.exact.d ? 'cubit' : 'cubits';
+  return `Lotus ${spoken(above)} cubit above water, flag ${spoken(side)} cubits away. Trying depth ${depthSpoken(quarters)}: lotus goes under ${away(quarters, above, spoken)} ${unit} away.`;
+}
+
+export function guess(quarters: number, { above, side }: Lake, idle = false): { right: boolean; words: string; state: 'idle' | 'wrong' | 'right' } {
+  const d = depthOf(quarters), j = judge(d, above, side), at = away(quarters, above, html);
+  const exact = reach(d, above).exact, unit = exact && exact.n <= exact.d ? 'cubit' : 'cubits';
+  if (j === 'exact') {
+    return { right: true, state: 'right', words: `✓ The lotus goes under at the flag. The water is <b>${cubits(d)}</b> deep. Open Show the method below.` };
+  }
+  if (idle) {
+    return { right: false, state: 'idle', words: `Starting at ${html(d)} deep, the lotus goes under ${at} ${unit} away. Drag the bed to hit the flag.` };
+  }
   return {
-    right: j === 'exact',
-    words: {
-      shallow: `Too shallow. The lotus goes under ${at} ${unit} away, before it gets to the flag.`,
-      deep: `Too deep. The stalk is so long that the lotus goes under ${at} ${unit} away, past the flag.`,
-      exact: `The lotus goes under exactly at the flag. The water is <b>${cubits(depthOf(quarters))}</b> deep.`,
-    }[j],
+    right: false,
+    state: 'wrong',
+    words: j === 'shallow'
+      ? `Too shallow. The lotus goes under ${at} ${unit} away, before the flag. Try deeper.`
+      : `Too deep. The lotus goes under ${at} ${unit} away, past the flag. Try shallower.`,
   };
 }
 
@@ -75,9 +88,7 @@ export function drawing(quarters: number, { above, side }: Lake) {
     + `<text x="${(STANDS + flag) / 2}" y="${line - 7}" text-anchor="middle" font-size="15" fill="#7a3a0f" ${halo}>${text(side)} away</text>`
     + `<text x="${left - 8}" y="${WATER - up / 2 + 5}" text-anchor="end" font-size="15" fill="#8d2f4f" ${halo}>${text(above)} above</text>`
     + `<text x="${left - 8}" y="${(WATER + bed) / 2 + 6}" text-anchor="end" font-size="15" fill="#17586b" ${halo}>${text(depth)} deep</text>`
-    + `<text x="${under + 12}" y="${WATER + 24}" font-size="15" fill="#8d2f4f" ${halo}>${away(quarters, above, text)}</text>`
-    + `<text x="${HOLD - 18}" y="${bed + 20}" text-anchor="end" font-size="14" font-weight="700" fill="#2a1f2d">Drag the bed to reach the flag</text>`
-    + [-1, 1].map((s) => `<polygon points="${HOLD - 6},${bed + s * 13} ${HOLD + 6},${bed + s * 13} ${HOLD},${bed + s * 20}" fill="#2a1f2d"/>`).join('');
+    + `<text x="${under + 12}" y="${WATER + 24}" font-size="15" fill="#8d2f4f" ${halo}>${away(quarters, above, text)}</text>`;
   return { art, handle: [HOLD, bed] as const, under, flag, bed };
 }
 
@@ -111,7 +122,7 @@ export function method({ above, side }: Lake): { view: string; steps: { art: str
       },
       {
         art: cut + beside('The same area,', 'laid out straight') + row([[s, stalkFill, 'stalk'], [d, depthFill, 'depth']]) + say(x0 + (s + d) * k + 7, y1 + tall / 2 + 5, text(above), 'start'),
-        caption: `What is left is ${html(above)} wide all along, because the stalk is ${html(above)} longer than the depth. Cut at the corner and laid end to end, it is an oblong as long as the stalk and the depth together. Its length is ${html(l.squared)} ÷ ${html(above)} = <b>${html(l.sum)}</b>.`,
+        caption: `What is left is ${html(above)} wide all along, because the stalk is ${html(above)} longer than the depth. Cut at the corner and laid end to end, it is a rectangle as long as the stalk and the depth together. Its length is ${html(l.squared)} ÷ ${html(above)} = <b>${html(l.sum)}</b>.`,
       },
       {
         art: cut + beside(`${text(l.sum)} − ${text(above)} = ${text(l.less)}`, `half is ${text(l.depth)}`) + row([[d, depthFill, text(l.depth)], [d, depthFill, text(l.depth)], [h, stalkFill, text(above), gone]]),

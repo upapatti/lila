@@ -5,30 +5,33 @@ import StepThrough from './controls/StepThrough.astro';
 import Verdict from './controls/Verdict.astro';
 import { FIRST, HIGHEST, ROOM, SIZE, START, allShut, choice, door, doorName, goal, palace, place, questions } from './eight-doors.ts';
 ---
-<section class="piece" id="doors" aria-label="Open the doors of the palace and count the ways">
-  <p class="ask" data-goal>{goal(FIRST)}</p>
-  <div class="palace" role="group" aria-label="The eight doors, from the north clockwise">
-    <svg viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true">
-      <rect width={SIZE.w} height={SIZE.h} fill="#cfe0c0" />
-      <path d="M0 40Q100 24 200 40T400 40M0 266Q100 250 200 266T400 266" fill="none" stroke="#bcd1a9" stroke-width="5" />
-      <g data-art set:html={palace(allShut)} />
-    </svg>
-    {door.map((d, i) => { const [x, y] = place(i); return <button type="button" class="door" data-door={i} aria-pressed="false" aria-label={`${d}, ${doorName[i]} door`} style={`left:${((x / SIZE.w) * 100).toFixed(2)}%;top:${((y / SIZE.h) * 100).toFixed(2)}%`}>{d}</button>; })}
+<section class="piece split" id="doors" aria-label="Open the doors of the palace and count the ways">
+  <p class="ask split-top" data-goal>{goal(FIRST)}</p>
+  <div class="doors-visual">
+    <div class="palace" role="group" aria-label="The eight doors, from the north clockwise">
+      <svg viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true">
+        <rect width={SIZE.w} height={SIZE.h} fill="#cfe0c0" />
+        <path d="M0 40Q100 24 200 40T400 40M0 266Q100 250 200 266T400 266" fill="none" stroke="#bcd1a9" stroke-width="5" />
+        <g data-art set:html={palace(allShut)} />
+      </svg>
+      {door.map((d, i) => { const [x, y] = place(i); return <button type="button" class="door" data-door={i} aria-pressed="false" aria-label={`${d}, ${doorName[i]} door`} style={`left:${((x / SIZE.w) * 100).toFixed(2)}%;top:${((y / SIZE.h) * 100).toFixed(2)}%`}>{d}</button>; })}
+    </div>
+    <p class="now" role="status" data-status></p>
   </div>
-  <p class="now" role="status" data-status></p>
   <div class="controls">
     <div class="row guessing">
       <NumberField name="guess" min={1} max={HIGHEST} value={START}>Your guess</NumberField>
       <button type="button" class="main" data-check>Check</button>
     </div>
     <Verdict />
-    <div>
+    <Reveal panel="doors-how" locked="Check a guess to see the method" />
+    <details class="puzzle-edit">
+      <summary>Change how many doors</summary>
       <p class="ask" id="doors-many">How many doors are open?</p>
       <div class="choices" role="group" aria-labelledby="doors-many">
         {questions.map((q) => <button type="button" data-choice={q} aria-pressed={q === FIRST ? 'true' : 'false'}>{choice(q)}</button>)}
       </div>
-    </div>
-    <Reveal panel="doors-how" locked="Check a guess to see the method" />
+    </details>
   </div>
   <div class="how" id="doors-how" hidden>
     <svg viewBox={`0 0 ${ROOM.w} ${ROOM.h}`} data-method aria-hidden="true"></svg>
@@ -43,14 +46,18 @@ import { FIRST, HIGHEST, ROOM, SIZE, START, allShut, choice, door, doorName, goa
   #doors .palace svg { border-radius: 9px; }
   #doors .door { position: absolute; transform: translate(-50%, -50%); width: 2.9rem; height: 2.9rem; padding: 0; border: 2px solid #4a2c14; border-radius: 1.2rem 1.2rem 4px 4px; color: #fff; background: linear-gradient(90deg, #7d4e2b calc(50% - 1px), #4a2c14 calc(50% - 1px) calc(50% + 1px), #7d4e2b calc(50% + 1px)); text-shadow: 0 0 3px #4a2c14, 0 0 3px #4a2c14; }
   #doors .door[aria-pressed='true'] { color: #1a2436; background: #ffd98a; border-inline-width: 8px; text-shadow: none; }
-  #doors .now { margin: 0.6rem 0; min-height: 3rem; }
+  #doors .now { margin: 0.6rem 0 0; min-height: 3rem; }
   #doors .guessing { flex-wrap: wrap; align-items: center; }
   #doors .verdict { min-height: 4.2rem; }
   #doors [data-reveal]:not(.main) { width: 100%; }
   #doors .choices { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 0.4rem; }
   #doors .choices button { padding: 0; }
   #doors .choices [aria-pressed='true'] { background: var(--good); border-width: 2px; }
-  #doors .how { max-width: 30rem; margin: 1rem auto 0; }
+  #doors .how { max-width: 30rem; margin: 1rem auto 0; width: 100%; }
+  @media (min-width: 60rem) {
+    #doors .doors-visual { grid-column: 1; }
+    #doors .palace { max-width: none; }
+  }
   @media (max-width: 44rem) { #doors .verdict { min-height: 5.7rem; } }
   @media (max-width: 36rem) { #doors [data-goal] { min-height: 4.5rem; } #doors .now { min-height: 4.5rem; } #doors .verdict { min-height: 7.2rem; } }
   @media (max-width: 22.4rem) { #doors .now { min-height: 6rem; } #doors .verdict { min-height: 10.2rem; } #doors .caption { min-height: 13.5rem !important; } }

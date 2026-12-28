@@ -60,7 +60,7 @@ describe('what is said', () => {
   });
   it('explains a swap of like tiles', () => expect(afterSwap(pairs, 0, 1, new Set(['2211']))).toBe('You swapped two 2s, and the tiles still read 2211. Like tiles give no new number. There are more to find.'));
   it('judges the sum, and never gives it away', () => {
-    expect(judge(three, 4440)).toEqual({ right: true, words: 'Yes, 4440. Every column has two 3s, two 9s and two 8s, so every column adds up to 40.' });
+    expect(judge(three, 4440)).toEqual({ right: true, state: 'right', words: '✓ Solved! Yes, 4440. Every column has two 3s, two 9s and two 8s, so every column adds up to 40.' });
     expect(judge(pairs, 9999).words).toContain('three 2s and three 1s');
     for (const t of every) {
       const { sum, column } = addAll(t)!;

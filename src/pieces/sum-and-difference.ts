@@ -36,12 +36,12 @@ export const STRIP_HIGH = 232;
 const LEFT = 20, LONG = 360, CUT_Y = 62;
 export const cutAt = (x: number, c: Strip) => Math.min(lastCut(c), Math.max(1, Math.round(((x - LEFT) / LONG) * c.total * c.parts)));
 
-export function stripGuess(at: number, c: Strip): { right: boolean; words: string } {
+export function stripGuess(at: number, c: Strip, idle = false): { right: boolean; state: 'idle' | 'wrong' | 'right'; words: string } {
   const s = cut(c.total, frac(at, c.parts), c.apart), pair = `${html(s.first)} and ${html(s.second)}`;
   const words = s.close === 'on' ? `That’s it. <b>${pair}</b> add up to ${c.total}, and they are ${c.apart} apart.`
     : equal(s.gap, 0) ? `Level. ${pair} are not apart at all, and they should be ${c.apart} apart.`
       : `${s.close === 'under' ? 'Too close' : 'Too far apart'}. ${pair} are ${html(s.gap)} apart, not ${c.apart}.`;
-  return { right: s.close === 'on', words };
+  return { right: s.close === 'on', state: s.close === 'on' ? 'right' : idle ? 'idle' : 'wrong', words };
 }
 
 /** The strip with its cut, and its two parts laid one under the other. */
@@ -78,10 +78,10 @@ export function level(c: Strip, step: number): { art: string; caption: string } 
   if (step === 1) art += label(x + long + 8, top + 21, text(p.larger), 'start') + label(x + long + 8, under + 21, text(p.larger), 'start');
   art += label(x + long / 2, 104, [`${c.total} in all`, `${c.total} + ${c.apart} = ${text(p.more)}`, `${c.total} − ${c.apart} = ${text(p.less)}`, `${text(p.larger)} + ${text(p.smaller)} = ${c.total}`][step]!);
   const caption = [
-    `Lay the two parts one under the other. We don’t know how long they are, only that they make ${c.total} together and that the longer sticks out by <b>${c.apart}</b>.`,
-    `Add ${c.apart} to the shorter part. Now the two are level, and both are as long as the longer one. Together they are ${c.total} + ${c.apart} = <b>${html(p.more)}</b>, so the longer part is half of that: <b>${larger}</b>.`,
-    `Or cut ${c.apart} off the longer part. They are level again, and both are as long as the shorter one. Together they are ${c.total} − ${c.apart} = <b>${html(p.less)}</b>, so the shorter part is half of that: <b>${smaller}</b>.`,
-    `To check: ${larger} + ${smaller} = ${c.total}, and ${larger} − ${smaller} = ${c.apart}.`,
+    `<b>Line up the two parts.</b> Together they total ${c.total}, and the longer sticks out by <b>${c.apart}</b>.`,
+    `<b>Add ${c.apart} to the shorter part.</b> Both now match the longer: ${c.total} + ${c.apart} = <b>${html(p.more)}</b>, so the longer part is half of that: <b>${larger}</b>.`,
+    `<b>Or cut ${c.apart} off the longer part.</b> Both now match the shorter: ${c.total} − ${c.apart} = <b>${html(p.less)}</b>, so the shorter part is half of that: <b>${smaller}</b>.`,
+    `<b>Check both numbers.</b> ${larger} + ${smaller} = ${c.total}, and ${larger} − ${smaller} = ${c.apart}.`,
   ][step]!;
   return { art, caption };
 }
@@ -105,11 +105,12 @@ const scale = (c: Corner) => ROOM / (c.high / c.parts + c.apart);
 export const cornerAt = (x: number, y: number, c: Corner) =>
   Math.min(c.high, Math.max(c.low, Math.round(((x - CX + y - CY) / 2 / scale(c) - c.apart) * c.parts)));
 
-export function cornerGuess(at: number, c: Corner): { right: boolean; words: string } {
+export function cornerGuess(at: number, c: Corner, idle = false): { right: boolean; state: 'idle' | 'wrong' | 'right'; words: string } {
   const s = frac(at, c.parts), b = border(s, c.apart, c.squares);
   const sums = `${html(b.larger)} × ${html(b.larger)} is ${html(b.large)}, and ${html(s)} × ${html(s)} is ${html(b.small)}.`;
   return {
     right: b.close === 'on',
+    state: b.close === 'on' ? 'right' : idle ? 'idle' : 'wrong',
     words: b.close === 'on' ? `That’s it: <b>${html(s)} and ${html(b.larger)}</b>. ${sums} The L-shape holds ${html(b.left)}.`
       : `${b.close === 'under' ? 'Too few' : 'Too many'} tiles. ${sums} That leaves ${html(b.left)}, not ${c.squares}.`,
   };
@@ -163,10 +164,10 @@ export function unfold(c: Corner, step: number): { art: string; caption: string 
     }
   }
   const caption = [
-    `Take the smaller square out of the larger. The L-shape that is left is the difference of the squares, <b>${c.squares}</b>. It is ${c.apart} wide all along.`,
-    `Cut the L-shape in two and lay the parts end to end. One is as long as the larger number, the other as long as the smaller. So the rectangle is as long as the <b>sum</b> of the two numbers, and still ${c.apart} wide.`,
-    `It still holds ${c.squares} tiles, so its length is ${c.squares} ÷ ${c.apart} = <b>${sum}</b>. That is the sum of the two numbers.`,
-    `Now we have a sum, ${sum}, and a difference, ${c.apart}, and the first rule finishes it. ${sum} + ${c.apart} = ${html(p.more)}, and half is <b>${larger}</b>. ${sum} − ${c.apart} = ${html(p.less)}, and half is <b>${smaller}</b>.`,
+    `<b>Remove the smaller square.</b> The L-shaped border holds <b>${c.squares}</b> tiles and is ${c.apart} wide all along.`,
+    `<b>Unfold into a rectangle.</b> Lay the two arms end to end: length equals the <b>sum</b> of both numbers, width stays ${c.apart}.`,
+    `<b>Divide area by width.</b> ${c.squares} ÷ ${c.apart} = <b>${sum}</b> — the sum of the two numbers.`,
+    `<b>Finish with rule 1.</b> ${sum} + ${c.apart} = ${html(p.more)}, and half is <b>${larger}</b>. ${sum} − ${c.apart} = ${html(p.less)}, and half is <b>${smaller}</b>.`,
   ][step]!;
   return { art, caption };
 }

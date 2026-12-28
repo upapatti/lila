@@ -5,8 +5,8 @@ import StepThrough from './controls/StepThrough.astro';
 import Verdict from './controls/Verdict.astro';
 import { BOTTOM, GROUND, ROOM, SIZE, answers, goal } from './digging.ts';
 ---
-<section class="piece" id="digging" aria-label="A pit with sloping sides beside a straight box">
-  <p class="ask goal">{goal}</p>
+<section class="piece split" id="digging" aria-label="A pit with sloping sides beside a straight box">
+  <p class="ask split-top">{goal}</p>
   <svg class="scene" viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} aria-hidden="true">
     <rect width="400" height={SIZE.h} fill="#c9a877" /><rect width="400" height={GROUND} fill="#c3d293" />
     <path d="M0 8q20-4 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#adc27a" stroke-width="3" />
@@ -14,6 +14,7 @@ import { BOTTOM, GROUND, ROOM, SIZE, answers, goal } from './digging.ts';
     <path d={`M0 ${GROUND}H400`} stroke="#7d8f45" stroke-width="3" />
     <g data-art></g>
   </svg>
+  <p class="sr" data-spoken></p>
   <div class="controls">
     <Slider id="digging-bottom" min={BOTTOM.min} max={BOTTOM.max} value={BOTTOM.start} less="Make the bottom smaller" more="Make the bottom larger">Change the bottom: <output data-out></output></Slider>
     <div class="choices" role="group" aria-label="Which holds more earth?">
@@ -34,16 +35,17 @@ import { BOTTOM, GROUND, ROOM, SIZE, answers, goal } from './digging.ts';
   #digging .choices button { padding: 0.35rem 0.3rem; line-height: 1.25; }
   #digging .choices [aria-pressed='true'] { background: var(--good); border-width: 2px; }
   #digging .verdict { min-height: 4.6rem; }
-  #digging .how { --room: 9.8rem; max-width: 32rem; margin: 1rem auto 0; }
+  #digging .how { --room: 7.5rem; max-width: 32rem; margin: 1rem auto 0; width: 100%; }
   #digging .part { animation: digging-apart 0.9s cubic-bezier(0.3, 0.7, 0.3, 1); }
   @keyframes digging-apart { from { transform: none; } }
   @media (prefers-reduced-motion: reduce) { #digging .part { animation: none; } }
-  @media (max-width: 36rem) { #digging .verdict { min-height: 7.9rem; } #digging .how { --room: 15.6rem; } }
+  @media (max-width: 36rem) { #digging .verdict { min-height: 7.9rem; } #digging .how { --room: 11.5rem; } }
 </style>
 
 <script>
   import { reveal, slider, stepThrough, verdict } from './controls/controls.ts';
-  import { STEPS, bottomWords, drawing, guess, method, truth, unlocks } from './digging.ts';
+  import { STEPS, bottomWords, drawing, guess, method, spokenScene, truth, unlocks } from './digging.ts';
+  import { spoken } from './show.ts';
 
   const root = document.querySelector<HTMLElement>('#digging')!;
   const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
@@ -54,8 +56,9 @@ import { BOTTOM, GROUND, ROOM, SIZE, answers, goal } from './digging.ts';
     const at = bar.input.valueAsNumber, said = guess(at, answer, known);
     known ||= unlocks(at, answer);
     $('[data-art]').innerHTML = drawing(at, known || said.right);
+    $('[data-spoken]').textContent = spokenScene(at, known || said.right);
     $('[data-out]').textContent = bottomWords(at);
-    bar.input.setAttribute('aria-valuetext', bottomWords(at));
+    bar.input.setAttribute('aria-valuetext', bottomWords(at, spoken));
     buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === answer)));
     say(said);
   }

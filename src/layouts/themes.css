@@ -55,6 +55,7 @@
   .piece.split > svg.scene { grid-column: 1; width: 100%; margin: 0; border-radius: 10px; }
   .piece.split > .controls { grid-column: 2; }
   .piece.split > .split-top,
+  .piece.split > .how,
   .piece.split > [id$='-how'] { grid-column: 1 / -1; }
 }
 .tag { fill: #fff; fill-opacity: 0.92; }

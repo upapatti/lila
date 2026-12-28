@@ -14,13 +14,15 @@ interface Props { stanza?: boolean }
     <StepThrough room="var(--room)" counted />
   </section>
 ) : (
-  <section class="piece" id="rhythms" aria-label="Tap out rhythms of six syllables and count them">
-    <p class="ask" data-goal>{goal(FIRST)}</p>
-    <div class="line" role="group" aria-label="The six syllables of the line">
-      {Array.from({ length: SYLLABLES }, (_, i) => syllable(opening.now, i)).map((word, i) => <button type="button" data-syllable={i} class:list={[{ long: word === 'long' }]} aria-label={`Syllable ${i + 1}: ${word}`}><span class="mark" /><span data-word>{word}</span></button>)}
+  <section class="piece split" id="rhythms" aria-label="Tap out rhythms of six syllables and count them">
+    <p class="ask split-top" data-goal>{goal(FIRST)}</p>
+    <div class="rhythm-visual">
+      <div class="line" role="group" aria-label="The six syllables of the line">
+        {Array.from({ length: SYLLABLES }, (_, i) => syllable(opening.now, i)).map((word, i) => <button type="button" data-syllable={i} class:list={[{ long: word === 'long' }]} aria-label={`Syllable ${i + 1}: ${word}`}><span class="mark" /><span data-word>{word}</span></button>)}
+      </div>
+      <svg viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} data-art aria-hidden="true" set:html={tally(FIRST, opening)} />
+      <p class="now" role="status" data-status set:html={status(FIRST, opening)} />
     </div>
-    <svg viewBox={`0 0 ${SIZE.w} ${SIZE.h}`} data-art aria-hidden="true" set:html={tally(FIRST, opening)} />
-    <p class="now" role="status" data-status set:html={status(FIRST, opening)} />
     <div class="controls">
       <div class="row guessing">
         <NumberField name="guess" min={1} max={HIGHEST} value={START}>Your guess</NumberField>
@@ -43,22 +45,24 @@ interface Props { stanza?: boolean }
   :is(#rhythms, #stanza) { --room: 4.5rem; }
   :is(#rhythms, #stanza) .ask { margin: 0 0 0.6rem; font-weight: 600; }
   #rhythms [data-goal] { min-height: 1.5rem; }
-  :is(#rhythms, #stanza) svg { max-width: 29rem; margin: 0.6rem auto 0; }
-  #rhythms .line { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; max-width: 29rem; margin: 0 auto; padding: 6px; border-radius: 9px; background: #e3c48c; border: 1px solid #b98f52; }
+  #stanza svg, #rhythms .how svg { max-width: 29rem; margin: 0.6rem auto 0; }
+  #rhythms .rhythm-visual svg { margin: 0.6rem auto 0; }
+  #rhythms .line { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 0 auto; padding: 6px; border-radius: 9px; background: #e3c48c; border: 1px solid #b98f52; }
   #rhythms .line button { display: grid; justify-items: center; align-content: center; gap: 0.35rem; padding: 0; min-height: 3.6rem; border: 1px solid #b98f52; border-radius: 6px; background: #fffaf0; color: var(--ink); font-size: 0.9rem; }
   #rhythms .line .mark { height: 10px; width: 14px; border-radius: 4px; background: #2d2216; transition: width 0.2s; }
   #rhythms .line .long { background: #ffd48f; }
   #rhythms .line .long .mark { width: 80%; }
-  #rhythms .now { margin: 0.4rem 0 0.6rem; min-height: 1.5rem; }
+  #rhythms .now { margin: 0.4rem 0 0; min-height: 1.5rem; }
   #rhythms .guessing { flex-wrap: wrap; align-items: center; }
   #rhythms .verdict { min-height: 4.2rem; }
   #rhythms [data-reveal]:not(.main) { width: 100%; }
   #rhythms .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
   #rhythms .choices button { padding: 0 0.3rem; }
   #rhythms .choices [aria-pressed='true'] { background: var(--good); border-width: 2px; }
-  #rhythms .how { margin-top: 1rem; }
+  #rhythms .how { margin-top: 1rem; width: 100%; }
   #rhythms .fresh { animation: rhythm-lands 1s cubic-bezier(0.3, 0.7, 0.3, 1); }
   @keyframes rhythm-lands { from { transform: translateY(-140px); opacity: 0.2; } }
+  @media (min-width: 60rem) { #rhythms .rhythm-visual { grid-column: 1; } }
   @media (max-width: 44rem) {
     :is(#rhythms, #stanza) { --room: 6rem; }
     #rhythms :is([data-goal], .now) { min-height: 3rem; }

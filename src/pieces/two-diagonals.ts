@@ -2,7 +2,7 @@
 import { type Num, mul, toNumber } from '../maths/fraction.ts';
 import { type Rods, type Spot, corners, oldRule, rootsNear, sidesOf } from '../maths/four-rods.ts';
 import { type Cut, type Length, areaNear, cut, limits, otherNear } from '../maths/two-diagonals.ts';
-import { html, text } from './show.ts';
+import { html, spoken, text } from './show.ts';
 
 /** Entry 178. The book takes 77 for the first diagonal. */
 export const rods: Rods = { base: 75, right: 40, top: 51, left: 68 };
@@ -18,10 +18,20 @@ export const goals = [
   'Now the first diagonal can change, but the four sides can’t. Pull the marked corner to make it shorter or longer. What happens to everything else?',
 ] as const;
 
-export function guess(at: number): { right: boolean; words: string } {
-  if (at === OTHER) return { right: true, words: `<b>${at}</b> just reaches. Nothing else fits, so the 77 has already settled it. The method finds ${at} without a rod. After that, move the first diagonal.` };
+export function sceneSpoken(mode: 0 | 1, at: number): string {
+  if (mode === 0) {
+    const pos = at === OTHER ? 'reaches the far corner exactly' : at < OTHER ? 'stops short of the far corner' : 'sticks out past the far corner';
+    return `Four-sided figure with sides 75, 40, 51, 68 and first diagonal 77. Loose rod of ${at} ${pos}.`;
+  }
+  const c = figure(at), o = otherOf(c, spoken), a = areaOf(c, spoken);
+  return `First diagonal ${at}: other diagonal is ${o.exact ? '' : 'about '}${o.number}, area is ${a.exact ? '' : 'about '}${a.number}.`;
+}
+
+export function guess(at: number, idle = false): { right: boolean; words: string; state: 'idle' | 'wrong' | 'right' } {
+  if (at === OTHER) return { right: true, state: 'right', words: `✓ <b>${at}</b> just reaches! Nothing else fits, so the 77 already settles it. Open Show the method, or move the first diagonal below.` };
+  if (idle) return { right: false, state: 'idle', words: `Starting with a loose rod of ${at} inside a shape fixed by diagonal 77. Slide it to reach the far corner.` };
   const near = Math.abs(at - OTHER) <= 3;
-  return { right: false, words: at < OTHER ? `${near ? 'Nearly. ' : ''}A rod of ${at} stops ${near ? 'just ' : ''}short of the far corner. The round glass shows that corner from close up.` : `${near ? 'Nearly. ' : ''}A rod of ${at} sticks out ${near ? 'a little ' : ''}past the far corner. The round glass shows that corner from close up.` };
+  return { right: false, state: 'wrong', words: at < OTHER ? `${near ? 'Nearly. ' : ''}A rod of ${at} stops ${near ? 'just ' : ''}short of the far corner. The round glass shows that corner from close up.` : `${near ? 'Nearly. ' : ''}A rod of ${at} sticks out ${near ? 'a little ' : ''}past the far corner. The round glass shows that corner from close up.` };
 }
 
 const tenth = (x: Num) => toNumber(x).toFixed(1);
@@ -31,12 +41,12 @@ const areaOf = (c: Cut, write: (x: Num) => string = html) => c.areas.whole ? { e
 const about = (r: { exact: boolean; number: string }) => `${r.exact ? '' : 'about '}<b>${r.number}</b>`;
 
 /** What follows from the first diagonal. Nothing here is right or wrong. */
-export function follows(first: number): { right: boolean; words: string } {
+export function follows(first: number): { right: boolean; words: string; state: 'idle' } {
   const c = figure(first), heights = `The dashed lines are the heights of the two triangles over the ${first}: ${about(lengthOf(c.lower))} and ${about(lengthOf(c.upper))}, and the other diagonal is ${about(otherOf(c))}.`;
-  if (first === FIRST) return { right: false, words: `${heights} The area is exactly ${about(areaOf(c))}, as in the book. The old rule, from the sides alone, gives ${html(rule)} too. Is it always right?` };
+  if (first === FIRST) return { right: false, state: 'idle', words: `${heights} The area is exactly ${about(areaOf(c))}, as in the book. The old rule, from the sides alone, gives ${html(rule)} too. Is it always right?` };
   const end = first === firsts.low ? ` Below about ${tenth(rootsNear([limits(rods)!.shortestSquared]))} a corner points inwards.`
     : first === firsts.high ? ` At ${html(limits(rods)!.longest)} the 51 and the 40 would lie in one line.` : '';
-  return { right: false, words: `${heights} The area is ${about(areaOf(c))}, but the old rule still says ${html(rule)}.${end}` };
+  return { right: false, state: 'idle', words: `${heights} The area is ${about(areaOf(c))}, but the old rule still says ${html(rule)}.${end}` };
 }
 
 const INK = '#1a2436', SIDE = '#6b4a2f', ONE = '#8a2f6b', TWO = '#17697a', LOW = '#2f6e49', UP = '#a14a10', MISS = '#c22a1e', HIT = '#23794a';

@@ -1,13 +1,14 @@
 /** The crossing strings, entries 159 and 160: a bamboo to move, a crossing to guess, and the triangles that show why. */
 import { type Num, equal, frac, sign, sub, toNumber } from '../maths/fraction.ts';
 import { against, byProportion, crossing, groundParts } from '../maths/crossing-strings.ts';
-import { html as stacked, text } from './show.ts';
+import { html as stacked, spoken, text } from './show.ts';
 
 type Point = readonly [number, number];
 /** Keeps 3 and 3/4 on one line. */
 const html = (x: Num) => `<span style="white-space:nowrap">${stacked(x)}</span>`;
 const unitOf = (x: Num) => (sign(sub(x, 1)) > 0 ? 'cubits' : 'cubit');
 export const cubits = (x: Num) => `${text(x)} ${unitOf(x)}`;
+export const cubitsSpoken = (x: Num) => `${spoken(x)} ${unitOf(x)}`;
 const several = (x: Num) => `<span style="white-space:nowrap">${stacked(x)} ${unitOf(x)}</span>`;
 
 const INK = 'var(--ink)', MARK = 'var(--mark)', DARK = 'var(--mark-ink)';
@@ -49,14 +50,22 @@ export const picks = [
 ] as const;
 export type Pick = (typeof picks)[number]['key'];
 
-/** `far` is the farthest the bamboo has been. Nothing is given away until it has moved. */
-export function answer(pick: Pick | null, ground: number, far: number): { right: boolean; words: string } {
-  if (!pick) return { right: false, words: 'Pick an answer first. Then you can move the bamboo and see.' };
-  if (far <= NEAR) return { right: false, words: `Now find out. Drag the right bamboo away, and watch the crossing against the dashed line.` };
+export function apartSpoken(ground: number, far: number, watching: boolean): string {
+  const base = `Bamboos of ${LEFT} and ${RIGHT} cubits standing ${cubitsSpoken(ground)} apart.`;
+  if (!watching || far <= NEAR) return `${base} Strings cross between them.`;
   const { height } = crossing(LEFT, RIGHT), p = groundParts(LEFT, RIGHT, ground);
-  const seen = { down: 'It doesn’t go down.', level: 'That’s it.', up: 'It doesn’t go up.' }[pick];
+  return `${base} Crossing stays ${cubitsSpoken(height)} up, splitting the ground into ${spoken(p.left)} and ${spoken(p.right)}.`;
+}
+
+/** `far` is the farthest the bamboo has been. Nothing is given away until it has moved. */
+export function answer(pick: Pick | null, ground: number, far: number): { right: boolean; words: string; state: 'idle' | 'wrong' | 'right' } {
+  if (!pick) return { right: false, state: 'idle', words: 'Pick a prediction first. Then move the bamboo to test it.' };
+  if (far <= NEAR) return { right: false, state: 'idle', words: 'Now find out. Drag the right bamboo away and watch the crossing against the dashed line.' };
+  const { height } = crossing(LEFT, RIGHT), p = groundParts(LEFT, RIGHT, ground);
+  const seen = { down: 'It doesn’t go down.', level: '✓ Right!', up: 'It doesn’t go up.' }[pick];
   return {
     right: pick === 'level',
+    state: pick === 'level' ? 'right' : 'wrong',
     words: `${seen} The crossing moves sideways, but it stays <b>${several(height)}</b> up. The ground here is ${ground}, in parts of ${html(p.left)} and ${html(p.right)}.`,
   };
 }
@@ -100,12 +109,18 @@ export const goal = (p: Pair) => `Bamboos of ${p.left} and ${p.right} cubits. Dr
 const A = 80, B = 280, KNOB = 334, STEP = 8;
 export const guessAt = (y: number, p: Pair) => Math.min(last(p), Math.max(1, Math.round(((Y - y) / STEP) * p.parts)));
 
-export function guess(at: number, p: Pair): { right: boolean; words: string } {
+export function heightsSpoken(at: number, p: Pair): string {
+  const g = frac(at, p.parts), found = against(p.left, p.right, g) === 0;
+  return `Bamboos of ${p.left} and ${p.right} cubits. Dashed line at ${cubitsSpoken(g)} up${found ? ', where the strings cross.' : '.'}`;
+}
+
+export function guess(at: number, p: Pair, idle = false): { right: boolean; words: string; state: 'idle' | 'wrong' | 'right' } {
   const g = frac(at, p.parts), where = against(p.left, p.right, g), shorter = Math.min(p.left, p.right);
-  if (where === 0) return { right: true, words: `That’s it. The strings cross <b>${several(g)}</b> up, at any distance.${p.left === p.right ? ' With equal bamboos it is half their height.' : ''}` };
-  if (where < 0) return { right: false, words: 'Too low. The strings cross higher than this.' };
-  if (sign(sub(g, shorter)) < 0) return { right: false, words: 'Too high. The strings cross lower than this.' };
-  return { right: false, words: `Too high. One string climbs only to the tip ${p.left === p.right ? 'of a bamboo' : 'of the shorter bamboo'}, ${several(shorter)} up, so they must cross below that.` };
+  if (where === 0) return { right: true, state: 'right', words: `✓ That’s it! The strings cross <b>${several(g)}</b> up, at any distance.${p.left === p.right ? ' With equal bamboos it is half their height.' : ''}` };
+  if (idle) return { right: false, state: 'idle', words: `Starting at ${several(g)} up. Drag the dashed line to where the strings will cross.` };
+  if (where < 0) return { right: false, state: 'wrong', words: 'Too low. The strings cross higher than this.' };
+  if (sign(sub(g, shorter)) < 0) return { right: false, state: 'wrong', words: 'Too high. The strings cross lower than this.' };
+  return { right: false, state: 'wrong', words: `Too high. One string climbs only to the tip ${p.left === p.right ? 'of a bamboo' : 'of the shorter bamboo'}, ${several(shorter)} up, so they must cross below that.` };
 }
 
 export function heights(at: number, p: Pair) {
@@ -117,7 +132,7 @@ export function heights(at: number, p: Pair) {
   if (found) art += dot([A + (toNumber(groundParts(p.left, p.right, 1).left)) * (B - A), y], 5.5, `fill="${MARK}" stroke="#fff" stroke-width="2"`);
   art += label(A, tips[0][1] - 9, cubits(p.left)) + label(B, tips[1][1] - 9, cubits(p.right));
   art += label(KNOB + 16, y + 6, text(g), 'start', DARK, 17);
-  return { art, handle: [KNOB, y] as Point, words: cubits(g), spoken: `${at / p.parts} ${unitOf(g)}` };
+  return { art, handle: [KNOB, y] as Point, words: cubits(g), spoken: cubitsSpoken(g) };
 }
 
 /** The rule of 159 with these numbers. */

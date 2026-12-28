@@ -1,7 +1,7 @@
 /** Entries 201 to 205: a wheel to roll, a circle to cut into slices, and the ball. Words and drawings. */
 import { type Frac, div, frac, toNumber } from '../maths/fraction.ts';
 import { measures, oblong, roundOf } from '../maths/circle-and-ball.ts';
-import { html, text } from './show.ts';
+import { html, spoken, text } from './show.ts';
 
 type Point = readonly [number, number];
 const CLAY = '#d58a5c', GOLD = '#f0cf7c', INK = 'var(--ink)', PAINT = '#b8401c', WOOD = '#a87648';
@@ -25,12 +25,20 @@ export const rollGoal = (across: Frac) => `The painted rim of this wheel is wet,
 export const flagWords = (flag: number) => `${flag} from the start`;
 export type Rolling = 'before' | 'rolling' | 'done';
 
-export function rollGuess(flag: number, state: Rolling, across: Frac): { right: boolean; words: string } {
-  if (state === 'before') return { right: false, words: 'The ground is marked in ones. Each light or dark band is as long as the wheel is wide. Set the flag, then roll the wheel.' };
-  if (state === 'rolling') return { right: false, words: 'Rolling. The rim leaves its paint on the ground.' };
+export function rollSpoken(flag: number, state: Rolling, across: Frac): string {
+  const base = `Wheel ${spoken(across)} across, flag at ${flag} from the start.`;
+  if (state === 'before') return `${base} Wheel has not rolled yet.`;
+  if (state === 'rolling') return `${base} Wheel is rolling.`;
   const stop = roundOf(across, 'rough'), gap = flag - toNumber(stop);
-  if (gap) return { right: false, words: `One turn, and the paint ends ${gap < 0 ? 'beyond' : 'before'} your flag. Move the flag to the end of the paint.` };
-  return { right: true, words: `One turn is about <b>${html(stop)}</b>: three times the way across, and a seventh of it more. That is the rule for everyday use. Bhāskara’s closer rule gives <b>${html(roundOf(across, 'close'))}</b>.` };
+  return `${base} Paint ends ${gap === 0 ? 'at the flag' : gap < 0 ? 'beyond the flag' : 'before the flag'}, about ${spoken(stop)} from the start.`;
+}
+
+export function rollGuess(flag: number, state: Rolling, across: Frac): { right: boolean; words: string; state: 'idle' | 'wrong' | 'right' } {
+  if (state === 'before') return { right: false, state: 'idle', words: 'The ground is marked in ones. Each light or dark band is one diameter wide. Set the flag, then roll the wheel.' };
+  if (state === 'rolling') return { right: false, state: 'idle', words: 'Rolling. The rim leaves its paint on the ground.' };
+  const stop = roundOf(across, 'rough'), gap = flag - toNumber(stop);
+  if (gap) return { right: false, state: 'wrong', words: `One turn, and the paint ends ${gap < 0 ? 'beyond' : 'before'} your flag. Move the flag ${gap < 0 ? 'right' : 'left'} to the end of the paint.` };
+  return { right: true, state: 'right', words: `✓ One turn is about <b>${html(stop)}</b>: three times the way across, plus a seventh more (everyday rule). Bhāskara’s closer rule gives <b>${html(roundOf(across, 'close'))}</b>.` };
 }
 
 export const ROLL = { x: 0, y: 0, w: 400, h: 196 };
@@ -80,13 +88,17 @@ export const FIRST = 2;
 export const answers = ['The way across', 'Half the way round', 'The whole way round'] as const;
 const RIGHT = 1;
 
-export const sliceGoal = 'Cut the circle into thinner and thinner slices, pointing down and up in turn. They come close to an oblong. How long is its long side?';
+export const sliceGoal = 'Cut the circle into thinner slices pointing down and up in turn. They approach a rectangle—how long is its long side?';
+
+export function sliceSpoken(n: number, answer: number | null): string {
+  return `Circle of diameter 7 cut into ${n} slices laid out in two interlocking rows.${answer === RIGHT ? ` Matches a rectangle ${spoken(half.short)} by ${spoken(half.long)}.` : ''}`;
+}
 
 const look = (n: number) => n <= 8 ? 'The long sides are bumpy and the ends lean.' : n <= 24 ? 'The bumps are getting small.' : 'The long sides look almost straight, and the ends almost upright.';
-export function sliceGuess(n: number, answer: number | null): { right: boolean; words: string } {
-  if (answer === null) return { right: false, words: `${n} slices. ${look(n)} Now choose how long the long side is.` };
-  if (answer === RIGHT) return { right: true, words: `Yes. The oblong is <b>${html(half.short)}</b> by <b>${html(half.long)}</b>: half the way across, and half the way round. ${n <= 24 ? 'The slices don’t quite match the dashed oblong. Make them thinner.' : 'The slices almost match the dashed oblong.'}` };
-  return { right: false, words: answer === 0 ? 'No. Compare it with the circle above. The long side is more than the way across.' : 'No. The whole rim is in the picture, but not all on one side. Look at the two colours.' };
+export function sliceGuess(n: number, answer: number | null): { right: boolean; words: string; state: 'idle' | 'wrong' | 'right' } {
+  if (answer === null) return { right: false, state: 'idle', words: `${n} slices. ${look(n)} Now choose how long the long side is.` };
+  if (answer === RIGHT) return { right: true, state: 'right', words: `✓ Yes! The rectangle is <b>${html(half.short)}</b> by <b>${html(half.long)}</b>: half the diameter, and half the way round. ${n <= 24 ? 'Try thinner slices to match the dashed rectangle.' : 'The slices nearly fill the dashed rectangle.'}` };
+  return { right: false, state: 'wrong', words: answer === 0 ? 'No. Compare it with the circle above. The long side is more than the diameter.' : 'No. The whole rim is in the picture, but split between top and bottom. Look at the two colours.' };
 }
 
 /** One slice: its point, then its piece of the rim. `aim` is the way it faces, clockwise from straight up. */
@@ -137,7 +149,7 @@ export function method(n: number, step: number): { art: string; caption: string 
   const captions = [
     `Cut the circle into two halves, and each half into the same number of slices. The whole way round is about ${html(round)}, so each half has <b>${html(half.long)}</b> of the rim.`,
     `Open each half until its rim is nearly a straight line. No rim is lost, so each row is still about ${html(half.long)} long. A slice reaches from the rim to the centre, so each row is half the way across: <b>${html(half.short)}</b>.`,
-    `Slide the rows together. The gaps are nearly the same shape as the slices, so the points of one row fill the gaps of the other. Nothing is added or lost, so this shape has the same area as the circle. The thinner the slices, the closer it comes to the dashed oblong.`,
+    `Slide the rows together. The gaps are nearly the same shape as the slices, so the points of one row fill the gaps of the other. Nothing is added or lost, so this shape has the same area as the circle. The thinner the slices, the closer it comes to the dashed rectangle.`,
     `Now multiply the sides: ${nowrap(`${html(half.short)} × ${html(half.long)} = <b>${html(half.area)}</b>`)} squares. Half of one times half of the other is a quarter of both together. So the rule takes a quarter of the way across, times the way round. With the closer number it gives <b>${html(fine.area)}</b>.`,
   ];
   let art: string;

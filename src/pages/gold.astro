@@ -16,17 +16,25 @@ const m = mix(LUMPS102)!, f = unknownFineness(KNOWN105, WEIGHT105, MIX105)!, w =
 <Page theme="mill" heading="Mixing gold" title="Mixing gold · Līlāvatī" description="Melt four lumps of gold together. Guess how fine the mix is, and test it on a balance, with a problem from Bhāskara's Līlāvatī.">
   <Mill slot="scene" numbered={false} />
   <div class="problem">
-    <p>Lumps of gold weigh 10, 4, 2 and 4 māṣas. Their fineness is 13, 12, 11 and 10. Tell me quickly, merchant: melted together, how fine is the mix?</p>
+    <p>Lumps of gold weigh 10, 4, 2, and 4 māṣas (a small weight). Their fineness is 13, 12, 11, and 10 (higher means finer gold). Melted together, how fine is the mix?</p>
+    <p class="goal">Place the support where the beam will balance, then press Let go of the beam.</p>
   </div>
-  <p class="credit">A māṣa is a small weight. Higher numbers mean finer gold.</p>
 
   <Gold />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 102, retold from Colebrooke’s 1817 translation.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 102, adapted from Colebrooke (1817). <a href={link('/book/4#entry-102')}>From the book: Chapter 4, entry 102 →</a></p>
 
-  <p><strong>The rule</strong> is entry 101. Multiply each weight by its fineness, and add the products. Divide by the whole weight, and you have the fineness of the mix. After refining, divide the same sum by the weight that is left, or by the fineness reached.</p>
-  <p>Three more rules turn this round. If the fineness of one lump is hidden, multiply the fineness of the mix by the whole weight, take away the known products, and divide by the lump’s weight (104). If its weight is hidden, multiply the fineness of the mix by the weight you know, and take the difference from the known products. Divide that by the difference between the lump’s fineness and that of the mix (106). If two weights are hidden, the two differences from the mix change places, and any number may multiply them both (108).</p>
-  <p><strong>Why it works.</strong> Weight times fineness measures the gold in a lump. Melting makes no gold and loses none, so the products add up. Refining takes none away either. That is our wording. An unsigned note to 101 names the grounds of the rule, supposition and the inverse rule of three, and says that Raṅganātha and Gaṇeśa show them at large. It doesn’t repeat what they show. The 1893 edition takes the price of a māṣa as proportional to its fineness, and calls the reason obvious.</p>
-  <p><strong>Why it balances.</strong> The beam is our picture. A weight turns a beam by its size times its distance from the support. On this beam, that distance is how much finer or less fine a lump is than the mix. So the beam is level when what is over on one side makes up for what is missing on the other. It tips all the way, however small the difference is. The two sums, not the slope, show how near you were. We take the beam itself to weigh nothing.</p>
+  <h2>Bhāskara’s rule (entry 101)</h2>
+  <ol class="rule-steps">
+    <li>Multiply each lump’s weight by its fineness, and add the products.</li>
+    <li>Divide by the total weight to get the fineness of the mix.</li>
+    <li>After refining, divide that same sum by the remaining weight (or new fineness) to find the other value.</li>
+  </ol>
+  <p>Three reverse rules handle hidden values. Subtract known products to find one hidden fineness (104), or divide the shortfall by the fineness gap for one hidden weight (106). For two hidden weights, swap the two gaps from the mix (108).</p>
+
+  <h2>Why it works</h2>
+  <p>Weight times fineness measures the pure gold in each lump. Melting neither creates nor loses gold, so the products add up — and refining keeps the same gold in less weight.</p>
+  <p><strong>Why it balances.</strong> On the beam, each lump’s distance from the support is how far its fineness lies from the mix. The beam balances when extra fineness on the right matches the deficit on the left (treating the beam as weightless).</p>
+  <p class="credit">Total-gold wording and balance picture are ours; commentator and 1893 notes are in Sources.</p>
 
   <details>
     <summary>The solution in words</summary>
@@ -45,7 +53,7 @@ const m = mix(LUMPS102)!, f = unknownFineness(KNOWN105, WEIGHT105, MIX105)!, w =
   <Source entries={[101, 102, 104, 105, 106, 107, 108, 109]}>
     <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 101 to 109, pages 46 to 48. Entries 102 and 103 are one paragraph there: the mix, and then the two questions about refining.</p>
     <p>Fineness is also called “touch” there. Note 3 to 101 explains it as the colour of gold on the touchstone. The highest number in these entries is 16. The text doesn’t call it pure, so we don’t either.</p>
-    <p>Note 2 to 104 is Raṅganātha’s. It says that this rule is the converse of the one before, so its principle is obvious. Note 2 to 108 is Sūryadāsa’s, and says the rule again in other words. No reason is given for 106 and 108 there. The 1893 edition (pages 58 to 61) leaves out note 5 to 101 and Sūryadāsa’s note. It adds algebra in square brackets after 105, 107 and 109. In 109 it also leaves out the words about multiplying by the chosen number.</p>
+    <p>An unsigned note to 101 names supposition and the inverse rule of three as the grounds of the rule, noting that Raṅganātha and Gaṇeśa show them at large without repeating their steps. Note 2 to 104 is Raṅganātha’s; it calls the rule the converse of 101. Note 2 to 108 is Sūryadāsa’s and restates the rule. No reason is given for 106 and 108 there. The 1893 edition (pages 58 to 61) takes price proportional to fineness, leaves out note 5 to 101 and Sūryadāsa’s note, adds algebra in square brackets after 105, 107 and 109, and omits the arbitrary multiplier in 109.</p>
     <p>Note 1 to 101 says that Brahmagupta doesn’t treat this topic, but that his commentator does. That remark is on page 289 of the same volume, signed “Ch.”, for Chaturveda. He quotes a stanza with the same rule, and works it for 5, 6 and 7 suvarṇas of touch 12, 13 and 14. He gives no reason, and there is no balance.</p>
     <p>Gold also stands in entry 75, as a case for the inverse rule of three, with an example in 77. See <a href={link('/rule-of-three')}>the rule of three</a>.</p>
     <p>The beam, its props, the bars, the areas and the colours are ours. So are the numbers marked “our numbers”.</p>

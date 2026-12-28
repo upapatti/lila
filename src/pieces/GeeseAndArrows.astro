@@ -8,7 +8,7 @@ import { FIGURE, HIGH, WIDE, drawing, problems, size } from './geese-and-arrows.
 const first = problems[0]!;
 const beesWants = problems.find((p) => p.entry === 68)!.wants!;
 ---
-<section class="piece" id="geese" aria-label="Guess the size of the flock">
+<section class="piece split" id="geese" aria-label="Guess the size of the flock">
   <svg width="0" height="0" class="shapes" aria-hidden="true">
     <GooseSymbols />
     <symbol id="fly" viewBox="0 0 20 20">
@@ -29,9 +29,9 @@ const beesWants = problems.find((p) => p.entry === 68)!.wants!;
       </g>
     </symbol>
   </svg>
-  <p class="story" data-story hidden></p>
-  <p class="ask" data-goal>{first.goal}</p>
+  <p class="ask split-top" data-goal>{first.goal}</p>
   <svg class="scene" viewBox={`0 0 ${WIDE} ${HIGH}`} data-art aria-hidden="true" set:html={drawing(first, first.start)} />
+  <p class="sr" data-spoken></p>
   <div class="controls">
     <Slider id="geese-rows" min={first.low} max={first.high} value={first.start} less="Make the square one row smaller" more="Make the square one row bigger"><span data-whole>{first.whole}</span>: <output data-size>{size(first, first.start)}</output></Slider>
     <Verdict />
@@ -39,68 +39,69 @@ const beesWants = problems.find((p) => p.entry === 68)!.wants!;
       <legend>Bees left at the lotus:</legend>
       {beesWants.map((k) => <label><input type="radio" name="geese-bees-left" value={k} checked={k === beesWants[0]} />{k}</label>)}
     </fieldset>
-    <div>
+    <Reveal panel="geese-how" nudge="Try adjusting the square to match the target first." />
+    <details class="puzzle-edit">
+      <summary>More problems (6 in all)</summary>
       <p class="ask" id="geese-other">Bhāskara’s six problems of this kind</p>
       <div class="choices" role="group" aria-labelledby="geese-other">
         {problems.map((p, i) => <button type="button" data-choice={i} aria-pressed={i === 0 ? 'true' : 'false'}>{p.button}</button>)}
       </div>
-    </div>
-    <Reveal panel="geese-how" nudge />
+    </details>
   </div>
   <div class="how" id="geese-how" hidden>
     <svg viewBox={`0 0 ${FIGURE.w} ${FIGURE.h}`} data-method aria-hidden="true"></svg>
-    <StepThrough room="10.5rem" counted />
+    <StepThrough room="7.5rem" counted />
   </div>
 </section>
 
 <style is:global>
   #geese .shapes { position: absolute; width: 0; height: 0; }
   #geese .ask { margin: 0 0 0.5rem; font-weight: 600; }
-  #geese .story { margin: 0 0 0.5rem; }
-  #geese svg.scene { width: min(calc(100% + 2rem), 36rem); margin-inline: max(-1rem, calc((100% - 36rem) / 2)); }
   #geese .guess output { font-size: 1.15rem; }
   #geese .verdict { min-height: 4.6rem; }
-  #geese .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
-  #geese .choices button { padding: 0.3rem 0.4rem; font-size: 0.95rem; line-height: 1.25; }
+  #geese .choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+  #geese .choices button { padding: 0.3rem 0.4rem; font-size: 0.9rem; line-height: 1.25; }
   #geese .choices [aria-pressed='true'] { background: var(--good); border-width: 2px; }
-  @media (max-width: 28rem) { #geese .choices { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 36rem) { #geese .verdict { min-height: 7.5rem; } }
-  #geese .how { max-width: 30rem; margin: 1rem auto 0; }
+  #geese .how { max-width: 30rem; margin: 1rem auto 0; width: 100%; }
 </style>
 
 <script>
   import { reveal, slider, stepThrough, verdict } from './controls/controls.ts';
-  import { drawing, goalText, guess, method, problems, size, spoken } from './geese-and-arrows.ts';
+  import { drawing, goalText, guess, method, problems, size, spoken, spokenScene } from './geese-and-arrows.ts';
 
   const root = document.querySelector<HTMLElement>('#geese')!;
   const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
   const say = verdict(root), panel = $<HTMLElement>('#geese-how'), choices = [...root.querySelectorAll<HTMLButtonElement>('[data-choice]')];
   const beesLeft = $<HTMLFieldSetElement>('[data-bees-left]'), radios = [...root.querySelectorAll<HTMLInputElement>('input[name=geese-bees-left]')];
-  let p = problems[0]!, how = method(p);
+  const storyBox = document.querySelector<HTMLElement>('[data-problem-story]');
+  let p = problems[0]!, how = method(p), touched = false;
 
   const want = () => Number(radios.find((r) => r.checked)?.value ?? 2);
 
   function update() {
     const at = rows.input.valueAsNumber, w = want();
     $('[data-art]').innerHTML = drawing(p, at, w);
+    $('[data-spoken]').textContent = spokenScene(p, at, w);
     $('[data-size]').textContent = size(p, at);
     rows.input.setAttribute('aria-valuetext', spoken(p, at));
-    say(guess(p, at, w));
+    say(guess(p, at, w, !touched));
   }
-  const rows = slider(root, 'geese-rows', update);
+  const rows = slider(root, 'geese-rows', () => { touched = true; update(); });
   const steps = stepThrough(root, (at) => { $('[data-method]').innerHTML = how[at]!.art; return how[at]!.caption; });
   reveal(root);
 
   function choose(i: number) {
     p = problems[i]!;
+    touched = false;
     if (p.halfSwarm) radios[0]!.checked = true;
     const w = want();
     how = method(p, w);
     [rows.input.min, rows.input.max] = [String(p.low), String(p.high)];
     rows.input.valueAsNumber = p.start;
+    rows.sync();
     beesLeft.hidden = !p.halfSwarm;
-    $('[data-story]').textContent = p.story;
-    $<HTMLElement>('[data-story]').hidden = !p.story;
+    if (storyBox) storyBox.textContent = p.story;
     $('[data-goal]').textContent = goalText(p, w);
     $('[data-whole]').textContent = p.whole;
     choices.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
@@ -111,6 +112,7 @@ const beesWants = problems.find((p) => p.entry === 68)!.wants!;
   }
   radios.forEach((r) => r.addEventListener('change', () => {
     const w = want();
+    touched = true;
     how = method(p, w);
     $('[data-goal]').textContent = goalText(p, w);
     steps.refresh();
@@ -119,8 +121,9 @@ const beesWants = problems.find((p) => p.entry === 68)!.wants!;
   choices.forEach((b, i) => b.addEventListener('click', () => {
     if (b.getAttribute('aria-pressed') === 'true') return;
     choose(i);
-    // The new question is at the top of the piece, which may be out of sight on a phone.
-    if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    // Keep the updated problem statement visible after switching puzzles on a phone.
+    const anchor = storyBox?.closest('.problem') ?? root;
+    if (anchor.getBoundingClientRect().top < 0) anchor.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }));
   choose(0);
 </script>

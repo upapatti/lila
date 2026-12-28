@@ -1,7 +1,7 @@
 /** Heaps of grain, entries 233 to 237: pour a heap out to a rope, then make up the heaps that lean on walls. Drawings and words. */
 import { type Num, mul, toNumber } from '../maths/fraction.ts';
 import { GRAINS, type Grain, PART, type Place, heap, leaning, nearestRound, reason } from '../maths/grain.ts';
-import { html as stacked, text } from './show.ts';
+import { html as stacked, spoken, text } from './show.ts';
 
 type Point = readonly [number, number];
 
@@ -39,43 +39,55 @@ export const NAMES: Record<Lean, string> = { wall: 'Wall', inner: 'Inner corner'
 export const choices = [...LEANS.map((p) => `${NAMES[p]}, ${text(edgeOf(BOOK.round, p))}`), 'All the same'] as const;
 export const SAME = LEANS.length;
 
-export interface Said { right: boolean; words: string }
+export interface Said { right: boolean; state?: 'idle' | 'wrong' | 'right'; words: string }
 const book = heap(BOOK.round, BOOK.grain);
+
+/** Live screen-reader summary of the grain scene. */
+export function sceneSpoken(stage: 'open' | 'lean', round: number, grain: Grain, lies: number | null, known: boolean, whole: Record<Lean, number>, leanDone: boolean): string {
+  if (stage === 'open') {
+    const h = heap(round, grain);
+    if (known) return `Open heap of ${grain} grain, ${round} cubits around, ${spoken(h.height)} cubits high, holding ${spoken(h.content)} solid cubits.`;
+    return lies === null ? `Empty floor with a rope ${round} cubits around.` : `Poured ${Math.round(lies)} solid cubits inside a ${round}-cubit rope.`;
+  }
+  return leanDone
+    ? 'Three leaning heaps from one 60-cubit heap: wall 300, inner corner 150, outer corner 450 solid cubits.'
+    : `Three leaning heaps with curved edges 30, 15, and 45 cubits (${LEANS.filter((p) => whole[p] === 1).length} completed).`;
+}
 
 /** Before a pour. `last` is what was poured before. */
 export function ready(last: number | null): string {
-  if (last === null) return 'The small box is one solid cubit. How many of those would the heap hold?';
-  return `You poured ${last}, and that was too ${last < toNumber(book.content) ? 'little' : 'much'}. Pour the new guess.`;
+  if (last === null) return 'The small box is 1 solid cubit. Pick a volume and press Pour it out.';
+  return `Last pour (${last}) was too ${last < toNumber(book.content) ? 'little' : 'much'}. Press Pour it out to test your new guess.`;
 }
-export const pouring = 'The grain is pouring out.', filling = 'The missing part is filling in.';
+export const pouring = 'Pouring out the grain…', filling = 'Filling in the missing part…';
 /** After a pour. */
 export function poured(amount: number): Said {
   const real = toNumber(book.content);
-  if (amount === real) return { right: true, words: `Yes, <b>${html(book.content)}</b> solid cubits. A heap of coarse grain settles about a tenth as high as it is round, here ${html(book.height)} cubits. So the way round is all you need to measure.` };
+  if (amount === real) return { right: true, state: 'right', words: `✓ Solved! <b>${html(book.content)}</b> solid cubits (${html(book.height)} cubits high). Open Show the method or try leaning heaps next.` };
   const near = nearestRound(amount, BOOK.grain);
-  return { right: false, words: amount < real ? `No. ${amount} solid cubits make a heap only about ${near} cubits round. The edge stops short of the rope. Pour more.` : `No. ${amount} solid cubits make a heap about ${near} cubits round. It buries the rope. Pour less.` };
+  return { right: false, state: 'wrong', words: amount < real ? `Too little: ${amount} solid cubits reach only about ${near} cubits around. Pour more.` : `Too much: ${amount} solid cubits reach about ${near} cubits around, burying the rope. Pour less.` };
 }
 
 const MADE: Record<Lean, string> = {
-  wall: 'The wall takes away half. 30 and another 30 make a whole heap 60 cubits round.',
-  inner: 'The corner leaves only a quarter. Four times 15 makes a whole heap 60 cubits round.',
-  outer: 'The corner takes away only a quarter. 45 and another 15 make a whole heap 60 cubits round.',
+  wall: 'Against a wall is half a heap: 30 × 2 = 60 cubits around.',
+  inner: 'An inner corner is a quarter heap: 15 × 4 = 60 cubits around.',
+  outer: 'An outer corner is three quarters: 45 + 15 = 60 cubits around.',
 };
 /** What is said before a choice, and after one. `tried` holds the heaps already made whole. */
-export const waiting = 'Bhāskara has three more heaps: against a wall, in an inner corner and round an outer corner. How much is in each? Choose one to see what is missing from it.';
+export const waiting = 'Each heap leans against a wall or corner. Choose which would make the largest full heap.';
 export function chosen(choice: number, tried: readonly Lean[]): Said {
   if (choice === SAME) {
     const [w, i, o] = LEANS.map((p) => html(leaning(edgeOf(BOOK.round, p), p, BOOK.grain).content));
-    return { right: true, words: `Yes. Each is a part of the same heap, 60 cubits round, which holds ${html(book.content)} solid cubits. So half of it is <b>${w}</b>, a quarter <b>${i}</b> and three quarters <b>${o}</b>.` };
+    return { right: true, state: 'right', words: `✓ Right! All three come from the same 60-cubit heap (${html(book.content)}): half is <b>${w}</b>, a quarter <b>${i}</b>, three quarters <b>${o}</b>.` };
   }
   const left = LEANS.filter((p) => !tried.includes(p));
-  return { right: false, words: `${MADE[LEANS[choice]!]} ${left.length ? 'Is that more than the others? Choose again.' : 'So do the other two. Choose again.'}` };
+  return { right: false, state: 'wrong', words: `${MADE[LEANS[choice]!]} ${left.length ? 'Is that larger than the others? Choose again.' : 'All three complete to 60. Choose again.'}` };
 }
 
 /** With the numbers known: what the open heap holds after a change. */
 export function changed(round: number, grain: Grain): Said {
   const h = heap(round, grain), g = GRAIN_WORDS[grain];
-  return { right: true, words: `A heap of ${g.such}, is ${g.part} as high as it is round: ${html(h.height)} cubits. It holds <b>${html(h.content)}</b> solid cubits.` };
+  return { right: true, state: 'right', words: `A heap of ${g.such} is ${g.part} as high as its base (${html(h.height)} cubits) and holds <b>${html(h.content)}</b> solid cubits.` };
 }
 
 // Drawing
@@ -200,7 +212,7 @@ export function openMethod(step: number): { art: string; caption: string } {
         const v: View = { x, y: 106, unit: 10.5, away: 0.36, up: 0.92 }, size = sizeOf(round, 'coarse');
         return cone(size, 0, 360, v) + path(arc(180, 360, size.far, v), `stroke="${ROPE}" stroke-width="3" stroke-linecap="round"`) + label(x, v.y - size.high * v.up * v.unit - 8, `${text(heap(round, 'coarse').height)} cubits high`, 'middle', 16) + label(x, 170, `${round} cubits round`, 'middle', 16);
       }).join(''),
-      caption: `<b>The height.</b> Poured grain slides until it rests, and the same grain rests at about the same slope each time. So a heap twice as far round is twice as high. For coarse grain the height is a tenth of the way round: ${sum(`60 ÷ 10 = <b>${html(book.height)}</b>`)} cubits.`,
+      caption: `<b>Find the height.</b> Coarse grain always settles at the same slope, so height is 1/10 of the base: ${sum(`60 ÷ 10 = <b>${html(book.height)}</b>`)} cubits.`,
     };
   }
   if (step === 1) {
@@ -209,7 +221,7 @@ export function openMethod(step: number): { art: string; caption: string } {
       art: `<circle cx="${x}" cy="${y}" r="${r}" fill="#ecbb4e" stroke="${ROPE}" stroke-width="4"/>` + shape([[x, y], [x + r, y], [x + r, y - r], [x, y - r]], `fill="${PALE}" fill-opacity=".55" stroke="${INK}" stroke-width="1.6" stroke-dasharray="4 3"`)
         + line([x, y], [x + r, y], `stroke="${INK}" stroke-width="2.6"`) + `<circle cx="${x}" cy="${y}" r="3" fill="${INK}"/>` + label(x + r / 2, y + 19, text(book.sixth), 'middle', 16) + label(x, 170, `floor: ${text(why.floor)}`, 'middle', 16)
         + label(156, y + 7, '=', 'middle', 22) + squares.map((s) => `<rect x="${s}" y="${y - side / 2}" width="${side}" height="${side}" fill="#ecbb4e" stroke="${INK}" stroke-width="1.6"/>` + label(s + side / 2, y + 6, text(book.square), 'middle', 16)).join('') + label(277, 170, 'three squares, 10 by 10', 'middle', 16),
-      caption: `<b>The floor.</b> The rule takes the way round as three times the way across. So 60 round is ${html(why.across)} across, and a sixth of 60 is <b>${html(book.sixth)}</b>, half the way across. The area is a quarter of the way across times the way round: ${sum(`5 × 60 = ${html(why.floor)}`)} square cubits. That is three squares of 10 by 10.`,
+      caption: `<b>Find the floor area.</b> Taking circumference ≈ 3 × diameter gives radius ${html(book.sixth)} (one sixth of 60). Floor area ≈ 3 squares of 10 × 10 (${html(why.floor)}).`,
     };
   }
   const v: View = { x: 86, y: 104, unit: 6.4, away: 0.36, up: 0.92 }, size = sizeOf(60, 'coarse'), up = size.high * v.up * v.unit, wide = size.far * v.unit, lift = (points: Point[]) => points.map(([a, b]) => [a, b - up] as const);
@@ -219,7 +231,7 @@ export function openMethod(step: number): { art: string; caption: string } {
       + [-1, 1].map((k) => line([v.x + k * wide, v.y], [v.x + k * wide, v.y - up], `stroke="${DASH}" stroke-width="1.6" stroke-dasharray="4 3"`)).join('')
       + label(v.x, 168, 'a third of the stack', 'middle', 15) + label(166, 104, '=', 'middle', 22)
       + [309, 246].map((x) => block(x, 122, 62, up, empty)).join('') + block(183, 122, 62, up, gold) + label(285, 168, `10 × 10 × 6 = ${text(book.content)}`, 'middle', 16),
-    caption: `<b>What it holds.</b> A straight stack on that floor, 6 high, would fill three blocks of 10 by 10 by 6. A heap comes to a point, so it holds a third of the stack: one block. That is the whole rule, a sixth of the way round, squared, times the height: ${sum(`10 × 10 × 6 = <b>${html(book.content)}</b>`)} solid cubits.`,
+    caption: `<b>Take one third.</b> A cone holds 1/3 of the full cylinder (3 blocks), leaving 1 block: ${sum(`10 × 10 × 6 = <b>${html(book.content)}</b>`)} solid cubits.`,
   };
 }
 
@@ -239,16 +251,16 @@ export function leanMethod(step: number): { art: string; caption: string } {
   const parts = LEANS.map((p) => ({ place: p, edge: edgeOf(BOOK.round, p), ...leaning(edgeOf(BOOK.round, p), p, BOOK.grain) })), of = (p: Lean) => parts.find((x) => x.place === p)!;
   if (step === 0) return {
     art: fromAbove((p) => `${text(of(p).edge)} × ${text(of(p).multiplier)} = ${text(of(p).whole.round)}`),
-    caption: `<b>Make each heap whole.</b> Seen from above, the walls leave half a circle, a quarter and three quarters. The measured edge is the same part of a whole ring. So ${sum('30 × 2')}, ${sum('15 × 4')} and ${sum(`45 × ${html(of('outer').multiplier)}`)} all give a ring of <b>${html(of('wall').whole.round)}</b> cubits.`,
+    caption: `<b>Complete each ring.</b> Walls leave 1/2, 1/4, and 3/4 of a circle. Scaling up (${sum('30 × 2')}, ${sum('15 × 4')}, ${sum(`45 × ${html(of('outer').multiplier)}`)}) gives <b>${html(of('wall').whole.round)}</b> cubits.`,
   };
   if (step === 1) return {
     art: fromAbove((p) => `${text(of(p).whole.content)} ÷ ${text(of(p).multiplier)} = ${text(of(p).content)}`),
-    caption: `<b>Take the same part back.</b> The whole heap is the open one again: 60 cubits round, 6 high, holding ${html(book.content)} solid cubits. What was multiplied to make it whole is now divided out again. That leaves ${sum(`<b>${html(of('wall').content)}</b>, <b>${html(of('inner').content)}</b>`)} and ${sum(`<b>${html(of('outer').content)}</b>`)}.`,
+    caption: `<b>Divide back out.</b> The full 60-cubit heap holds ${html(book.content)}. Dividing by 2, 4, and ${html(of('outer').multiplier)} gives ${sum(`<b>${html(of('wall').content)}</b>, <b>${html(of('inner').content)}</b>`)}, and ${sum(`<b>${html(of('outer').content)}</b>`)}.`,
   };
   const alone = heap(30, 'coarse'), leans = of('wall'), v = (x: number): View => ({ x, y: 84, unit: 8, away: 0.6, up: 0.8 });
   return {
     art: cone(sizeOf(30, 'coarse'), 0, 360, v(84)) + rope(0, 360, 30 / (2 * Math.PI), v(84)) + leaningHeap('wall', 0, v(272))
       + [[84, alone.content], [272, leans.content]].map(([x, holds]) => label(x as number, 151, '30 cubits round', 'middle', 15) + label(x as number, 171, `${text(holds!)} solid cubits`, 'middle', 15)).join(''),
-    caption: `<b>Why not use 30 as it is?</b> The rule is for a whole ring. In the open, 30 round makes a much smaller heap: a sixth is ${html(alone.sixth)} and a tenth is ${html(alone.height)}, so it holds ${sum(`${html(alone.sixth)} × ${html(alone.sixth)} × ${html(alone.height)} = ${html(alone.content)}`)}. Against the wall the same 30 is half of a bigger heap, and it holds ${sum(`<b>${html(leans.content)}</b>`)} solid cubits, four times as much.`,
+    caption: `<b>Why not plug in 30?</b> In the open, 30 around holds only ${sum(`${html(alone.sixth)} × ${html(alone.sixth)} × ${html(alone.height)} = ${html(alone.content)}`)}. Against a wall, 30 is half of a 60-cubit heap: <b>${html(leans.content)}</b> (4× larger).`,
   };
 }

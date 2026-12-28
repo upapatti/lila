@@ -3,8 +3,8 @@ import { add, equal, frac } from '../maths/fraction.ts';
 import { corners, outside, words } from './drawn.ts';
 import {
   BIN, FIGURE, FIRST, LARGE, LEFT, LOAN_SLIDER, LOAN_WRONG, MOST, NEW, OLD, PROFIT93, PURSE, S, SHARES_SLIDER, SHOP, SMALL, STEPS, TRAPS, WIDE, X,
-  answer, bin, bought, buy, guess, heapsAt, loanAsk, loanLentAt, loanOutput, loanScene, loanSpoken, loanSteps, loanVerdict,
-  measureAt, method, picks, sharesAsk, sharesIsFair, sharesOutput, sharesRates, sharesScene, sharesSplit, sharesSpoken, sharesSteps, sharesSummary, sharesTotals, sharesVerdict, shop, trapTabs, turned,
+  answer, bin, bought, boughtSpoken, buy, grainSpoken, guess, heapsAt, loanAsk, loanLentAt, loanOutput, loanScene, loanSpoken, loanSteps, loanVerdict,
+  measureAt, method, picks, saffronSpoken, sharesAsk, sharesIsFair, sharesOutput, sharesRates, sharesScene, sharesSplit, sharesSpoken, sharesSteps, sharesSummary, sharesTotals, sharesVerdict, shop, trapTabs, turned,
 } from './rule-of-three.ts';
 
 const heaps = Array.from({ length: MOST }, (_, i) => i + 1), sizes = Array.from({ length: LARGE - SMALL + 1 }, (_, i) => SMALL + i);
@@ -12,14 +12,17 @@ const heaps = Array.from({ length: MOST }, (_, i) => i + 1), sizes = Array.from(
 describe('the saffron', () => {
   it('shows the price in 71, and is right only when all the money is spent', () => {
     expect(bought(1)).toBe('2¹⁄₂ palas in 1 heap');
-    expect(words(guess(1).words)).toBe('2 1/2 palas cost  3/7 of a nishka. You still have 8 4/7 to spend.');
+    expect(boughtSpoken(1)).toBe('2 and 1/2 palas in 1 heap');
+    expect(saffronSpoken(1)).not.toMatch(/[⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉⁄]/);
+    expect(words(guess(1).words)).toBe('2 1/2 palas cost  3/7 of a nishka. You still have 8 4/7 to spend—buy more saffron.');
+    expect(guess(FIRST, true).state).toBe('idle');
     const right = heaps.filter((h) => guess(h).right);
     expect(right).toEqual([21]);
     expect(equal(buy(21).cost, PURSE)).toBe(true);
     expect(FIRST).not.toBe(21);
-    expect(words(guess(21).words)).toBe('That’s it. 52 1/2 palas cost 9 nishkas. That is 21 heaps: 21 times  3/7 of a nishka, and 21 times 2 1/2 palas.');
+    expect(words(guess(21).words)).toBe('✓ Solved! 52 1/2 palas cost 9 nishkas (21 heaps). Open Show the working below.');
     expect(bought(21)).toBe('52¹⁄₂ palas in 21 heaps');
-    expect(words(guess(22).words)).toContain('That is  3/7 more than you have.');
+    expect(words(guess(22).words)).toContain('3/7 over budget');
     expect(words(guess(7).words)).toContain('17 1/2 palas cost 3 nishkas.');
   });
   it('draws inside its box, and the handle goes back to its own amount', () => {
@@ -38,8 +41,8 @@ describe('the saffron', () => {
     const [, times, divide, check] = all.map((step) => words(step.caption));
     expect(times).toContain('2 1/2 × 9 = 22 1/2');
     expect(divide).toContain('22 1/2 ÷  3/7 = 52 1/2 palas');
-    expect(check).toContain('21 times');
-    expect(check).toContain('52 palas and 2 karshas, as the book says');
+    expect(check).toContain('21 heaps');
+    expect(check).toContain('52 palas, 2 karshas');
   });
 });
 
@@ -49,10 +52,11 @@ describe('the grain', () => {
     for (const { key } of picks) {
       expect(answer(key, OLD, false).right).toBe(false);
       expect(answer(key, NEW, true).right).toBe(key === 'more');
-      expect(words(answer(key, NEW, true).words)).toContain('fills 140 times. Each one holds less, so the same grain fills more of them: 5 × 140 = 700 āḍhakas, and 7 × 100 = 700 too.');
+      expect(words(answer(key, NEW, true).words)).toContain('fills 140 times (5 × 140 = 700 āḍhakas, matching 7 × 100 = 700).');
       expect(words(answer(key, 10, true).words)).toContain('10 × 70 = 700');
     }
-    expect(words(answer('more', 6, false).words)).toContain('fills 116 2/3 times. Now move the wall to 5.');
+    expect(words(answer('more', 6, false).words)).toContain('fills 116 2/3 times. Keep moving the wall to 5.');
+    expect(grainSpoken(6)).not.toMatch(/[⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉⁄]/);
   });
   it('draws the same area at every width, inside its box', () => {
     const area = (size: number) => [...bin(size).art.matchAll(/width="([\d.]+)" height="([\d.]+)" fill="#(?:e3b95c|f0d28a)"/g)].reduce((t, m) => t + Number(m[1]) * Number(m[2]), 0);
@@ -87,20 +91,21 @@ describe('two trade traps (entries 89 and 93)', () => {
     expect(equal(loanLentAt(LOAN_SLIDER.first), LOAN_WRONG)).toBe(true);
     expect(loanOutput(LOAN_SLIDER.first)).toBe('400 coins');
 
-    const first = loanVerdict(LOAN_SLIDER.first);
+    const first = loanVerdict(LOAN_SLIDER.first, true);
     expect(first.right).toBe(false);
-    expect(words(first.words)).toContain('Taking 60 in the hundred off 1000 leaves 400');
-    expect(words(first.words)).toContain('400 earns only 240, so only 640 comes back — 360 short.');
+    expect(first.state).toBe('idle');
+    expect(words(first.words)).toContain('Subtracting 60% of 1000 gives 400');
+    expect(words(first.words)).toContain('400, which earns only 240—returning 640 (360 short)');
 
     const rightStops = loanStops.filter((s) => loanVerdict(s).right);
     expect(rightStops).toEqual([25]);
     expect(equal(loanLentAt(25), 625)).toBe(true);
-    expect(words(loanVerdict(25).words)).toContain('625 earns 375, which makes 1000.');
+    expect(words(loanVerdict(25).words)).toContain('625 earns 375, returning 1000');
     expect(words(loanVerdict(25).words)).toContain('1000 ÷  8/5 = 625');
 
-    expect(words(loanVerdict(40).words)).toContain('A loan of 1000 earns 600 in a year, so 1600 would come back.');
-    expect(words(loanVerdict(20).words)).toContain('Too little. 500 earns 300');
-    expect(words(loanVerdict(30).words)).toContain('Too much. 750 earns 450');
+    expect(words(loanVerdict(40).words)).toContain('lending 1000 earns 600, returning 1600');
+    expect(words(loanVerdict(20).words)).toContain('Too low: 500 earns 300');
+    expect(words(loanVerdict(30).words)).toContain('Too high: 750 earns 450');
   });
 
   it('entry 89 loan: draws inside its box at every stop, with spoken text and both methods', () => {
@@ -122,9 +127,10 @@ describe('two trade traps (entries 89 and 93)', () => {
     expect(sharesOutput(SHARES_SLIDER.first)).toBe('32 coins');
     expect(sharesSummary(SHARES_SLIDER.first)).toBe('Gains: 32, 32, 32 · Shares: 83, 100, 117');
 
-    const opening = sharesVerdict(SHARES_SLIDER.first);
+    const opening = sharesVerdict(SHARES_SLIDER.first, true);
     expect(opening.right).toBe(false);
-    expect(words(opening.words)).toContain('Everyone gains 32');
+    expect(opening.state).toBe('idle');
+    expect(words(opening.words)).toContain('Equal gains (32 each)');
     expect(words(opening.words)).toContain('32/51');
     expect(words(opening.words)).toContain('32/85');
 
@@ -138,8 +144,8 @@ describe('two trade traps (entries 89 and 93)', () => {
     expect(words(sharesVerdict(12).words)).toContain('75, 100 and 125');
 
     // Past fair shares, the third trader's coin earns more than the first's.
-    expect(words(sharesVerdict(10).words)).toContain('Not level yet: a coin of the third trader earns  44/85');
-    expect(words(sharesVerdict(10).words)).toContain('first earns  20/51');
+    expect(words(sharesVerdict(10).words)).toContain('Not level yet: trader 3 earns  44/85 per coin');
+    expect(words(sharesVerdict(10).words)).toContain('20/51 for trader 1');
   });
 
   it('entry 93 fair shares: keeps total profit 96, draws inside its box at every stop, and explains both book ways', () => {

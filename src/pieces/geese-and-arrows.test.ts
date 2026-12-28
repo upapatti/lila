@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { corners, outside, words } from './drawn.ts';
-import { FIGURE, HIGH, WIDE, drawing, goalText, guess, method, over, problems, size, spoken } from './geese-and-arrows.ts';
+import { FIGURE, HIGH, WIDE, drawing, goalText, guess, method, over, problems, size, spoken, spokenScene } from './geese-and-arrows.ts';
 
 const settings = problems.flatMap((p) => Array.from({ length: p.high - p.low + 1 }, (_, i) => [p, p.low + i] as const));
 const of = (entry: number) => problems.find((p) => p.entry === entry)!;
@@ -25,7 +25,7 @@ describe('the guess', () => {
   });
   it('entry 64: says what happens to the geese', () => {
     expect(said(64, 6)).toBe('Too many geese. 21 walk ashore, and 15 stay in the water, not 2.');
-    expect(said(64, 4)).toBe('That’s it: 16 geese. 14 walk ashore, and exactly 2 stay in the water.');
+    expect(said(64, 4)).toBe('✓ Solved! 16 geese. 14 walk ashore, and exactly 2 stay in the water.');
     expect(said(64, 2)).toBe('Too few geese. 4 geese are not enough, because 7 should go.');
     expect(said(64, 5)).toContain('And no goose can be cut up');
   });
@@ -38,17 +38,17 @@ describe('the guess', () => {
       expect(right).toEqual([expected]);
       expect(goalText(p, want)).toContain(`only ${want} bees are left at the lotus`);
     }
-    expect(said(68, 6, 2)).toBe('That’s it: 72 bees. 6 and 64 go to the jasmine, and exactly 2 stay at the lotus.');
+    expect(said(68, 6, 2)).toBe('✓ Solved! 72 bees. 6 and 64 go to the jasmine, and exactly 2 stay at the lotus.');
     expect(said(68, 9, 2)).toBe('Too many bees. 9 and 144 go to the jasmine, and 9 stay at the lotus, not 2.');
     expect(said(68, 1, 2)).toContain('2 is not enough');
     expect(said(68, 2, 2)).toContain('And no bee can be cut up');
   });
   it('the others', () => {
-    expect(said(66, 12)).toBe('That’s it: 144 geese. 120 leave for the lake and 18 go to the forest, and exactly 6 stay in the water.');
-    expect(said(67, 10)).toBe('That’s it: 100 arrows. 50 stop arrows and 40 kill the horses, and exactly 10 are left.');
+    expect(said(66, 12)).toBe('✓ Solved! 144 geese. 120 leave for the lake and 18 go to the forest, and exactly 6 stay in the water.');
+    expect(said(67, 10)).toBe('✓ Solved! 100 arrows. 50 stop arrows and 40 stop the horses, and exactly 10 are left.');
     expect(said(67, 8)).toContain('none are left, not 10');
-    expect(said(65, 31)).toBe('That’s it. 961 + 279 = 1240. The number is 961.');
-    expect(said(69, 24)).toBe('That’s it. 576 + 192 + 432 = 1200. The number is 576.');
+    expect(said(65, 31)).toBe('✓ Solved! 961 + 279 = 1240. The number is 961.');
+    expect(said(69, 24)).toBe('✓ Solved! 576 + 192 + 432 = 1200. The number is 576.');
     expect(said(69, 27)).toBe('Too many tiles. 729 + 243 + 486 = 1458, not 1200.');
   });
   it('gives no answer away before it is found', () => {
@@ -140,5 +140,8 @@ describe('the method', () => {
     for (const x of ['1240 +  81/4 =  5041/4', '71/2 −  9/2 = 31', '31 × 31 = 961']) expect(a).toContain(x);
     for (const x of ['4/3', '27/2 strips make 900', '24 × 24 = 576']) expect(b).toContain(x);
   });
-  it('writes top-heavy fractions as the book does', () => expect([over(2), over({ n: 81n, d: 16n })]).toEqual(['2', '81/16']));
+  it('writes top-heavy fractions as the book does, and speaks scenes without Unicode fractions', () => {
+    expect([over(2), over({ n: 81n, d: 16n })]).toEqual(['2', '81/16']);
+    for (const [p, r] of settings) expect(spokenScene(p, r)).not.toMatch(/[⁰-₉¹²³⁄½⅓⅔¼¾]/);
+  });
 });

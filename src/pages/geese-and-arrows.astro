@@ -21,14 +21,24 @@ const wrong = supposition(2, 162, (x) => swarm68(sqrt(div(x, 2))!).left);
 <Page theme="lake" heading="Geese, arrows and roots" title="Geese, arrows and roots · Līlāvatī" description="Geese, arrows and bees counted by square roots, from Bhāskara's Līlāvatī. Find each whole, and see the square behind the rule.">
   <Lake slot="scene" compact />
   <div class="problem">
-    <p>A flock of geese is playing in the water. Three and a half times the square root of the flock grow tired of it and walk to the shore. One pair stays in the water. How many geese are in the flock?</p>
+    <p data-problem-story>A flock of geese is playing in the water. Three and a half times the square root of the flock grow tired and walk ashore. One pair stays in the water. How many geese are in the flock?</p>
+    <p class="goal">Adjust the square size until the leftover count matches the puzzle.</p>
   </div>
   <GeeseAndArrows />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 64, retold from Colebrooke’s 1817 translation.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entries 64–69, adapted from Colebrooke (1817). <a href={link('/book/3#entry-64')}>From the book: Chapter 3, entry 64 →</a></p>
 
-  <p><strong>The rule</strong> (entries 62 and 63). Halve the number of roots, square it, and add it to the number given. Take the square root. If the roots were taken away, add the half. If they were put on, subtract it. The square of the result is the answer. When a fraction of the number is taken away or put on as well, first divide both the number given and the number of roots by 1 less the fraction, or by 1 plus the fraction. When the root is of half the quantity, as with the bees of entry 68, halve the number of roots and the number given first, find half the quantity, and double it.</p>
-  <p><strong>Why it works.</strong> In a square flock, one row is the square root. So taking roots away is taking rows away. Take them as two equal strips, one from each side. The strips overlap in a corner, so what is left is a smaller square: the number given and that corner. When roots are added, the strips go on instead, and the corner has to be filled.</p>
-  <p>The commentator Raṅganātha gives this reason in words, for roots taken away. The number given is a square less some of its roots, and those roots are twice the product of the root and half the multiplier. So adding the square of the half makes a whole square again. The editor of the 1893 edition writes the same thing as algebra, for both cases. The picture with strips is ours.</p>
+  <h2>Bhāskara’s rule (entries 62–63)</h2>
+  <ol class="rule-steps">
+    <li>If a fraction of the whole is also removed (or added), divide both given numbers by 1 minus (or plus) that fraction.</li>
+    <li>Halve the root multiplier, square it, and add it to the given number.</li>
+    <li>Take the square root. Add the half if roots were removed, or subtract it if roots were added.</li>
+    <li>Square the result to get the whole. (For entry 68, halve both numbers first to find half the swarm, then double.)</li>
+  </ol>
+
+  <h2>Why it works</h2>
+  <p>Arrange the flock as a square — one row is its square root. Removing roots removes rows, which we split into two equal strips along two edges.</p>
+  <p>Because the strips overlap at the corner, the leftover square equals the given number plus that corner square. When roots are added, the strips sit outside and the same corner fills in.</p>
+  <p class="credit">Corner-square proof from Raṅganātha; the two-strip picture is ours (see Sources).</p>
 
   <details>
     <summary>All six solutions in words</summary>
@@ -57,6 +67,6 @@ const wrong = supposition(2, 162, (x) => swarm68(sqrt(div(x, 2))!).left);
     <p>Both the arrows (entry 67) and the bees (entry 68) are also in Bhāskara’s <cite>Vīja-gaṇita</cite>, entries 133 and 132, pages 212 and 211 of the same volume. The working of the arrows there puts the number of arrows as a square, adds 16 to both sides, and takes the root of each side.</p>
     <p>That Śalya was the charioteer is from a note. The forest in entry 66 is of “St’halapadminís”, and a note says it is not certain which plant that is. Another note says that wild geese leave the plains when the rains come, and gather on Lake Mānasa.</p>
     <p>For entry 68 the slider stops only at swarms whose half has a whole square root (2, 8, 18, …, 288), and the other remainders on offer (9 and 20) are ours, chosen because they give whole swarms. Following the text, both the root of half and the eight ninths go to the jasmine shrub, and the remaining pair stays at the lotus.</p>
-    <p>The flock in rows, the tiles, the strips, the night garden, the colours and the first guesses are ours. Our retellings leave out “dear girl” and “lovely woman”, and that Arjuna was angry. They shorten the lines about the lotus, and say “three and a half” for “seven times the half”.</p>
+    <p>The flock in rows, the tiles, the strips, the night garden, the colours and the first guesses are ours. Our retellings leave out “dear girl” and “lovely woman”, soften the battle imagery of entry 67 (the 1817 translation is below), shorten the lotus lines, and say “three and a half” for “seven times the half”.</p>
   </Source>
 </Page>

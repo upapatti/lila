@@ -8,14 +8,14 @@ import { HIDES, NAMES, RANGE, ROOM, SIZE, drawing, goalOf, heldOf, puzzles, sett
 
 const first = puzzles.mix[0]!, setting = settingOf(first, first.start);
 ---
-<section class="piece" id="gold" aria-label="Balance lumps of gold on a beam">
-  <p class="ask" aria-live="polite" data-goal>{goalOf(first)}</p>
+<section class="piece split" id="gold" aria-label="Balance lumps of gold on a beam">
+  <p class="ask split-top" aria-live="polite" data-goal>{goalOf(first)}</p>
   <svg class="scene" viewBox={`${SIZE.x} ${SIZE.y} ${SIZE.w} ${SIZE.h}`} aria-hidden="true">
     <g aria-hidden="true">
       <rect x="-600" width="1600" height="208" fill="#faecd6" />
       <path d="M-600 208H1000" stroke="#a87648" stroke-width="3" /><rect x="-600" y="209.5" width="1600" height="50" fill="#f0d9b8" />
       <g data-art set:html={drawing({ setting, lean: 0, held: true, told: false })} /><g data-signs set:html={signs(first, setting, false)} />
-      <DragPoint name="gold" fill="#8a3a1c" />
+      <DragPoint name="gold" fill="#8a3a1c" arrows="x" />
     </g>
   </svg>
   <p class="sr" data-spoken></p>
@@ -27,11 +27,14 @@ const first = puzzles.mix[0]!, setting = settingOf(first, first.start);
     <button type="button" class="main" data-go>Let go of the beam</button>
     <Verdict />
     <Reveal panel="gold-how" locked="Try the beam to see the method" />
-    <fieldset class="choice">
-      <legend>What is hidden?</legend>
-      {HIDES.map((h) => <label><input type="radio" name="gold-hide" value={h} checked={h === 'mix'} />{NAMES[h].words}</label>)}
-    </fieldset>
-    <div class="other"><button type="button" data-other>Other numbers</button><span class="count" aria-live="polite" data-whose></span></div>
+    <details class="puzzle-edit">
+      <summary>Change the puzzle</summary>
+      <fieldset class="choice">
+        <legend>What is hidden?</legend>
+        {HIDES.map((h) => <label><input type="radio" name="gold-hide" value={h} checked={h === 'mix'} />{NAMES[h].words}</label>)}
+      </fieldset>
+      <div class="other"><button type="button" data-other>Other numbers</button><span class="count" aria-live="polite" data-whose></span></div>
+    </details>
   </div>
   <div class="how" id="gold-how" hidden>
     <svg viewBox={`0 0 ${ROOM.w} ${ROOM.h}`} data-figure aria-hidden="true"></svg>
@@ -43,8 +46,6 @@ const first = puzzles.mix[0]!, setting = settingOf(first, first.start);
 <style is:global>
   #gold { --room: 8.6rem; }
   #gold .ask { margin: 0 0 0.6rem; font-weight: 600; min-height: 3rem; }
-  /* Without this rule the drawing would be as tall as it is wide on a desktop, and push the verdict off the screen. */
-  #gold svg.scene { margin-block: 0 0.75rem; max-height: 20rem; }
   #gold .sum { white-space: nowrap; }
   #gold .sets { display: grid; gap: 0.5rem; align-content: start; min-height: 6rem; }
   #gold .guess { gap: 0.25rem 0.75rem; }
@@ -55,8 +56,8 @@ const first = puzzles.mix[0]!, setting = settingOf(first, first.start);
   #gold .two .guess label { grid-column: auto; min-height: 2.75rem; display: block; line-height: 1.25; align-self: center; padding-top: 0.15rem; }
   #gold .two .guess output { font-size: 1rem; margin: 0; display: block; }
   #gold .verdict { min-height: 9rem; }
-  #gold .other { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-  #gold .how { max-width: 30rem; margin: 1.25rem auto 0; }
+  #gold .other { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-top: 0.5rem; }
+  #gold .how { max-width: 30rem; margin: 1.25rem auto 0; width: 100%; }
   @media (min-width: 40rem) {
     #gold { --room: 5.4rem; }
     #gold .ask { min-height: 1.5rem; }
@@ -100,7 +101,7 @@ const first = puzzles.mix[0]!, setting = settingOf(first, first.start);
   function hold() {
     cancelAnimationFrame(frame);
     held = true; told = false; lean = 0;
-    say({ right: false, words: heldOf(puzzle()) });
+    say({ right: false, state: 'idle', words: heldOf(puzzle()) });
     lead(false);
     labels();
     draw();
@@ -109,7 +110,7 @@ const first = puzzles.mix[0]!, setting = settingOf(first, first.start);
     cancelAnimationFrame(frame);
     const p = puzzle(), to = leanOf(settingOf(p, at())), from = performance.now();
     held = false; told = false;
-    if (!still.matches) say({ right: false, words: FALLING });
+    if (!still.matches) say({ right: false, state: 'idle', words: FALLING });
     const tick = (now: number) => {
       const part = still.matches ? 1 : Math.min(1, Math.max(0, now - from) / FALL);
       // It falls slowly at first and then faster, as a beam does.
@@ -137,6 +138,7 @@ const first = puzzles.mix[0]!, setting = settingOf(first, first.start);
       b.input.closest<HTMLElement>('.guess')!.hidden = i >= names.length;
       b.input.min = String(min); b.input.max = String(max);
       b.input.valueAsNumber = p.start[i] ?? min;
+      b.sync();
       $(`[data-name="${i}"]`).textContent = names[i] ?? '';
     });
     $('[data-goal]').textContent = goalOf(p);
@@ -147,8 +149,8 @@ const first = puzzles.mix[0]!, setting = settingOf(first, first.start);
   const bars = [slider(root, 'gold-first', hold), slider(root, 'gold-second', hold)];
   const point = dragPoint(root, 'gold', (x) => {
     if (hide !== 'mix' && hide !== 'fineness') return;
-    const to = placeAt(hide, x), input = bars[0]!.input;
-    if (to !== input.valueAsNumber) { input.valueAsNumber = to; hold(); }
+    const to = placeAt(hide, x), bar = bars[0]!;
+    if (to !== bar.input.valueAsNumber) { bar.input.valueAsNumber = to; bar.sync(); hold(); }
   });
   const steps = stepThrough(root, (i) => { const s = method(puzzle())[i]!; $('[data-figure]').innerHTML = s.art; return s.caption; });
   go.addEventListener('click', release);

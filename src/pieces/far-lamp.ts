@@ -3,7 +3,7 @@ import { type Num, equal, frac, sign, sub, toNumber } from '../maths/fraction.ts
 import { type Measured, farLamp, forgotten } from '../maths/far-lamp.ts';
 import { shadowOf, toCubits, toFingers } from '../maths/lamp.ts';
 import { G, STICK, type View, cubits, fingers, lampArt, rayEnd, stickArt } from './lamp.ts';
-import { html as stacked, text } from './show.ts';
+import { html as stacked, spoken as spokenNum, text } from './show.ts';
 
 type Point = readonly [number, number];
 type Anchor = 'start' | 'middle' | 'end';
@@ -107,26 +107,31 @@ export function closeUp(s: State, i: 0 | 1): string {
     peg(x + mark * unit, y + 4, 12, NIGHTLY[i]) + label(w, [w - 6, 17], i ? '2: second shadow' : '1: first shadow', NIGHTLY[i], NIGHT, 'end', 15) +
     label(w, [w / 2, y + 32], fits(s)[i] ? `${mark} fingers: it fits` : `${text(long)}, measured ${mark}`, fits(s)[i] ? '#fff' : PALE, NIGHT, 'middle', 15);
 }
+/** Screen-reader friendly units without Unicode fractions. */
+const unitWord = (x: Num, one: string) => (sign(sub(x, 1)) > 0 ? `${one}s` : one);
+export const spokenCubits = (x: Num) => `${spokenNum(x)} ${unitWord(x, 'cubit')}`;
+const spokenFingers = (x: Num) => `${spokenNum(x)} ${unitWord(x, 'finger')}`;
+
 /** The two drawings in words. */
 export function spoken(s: State): string {
   const [a, b] = cast(s), { first, second, moved } = SETS[s.set]!;
-  return `The lamp is ${cubits(s.away)} from stick 1, and the flame is ${cubits(flameOf(s))} up. Stick 2 is ${cubits(moved)} farther on. This lamp makes shadows of ${fingers(a)} and ${fingers(b)}. The measured ones are ${first} and ${second}.`;
+  return `The lamp is ${spokenCubits(s.away)} from stick 1, and the flame is ${spokenCubits(flameOf(s))} up. Stick 2 is ${spokenCubits(moved)} farther on. This lamp makes shadows of ${spokenFingers(a)} and ${spokenFingers(b)}. The measured ones are ${first} and ${second}.`;
 }
 
 export const goal = ({ set }: State) => `Drag the lamp until its light makes both shadows: ${fingers(SETS[set]!.first)}, then ${SETS[set]!.second}.`;
-export function verdict(s: State): { right: boolean; words: string } {
+export function verdict(s: State, idle = false): { right: boolean; state: 'idle' | 'wrong' | 'right'; words: string } {
   const long = cast(s), marks = [SETS[s.set]!.first, SETS[s.set]!.second] as const, [a, b] = fits(s);
   if (a && b) {
     const why = s.set ? `The first shadow is ${marks[0]} again, as with Bhāskara’s lamp. Only the second tells the two lamps apart.` : 'Each shadow puts the flame on a straight line, and the two lines cross only here.';
-    return { right: true, words: `Right: the lamp is <b>${cubitsHtml(s.away)}</b> from stick 1 and <b>${cubitsHtml(flameOf(s))}</b> up. ${why}` };
+    return { right: true, state: 'right', words: `✓ Solved! The lamp is <b>${cubitsHtml(s.away)}</b> from stick 1 and <b>${cubitsHtml(flameOf(s))}</b> up. ${why}` };
   }
   if (a || b) {
     const miss = a ? 1 : 0, names = ['first', 'second'] as const;
-    return { right: false, words: `The ${names[1 - miss]} shadow fits. So it would for a flame anywhere on its dashed line, on the lamp’s side of the stick: the same straight ray makes it. But the ${names[miss]} is ${html(long[miss]!)}, not ${marks[miss]}.` };
+    return { right: false, state: 'wrong', words: `The ${names[1 - miss]} shadow fits — as it would for any flame along its dashed line. But the ${names[miss]} is ${html(long[miss]!)}, not ${marks[miss]}.` };
   }
   const [p, q] = long.map((x, i) => sign(sub(x, marks[i]!)));
   const why = p === q ? (p! > 0 ? 'Both are too long: the light comes in too flat.' : 'Both are too short: the light comes down too steeply.') : `The first is too ${p! > 0 ? 'long' : 'short'} and the second too ${q! > 0 ? 'long' : 'short'}.`;
-  return { right: false, words: `This lamp makes shadows of <b>${html(long[0])}</b> and <b>${fingersHtml(long[1])}</b>. The measured ones are ${marks[0]} and ${marks[1]}. ${why}` };
+  return { right: false, state: idle ? 'idle' : 'wrong', words: `This lamp makes shadows of <b>${html(long[0])}</b> and <b>${fingersHtml(long[1])}</b>. The measured ones are ${marks[0]} and ${marks[1]}. ${why}` };
 }
 /** For screen readers, which stumble over small fractions. */
 export const spokenUp = (up: number) => `${up / 2} cubits up`;
@@ -181,19 +186,19 @@ export function method(set: number, step: number, still = false): { art: string;
     under(large, [text(r.first.base), text(r.between), text(r.second.base)]) + under(small, [String(g.first), text(r.difference), String(g.second)]) +
     say([large.x - 10, y - large.high / 2 - 3], 'flame', DARK, 'end') + say([large.x - 10, y - large.high / 2 + 14], up, DARK, 'end') +
     say([small.x - 8, y - small.high / 2 - 3], 'stick', '#8f400a', 'end') + say([small.x - 8, y - small.high / 2 + 14], String(STICK), '#8f400a', 'end') + say([small.x + small.two / 2, y - small.high - 14], 'in small', DARK);
-  if (step === 0) return { art: tips({ ...g, moved }, r.between), caption: `The stick moved ${cubits(g.moved)}, which is ${moved} fingers. The tip of the shadow moved farther, because the shadow grew as well. From the first tip to the second stick is ${nowrap(`${moved} − ${g.first} = ${moved - g.first}`)}. Then come the ${g.second} of the second shadow, so the tips are <b>${text(r.between)}</b> apart.` };
-  if (step === 1) return { art: together(g, r.difference, still), caption: `Now stand the stick in one place with both of its shadows. The stick is the same, so only the shadows differ. The second is ${nowrap(`${g.second} − ${g.first} = <b>${text(r.difference)}</b>`)} longer.` };
-  if (step === 2) return { art: both('?'), caption: `The two rays fall just as steeply here as they do from the flame. So this small figure is the large one over again, with the stick for the lamp. Its ${text(r.difference)} stands for the ${text(r.between)} between the tips. Its ${g.first} stands for ${nowrap(`${g.first} × ${text(r.between)} ÷ ${text(r.difference)} = <b>${text(r.first.base)}</b>`)} fingers, from the lamp to the first tip. Its ${g.second} stands for ${nowrap(`${g.second} × ${text(r.between)} ÷ ${text(r.difference)} = ${text(r.second.base)}`)}, to the second.` };
+  if (step === 0) return { art: tips({ ...g, moved }, r.between), caption: `<b>Find the gap between tips.</b> The stick moved ${cubits(g.moved)}, which is ${moved} fingers. Adding the shadow growth (${nowrap(`${moved} − ${g.first} + ${g.second}`)}), the tips are <b>${text(r.between)}</b> apart.` };
+  if (step === 1) return { art: together(g, r.difference, still), caption: `<b>Put both shadows on one stick.</b> The second shadow is ${nowrap(`${g.second} − ${g.first} = <b>${text(r.difference)}</b>`)} longer.` };
+  if (step === 2) return { art: both('?'), caption: `<b>Scale up to the lamp.</b> This small figure matches the big one: ${text(r.difference)} maps to ${text(r.between)}. Bases: ${nowrap(`${g.first} × ${text(r.between)} ÷ ${text(r.difference)} = <b>${text(r.first.base)}</b>`)} and ${nowrap(`${g.second} × ${text(r.between)} ÷ ${text(r.difference)} = ${text(r.second.base)}`)}.` };
   if (step === 3) {
-    const chance = equal(r.second.base, f) ? ` This height is the same number as the distance to the second tip, but only because the second shadow is as long as the stick.` : '';
-    return { art: both(text(f)), caption: `The stick stands for the height of the flame. As the shadow of ${g.first} is to the stick, ${text(r.first.base)} is to that height: ${nowrap(`${text(r.first.base)} × ${STICK} ÷ ${g.first} = <b>${text(f)}</b>`)} fingers, or <b>${cubitsHtml(toCubits(f))}</b>. The second shadow gives the same: ${nowrap(`${text(r.second.base)} × ${STICK} ÷ ${g.second} = ${text(r.second.flame)}`)}.${chance}` };
+    const chance = equal(r.second.base, f) ? ` It matches the second base only because the second shadow is as long as the stick.` : '';
+    return { art: both(text(f)), caption: `<b>Find the flame’s height.</b> Scale the stick: ${nowrap(`${text(r.first.base)} × ${STICK} ÷ ${g.first} = <b>${text(f)}</b>`)} fingers, or <b>${cubitsHtml(toCubits(f))}</b> (also ${nowrap(`${text(r.second.base)} × ${STICK} ÷ ${g.second} = ${text(r.second.flame)}`)}).${chance}` };
   }
   const z: Fan = { ...large, x: 110 }, low = y - toNumber(w.flame) * K, away = sub(r.first.base, g.first), foot = z.x + toNumber(away) * K, slip = step === 5, red = '#b3261e', look = slip ? red : DARK;
   const art = ground + fan(z) + sticks(z) + flame(z) + say([z.x + 14, y - z.high - 6], `flame ${text(f)}`, DARK, 'start') + span(z.x, foot, y + 14, ruler(look)) + say([(z.x + foot) / 2, y + 33], `${text(away)} to stick 1`, look) +
     span(z.x, z.x + z.one, y + 46, ruler(INK[0])) + say([z.x + z.one / 2, y + 65], `${text(r.first.base)} to the first tip`, INK[0]);
-  if (!slip) return { art, caption: `How far is the lamp from the stick? The ${text(r.first.base)} fingers go to the tip of the first shadow. Take off that shadow: ${nowrap(`${text(r.first.base)} − ${g.first} = <b>${text(away)}</b>`)} fingers, or <b>${cubitsHtml(toCubits(away))}</b> to stick 1. With the flame ${cubitsHtml(toCubits(f))} up, that is the one place where the lamp makes both shadows.` };
+  if (!slip) return { art, caption: `<b>Distance to stick 1.</b> Subtract the first shadow from its base: ${nowrap(`${text(r.first.base)} − ${g.first} = <b>${text(away)}</b>`)} fingers, or <b>${cubitsHtml(toCubits(away))}</b> to stick 1. With the flame ${cubitsHtml(toCubits(f))} up, both shadows match.` };
   return {
     art: art + line([z.x - 34, low], [z.x + 34, low], `${ruler(red)} stroke-dasharray="4 3"`) + say([z.x - 38, low + 5], text(w.flame), red, 'end'),
-    caption: `A slip to avoid: using the ${moved} that the stick moved, not the ${text(r.between)} between the tips. Then ${nowrap(`${g.first} × ${moved} ÷ ${text(r.difference)} = <b>${text(w.base)}</b>`)}. That is the distance to stick 1 again, ${cubitsHtml(toCubits(w.base))}, and not to the tip of its shadow. Taken for the base, it gives ${nowrap(`${text(w.base)} × ${STICK} ÷ ${g.first} = ${text(w.flame)}`)}, a flame too low by the length of the stick.`,
+    caption: `<b>Slip to avoid.</b> Using stick move ${moved} instead of tip gap ${text(r.between)} gives ${nowrap(`${g.first} × ${moved} ÷ ${text(r.difference)} = <b>${text(w.base)}</b>`)}. That is the distance to stick 1 again, ${cubitsHtml(toCubits(w.base))}, giving ${nowrap(`${text(w.base)} × ${STICK} ÷ ${g.first} = ${text(w.flame)}`)} — too low by one stick.`,
   };
 }

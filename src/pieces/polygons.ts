@@ -22,14 +22,21 @@ const sum = (s: string) => `<span style="white-space:nowrap">${s}</span>`;
 
 export const goal = (n: number) => `The circle is ${ACROSS} across. Lay ${count(n)} equal sticks round inside it to make ${an(name(n))}. How long must each stick be, so that the last one ends where the first began?`;
 
+export function sceneSpoken(n: number, length: number): string {
+  const w = walkRound(n, length, ACROSS)!, far = Math.round(Math.abs(w.rest));
+  const status = w.rest === 0 ? 'close around the circle' : w.turns >= 2 ? `go more than ${w.turns >= 3 ? 'three times' : 'twice'} round` : w.rest > 0 ? `stop short by about ${far}` : `pass the start by about ${far}`;
+  return `Circle of diameter ${ACROSS}, ${count(n)} sticks of length ${length} (${name(n)}): sticks ${status}.`;
+}
+
 const nearest = (n: number) => Math.round(trueSide(n, ACROSS) / STEP) * STEP;
-export function guess(n: number, length: number): { right: boolean; words: string } {
+export function guess(n: number, length: number, idle = false): { right: boolean; words: string; state: 'idle' | 'wrong' | 'right' } {
   const w = walkRound(n, length, ACROSS)!, sticks = `${cap(count(n))} sticks of ${length}`, far = Math.round(Math.abs(w.rest));
-  if (w.rest === 0) return { right: true, words: `${sticks} close exactly. Each is half as long as the circle is wide, so the ${name(n)} splits into six triangles with all their sides equal.` };
+  if (w.rest === 0) return { right: true, state: 'right', words: `✓ ${sticks} close exactly. Each is half as long as the circle is wide, so the ${name(n)} splits into six triangles with all their sides equal.` };
   const miss = w.rest > 0 ? `stop short of the start by about ${far}, measured along the rim` : `pass the start by about ${far}, measured along the rim`;
-  if (length === nearest(n)) return { right: true, words: `Yes, to the nearest ten it is <b>${length}</b>. ${sticks} still ${miss}. Bhāskara gives a finer number. Does his close?` };
-  if (w.turns >= 2) return { right: false, words: `Too long. ${sticks} go more than ${w.turns >= 3 ? 'three times' : 'twice'} round the circle.` };
-  return { right: false, words: `${w.rest > 0 ? 'Too short' : 'Too long'}. ${sticks} ${miss}.` };
+  if (length === nearest(n)) return { right: true, state: 'right', words: `✓ Yes, to the nearest ten it is <b>${length}</b>. ${sticks} still ${miss}. Bhāskara gives a finer number. Does his close?` };
+  if (idle) return { right: false, state: 'idle', words: `Starting at ${length}: ${sticks.toLowerCase()} ${miss}. Drag the handle or slide to close the circle.` };
+  if (w.turns >= 2) return { right: false, state: 'wrong', words: `Too long. ${sticks} go more than ${w.turns >= 3 ? 'three times' : 'twice'} round the circle.` };
+  return { right: false, state: 'wrong', words: `${w.rest > 0 ? 'Too short' : 'Too long'}. ${sticks} ${miss}.` };
 }
 
 const INK = '#1a2436', BLUE = '#2458a0', PALE = '#7ea3d6', MARK = '#b8501a', DEEP = '#983f10';

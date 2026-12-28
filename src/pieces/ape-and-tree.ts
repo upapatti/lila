@@ -2,7 +2,7 @@
 import { type Frac, type Num, add, equal, mul, toNumber } from '../maths/fraction.ts';
 import { journeys, leap } from '../maths/ape-and-tree.ts';
 import type { Point } from '../maths/triangle.ts';
-import { text } from './show.ts';
+import { spoken, text } from './show.ts';
 
 export interface Place { tree: number; pond: number; /** The leap it opens on, in steps, well away from the answer. */ first: number }
 /** Bhaskara's tree and pond, then three of ours that also have whole answers. */
@@ -20,22 +20,30 @@ export const SIZE = { x: 0, y: 0, w: 400, h: 312 };
 export const X = 62, GROUND = 222;
 
 export const cubits = (x: Num) => `${text(x)} ${equal(x, 1) ? 'cubit' : 'cubits'}`;
+export const cubitsSpoken = (x: Num) => `${spoken(x)} ${equal(x, 1) ? 'cubit' : 'cubits'}`;
+export const setting = ({ tree, pond }: Place) => `Tree ${tree} cubits tall, pond ${pond} cubits away. Drag the leap until both apes travel the same distance.`;
 /** The step that a dragged point stands for. */
 export const stepAt = (y: number, tree: number) => Math.min(MOST, Math.max(0, Math.round((GROUND - tree - y) / STEP)));
 
 const tenth = (t: bigint) => `about ${t / 10n}.${t % 10n}`;
 /** The slant and the leaper's whole way, as "250" or "about 233.2". */
-function leaper(tree: number, pond: number, height: number) {
+function leaper(tree: number, pond: number, height: number, write: (x: Num) => string = text) {
   const { slant } = journeys(tree, pond, height);
   return slant.exact
-    ? { slant: text(slant.exact), whole: text(add(slant.exact, height)) }
+    ? { slant: write(slant.exact), whole: write(add(slant.exact, height)) }
     : { slant: tenth(slant.tenths), whole: tenth(slant.tenths + BigInt(height) * 10n) };
 }
 
-export function guess(step: number, { tree, pond }: Place): { right: boolean; words: string } {
+export function sceneSpoken(step: number, { tree, pond }: Place): string {
+  const height = step * STEP, j = journeys(tree, pond, height), way = leaper(tree, pond, height, spoken);
+  return `Tree ${tree} cubits tall, pond ${pond} cubits away. Leap ${cubitsSpoken(height)}: climber goes ${spoken(j.climber)} cubits, leaper goes ${way.whole} cubits.`;
+}
+
+export function guess(step: number, { tree, pond }: Place, idle = false): { right: boolean; words: string; state: 'idle' | 'wrong' | 'right' } {
   const height = step * STEP, j = journeys(tree, pond, height), way = leaper(tree, pond, height);
-  if (j.longer === 'neither') return { right: true, words: `Both go <b>${cubits(j.climber)}</b>. The leap is <b>${height}</b> and the slant ${way.slant}.` };
-  return { right: false, words: `The climber goes ${text(j.climber)} and the leaper ${way.whole}. ${j.longer === 'climber' ? 'The leaper’s way is shorter. Try a higher leap.' : 'The leaper’s way is longer. Try a lower leap.'}` };
+  if (j.longer === 'neither') return { right: true, state: 'right', words: `✓ Both go <b>${cubits(j.climber)}</b>! Leap <b>${height}</b>, slant ${way.slant}. Open Show the method below.` };
+  if (idle) return { right: false, state: 'idle', words: `Starting at a ${height}-cubit leap: climber goes ${text(j.climber)}, leaper ${way.whole}. Drag the leap to match them.` };
+  return { right: false, state: 'wrong', words: `The climber goes ${text(j.climber)} and the leaper ${way.whole}. ${j.longer === 'climber' ? 'The leaper’s way is shorter. Try a higher leap.' : 'The leaper’s way is longer. Try a lower leap.'}` };
 }
 
 const INK = '#262a17', RUST = '#8d3f0f', BLUE = '#0f5670';
@@ -145,7 +153,7 @@ export function reason({ tree, pond }: Place, at: number): { art: string; captio
       rect(left, y, side, w, STRIP) + rect(left + side, y, t, w, STRIP) +
       label(left + side / 2, y - 7, String(each), INK) + label(left + side + t / 2, y - 7, String(tree), INK) + label(left - 7, y + w / 2 + 5, 'leap', BLUE, 'end') +
       tick(left) + tick(left + long) + line([left, y + w + 14], [middle - gap, y + w + 14], thin) + line([middle + gap, y + w + 14], [left + long, y + w + 14], thin) + label(middle, y + w + 19, words, INK),
-    caption: `Halve it. One block of ${tree} × ${pond} covers as much as one strip ${each} + ${tree} = ${text(m.divisor)} long. That is twice the tree, plus the distance to the pond. So the strip is ${big(m.product)} ÷ ${text(m.divisor)} = <b>${text(m.leap)}</b> wide. That is the leap, from <b>one division</b>.`,
+    caption: `Divide both sides by 2. One block of ${tree} × ${pond} covers as much as one strip ${each} + ${tree} = ${text(m.divisor)} long. That is twice the tree, plus the distance to the pond. So the strip is ${big(m.product)} ÷ ${text(m.divisor)} = <b>${text(m.leap)}</b> wide. That is the leap, from <b>one division</b>.`,
   };
 }
 

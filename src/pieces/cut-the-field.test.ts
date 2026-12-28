@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { corners, outside, words } from './drawn.ts';
-import { FIELD, LEVEL_ROOM, LEVEL_STEPS, SIDE, SIZE, STEPS, choices, drawing, goal, guess, halfAt, level, method, miss, moveOf, other, placed, roomOf, tileArt, type Choice, type Picture } from './cut-the-field.ts';
+import { FIELD, LEVEL_ROOM, LEVEL_STEPS, SIDE, SIZE, STEPS, choices, drawing, goal, guess, halfAt, level, method, miss, moveOf, other, placed, roomOf, sceneSpoken, tileArt, type Choice, type Picture } from './cut-the-field.ts';
 
 const [thirty, fourteen] = choices as [Choice, Choice];
 const range = (c: Choice) => Array.from({ length: c.high - c.low + 1 }, (_, i) => c.low + i);
@@ -24,9 +24,12 @@ describe('the pull', () => {
       if (miss(at, c)) expect(goal(c) + said(at, c)).not.toMatch(c === thirty ? /\b40\b/ : /\b48\b/);
     }
   });
-  it('says how a wrong guess is wrong', () => {
-    expect(said(13)).toBe('With 26, the corner is about 19.8 from each end of the 30. The sides are 25, so they run past it.');
-    expect(said(21)).toBe('With 42, the corner is about 25.8 from each end of the 30. The sides are only 25, so they don’t reach it.');
+  it('says how a wrong guess is wrong, with neutral idle state and spoken summary', () => {
+    expect(guess(13, thirty, true)).toMatchObject({ right: false, state: 'idle' });
+    expect(said(13)).toBe('With 26, the corner is about 19.8 from each end of the 30. The sides are 25, so they run past it. Try pulling out.');
+    expect(said(21)).toBe('With 42, the corner is about 25.8 from each end of the 30. The sides are only 25, so they don’t reach it. Try pushing in.');
+    expect(guess(20, thirty)).toMatchObject({ right: true, state: 'right' });
+    expect(sceneSpoken(20, thirty)).toContain('all four sides meet exactly');
     expect(other(13)).toBe('26');
   });
   it('draws inside, with sides of 25, and shows every miss', () => {

@@ -5,6 +5,7 @@ import Page from '../layouts/Page.astro';
 import Source from '../layouts/Source.astro';
 import Leaves from '../scenes/Leaves.astro';
 import StackedSums from '../pieces/StackedSums.astro';
+import { link } from '../data/link.ts';
 import { middle, rule, runningSums } from '../maths/stacked-sums.ts';
 import { text } from '../pieces/show.ts';
 
@@ -12,21 +13,29 @@ const tex = (s: string) => katex.renderToString(s, { displayMode: true });
 const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9], sums = runningSums(numbers), summed = runningSums(sums);
 const r = rule(9)!, five = rule(5)!, mid = middle(9), even = middle(6);
 ---
-<Page theme="leaf" heading="Sums of sums" title="Sums of sums · Līlāvatī" description="Push two staircases into an oblong to add up 1 to 9. Then stack the staircases, and fill a block with six piles to add up the sums.">
+<Page theme="leaf" heading="Sums of sums" title="Sums of sums · Līlāvatī" description="Push two staircases into a rectangle to add up 1 to 9. Then stack the staircases, and fill a block with six piles to add up the sums.">
   <Leaves slot="scene" />
   <div class="problem">
-    <p>Add up the numbers from 1 to 9. Do the same for each shorter list: 1, then 1 and 2, then 1 to 3, and so on. Then add up all those sums.</p>
+    <p>Add up the numbers from 1 to 9. Then find every shorter sum (1, 1 + 2, 1 + 2 + 3, …) and add all those sums together.</p>
+    <p class="goal">Push the turned staircase until both staircases lock into a rectangle.</p>
   </div>
   <StackedSums part="stairs" />
-  <p class="credit">Bhāskara, <cite>Līlāvatī</cite>, about 1150. Entry 116, retold from Colebrooke’s 1817 translation.</p>
+  <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 116, adapted from Colebrooke (1817). <a href={link('/book/5#entry-116')}>From the book: Chapter 5, entry 116 →</a></p>
 
   <h2>The sums make a pile</h2>
-  <p>Lay the staircase for 9 flat. Lay the one for 8 on it, then the one for 7, and so on up to a single brick. Line them up at the low end, where each staircase has one brick. Then the pile has as many bricks as all the sums together.</p>
+  <p>Lay the staircase for 9 flat, stack the one for 8 on it, then 7, down to a single brick. The whole pile holds as many bricks as all the sums combined.</p>
   <StackedSums part="pile" />
 
-  <p><strong>The rule</strong> is in entry 115. For the sum, halve the last number and multiply by the last number plus 1. For the sum of the sums, multiply that by the last number plus 2, and divide by 3.</p>
-  <p><strong>Why the first part works.</strong> Bhāskara gives no reason here. The notes printed with the rule give two. One is Kamalākara’s, quoted by the commentator Raṅganātha: write the numbers a second time in reverse order under the first, and every pair adds up to the same. The two staircases are our picture of it. The commentator Gaṇeśa takes the middle number instead. The numbers before it fall short by as much as the numbers after it go over, so the middle times how many there are is the sum.</p>
-  <p><strong>Why the second part works.</strong> For this, Gaṇeśa says that the only proof is acceptance. The block is our reason. Six piles of the same size fill it, so one pile is a sixth. Half the block is the first sum times the last number plus 2, and a third of that half is one pile.</p>
+  <h2>Bhāskara’s rule (entry 115)</h2>
+  <ol class="rule-steps">
+    <li><strong>First sum:</strong> halve the last number and multiply by (last number + 1).</li>
+    <li><strong>Sum of sums:</strong> multiply that result by (last number + 2) and divide by 3.</li>
+  </ol>
+
+  <h2>Why it works</h2>
+  <p><strong>First sum:</strong> flip a second staircase upside down beside the first to make a rectangle n wide and (n + 1) tall. Each staircase is half that rectangle.</p>
+  <p><strong>Sum of sums:</strong> six equal piles pack cleanly into one rectangular block of n × (n + 1) × (n + 2) bricks. Half the block is the first sum times (n + 2), so one pile is a third of that.</p>
+  <p class="credit">Reversed-order pairing from Kamalākara (via Raṅganātha) and middle-number proof from Gaṇeśa; staircases and six-pile block are ours (see Sources).</p>
 
   <details>
     <summary>The solution in words</summary>

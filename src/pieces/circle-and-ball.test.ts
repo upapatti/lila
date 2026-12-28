@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { toNumber } from '../maths/fraction.ts';
 import { roundOf } from '../maths/circle-and-ball.ts';
 import { corners, outside, words } from './drawn.ts';
-import { BALL, COUNTS, CUT, FIRST, FLAG, ROLL, ROOM, STEPS, answers, ballDrawing, circleSlices, flagAt, method, rollDrawing, rollGoal, rollGuess, rowSlices, sliceDrawing, sliceGoal, sliceGuess, table, wheels } from './circle-and-ball.ts';
+import { BALL, COUNTS, CUT, FIRST, FLAG, ROLL, ROOM, STEPS, answers, ballDrawing, circleSlices, flagAt, method, rollDrawing, rollGoal, rollGuess, rollSpoken, rowSlices, sliceDrawing, sliceGoal, sliceGuess, sliceSpoken, table, wheels } from './circle-and-ball.ts';
 
 const flags = Array.from({ length: FLAG.max - FLAG.min + 1 }, (_, i) => FLAG.min + i);
 const bad = /NaN|undefined|Infinity|null/;
@@ -12,7 +12,10 @@ const all = (svg: string) => [...corners(svg), ...corners(svg.replaceAll('<polyl
 
 describe('the wheel', () => {
   it('entry 202: 22, or closer 21 1239/1250, and only there', () => {
-    expect(words(rollGuess(22, 'done', wheels[0]!).words)).toBe('One turn is about 22: three times the way across, and a seventh of it more. That is the rule for everyday use. Bhāskara’s closer rule gives 21 1239/1250.');
+    expect(rollGuess(14, 'before', wheels[0]!)).toMatchObject({ right: false, state: 'idle' });
+    expect(rollGuess(22, 'done', wheels[0]!)).toMatchObject({ right: true, state: 'right' });
+    expect(words(rollGuess(22, 'done', wheels[0]!).words)).toBe('✓ One turn is about 22: three times the way across, plus a seventh more (everyday rule). Bhāskara’s closer rule gives 21 1239/1250.');
+    expect(rollSpoken(14, 'before', wheels[1]!)).toContain('3 and 1/2 across');
     for (const w of wheels) {
       expect(flags.filter((f) => rollGuess(f, 'done', w).right)).toEqual([toNumber(roundOf(w, 'rough'))]);
       expect(rollGuess(FLAG.start, 'done', w).right).toBe(false);
@@ -46,8 +49,10 @@ describe('the wheel', () => {
 
 describe('the slices', () => {
   it('note 3 to 203 on a circle of 7: 3½ by 11, and only the middle answer is right', () => {
+    expect(sliceGuess(8, null)).toMatchObject({ right: false, state: 'idle' });
     expect(answers.map((_, i) => sliceGuess(8, i).right)).toEqual([false, true, false]);
     expect(words(sliceGuess(8, 1).words)).toContain('3 1/2 by 11');
+    expect(sliceSpoken(8, 1)).toContain('3 and 1/2 by 11');
     for (const a of [null, 0, 2]) for (const n of COUNTS) expect(sliceGoal + sliceGuess(n, a).words + words(sliceDrawing(n, a))).not.toMatch(/\b11\b|[Hh]alf the way/);
   });
   it('opens on 8 slices, and always has as many in each half', () => {
