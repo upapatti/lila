@@ -58,7 +58,7 @@ const list = (x: readonly Parameters<typeof text>[0][]) => `${x.slice(0, -1).map
     <p>First check which way the answer moves. When a smaller input makes the answer larger, reverse the rule. Multiply the middle by the <strong>first</strong> (100 × 7 = {text(h.product)}), then divide by the <strong>last</strong> ({text(h.product)} ÷ 5 = {text(h.answer)}).</p>
   </details>
 
-  <h3>Why it turns round</h3>
+  <h3>Why the rule reverses</h3>
   <p>Here the total heap of grain never changes. Doubling the scoop size cuts the count in half, so the product (scoop size × count) stays fixed at 700 āḍhakas. Entry 75 lists three inverse cases—including prices by age (scene adapted from the original; see Sources), gold weight vs. purity, and re-measuring grain.</p>
   <p class="credit">Inverse wording: Sūryadāsa; the sliding-wall picture is ours—see Sources below.</p>
 
@@ -76,7 +76,7 @@ const list = (x: readonly Parameters<typeof text>[0][]) => `${x.slice(0, -1).map
     <summary>The solutions in words</summary>
     <p>Saffron: 2½ times 9 is {text(s.product)}. Divide by {text({ n: 3n, d: 7n })} to get {text(s.answer)} palas. A pala is 4 karshas, so the book says {palas} palas and {karshas} karshas.</p>
     <p>Grain: 100 times 7 is {text(h.product)}. Divide by 5 to get {text(h.answer)} measures.</p>
-    <p>The loan (89): 100 × 1 = {text(hundred)} and 5 × 12 = {text(sixty)}, sum {text(lp.sum)}. Share {BACK89}: {text(hundred)} × {BACK89} ÷ {text(lp.sum)} = {text(lp.lent)} lent, and {text(sixty)} × {BACK89} ÷ {text(lp.sum)} = {text(lp.interest)} interest. Or suppose 1, which becomes 8/5: {BACK89} ÷ 8/5 = {text(ls.lent)}, leaving {text(ls.interest)}.</p>
+    <p>The loan (89): 100 × 1 = {text(hundred)} and 5 × 12 = {text(sixty)}, sum {text(lp.sum)}. Share {BACK89}: {text(hundred)} × {BACK89} ÷ {text(lp.sum)} = {text(lp.lent)} lent, and {text(sixty)} × {BACK89} ÷ {text(lp.sum)} = {text(lp.interest)} interest. Or start with a guess of 1, which becomes 8/5: {BACK89} ÷ 8/5 = {text(ls.lent)}, leaving {text(ls.interest)}.</p>
     <p>Three traders (93): {TRADERS93.join(' + ')} = {text(sh.pool)}. Multiply each stake by {AMOUNT93} and divide by {text(sh.pool)} to get shares of {list(sh.shares)}, or gains of {list(sg)}. Sharing the profit of {text(profit93)} directly gives the same gains, {list(sp.shares)}.</p>
     <p>In modern notation, with <i>x</i> for the answer and <i>c</i> for a trader’s stake:</p>
     <div class="scroll" set:html={tex('\\begin{gathered}\\frac{x}{9}=\\frac{5/2}{3/7}\\implies x=\\frac{105}{2},\\qquad 5x=7\\cdot 100\\implies x=140\\\\[4pt]x\\left(1+\\frac{5\\cdot 12}{100}\\right)=1000\\implies x=625,\\qquad c\\cdot\\frac{300}{204}-c=c\\cdot\\frac{96}{204}\\end{gathered}')} />

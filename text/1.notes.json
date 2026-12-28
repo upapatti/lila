@@ -67,7 +67,7 @@
   {
     "entry": 5,
     "kind": "note",
-    "plain": "Lengths and land area.\n8 barley-corns side by side make 1 finger, 24 fingers make 1 cubit, 4 cubits make 1 staff, 2000 staffs make 1 krośa, and 4 krośas make 1 yojana.\nA bamboo pole is 10 cubits. A four-sided field measuring 20 poles on each side is 1 nivartana.",
+    "plain": "Lengths and land area.\n8 barley-corns side by side make 1 finger. Then 24 fingers make 1 cubit, and 4 cubits make 1 staff.\nNext, 2000 staffs make 1 krośa, and 4 krośas make 1 yojana.\nA bamboo pole is 10 cubits. A four-sided field measuring 20 poles on each side is 1 nivartana.",
     "speaker": "The definitions are the author's text. Note 3 is signed Gan., for Ganesa, and note 6 Sur., for Suryadasa. Note 5 cites Menu. Note 4 reports Ganesa's view of the cubit and then disagrees with it, without a signature, so the disagreement is probably Colebrooke's.",
     "sums": [
       "4 * 6 = 24",
@@ -100,7 +100,7 @@
   {
     "entry": 8,
     "kind": "note",
-    "plain": "Smaller measures of volume.\nA droṇa is 1/16 of a khārī, an āḍhaka is 1/4 of a droṇa, a prastha is 1/4 of an āḍhaka, and a kuḍaba is 1/4 of a prastha.\nThe remaining definitions—for time and other measures—are already familiar.",
+    "plain": "Smaller measures of volume.\nA droṇa is 1/16 of a khārī. An āḍhaka is 1/4 of a droṇa.\nA prastha is 1/4 of an āḍhaka. A kuḍaba is 1/4 of a prastha.\nThe remaining definitions—for time and other measures—are already familiar.",
     "speaker": "The definitions are the author's text. In note 2, the first quotation is Sridhara's, cited by Gangadhara and Suryadasa, and the second is signed Gang. and Sur. Note 3 is signed Sur., and note 5 Gang. and Sur. In note 4, the quoted stanza is in only one copy of the text and is explained only by Gangadhara. The rest of note 4 rejects it as a later addition and is unsigned, as are note 6 and the note marked *.",
     "sums": [
       "3 * 3 * (3 / 2) = 13 + 1/2",

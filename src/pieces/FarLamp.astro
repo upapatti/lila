@@ -9,8 +9,8 @@ import { cubits } from './lamp.ts';
 const first = opening(0);
 const stars = [[22, 26], [70, 60], [132, 22], [196, 52], [252, 18], [300, 74], [352, 30], [384, 96], [330, 130], [270, 112]] as const;
 ---
-<section class="piece" id="far-lamp" aria-label="Find the lamp from two shadows">
-  <p class="far-goal" aria-live="polite" data-goal hidden>{goal(first)}</p>
+<section class="piece split" id="far-lamp" aria-label="Find the lamp from two shadows">
+  <p class="far-goal split-top" aria-live="polite" data-goal hidden>{goal(first)}</p>
   <div class="far-night">
     <svg viewBox={`0 0 ${B.w} ${B.h}`} aria-hidden="true">
       <rect width={B.w} height={B.h} fill="#3b3163" />
@@ -49,7 +49,7 @@ const stars = [[22, 26], [70, 60], [132, 22], [196, 52], [252, 18], [300, 74], [
     <svg data-figure viewBox={`0 0 ${FIGURE.w} ${FIGURE.h}`} aria-hidden="true"></svg>
     <StepThrough room="var(--room)" counted />
   </div>
-  <p class="far-note">Sticks 1 and 2 are one stick, in its two places. Pegs mark the measured tips. The evening is drawn to scale, with a closer look at each shadow. A cubit is 24 fingers.</p>
+  <p class="far-note split-top">Sticks 1 and 2 are one stick, in its two places. Pegs mark the measured tips. The evening is drawn to scale, with a closer look at each shadow. A cubit is 24 fingers.</p>
 </section>
 
 <style is:global>
@@ -77,6 +77,14 @@ const stars = [[22, 26], [70, 60], [132, 22], [196, 52], [252, 18], [300, 74], [
     #far-lamp .verdict { min-height: 6.1rem; }
   }
   @media (min-width: 46rem) { #far-lamp { --room: 6.5rem; } }
+  /* Beside the controls there is room for the closer looks only under the evening, as on a phone. */
+  @media (min-width: 60rem) {
+    #far-lamp .far-night { grid-column: 1; margin: 0; grid-template-columns: 1fr; }
+    #far-lamp .far-close { grid-template-columns: 1fr 1fr; }
+    #far-lamp .far-sliders { grid-template-columns: 1fr; }
+    #far-lamp .verdict { min-height: 9.1rem; }
+    #far-lamp .far-note { margin: 0; }
+  }
   #far-lamp .slides { animation: far-slide 1.3s cubic-bezier(0.3, 0.7, 0.3, 1); }
   @keyframes far-slide { from { transform: translateX(var(--from)); } }
   @media (prefers-reduced-motion: reduce) { #far-lamp .slides { animation: none; } }

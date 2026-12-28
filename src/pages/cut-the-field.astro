@@ -34,7 +34,7 @@ const near = (x: Parameters<typeof mul>[0]) => toNumber(rootsNear([x])).toFixed(
   </ol>
 
   <h2>Why it works</h2>
-  <p>Because all four sides are equal, folding along either diagonal matches both halves exactly. So the diagonals cut each other in half at right angles.</p>
+  <p>Because all four sides are equal, folding along either diagonal lays one part exactly on the other. So the diagonals cut each other in half at right angles.</p>
   <p>That splits the field into four identical <a href={link('/triangle/')}>right triangles</a>. Each has hypotenuse 25 and one leg of 15, so the right-triangle rule fixes the other half-diagonal (20).</p>
   <p>Cut along both diagonals and slide two triangles across to the other side. The four pieces fill a rectangle whose sides are one full diagonal and half the other—exactly half their product.</p>
   <p><strong>Where it stops working:</strong> half the product of diagonals works only when they cross at right angles. A 6-by-8 rectangle has diagonals of 10 (half of 10 × 10 = 50), yet its area is 6 × 8 = 48.</p>

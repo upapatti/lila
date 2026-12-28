@@ -4,6 +4,7 @@ import Court from '../scenes/Court.astro';
 import { chapters } from '../data/chapters.ts';
 import { link } from '../data/link.ts';
 import { pages } from '../data/pages.ts';
+import { version } from '../data/version.ts';
 const entry = (n: number) => link(`/book/${chapters.find((c) => n >= c.first && n <= c.last)!.n}#entry-${n}`);
 const licenses = link('/third-party-licenses.txt').replace(/\/$/, '');
 const scan = (id: string) => `https://archive.org/details/${id}`;
@@ -50,4 +51,6 @@ const scan = (id: string) => `https://archive.org/details/${id}`;
     <li>Kim Plofker, <cite>Mathematics in India</cite>, 2009.</li>
     <li>K. S. Patwardhan, S. A. Naimpally and S. L. Singh, <cite>Līlāvatī of Bhāskarācārya</cite>, 2001.</li>
   </ul>
+
+  <p class="credit">This site is version {version.number}, {version.date}. <a href={`https://github.com/upapatti/lila/commits/v${version.number}/`}>What changed</a></p>
 </Page>

@@ -2,7 +2,7 @@
   {
     "entry": 248,
     "kind": "rule",
-    "plain": "Before solving a pulveriser problem, divide the dividend, the divisor and the number to be added by any shared factor they all have.\nIf a factor divides both the dividend and the divisor but not the number to be added, the problem has no solution.",
+    "plain": "Before solving a pulveriser problem, look for a factor shared by the dividend, the divisor and the added number. Divide all three by it.\nIf a factor divides both the dividend and the divisor but not the added number, the problem has no solution.",
     "speaker": "The rule is a verse (heading \"248-252. Rule\"). \"[or impossible]\" is Colebrooke's addition. The long note is Ganesa's, reported by Colebrooke.",
     "sums": [],
     "noSums": "States a method, with no numbers.",
@@ -33,7 +33,7 @@
   {
     "entry": 252,
     "kind": "rule",
-    "plain": "Use the quotient and multiplier as found when the column had an even number of quotients.\nIf the number of quotients was odd, subtract the quotient from the reduced dividend and subtract the multiplier from the reduced divisor. Those remainders are the true quotient and multiplier.",
+    "plain": "Use the quotient and multiplier as found when the column had an even number of quotients.\nIf the number of quotients was odd, there is one more step. Subtract the quotient from the reduced dividend. Subtract the multiplier from the reduced divisor. Those remainders are the true quotient and multiplier.",
     "speaker": "The last part of the rule that starts at 248 (heading \"248-252. Rule\"). 1893 follows it with a long explanation in square brackets, which is the 1893 editor's and is left out.",
     "sums": [],
     "noSums": "States a method. The second working in entry 255 uses it, where 10 and 63 give three quotients.",
@@ -48,7 +48,7 @@
     "entry": 253,
     "kind": "example",
     "plain": "What whole number can you multiply 221 by so that adding 65 gives an exact multiple of 195?",
-    "answer": "The greatest common factor is 13. Divide 221, 195 and 65 by 13 to get 17, 15 and 5.\nThe column is 1, 7, 5, 0. Working from the bottom up gives 40 on top and 35 below.\nSubtract 17 from 40 and 15 from 35 twice each to get quotient 6 and multiplier 5.\nAdding 17 and 15 back once gives quotient 23 and multiplier 20. Adding them twice gives 40 and 35.",
+    "answer": "The smallest answer is 5. Check: 221 times 5 plus 65 is 1170, and 195 times 6 is 1170.\nThe greatest common factor of 221, 195 and 65 is 13. Divide each by 13 to get 17, 15 and 5.\nDivide 17 by 15, then 15 by the remainder 2. The quotients are 1 and 7. Write them in a column, then 5, then 0.\nWork from the bottom up. 7 times 5 plus 0 gives 35, and 1 times 35 plus 5 gives 40. So 40 is on top and 35 is below.\nSubtract 17 from 40 twice to get quotient 6. Subtract 15 from 35 twice to get multiplier 5. The multiplier is the number asked for.\nAdding 17 and 15 back once gives quotient 23 and multiplier 20. Adding them twice gives back 40 and 35.",
     "speaker": "The question is the example. Worked solution; the page does not name its author. The page does not say who wrote the note.",
     "sums": [
       "221 = 13 * 17",
@@ -86,7 +86,7 @@
   {
     "entry": 254,
     "kind": "rule",
-    "plain": "You can also find the multiplier after dividing only the dividend and the added number by a shared factor—or without reducing them at all.\nIf instead you divide the divisor and the added number by a shared factor, multiply the multiplier you find by that factor to get the true multiplier.",
+    "plain": "You can divide only the dividend and the added number by a shared factor. The multiplier you find is still the true one. You can also leave all the numbers unreduced.\nIf instead you divide the divisor and the added number by a shared factor, there is one more step. Multiply the multiplier you find by that factor to get the true multiplier.",
     "speaker": "The rule is headed \"Rule\". \"(or used unreduced)\" is from Ganesa, according to the note. The remark after it in 1893, in square brackets, is the 1893 editor's and is left out.",
     "sums": [],
     "noSums": "States a method. Entry 255 has the numbers.",
@@ -161,7 +161,7 @@
   {
     "entry": 256,
     "kind": "rule",
-    "plain": "To switch from adding a number to subtracting that same number, subtract the quotient from the dividend and subtract the multiplier from the divisor.\nFor the previous example (100, 90 and 63), subtracting 30 from 100 and 18 from 63 gives quotient 70 and multiplier 45.\nAdding 100 to the quotient and 63 to the multiplier gives more solutions, such as 170 and 108.",
+    "plain": "This rule switches from adding a number to subtracting that same number. Subtract the quotient from the dividend. Subtract the multiplier from the divisor.\nThe previous example used 100, 90 and 63. Subtracting 30 from 100 gives quotient 70. Subtracting 18 from 63 gives multiplier 45.\nAdding 100 to the quotient and 63 to the multiplier gives more solutions, such as 170 and 108.",
     "speaker": "The rule is half a verse. The paragraphs after it are the worked solution, whose author the page does not name. In note 2, the first sentence is signed Gań. Súr. (Ganesa and Suryadasa); the rest, on the Vija-ganita (§ 59), is unsigned and reads as Colebrooke's.",
     "sums": [
       "100 - 30 = 70",
@@ -209,7 +209,7 @@
   {
     "entry": 258,
     "kind": "rule",
-    "plain": "At the end of the column, subtract the dividend from the top number and the divisor from the bottom number the same number of times.\nOr divide the added number by the divisor first, and solve using only the remainder. Then add the whole-number part of that division back to the quotient.\nIf the number was subtracted instead of added, subtract that whole-number part from the quotient instead.",
+    "plain": "At the end of the column, subtract the dividend from the top number. Subtract the divisor from the bottom number the same number of times.\nOr divide the added number by the divisor first, and solve using only the remainder. Then add the whole-number part of that division back to the quotient.\nIf the number was subtracted instead of added, subtract that whole-number part from the quotient instead.",
     "speaker": "The rule is a verse (\"a stanza and a half\"). Square brackets are Colebrooke's. The note is Ganesa's.",
     "sums": [],
     "noSums": "States a method. Entry 259 has the numbers.",
@@ -302,7 +302,7 @@
   {
     "entry": 262,
     "kind": "rule",
-    "plain": "To get more solutions, add the divisor to the multiplier and add the dividend to the quotient, the same number of times each.",
+    "plain": "To get more solutions, add the divisor to the multiplier. Add the dividend to the quotient the same number of times.",
     "speaker": "The rule is half a verse. One sentence of prose follows, whose author the page does not name.",
     "sums": [],
     "noSums": "States a method. It is used in entries 253, 255, 256, 259 and 261.",
@@ -312,7 +312,7 @@
   {
     "entry": 263,
     "kind": "rule",
-    "plain": "Constant pulveriser: solve the problem once with 1 added (or 1 subtracted). For any other added or subtracted number, multiply both the multiplier and the quotient by it, then subtract the divisor and dividend the same number of times.\nFor dividend 17 and divisor 15, adding 1 gives multiplier 7 and quotient 8, so adding 5 gives 5 and 6. Subtracting 1 gives 8 and 9, so subtracting 5 gives 10 and 11.\nThis shortcut is heavily used in computing planetary positions.",
+    "plain": "This is the constant pulveriser. Solve the problem once with 1 added (or 1 subtracted).\nFor any other added or subtracted number, multiply both the multiplier and the quotient by it. Then subtract the divisor from the multiplier. Subtract the dividend from the quotient the same number of times.\nFor dividend 17 and divisor 15, adding 1 gives multiplier 7 and quotient 8. So adding 5 gives 5 and 6.\nSubtracting 1 gives 8 and 9. So subtracting 5 gives 10 and 11.\nThis shortcut is heavily used in computing planetary positions.",
     "speaker": "The rule is a verse (\"two half stanzas\"). Worked solution; the page does not name its author.",
     "sums": [
       "17 * 7 + 1 = 15 * 8",
@@ -337,7 +337,7 @@
   {
     "entry": 264,
     "kind": "rule",
-    "plain": "If you know only the last remainder from computing a planet's position—the remainder left after finding the seconds—the pulveriser recovers every step above it.\nUse 60 as the dividend, the days in the age as the divisor, and that remainder as the subtracted number. The quotient gives the seconds, and the multiplier gives the remainder of minutes.\nRepeat with 60 for minutes, 30 for degrees, 12 for zodiac signs, and finally the planet's revolutions in the age to reach the elapsed days. Extra months and omitted days are recovered the same way.",
+    "plain": "Say you know only the last remainder from computing a planet's position. It is what remained after finding the seconds. The pulveriser recovers every step above it.\nUse 60 as the dividend, the days in the age as the divisor, and that remainder as the subtracted number. The quotient gives the seconds, and the multiplier gives the remainder of minutes.\nRepeat with 60 for minutes, 30 for degrees and 12 for zodiac signs. Finally, use the planet's revolutions in the age to reach the elapsed days.\nExtra months and omitted days are recovered the same way.",
     "speaker": "The rule is a verse (\"a stanza and a half\"). The prose after it does not name its author. Note 4 is Ganesa's. The example in note 5 on page 217 is from Gangadhara, Ganesa and the Manoranjana, in made-up numbers.",
     "sums": [
       "10 * 12 / 19 = 6 + 6/19",
@@ -360,7 +360,7 @@
   {
     "entry": 265,
     "kind": "rule",
-    "plain": "If one unknown number is multiplied by several different numbers and divided each time by the same divisor, add those multipliers to make one dividend.\nAdd the remainders to make one subtracted number, then solve with the pulveriser as before.",
+    "plain": "One unknown number is multiplied by several different numbers. Each product is divided by the same divisor and leaves its own remainder.\nAdd those multipliers to make one dividend. Add the remainders to make one subtracted number. Then solve with the pulveriser as before.",
     "speaker": "The rule is a verse. The notes are from Ganesa, Suryadasa and Krishna.",
     "sums": [],
     "noSums": "States a method. Entry 266 has the numbers.",

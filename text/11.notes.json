@@ -184,7 +184,7 @@
   {
     "entry": 245,
     "kind": "rule",
-    "plain": "Set the shadow stick (gnomon) in two spots along a line from the torch.\nMultiply either shadow by the distance between the tips of the two shadows, then divide by the difference of the two shadows. That gives the distance from the torch's foot to that shadow's tip (the base).\nMultiply that base by the stick's height and divide by the same shadow to find the flame's height.\nBhāskara closes by saying that everything taught so far is pervaded by the rule of three and its variations, just as the universe is by the Deity.",
+    "plain": "Set the shadow stick (gnomon) in two spots along a line from the torch.\nMultiply either shadow by the distance between the tips of the two shadows. Divide by the difference of the two shadows. That gives the base, the distance from the torch's foot to that shadow's tip.\nMultiply that base by the stick's height and divide by the same shadow. That gives the flame's height.\nBhāskara closes by saying that the rule of three and its variations pervade everything taught so far. In the same way, the Deity pervades the universe.",
     "speaker": "The rule is a verse and a half (\"a stanza and a half\"). Note 2 is from Suryadasa and Ganesa. Note 3, which says the rule is borrowed from Brahmegupta, is unsigned. Both parts of note 4 are Ganesa's.",
     "sums": [],
     "noSums": "States a method. Entry 246 has the numbers.",

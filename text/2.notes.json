@@ -12,7 +12,7 @@
   {
     "entry": 10,
     "kind": "note",
-    "plain": "Earlier writers named 18 place values for everyday arithmetic.\nEach place is 10 times the one before it: ones, tens, hundreds, thousands, and so on up to a hundred thousand billions (here a billion means a million millions).",
+    "plain": "Earlier writers named 18 place values for everyday arithmetic.\nEach place is 10 times the one before it: ones, tens, hundreds, thousands, and so on.\nThe last place is a hundred thousand billions. Here a billion means a million millions.",
     "speaker": "The list is the author's text. Note 2 is unsigned. It reports the origin of numeration from the Vasana and its gloss, and from Crishna's commentary on the Vija-ganita. Note 3 is signed Gan. &c. In note 4 the Veda passage is cited by Suryadasa, and the remark on longer lists is Ganesa's. The comparison with the Ganita-sara that follows is unsigned, so it is probably Colebrooke's.",
     "sums": [
       "10^12 = 1000000 * 1000000",
@@ -188,7 +188,7 @@
   {
     "entry": 18,
     "kind": "rule",
-    "plain": "The square of a number is the number multiplied by itself.\nTo square a number digit by digit, write the square of the leftmost digit above it, and write twice that digit times each remaining digit above those digits. Then drop the leftmost digit and repeat.\nOr split the number into two parts: add twice the product of the two parts to the sum of their squares.\nOr choose any number, multiply the sum and difference of your number and the chosen one, and add the square of the chosen number.",
+    "plain": "The square of a number is the number multiplied by itself.\nTo square a number digit by digit, start at the left. Write the square of the leftmost digit above it. Double that digit and multiply it by each remaining digit. Write each result above its digit. Then drop the leftmost digit and repeat.\nOr split the number into two parts. Add the squares of the two parts. Then add twice the product of the two parts.\nOr choose any other number. Multiply the sum of your number and the chosen one by their difference. Then add the square of the chosen number.",
     "speaker": "The rule is the author's verse, two stanzas. The words in square brackets are printed as additions. The first part of note 7 is signed Rang., for Ranganatha, and works from the commentator on the Vasana. Its second part is signed Gan., for Ganesa. Note 1 on page 105 is signed Rang. and reports a method hinted at in \"the author's note\". Notes 5 and 6 are unsigned.",
     "sums": [],
     "noSums": "The rule is in words only. Its numbers are in entry 20.",
@@ -236,7 +236,7 @@
   {
     "entry": 21,
     "kind": "rule",
-    "plain": "To find a square root, mark the digits from the right as odd and even places in turn.\nSubtract the largest possible square from the leftmost odd place and double its root. Divide the next even place by that double, subtract the quotient's square from the next odd place, and place twice the quotient in line after the doubled root.\nKeep dividing the next even place by the number in the line and subtracting the quotient's square until all digits are used. Half the final number in the line is the square root.",
+    "plain": "To find a square root, mark the digits from the right as odd and even places in turn.\nSubtract the largest possible square from the leftmost odd place. Double its root and write that down to start a line.\nDivide the next even place by the number in the line. Subtract the quotient's square from the next odd place. Write twice the quotient next in the line.\nRepeat these three steps until all digits are used. Half the final number in the line is the square root.",
     "speaker": "The rule is the author's verse, one stanza. The words in square brackets are printed as additions. Note 3, which works the root of 88209, is signed Mano. and Gang., for the Manoranjana and Gangadhara. Note 2 is unsigned.",
     "sums": [
       "8 - 2^2 = 4",
@@ -291,7 +291,7 @@
   {
     "entry": 23,
     "kind": "rule",
-    "plain": "The cube of a number is the number multiplied by itself twice (three equal factors).\nFor a two-digit number, add four terms by place value: the cube of the left digit, three times its square times the right digit, three times the left digit times the right digit squared, and the cube of the right digit. Split longer numbers into two parts repeatedly. You can also start from the ones digit, for both cubes and squares.\nOr split the number into any two parts: add three times the whole number times both parts to the sum of the cubes of the parts.\nIf a number is already a square, cube its square root and square that result.",
+    "plain": "The cube of a number is the number multiplied by itself twice (three equal factors).\nFor a two-digit number, add four terms by place value. The first is the cube of the left digit. The second is three times the left digit's square, times the right digit. The third is three times the left digit, times the right digit's square. The fourth is the cube of the right digit.\nSplit longer numbers into two parts repeatedly. You can also start from the ones digit, for both cubes and squares.\nOr split the number into any two parts. Multiply three times the whole number by both parts. Then add the cubes of the two parts.\nIf a number is already a square, cube its square root and square that result.",
     "speaker": "The rule is the author's verse, three stanzas. The words in square brackets are printed as additions. In note 2 the view that the number may only be split by places is Ganesa's. In note 3 the names of the higher powers are Ganesa's. Note 1 is unsigned.",
     "sums": [],
     "noSums": "The rule is in words only. Its numbers are in entry 26.",
@@ -344,7 +344,7 @@
   {
     "entry": 27,
     "kind": "rule",
-    "plain": "To find a cube root, mark the ones digit as a cube's place, the next two as non-cube places, and repeat leftward.\nSubtract the nearest cube from the leftmost cube's place and write down its root.\nDivide the next digit by three times the square of that root, and place the quotient next to the root. Subtract three times the previous root times the quotient squared from the next digit, and subtract the quotient's cube from the digit after that.\nRepeat until all digits are used; the line of digits is the cube root.\nFor the cubes from entry 26—729, 19683 and 1953125—the cube roots are 9, 27 and 125.",
+    "plain": "To find a cube root, start at the ones digit. Mark it as a cube's place and the next two digits as non-cube places. Repeat leftward.\nSubtract the nearest cube from the leftmost cube's place and write down its root.\nDivide the next digit by three times the square of that root, and place the quotient next to the root. Subtract three times the previous root times the quotient squared from the next digit. Then subtract the quotient's cube from the digit after that.\nRepeat until all digits are used. The line of digits is the cube root.\nFor the cubes from entry 26—729, 19683 and 1953125—the cube roots are 9, 27 and 125.",
     "speaker": "The rule is the author's verse, two stanzas. The words in square brackets are printed as additions. The example follows as prose, and the page does not say whose it is. Note 3, which works the root of 1953125, is from the Manoranjana. Note 2 is unsigned.",
     "sums": [
       "9^3 = 729",
@@ -448,7 +448,7 @@
   {
     "entry": 33,
     "kind": "rule",
-    "plain": "Adding or subtracting a fraction of 1 (such as 2 plus 1/4): multiply the whole number by the fraction's denominator, then add or subtract the numerator.\nIncreasing or decreasing a number by a fraction of itself (such as 1/4 increased by 1/3 of itself): multiply the original denominator by the new fraction's denominator. Then multiply the original numerator by that new denominator plus (or minus) its own numerator.",
+    "plain": "The first rule adds or subtracts a fraction of 1, such as 2 plus 1/4.\nMultiply the whole number by the fraction's denominator. Then add or subtract the numerator.\nThe second rule increases or decreases a fraction by a fraction of itself. Example: increase 1/4 by 1/3 of itself.\nMultiply the two denominators. 4 times 3 gives 12. That is the new denominator.\nNow look at the second fraction. To increase, add its numerator to its denominator. To decrease, subtract its numerator from its denominator. Here 3 plus 1 gives 4.\nMultiply the first numerator by that result. 1 times 4 gives 4. That is the new numerator.",
     "speaker": "The rule is the author's verse, a stanza and a half. Note 2 gives readings from Ganesa, Suryadasa and Gangadhara (Gan., Sur., Gang.), and says who named each term. In note 4 the quotation is signed Sur., and the last sentence \"Gano.\", which must be Gang., for Gangadhara. Note 3 is unsigned.",
     "sums": [],
     "noSums": "The rule is in words only. Its numbers are in entries 34 and 35.",

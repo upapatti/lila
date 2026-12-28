@@ -41,7 +41,7 @@ export function moveTo(s: State, away: number, up: number): State {
 export const solved = (s: State) => fits(s).every(Boolean);
 
 /** The scene, to scale: the first place of the stick stays where it is, and the lamp moves. */
-export const BOX = { w: 400, h: 328, x: 212, y: 276, unit: 36 } as const;
+export const BOX = { w: 400, h: 336, x: 212, y: 276, unit: 36 } as const;
 const viewOf = (s: State): View => ({ x: BOX.x - s.away * BOX.unit, y: BOX.y, unit: BOX.unit, w: BOX.w, h: BOX.h });
 /** The handle hangs this far under the flame, so that a finger doesn't cover it. */
 export const HANG = 24;
@@ -92,8 +92,8 @@ export function scene(s: State): string {
   });
   art += lampArt(v, up, true) + label(v.w, [v.x + 20, flame[1] - 7], `${cubits(flameOf(s))} up`, PALE, NIGHT, 'start');
   const look = `stroke="${PALE}" stroke-width="1.5"`, a = cubits(s.away);
-  art += span(v.x, BOX.x - 1, y + 26, look) + label(v.w, [Math.min((v.x + BOX.x) / 2, BOX.x - 3 - wide(a, 14) / 2), y + 42], a, PALE, NIGHT);
-  return art + span(BOX.x + 1, BOX.x + set.moved * v.unit, y + 26, look) + label(v.w, [BOX.x + (set.moved * v.unit) / 2, y + 42], cubits(set.moved), PALE, NIGHT);
+  art += span(v.x, BOX.x - 1, y + 26, look) + label(v.w, [Math.min((v.x + BOX.x) / 2, BOX.x - 8 - wide(a, 14) / 2), y + 45], a, PALE, NIGHT);
+  return art + span(BOX.x + 1, BOX.x + set.moved * v.unit, y + 26, look) + label(v.w, [BOX.x + (set.moved * v.unit) / 2 + 3, y + 45], cubits(set.moved), PALE, NIGHT);
 }
 
 /** A closer look at one place of the stick, where a small miss can be seen. */

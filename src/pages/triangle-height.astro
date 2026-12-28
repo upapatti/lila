@@ -49,8 +49,8 @@ const a = triangleHeight(14, 15, 13)!, b = triangleHeight(9, 10, 17)!, six = sub
 
   <details>
     <summary>The solutions in words</summary>
-    <p>For the first triangle, 15 and 13 add up to {text(a.sum)} and differ by {text(a.difference)}. Their product is {text(a.product)}, and divided by 14 it is {text(a.quotient)}. Half of 14 − {text(a.quotient)} is {text(a.rightPart)}, and half of 14 + {text(a.quotient)} is {text(a.leftPart)}. The square of 13 less the square of {text(a.rightPart)} is {text(a.heightSquared)}, so the height is {text(a.height!)}. Half the base is 7, and 7 × {text(a.height!)} = {text(a.area!)}.</p>
-    <p>For the second, 17 and 10 add up to {text(b.sum)} and differ by {text(b.difference)}. Their product is {text(b.product)}, and divided by 9 it is {text(b.quotient)}. Take 9 from {text(b.quotient)} and halve: {text(six)}, the other way. Add 9 to {text(b.quotient)} and halve: {text(b.rightPart)}. The square of 17 is 289, less {text(mul(b.rightPart, b.rightPart))} is {text(b.heightSquared)}. The square of 10 is 100, less {text(mul(six, six))} is {text(b.heightSquared)} again. So the height is {text(b.height!)}, and half of 9 × {text(b.height!)} is {text(b.area!)}.</p>
+    <p>For the first triangle, 15 and 13 add up to {text(a.sum)} and differ by {text(a.difference)}. Their product is {text(a.product)}, and divided by 14 it is {text(a.quotient)}. Half of 14 − {text(a.quotient)} is {text(a.rightPart)}, and half of 14 + {text(a.quotient)} is {text(a.leftPart)}. The square of 13 minus the square of {text(a.rightPart)} is {text(a.heightSquared)}, so the height is {text(a.height!)}. Half the base is 7, and 7 × {text(a.height!)} = {text(a.area!)}.</p>
+    <p>For the second, 17 and 10 add up to {text(b.sum)} and differ by {text(b.difference)}. Their product is {text(b.product)}, and divided by 9 it is {text(b.quotient)}. Take 9 from {text(b.quotient)} and divide by 2: {text(six)}, the other way. Add 9 to {text(b.quotient)} and divide by 2: {text(b.rightPart)}. The square of 17 is 289, and 289 − {text(mul(b.rightPart, b.rightPart))} is {text(b.heightSquared)}. The square of 10 is 100, and 100 − {text(mul(six, six))} is {text(b.heightSquared)} again. So the height is {text(b.height!)}, and half of 9 × {text(b.height!)} is {text(b.area!)}.</p>
     <p>In modern notation, with base c, sides a and b, x the part beside a, and height h:</p>
     <div class="scroll" set:html={tex('x = \\frac{1}{2}\\left(c + \\frac{(a+b)(a-b)}{c}\\right)')} />
     <div class="scroll" set:html={tex('h = \\sqrt{a^2 - x^2}, \\qquad \\text{area} = \\frac{c\\,h}{2}')} />
@@ -59,7 +59,7 @@ const a = triangleHeight(14, 15, 13)!, b = triangleHeight(9, 10, 17)!, six = sub
   <details>
     <summary>When there is no answer</summary>
     <p>Three lengths make a triangle only if each is shorter than the other two together. Entry 162 gives 3, 6 and 9 as an example that fails: laid on the ground, the rods of 3 and 6 only just cover the 9.</p>
-    <p>The square of the height always comes out exactly, but its square root may not. With a base of 6 and sides of 5 and 7 the square of the height is 24. No whole number or fraction has the square 24, so the height is about 4.9.</p>
+    <p>The square of the height is always exact, but its square root may not be. With a base of 6 and sides of 5 and 7 the square of the height is 24. No whole number or fraction has the square 24, so the height is about 4.9.</p>
   </details>
   <Source entries={[163, 164, 165, 166]}>
     <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 163 to 166, pages 69 to 72. Entry 162 is on page 69. Entries 163 and 164 are one rule in two verses, given without a proof. The reason for the parts and the cutting for the area are in note 4 to entry 164, signed Gaṇeśa. The note goes on with a second argument by Sūryadāsa, who gets the difference of the parts from the inverse rule of three.</p>

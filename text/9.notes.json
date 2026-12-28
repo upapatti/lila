@@ -2,7 +2,7 @@
   {
     "entry": 228,
     "kind": "rule",
-    "plain": "To measure sawing along a tapered log: average the thicknesses at the two ends, then multiply by the length (in fingers) and by the number of cuts.\nDivide by 576 (the number of square fingers in 1 square cubit) to get the sawn area in square cubits.",
+    "plain": "To measure sawing along a tapered log, average the thicknesses at the two ends. Multiply by the length (in fingers). Then multiply by the number of cuts.\nDivide by 576 to get the sawn area in square cubits. That is the number of square fingers in 1 square cubit.",
     "speaker": "The rule is the author's. Note 1 is Suryadasa's. Notes 2 and 3 are unsigned. Note 2 says the rule is two half stanzas: one ends the stanza begun in 225, the other starts the stanza finished in 230.",
     "sums": [
       "24 * 24 = 576"
@@ -37,7 +37,7 @@
   {
     "entry": 230,
     "kind": "rule",
-    "plain": "When sawing across a timber instead of lengthwise, multiply the thickness by the width (in fingers), multiply by the number of cuts, and divide by 576.",
+    "plain": "This rule is for sawing across a timber instead of lengthwise.\nMultiply the thickness by the width (in fingers). Multiply by the number of cuts. Then divide by 576.",
     "speaker": "The rule is half a stanza. The note is signed with two names, Ganesa and Suryadasa.",
     "sums": [],
     "noSums": "States a method. Entry 232 has the numbers.",

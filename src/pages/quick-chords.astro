@@ -18,9 +18,9 @@ const back = quickArc(PRINTED[0], ROUND, ACROSS), exact = quickArc(one.chord, RO
 <Page theme="court" heading="Quick chords" title="Quick chords · Līlāvatī" description="Bhaskara's rational sine and chord approximation from the Lilavati: bend one curve through three known chords and test how closely it fits a circle.">
   <Court slot="scene" />
   <div class="problem" id="entry-214">
-    <p>A circle has radius 120 (diameter 240), with its circumference split into 18 equal parts. An <em>arc</em> is part of the rim; a <em>chord</em> is the straight line across it. How long is the chord for 1, 2, …, 9 parts?</p>
+    <p>A circle has radius 120 (diameter 240). Its rim has 18 equal parts. An <em>arc</em> is part of the rim. A <em>chord</em> is the straight line across it. How long is the chord for 1, 2, …, 9 parts?</p>
   </div>
-  <p class="goal">Your goal: Bend the curve to touch the tops of all three known chords, then predict whether the other seven fit.</p>
+  <p class="goal">Your goal: Bend the curve through the three known chords, then predict whether the rest fit.</p>
   <QuickChords part="bend" />
   <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 214. Retold from Colebrooke (1817). · <a href={link('/book/6#entry-214')}>From the book: Chapter 6, entry 214 →</a></p>
 
@@ -32,19 +32,20 @@ const back = quickArc(PRINTED[0], ROUND, ACROSS), exact = quickArc(one.chord, RO
   </ol>
 
   <h2>Why it works</h2>
-  <p>The first product is 0 at both ends and peaks halfway, just like a chord. Scaling it matches the diameter halfway, but runs too high at a sixth of the circle.</p>
-  <p>Dividing by more the farther you move from halfway pulls the sides down cleanly. Using the squared distance keeps the curve smooth at the top.</p>
+  <p>The first product is 0 at both ends and highest halfway, just like the chord. Scale it to match the diameter halfway, and it runs too high at a sixth of the circle.</p>
+  <p>So the rule divides by a number that grows as you move away from halfway. That pulls the sides down. The number grows with the square of the distance, which keeps the curve smooth at the top.</p>
   <p>This is a fit, not an exact formula. It is exact at 1/6, 1/2, and 5/6 of the circle, and within {text(frac(1, 600))} of the diameter everywhere else.</p>
   <p class="credit">Entry 213 states the rule without a proof; the curve-fitting view is ours (see Sources).</p>
 
   <h2>Try any of the nine arcs</h2>
   <QuickChords part="arcs" />
 
-  <h2>From the chord back to the arc</h2>
-  <p>Entry 215 runs the rule backwards, and entry 216 tests it on all nine chords. Starting from chord {PRINTED[0]}, multiply 18² by a quarter of {PRINTED[0]} and by 5 to get {text(back.product)}.</p>
-  <p>Divide by the chord plus four diameters ({text(back.divisor)}), and subtract from 81. Take the square root (about {(9 - back.about).toFixed(3)}) and subtract from 9 to get arc {back.about.toFixed(3)} — the book writes 1.</p>
-  <p>The tiny gap comes from rounding the chord. Using the rule’s exact {text(one.chord)} returns {text(exact.arc!)} exactly. Chords rounded to 240 match any arc from {top.about.toFixed(1)} to 9, so the book rounds arcs to whole numbers.</p>
-
+  <details>
+    <summary>From the chord back to the arc (entries 215–216)</summary>
+    <p>Entry 215 runs the rule backwards, and entry 216 tests it on all nine chords. Take the chord {PRINTED[0]}. Multiply 18² by a quarter of {PRINTED[0]} and by 5 to get {text(back.product)}.</p>
+    <p>Divide by the chord plus four diameters ({text(back.divisor)}). Subtract the result from 81, and take the square root (about {(9 - back.about).toFixed(3)}). Subtract that from 9 to get the arc, {back.about.toFixed(3)}. The book writes 1.</p>
+    <p>The tiny gap comes from rounding the chord. The rule’s own {text(one.chord)} gives back {text(exact.arc!)} exactly. A chord rounded to 240 fits any arc from {top.about.toFixed(1)} to 9, so the book rounds arcs to whole numbers.</p>
+  </details>
   <details>
     <summary>How far out the rule is</summary>
     <svg viewBox={`0 0 400 ${GAP_HIGH}`} style="display: block; width: 100%; max-width: 30rem; margin: 0.75rem auto" aria-hidden="true" set:html={gaps()} />
@@ -54,7 +55,7 @@ const back = quickArc(PRINTED[0], ROUND, ACROSS), exact = quickArc(one.chord, RO
   <details>
     <summary>The solution in words</summary>
     <p>The way round may be measured in any unit. The book first gives it as nearly 754, then calls it 18 to make the work easy.</p>
-    <p>For an arc of 1, the rest of the circle is {text(one.rest)}, and the first product is {text(one.first)}. A quarter of the square of 18 is {text(one.quarter)}, and five times that is {text(one.five)}. Take away {text(one.first)} and {text(one.remainder)} is left. Four times the diameter is {text(one.fourDiameters)}. Multiply it by {text(one.first)} to get {text(one.taken)}, and divide by {text(one.remainder)}: {text(one.chord)}. The book writes {PRINTED[0]}.</p>
+    <p>For an arc of 1, the rest of the circle is {text(one.rest)}, and the first product is {text(one.first)}. A quarter of the square of 18 is {text(one.quarter)}, and five times that is {text(one.five)}. Take away {text(one.first)} and {text(one.remainder)} remains. Four times the diameter is {text(one.fourDiameters)}. Multiply it by {text(one.first)} to get {text(one.taken)}, and divide by {text(one.remainder)}: {text(one.chord)}. The book writes {PRINTED[0]}.</p>
     <p>The nine chords in the book are {PRINTED.slice(0, -1).join(', ')} and {PRINTED.at(-1)}, all whole numbers. Eight of them are the rule’s results to the nearest whole number. The seventh is not: the rule gives {text(seven.chord)}, which is nearer to 225, and the book prints 226. The true chord is about 225.53, so 226 is the better answer. In fact all nine are the true chords to the nearest whole number.</p>
     <p>In modern notation, with C for the way round, a for the arc, d for the diameter and c for the chord:</p>
     <div class="scroll" set:html={tex('c=\\frac{4d\\,a(C-a)}{\\frac{5}{4}C^2-a(C-a)}')} />

@@ -2,7 +2,7 @@
   {
     "entry": 47,
     "kind": "rule",
-    "plain": "Inversion—working backwards from a known final number.\nTo undo each step in reverse order, swap multiplication and division, swap squaring and taking a square root, and swap addition and subtraction.\nIf a number was increased by a fraction of itself, add the numerator to the denominator (keeping the same numerator) to get the fraction to subtract. If it was decreased by a fraction of itself, subtract the numerator from the denominator to get the fraction to add.\nThen undo that step along with the rest.",
+    "plain": "Inversion means working backwards from a known final number.\nUndo the steps in reverse order. Swap multiplication and division. Swap squaring and taking a square root. Swap addition and subtraction.\nSometimes a number was increased or decreased by a fraction of itself. Then keep that fraction's numerator and change its denominator.\nIf the number was increased, add the numerator to the denominator. That gives the fraction to subtract.\nIf the number was decreased, subtract the numerator from the denominator. That gives the fraction to add.\nThen undo that step along with the rest.",
     "speaker": "The rule, in two stanzas, is the author's text. The words in square brackets are printed as additions, and note 5 credits both to Gangadhara. Note 4 is signed Gan., for Ganesa. Notes 1, 2 and 3 are unsigned.",
     "sums": [],
     "noSums": "A rule in words, with no numbers. Entry 49 works it.",
@@ -19,7 +19,7 @@
   {
     "entry": 49,
     "kind": "example",
-    "plain": "A number is multiplied by 3, then increased by 3/4 of that product. The total is divided by 7, and 1/3 of the quotient is subtracted.\nNext, the result is squared, 52 is subtracted, the square root is taken, 8 is added, and the sum is divided by 10 to give 2. What was the starting number?",
+    "plain": "A number is multiplied by 3, then increased by 3/4 of that product. The total is divided by 7. Then 1/3 of the quotient is subtracted from the quotient.\nNext, the result is squared and 52 is subtracted. The square root is taken and 8 is added. The sum is divided by 10 to give 2.\nWhat was the starting number?",
     "answer": "The starting number is 28.\nWorking backwards from 2: multiply by 10 (20), subtract 8 (12), square (144), add 52 (196), take the square root (14), add 1/2 of 14 (21), multiply by 7 (147), subtract 3/7 of 147 (84), and divide by 3 to get 28.",
     "speaker": "The verse is the author's text. The page does not say who wrote the statement and working below it. The note that works it step by step is signed Mano., for the Manoranjana.",
     "sums": [
@@ -214,7 +214,7 @@
   {
     "entry": 59,
     "kind": "rule",
-    "plain": "Two recipes for finding a pair of numbers whose squares, added minus 1 and subtracted minus 1, both give perfect squares.\nFirst method: pick any starting number, square it, multiply by 8, subtract 1, divide by 2, and divide by your starting number. That gives the first number; half its square plus 1 gives the second.\nSecond method: take 1 divided by twice your starting number, plus your starting number, as the first number, and 1 as the second.\nThe passage then poses the puzzle to a friend and works picks of 1/2, 1 and 2 by the first method (giving 1 and 3/2; 7/2 and 57/8; 31/4 and 993/32) and 1, 2 and 3 by the second (giving 3/2, 9/4 and 19/6 paired with 1).",
+    "plain": "Here are two recipes for a special pair of numbers. Add the squares of the pair and subtract 1. Then take the difference of the squares and subtract 1. Both results must be perfect squares.\nFirst method. Pick any starting number. Square it, multiply by 8 and subtract 1. Divide by 2, then divide by your starting number. That gives the first number. For the second number, take half the square of the first and add 1.\nSecond method. Divide 1 by twice your starting number, then add your starting number. That gives the first number. The second number is 1.\nThe passage then poses the puzzle to a friend and works out examples.\nBy the first method, starting from 1/2 gives 1 and 3/2. Starting from 1 gives 7/2 and 57/8. Starting from 2 gives 31/4 and 993/32.\nBy the second method, starting from 1, 2 and 3 gives 3/2, 9/4 and 19/6. Each is paired with 1.",
     "speaker": "The rule is the author's text. Note 2 says the question \"Tell me, my friend\" is found only in some copies of the text, is explained by Gangadhara and the Manoranjana, and is not noticed by other commentators, so it may not be the author's. The page does not say who wrote the working. Both notes are unsigned.",
     "sums": [
       "(8 * (1/2)^2 - 1) / 2 / (1/2) = 1",
@@ -282,7 +282,7 @@
   {
     "entry": 62,
     "kind": "rule",
-    "plain": "Finding a number when you know the number plus or minus a multiple of its square root.\nTake half the root's multiplier, square it, add that to the given number, and take the square root.\nIf the root was subtracted, add half the multiplier; if the root was added, subtract half the multiplier. Square the result to get the unknown number.\nIf a fraction of the unknown number was also added or subtracted, first divide both the given number and the root's multiplier by 1 plus or minus that fraction, then follow the same steps.",
+    "plain": "This rule finds a number when you know the number plus or minus a multiple of its square root.\nTake half the root's multiplier and square it. Add that to the given number. Take the square root of the sum.\nIf the root was subtracted, add half the multiplier. If the root was added, subtract half the multiplier. Square the result to get the unknown number.\nSometimes a fraction of the unknown number was also added or subtracted. Then first work out 1 plus or minus that fraction. Divide both the given number and the root's multiplier by it. Then follow the same steps.",
     "speaker": "The rule, in two stanzas, is the author's text. The words in square brackets are printed as an addition. The next paragraph repeats the first half of the rule in plainer words, and the page does not say who wrote it. Note 3, which explains why the rule works, is signed Rang., for Ranganatha. Notes 1 and 2 are unsigned.",
     "sums": [],
     "noSums": "A rule in words, with no numbers. Entries 64 to 69 work it.",
@@ -299,7 +299,7 @@
   {
     "entry": 64,
     "kind": "example",
-    "plain": "From a flock of geese, 7/2 times the square root of the flock walk to the shore, while 1 pair (2 geese) stays playing in the water. How many geese are in the flock?",
+    "plain": "From a flock of geese, 7/2 times the square root of the flock walk to the shore. Only 1 pair (2 geese) stays playing in the water.\nHow many geese are in the flock?",
     "answer": "There are 16 geese.\nHalf of 7/2 is 7/4, whose square is 49/16. Adding 2 gives 81/16, with square root 9/4. Adding 7/4 gives 4, and 4 squared is 16.",
     "speaker": "The verse is the author's text. The page does not say who wrote the statement and working below it.",
     "sums": [
@@ -334,7 +334,7 @@
   {
     "entry": 66,
     "kind": "example",
-    "plain": "From a flock of geese, 10 times the square root of the flock fly to Lake Mānasa as a rain cloud nears, 1/8 of the flock goes to a forest of Sthalapadminīs, and 3 pairs (6 geese) stay playing in the water.\nHow many geese are in the flock?",
+    "plain": "As a rain cloud nears, 10 times the square root of a flock of geese fly to Lake Mānasa. Another 1/8 of the flock goes to a forest of Sthalapadminīs. The last 3 pairs (6 geese) stay playing in the water.\nHow many geese are in the flock?",
     "answer": "There are 144 geese.\nDividing 10 and 6 by 1 − 1/8 = 7/8 gives 80/7 and 48/7. Half of 80/7 is 40/7; squaring and adding 48/7 gives 1936/49, whose root is 44/7. Adding 40/7 gives 12, and 12 squared is 144.",
     "speaker": "The verse is the author's text. The page does not say who wrote the statement and working below it. The words in square brackets are printed as additions. Both notes are unsigned.",
     "sums": [
@@ -360,7 +360,7 @@
   {
     "entry": 67,
     "kind": "example",
-    "plain": "In battle against Karṇa, Arjuna shoots a quiver of arrows. Half of the arrows stop his opponent's arrows, 4 times the square root of the quiver strike the horses, 6 strike the charioteer Śalya, 3 shatter the umbrella, banner and bow, and 1 strikes Karṇa himself.\nHow many arrows did Arjuna shoot?",
+    "plain": "In battle against Karṇa, Arjuna shoots a quiver of arrows. Half of the arrows stop his opponent's arrows. Another 4 times the square root of the quiver strike the horses.\nThen 6 strike the charioteer Śalya, and 3 shatter the umbrella, banner and bow. The last 1 strikes Karṇa himself.\nHow many arrows did Arjuna shoot?",
     "answer": "Arjuna shot 100 arrows.\nThe fixed count is 6 + 3 + 1 = 10. Dividing 10 and 4 by 1 − 1/2 = 1/2 gives 20 and 8. Half of 8 is 4; 4 squared plus 20 is 36, with root 6; adding 4 gives 10, and 10 squared is 100.",
     "speaker": "The verse is the author's text. The page does not say who wrote the statement and working below it. The notes are unsigned.",
     "sums": [
@@ -500,7 +500,7 @@
   {
     "entry": 74,
     "kind": "rule",
-    "plain": "The inverse rule of three.\nWhen the result shrinks as the new amount grows—or grows as the new amount shrinks—reverse the rule: multiply the first two numbers and divide by the third.",
+    "plain": "The inverse rule of three.\nUse it when the result shrinks as the new amount grows, or grows as the new amount shrinks.\nReverse the usual rule. Multiply the first two numbers and divide by the third.",
     "speaker": "The rule is the author's text. The next paragraph says the same thing again, and the page does not say who wrote it. The word in square brackets is printed as an addition. In note 2, the first paragraph is signed Sur., for Suryadasa, and the second Gan., for Ganesa. Note 1 is unsigned.",
     "sums": [],
     "noSums": "A rule in words, with no numbers. Entries 76 to 78 work it.",
@@ -510,7 +510,7 @@
   {
     "entry": 75,
     "kind": "note",
-    "plain": "Three cases where Bhāskara uses the inverse rule:\nWhen pricing living beings by age, when comparing weight and purity (touch) of gold, and when re-measuring a grain heap with a scoop of a different size.",
+    "plain": "Bhāskara uses the inverse rule in three cases.\nThe first is pricing living beings by age. The second is comparing the weight and purity (touch) of gold. The third is re-measuring a grain heap with a scoop of a different size.",
     "speaker": "The text is the author's. The word in square brackets is printed as an addition. Note 3 is signed Gang. and Sur., and note 5 Gang and Sur., for Gangadhara and Suryadasa. Note 4 is unsigned.",
     "sums": [],
     "noSums": "A list of cases, with no numbers. Entries 76 to 78 work one of each.",
@@ -521,7 +521,7 @@
   {
     "entry": 76,
     "kind": "example",
-    "plain": "Two historical questions on price falling inversely with age:\nAn enslaved girl aged 16 is priced at 32 nishkas; what is the price at age 20?\nAn ox that has worked for 2 years sells for 4 nishkas; what does one that has worked for 6 years cost?",
+    "plain": "Two historical questions on price falling inversely with age.\nAn enslaved girl aged 16 is priced at 32 nishkas. What is the price at age 20?\nAn ox that has worked for 2 years sells for 4 nishkas. What does one that has worked for 6 years cost?",
     "answer": "First question: 16 × 32 ÷ 20 = 25 3/5 nishkas.\nSecond question: 2 × 4 ÷ 6 = 1 1/3 nishkas.",
     "speaker": "The verse is the author's text. The word in square brackets is printed as an addition. The page does not say who wrote the statement and answer below it.",
     "sums": [
@@ -534,7 +534,7 @@
   {
     "entry": 77,
     "kind": "example",
-    "plain": "If 1 gadyāṇaka of gold of purity (touch) 10 costs 1 nishka of silver, what weight of gold of purity 15 can you buy for the same nishka?",
+    "plain": "1 gadyāṇaka of gold of purity (touch) 10 costs 1 nishka of silver. What weight of gold of purity 15 can you buy for the same nishka?",
     "answer": "You can buy 2/3 of a gadyāṇaka (10 × 1 ÷ 15 = 2/3).",
     "speaker": "The verse is the author's text. The words in square brackets are printed as an addition. The page does not say who wrote the statement and answer below it.",
     "sums": [
@@ -577,7 +577,7 @@
   {
     "entry": 80,
     "kind": "example",
-    "plain": "The interest on 100 for 1 month is 5. What is the interest on 16 for 1 year (12 months)?\nThen reverse the problem: from the interest and principal, find the time; and from the interest and time, find the principal.",
+    "plain": "The interest on 100 for 1 month is 5. What is the interest on 16 for 1 year (12 months)?\nThen reverse the problem. From the interest and principal, find the time. From the interest and time, find the principal.",
     "answer": "The interest on 16 for 12 months is 9 3/5 (12 × 16 × 5 ÷ 100 = 48/5).\nReversing the columns recovers time = 12 months (4800 ÷ 400) and principal = 16 (4800 ÷ 300).",
     "speaker": "The verse is the author's text. The page does not say who wrote the statement and answer below it. The notes with the worked columns are unsigned.",
     "sums": [
@@ -599,7 +599,7 @@
     "entry": 81,
     "kind": "example",
     "plain": "The interest on 100 for 1 1/3 months is 5 1/5. What is the interest on 62 1/2 for 3 1/5 months?",
-    "answer": "The interest is 7 4/5.\nRewriting the mixed numbers as 4/3, 26/5, 125/2 and 16/5, moving the fruit and denominators across, and cancelling shared factors gives 39/5 = 7 4/5.",
+    "answer": "The interest is 7 4/5.\nRewriting the mixed numbers as 4/3, 26/5, 125/2 and 16/5, moving the interest and denominators across, and cancelling shared factors gives 39/5 = 7 4/5.",
     "speaker": "The verse is the author's text. The page does not say who wrote the statement and answer below it. Note 4, with the worked columns, is unsigned. The * note says the Manoranjana teaches the shortening of terms.",
     "sums": [
       "1 + 1/3 = 4/3",
@@ -636,7 +636,7 @@
     "entry": 82,
     "kind": "example",
     "plain": "Eight silk scarves, each 3 cubits wide and 8 cubits long, cost 100 nishkas. What does 1 scarf of the same cloth cost if it is 3 1/2 cubits long and 1/2 cubit wide?",
-    "answer": "It costs 14 drammas, 9 paṇas, 1 kākiṇī and 6 2/3 cowry shells (0 nishkas).\nMoving the fruit and denominators gives 700/768 of a nishka, which converts down into smaller coins.",
+    "answer": "It costs 14 drammas, 9 paṇas, 1 kākiṇī and 6 2/3 cowry shells (0 nishkas).\nMoving the price and denominators gives 700/768 of a nishka, which converts down into smaller coins.",
     "speaker": "The verse is the author's text. The word in square brackets is printed as an addition. The page does not say who wrote the statement and answer below it. Note 1 is unsigned.",
     "sums": [
       "3 + 1/2 = 7/2",
@@ -698,7 +698,7 @@
   {
     "entry": 85,
     "kind": "rule",
-    "plain": "Barter uses the same two-column method as compound proportion: move both prices across to the opposite column along with any fraction denominators, then divide the larger product by the smaller.",
+    "plain": "Barter uses the same two-column method as compound proportion.\nMove both prices across to the opposite column. Move any fraction denominators across too. Then divide the larger product by the smaller.",
     "speaker": "The rule, in half a stanza, is the author's text. The word in square brackets is printed as an addition. Note 2 cites Gangadhara for one term. Note 3 says that the commentators read this line in two ways, and Ganesa and Ranganatha do not have the words \"and the divisors\". Its quoted part is signed Sur., for Suryadasa.",
     "sums": [
       "30 * 16 / 1 = 480",

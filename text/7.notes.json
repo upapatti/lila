@@ -2,7 +2,7 @@
   {
     "entry": 217,
     "kind": "rule",
-    "plain": "To estimate the volume of a pit with uneven sides, measure its width in several places, add those measurements, and divide by how many places you measured. That gives the average width.\nDo the same for the length and the depth.\nMultiply the average base area by the average depth to get the volume in cubic cubits (solid cubits).",
+    "plain": "This rule estimates the volume of a pit with uneven sides. Measure its width in several places. Add those measurements and divide by how many places you measured. That gives the average width.\nDo the same for the length and the depth.\nMultiply the average base area by the average depth. That gives the volume in cubic cubits (solid cubits).",
     "speaker": "The rule is the author's, marked \"Rule\". Notes 2 and 4 are Ganesa's and note 5 is Suryadasa's. Notes 1 and 3 are unsigned. Note 3 lists the Sanskrit names for breadth, length, depth and the kinds of excavation.",
     "sums": [],
     "noSums": "States a method. Entry 219-220 has the numbers.",
@@ -29,7 +29,7 @@
   {
     "entry": 219,
     "kind": "example",
-    "plain": "A pit has slanting sides. Measured in three places, its length is 10, 11 and 12 cubits, its width is 6, 5 and 7 cubits, and its depth is 2, 4 and 3 cubits.\nHow many cubic cubits does it hold?",
+    "plain": "A pit has slanting sides and is measured in three places. Its length is 10, 11 and 12 cubits. Its width is 6, 5 and 7 cubits. Its depth is 2, 4 and 3 cubits.\nHow many cubic cubits does it hold?",
     "answer": "It holds 198 cubic cubits.\nThe three averages are length 11, width 6 and depth 3, so the volume is 11 × 6 × 3 = 198.",
     "speaker": "The question is the example, two stanzas. Worked answer; the page does not name its author.",
     "sums": [
@@ -95,7 +95,7 @@
   {
     "entry": 221,
     "kind": "rule",
-    "plain": "For a pit whose walls slope straight from top to bottom, add three areas: the area at the top, the area at the bottom, and the area formed by the sum of the top and bottom lengths times the sum of their widths.\nDivide that total by 6 to get the average area, then multiply by the depth. This gives the exact volume.\nA pointed solid (pyramid or cone) has 1/3 the volume of a straight-sided solid with the same base and depth.",
+    "plain": "This rule is for a pit whose walls slope straight from top to bottom. It adds three areas.\nThe first is the area at the top. The second is the area at the bottom. For the third, multiply the sum of the top and bottom lengths by the sum of their widths.\nDivide the total by 6 to get the average area. Then multiply by the depth. This gives the exact volume.\nA pointed solid (pyramid or cone) has 1/3 the volume of a straight-sided solid with the same base and depth.",
     "speaker": "The rule is the author's, a couplet and a half. Words in square brackets are additions. Notes 1 and 2 are unsigned. Note 3 is Ganesa's, with one bracketed addition, and note 4 is Suryadasa's.",
     "sums": [],
     "noSums": "States a method. Entries 222 and 223 have the numbers.",

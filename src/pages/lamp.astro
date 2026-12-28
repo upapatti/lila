@@ -40,9 +40,9 @@ const a = shadowOf(stick, 3, flame)!, b = flameOf(stick, 3, shade)!, c = distanc
 
   <details>
     <summary>The solutions in words</summary>
-    <p>In cubits, the stick is {text(stick)}. For the shadow, {text(stick)} × 3 = {text(a.product)}. The flame less the stick is {text(flame)} − {text(stick)} = {text(a.above)}. Divide, and the shadow is {text(a.shadow)} cubit, or {text(toFingers(a.shadow))} fingers. It is as long as the stick only because of these numbers: the flame is {text(a.above)} cubits above the stick’s top, and also 3 cubits away.</p>
+    <p>In cubits, the stick is {text(stick)}. For the shadow, {text(stick)} × 3 = {text(a.product)}. The flame rises above the stick by {text(flame)} − {text(stick)} = {text(a.above)}. Divide, and the shadow is {text(a.shadow)} cubit, or {text(toFingers(a.shadow))} fingers. It is as long as the stick only because of these numbers: the flame is {text(a.above)} cubits above the stick’s top, and also 3 cubits away.</p>
     <p>Entry 243 keeps the stick and the distance, and makes the shadow 16 fingers, which is {text(shade)} of a cubit. How high is the flame? {text(stick)} × 3 = {text(b.product)}, divided by {text(shade)} is {text(b.above)}, and with the stick added it is {text(b.flame)} cubits.</p>
-    <p>The same entry then asks for the distance, as if it were not known. The flame less the stick is {text(b.flame)} − {text(stick)} = {text(c.above)}. Multiply by the shadow, {text(shade)}, to get {text(c.product)}. Divide by {text(stick)}, and the distance is {text(c.distance)} cubits, as it should be.</p>
+    <p>The same entry then asks for the distance, as if it were not known. The flame rises above the stick by {text(b.flame)} − {text(stick)} = {text(c.above)}. Multiply by the shadow, {text(shade)}, to get {text(c.product)}. Divide by {text(stick)}, and the distance is {text(c.distance)} cubits, as it should be.</p>
     <p>In modern notation, with stick g, distance d, flame h and shadow s:</p>
     <div class="scroll" set:html={tex('\\frac{s}{g} = \\frac{d}{h-g}')} />
     <div class="scroll" set:html={tex('s = \\frac{g\\,d}{h-g}, \\qquad h = \\frac{g\\,d}{s} + g')} />
@@ -50,7 +50,7 @@ const a = shadowOf(stick, 3, flame)!, b = flameOf(stick, 3, shade)!, c = distanc
   </details>
   <details>
     <summary>When there is no answer</summary>
-    <p>The flame must be higher than the stick. If they are level, the flame less the stick is {text(sub(stick, stick))}, and the rule divides by 0. The light passes over the stick’s top without coming down, so the shadow has no end. With a flame lower still, the light rises as it passes the stick, and the rule gives a number less than nothing. The book’s entries don’t mention these cases. (Our remark.)</p>
+    <p>The flame must be higher than the stick. If they are level, the difference in height is {text(sub(stick, stick))}, and the rule divides by 0. The light passes over the stick’s top without coming down, so the shadow has no end. With a flame lower still, the light rises as it passes the stick, and the rule gives a number less than nothing. The book’s entries don’t mention these cases. (Our remark.)</p>
   </details>
   <Source entries={[240, 241, 242, 243, 244]}>
     <p>H. T. Colebrooke, 1817. <cite>Līlāvatī</cite>, entries 240 to 244, pages 108 and 109. The length of the cubit is in entry 5, page 2. The translation calls the stick a “gnomon” and the lamp a “torch”. Entry 240 states the rule without proof; Bhāskara later remarks in entry 245 that the rule of three pervades all arithmetic.</p>

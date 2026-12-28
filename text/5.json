@@ -49,7 +49,7 @@
     "text": "Example: Tell me, quickly, mathematician, the sums of the several [progressions of] numbers one, &c. continued to nine; and the summed sums of those numbers.\nStatement: Arithmeticals: 1 2 3 4 5 6 7 8 9.\nAnswer: Sums: 1 3 6 10 15 21 28 36 45.\nSummed sums: 1 4 10 20 35 56 84 120 165.",
     "footnotes": [],
     "kind": "example",
-    "plain": "Find the sum of 1, 2, 3 and so on up to each number from 1 to 9, and find the sum of all those sums.",
+    "plain": "Find the sum of 1, 2, 3 and so on up to each number from 1 to 9. Then find the sum of all those sums.",
     "answer": "The sum of 1 to 9 is 9/2 × 10 = 45.\nThe sum of the nine running sums (1 + 3 + 6 + … + 45) is 45 × 11 ÷ 3 = 165.",
     "speaker": "The question is the example. Worked answer; the page does not name its author. The square brackets mark an addition.",
     "sums": [
@@ -89,7 +89,7 @@
       }
     ],
     "kind": "rule",
-    "plain": "To add the squares of 1, 2, 3 and so on: double the last number, add 1, divide by 3, and multiply by the sum of the plain numbers.\nTo add the cubes of 1, 2, 3 and so on: square the sum of the plain numbers.",
+    "plain": "To add the squares of 1, 2, 3 and so on, double the last number and add 1. Divide by 3. Then multiply by the sum of the plain numbers.\nTo add the cubes of 1, 2, 3 and so on, square the sum of the plain numbers.",
     "speaker": "The rule is the author's, and it credits the rule for cubes to \"the ancients\". The note is from Suryadasa and Ganesa.",
     "sums": [],
     "editions": [],

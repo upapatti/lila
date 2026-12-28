@@ -35,13 +35,13 @@ const k = 12, foot = toNumber(p.bySide) * k + 20, high = 175 - toNumber(p.height
   <details>
     <summary>The solution in words</summary>
     <p>The squares of 3 and 4 are {text(d.sideSquared)} and {text(d.uprightSquared)}, together {text(d.sumOfSquares)}. Or double the product of the legs, {text(d.twiceProduct)}, and add the square of their difference, {text(d.differenceSquared)}: again {text(d.sum)}. The square root is {text(d.exact!)}.</p>
-    <p>To go back from the diagonal to the upright, multiply the sum of 5 and 3 by their difference: {text(u.sum)} × {text(u.difference)} = {text(u.product)}, whose square root is {text(u.exact!)}. For the side, the difference of the squares of 5 and 4 is {text(s.product)}, and its square root is {text(s.exact!)}.</p>
+    <p>To go back from the hypotenuse to the upright, multiply the sum of 5 and 3 by their difference: {text(u.sum)} × {text(u.difference)} = {text(u.product)}, whose square root is {text(u.exact!)}. For the side, the difference of the squares of 5 and 4 is {text(s.product)}, and its square root is {text(s.exact!)}.</p>
     <p>In modern notation:</p>
     <div class="scroll" set:html={tex('c^2 = 2ab+(b-a)^2 = a^2+b^2')} />
   </details>
   <details>
     <summary>Bhāskara’s other proof</summary>
-    <p>Before the sliding figure, he gives another argument. Lay the triangle on its diagonal and drop a perpendicular from the top corner.</p>
+    <p>Before the sliding figure, he gives another argument. Lay the triangle on its hypotenuse and drop a perpendicular from the top corner.</p>
     <svg viewBox="0 0 340 200" role="img" aria-label="A triangle with sides 15, 20 and 25, split by a perpendicular of 12 into base lengths of 9 and 16." style="max-width:26rem;display:block">
       <path d={`M20 175L${foot} ${high}L${end} 175Z`} fill="#f7e2bd" stroke="var(--ink)" stroke-width="1.5" />
       <path d={`M${foot} ${high}V175`} stroke="var(--mark)" stroke-width="2" />
@@ -54,11 +54,11 @@ const k = 12, foot = toNumber(p.bySide) * k + 20, high = 175 - toNumber(p.height
         <text x={(20 + end) / 2} y="194">{text(p.hypotenuse)}</text>
       </g>
     </svg>
-    <p>Each small triangle has the same shape as the whole. So the piece of the base beside the 15 is 15 × 15 ÷ the diagonal, and the piece beside the 20 is 20 × 20 ÷ the diagonal. Together they make the diagonal. So the diagonal times itself is 15 × 15 + 20 × 20.</p>
+    <p>Each small triangle has the same shape as the whole. So the piece of the base beside the 15 is 15 × 15 ÷ the hypotenuse, and the piece beside the 20 is 20 × 20 ÷ the hypotenuse. Together they make the hypotenuse. So the hypotenuse times itself is 15 × 15 + 20 × 20.</p>
   </details>
   <details>
-    <summary>When the root doesn’t come out</summary>
-    <p>In entry 137 both legs are 3¼. The squares add up to {text(q.sum)}, or 169/8, which has no exact square root. Entry 138 gives a rule for getting near. Multiply top by bottom: 169 × 8 = {String(q.near.product)}. Multiply by a large square, such as 100 × 100: {String(q.near.enlarged)}. The square root is about {String(q.near.root)}. Divide by 8 × 100: the diagonal is about {text(q.near.value)}.</p>
+    <summary>When the square root isn’t exact</summary>
+    <p>In entry 137 both legs are 3¼. The squares add up to {text(q.sum)}, or 169/8, which has no exact square root. Entry 138 gives a rule for getting near. Multiply top by bottom: 169 × 8 = {String(q.near.product)}. Multiply by a large square, such as 100 × 100: {String(q.near.enlarged)}. The square root is about {String(q.near.root)}. Divide by 8 × 100: the hypotenuse is about {text(q.near.value)}.</p>
     <p>That is very slightly too long, and out by no more than 1/{String(q.near.within.d)}. A larger square gets closer.</p>
   </details>
   <details>

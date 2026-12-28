@@ -31,9 +31,9 @@ const wrong = supposition(2, 162, (x) => swarm68(sqrt(div(x, 2))!).left);
   <h2>Bhāskara’s rule (entries 62–63)</h2>
   <ol class="rule-steps">
     <li>If a fraction of the whole is also removed (or added), divide both given numbers by 1 minus (or plus) that fraction.</li>
-    <li>Halve the root multiplier, square it, and add it to the given number.</li>
+    <li>Take half of the root multiplier, square it, and add it to the given number.</li>
     <li>Take the square root. Add the half if roots were removed, or subtract it if roots were added.</li>
-    <li>Square the result to get the whole. (For entry 68, halve both numbers first to find half the swarm, then double.)</li>
+    <li>Square the result to get the whole. (For entry 68, divide both numbers by 2 first to find half the swarm, then double.)</li>
   </ol>
 
   <h2>Why it works</h2>
@@ -47,18 +47,18 @@ const wrong = supposition(2, 162, (x) => swarm68(sqrt(div(x, 2))!).left);
     <p><strong>A root added</strong> (entry 65). A number and nine times its root make 1240. Half of 9 is {over(nine.half)}, and its square is {over(nine.halfSquared)}. Add 1240 to get {over(nine.sum)}, whose root is {over(nine.rootOfSum)}. The roots were added, so subtract {over(nine.half)} to get {over(nine.root)}. The number is {over(nine.answer)}, and {over(nine.answer)} + {over(nine.back.roots)} = {over(nine.back.result)}.</p>
     <p><strong>The geese and the cloud</strong> (entry 66). Ten times the root and an eighth of the flock leave, and 6 stay. Divide 10 and 6 by 1 − 1/8 = {over(cloud.unity)} to get {over(cloud.dividedCoefficient)} and {over(cloud.dividedGiven)}. Half of {over(cloud.dividedCoefficient)} is {over(cloud.half)}, and its square is {over(cloud.halfSquared)}. Add {over(cloud.dividedGiven)} to get {over(cloud.sum)}, whose root is {over(cloud.rootOfSum)}. Add {over(cloud.half)} to get {over(cloud.root)}. The flock is {over(cloud.answer)}: {over(cloud.back.roots)} leave for the lake, {over(cloud.back.share)} go to the forest and {over(cloud.back.result)} stay.</p>
     <p><strong>The arrows</strong> (entry 67). Half the arrows and four times the root are used, then 6, 3 and 1, which make 10. Divide 4 and 10 by 1 − 1/2 = {over(arrows.unity)} to get {over(arrows.dividedCoefficient)} and {over(arrows.dividedGiven)}. Half of {over(arrows.dividedCoefficient)} is {over(arrows.half)}, and its square is {over(arrows.halfSquared)}. Add {over(arrows.dividedGiven)} to get {over(arrows.sum)}, whose root is {over(arrows.rootOfSum)}. Add {over(arrows.half)} to get {over(arrows.root)}. There were {over(arrows.answer)} arrows: {over(arrows.back.share)}, then {over(arrows.back.roots)}, then {over(arrows.back.result)}.</p>
-    <p><strong>The bees at night</strong> (entry 68). Work with half the swarm. Halving the one root gives {over(bees.coefficient)}, and halving the two bees left gives {over(bees.given)}. Divide both by 1 − 8/9 = {over(bees.unity)} to get {over(bees.dividedCoefficient)} and {over(bees.dividedGiven)}. Half of {over(bees.dividedCoefficient)} is {over(bees.half)}, and its square is {over(bees.halfSquared)}. Add {over(bees.dividedGiven)} to get {over(bees.sum)}, whose root is {over(bees.rootOfSum)}. Add {over(bees.half)} to get {over(bees.root)}. Its square, {over(bees.halfSwarm)}, is half the swarm, so there are {over(bees.swarm)} bees: {over(beesCheck.root)} and {over(beesCheck.eightNinths)} at the jasmine, and {over(beesCheck.left)} at the lotus.</p>
+    <p><strong>The bees at night</strong> (entry 68). Work with half the swarm. Half of the one root is {over(bees.coefficient)}, and half of the two bees that remain is {over(bees.given)}. Divide both by 1 − 8/9 = {over(bees.unity)} to get {over(bees.dividedCoefficient)} and {over(bees.dividedGiven)}. Half of {over(bees.dividedCoefficient)} is {over(bees.half)}, and its square is {over(bees.halfSquared)}. Add {over(bees.dividedGiven)} to get {over(bees.sum)}, whose root is {over(bees.rootOfSum)}. Add {over(bees.half)} to get {over(bees.root)}. Its square, {over(bees.halfSwarm)}, is half the swarm, so there are {over(bees.swarm)} bees: {over(beesCheck.root)} and {over(beesCheck.eightNinths)} at the jasmine, and {over(beesCheck.left)} at the lotus.</p>
     <p><strong>A root and a third</strong> (entry 69). A number, its third and eighteen times its root make 1200. Divide 18 and 1200 by 1 + 1/3 = {over(third.unity)} to get {over(third.dividedCoefficient)} and {over(third.dividedGiven)}. Half of {over(third.dividedCoefficient)} is {over(third.half)}, and its square is {over(third.halfSquared)}. Add {over(third.dividedGiven)} to get {over(third.sum)}, whose root is {over(third.rootOfSum)}. Subtract {over(third.half)} to get {over(third.root)}. The number is {over(third.answer)}, and {over(third.answer)} + {over(third.back.share)} + {over(third.back.roots)} = {over(third.back.result)}.</p>
     <p>In modern notation, with <i>x</i> the number, <i>a</i> the multiplier of its root and <i>b</i> the number given (and for entry 68, <i>y</i> = <i>x</i>/2):</p>
     <div class="scroll" set:html={tex('\\begin{gathered}x \\mp a\\sqrt{x} = b,\\qquad x = \\left(\\sqrt{b + \\left(\\tfrac{a}{2}\\right)^2} \\pm \\tfrac{a}{2}\\right)^2\\\\[4pt]y - \\tfrac{8}{9}y - \\tfrac12\\sqrt{y} = 1,\\qquad y = 36,\\quad 2y = 72\\end{gathered}')} />
   </details>
   <details>
-    <summary>Why not just suppose a number?</summary>
-    <p>Try <a href={link('/bees')}>supposition</a> (entry 50) on the bees of entry 68: suppose 162 bees. That leaves {over(wrong.result)} instead of 2, so scaling gives 2 × 162 ÷ {over(wrong.result)} = {over(wrong.answer)}, half the true swarm of {over(bees.swarm)}. Supposition works only when every part grows in step with the whole, and a square root doesn’t: four times the bees has only twice the root.</p>
+    <summary>Why not just guess and scale?</summary>
+    <p>Try <a href={link('/bees')}>supposition</a> (entry 50) on the bees of entry 68. Start with a guess of 162 bees. That leaves {over(wrong.result)} instead of 2, so scaling gives 2 × 162 ÷ {over(wrong.result)} = {over(wrong.answer)}, half the true swarm of {over(bees.swarm)}. Supposition works only when every part grows in step with the whole, and a square root doesn’t: four times the bees has only twice the root.</p>
   </details>
   <details>
     <summary>When there is no answer</summary>
-    <p>The numbers must be chosen so that the last square root comes out exactly. If 3 geese stayed instead of 2, the sum would be 97/16. No fraction has that as its square, and no flock fits.</p>
+    <p>The numbers must be chosen so that the last square root is exact. If 3 geese stayed instead of 2, the sum would be 97/16. No fraction has that as its square, and no flock fits.</p>
     <p>The part taken away must also be less than the whole. If all the geese left for the forest, there would be nothing to divide by.</p>
   </details>
   <Source entries={[62, 64, 65, 66, 67, 68, 69]}>

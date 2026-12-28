@@ -30,7 +30,7 @@ const col = (r: Solved) => [...r.divisions.map((d) => d.quotient), r.additive, 0
     <p>Call the starting number <strong>D</strong> (221), the divisor <strong>B</strong> (195), and the added or subtracted amount <strong>C</strong> (+65). We want whole numbers <em>multiplier</em> and <em>quotient</em> (0 or larger) so that D × multiplier + C = B × quotient.</p>
     <ol class="rule-steps">
       <li><strong>Shrink first:</strong> find the greatest common factor of D and B. If it does not divide C, no whole-number solution exists (<em>ill put</em>). Otherwise divide all three by it to get reduced numbers <strong>a</strong>, <strong>b</strong>, and <strong>c</strong> (ignoring the sign of C for now).</li>
-      <li><strong>Cipher shortcut (entry 260):</strong> if <strong>b</strong> divides <strong>c</strong> evenly, start with multiplier 0 and quotient c ÷ b, and skip to Step 6.</li>
+      <li><strong>Zero shortcut (entry 260):</strong> if <strong>b</strong> divides <strong>c</strong> evenly, start with multiplier 0 and quotient c ÷ b, and skip to Step 6.</li>
       <li><strong>Divide down:</strong> divide <strong>a</strong> by <strong>b</strong>, then <strong>b</strong> by the remainder, repeating until the remainder is 1. List each division’s quotient in a column, then write <strong>c</strong> and 0 underneath.</li>
       <li><strong>Climb the column:</strong> multiply the second-to-last number by the number above it, then add the bottom number. Replace the upper number with that result and drop the bottom number. Repeat until two numbers remain: <strong>quotient</strong> on top, <strong>multiplier</strong> below.</li>
       <li><strong>Reduce both together (entries 258–259):</strong> subtract <strong>b</strong> from the multiplier and <strong>a</strong> from the quotient the same number of times, as often as both stay 0 or larger.</li>
@@ -56,9 +56,9 @@ const col = (r: Solved) => [...r.divisions.map((d) => d.quotient), r.additive, 0
     <p>You can also divide 100 and 10 by 10, leaving 10, 1 and 7. The column is {col(both)}, and the multiplier is again {both.answer.multiplier}. (Entries 254 and 255.)</p>
   </details>
   <details>
-    <summary>Why some answers are turned round</summary>
+    <summary>Why some answers need a turn</summary>
     <p>With an even number of quotients, the last question answers itself for adding. With an odd number it does so only for taking away, so the column gives the pair for taking away. Entry 252 then subtracts both numbers from the reduced dividend and divisor.</p>
-    <p>Take 60, 16 and 13. 60 × {odd.divisor} divides by {odd.divisor}. If 60 × {odd.abraded.multiplier} is 16 too many, then the other {odd.answer.multiplier} sixties, which make up the {odd.divisor}, are 16 too few. Add 16 and they come out exactly. The same step turns any pair for adding into one for taking away (entries 256 and 257). Kṛṣṇa explains this too.</p>
+    <p>Take 60, 16 and 13. 60 × {odd.divisor} divides by {odd.divisor}. If 60 × {odd.abraded.multiplier} is 16 too many, then the other {odd.answer.multiplier} sixties, which make up the {odd.divisor}, are 16 too few. Add 16 and the total divides evenly. The same step turns any pair for adding into one for taking away (entries 256 and 257). Kṛṣṇa explains this too.</p>
   </details>
   <Source entries={[{ entry: 253, first: 1 }, { entry: 255, first: 1 }, { entry: 257, first: 1 }]}>
     <p>H. T. Colebrooke’s translation. The rules are entries 248 to 252, 254, 256, 258 and 260. The name, <i>cuttaca</i>, comes from a word meaning to grind or pulverise, says a note to entry 248. Pages 114 and 115 are missing from the 1817 scan we used, so entries 249 to 255 (including 253 and 255 above) come partly or wholly from H. C. Banerji’s 1893 edition of the same translation.</p>

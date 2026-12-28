@@ -31,7 +31,7 @@ const off = daysOf({ first: 3, increase: 2, sum: 350 })!, half = daysOf({ first:
     <summary>Read Bhāskara’s rule without playing (entry 119)</summary>
     <ol class="rule-steps">
       <li><strong>Last gift:</strong> multiply the daily increase by (days − 1) and add the first gift.</li>
-      <li><strong>Mean gift:</strong> add the first and last gifts, then halve.</li>
+      <li><strong>Mean gift:</strong> add the first and last gifts, then divide by 2.</li>
       <li><strong>Total:</strong> multiply the mean gift by the number of days. (Entries 122–125 reverse these steps.)</li>
     </ol>
   </details>
@@ -43,7 +43,7 @@ const off = daysOf({ first: 3, increase: 2, sum: 350 })!, half = daysOf({ first:
 
   <details>
     <summary>The solution in words</summary>
-    <p>Entry 120: 5 times 15 less 1 is {text(book.added)}, and with 4 more the last gift is {text(book.last)}. Add 4 and halve, for the mean, {text(book.mean)}. That times 15 is {text(book.sum)} drammas.</p>
+    <p>Entry 120: 5 times (15 − 1) is {text(book.added)}, and with 4 more the last gift is {text(book.last)}. Add 4 and divide by 2 to get the mean, {text(book.mean)}. That times 15 is {text(book.sum)} drammas.</p>
     <p>Entry 121: the first number is 7, the increase 5, and there are 8 days. The last is {text(even.last)}, the mean {text(even.mean)} and the sum {text(even.sum)}. The mean is half of the 4th and 5th together, {text(gift(eight, 4))} and {text(gift(eight, 5))}.</p>
     <p>In modern notation, with first gift a, increase d and n days:</p>
     <div class="scroll" set:html={tex('S = n\\cdot\\frac{a + \\bigl(a+(n-1)d\\bigr)}{2}')} />

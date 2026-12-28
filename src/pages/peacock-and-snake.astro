@@ -15,7 +15,7 @@ const m = meeting(9, 27)!;
 <Page theme="court" heading="The peacock and the snake" title="The peacock and the snake · Līlāvatī" description="A snake glides for its hole and a peacock swoops from the pillar. Find where they meet, and see why Bhāskara’s rule works.">
   <Court slot="scene" />
   <div class="problem" id="entry-150">
-    <p>A peacock sits on a pillar 9 cubits high (a cubit is a forearm’s length, about 45 cm) above a snake’s hole. The snake glides home from 27 cubits away while the peacock swoops straight down at the same speed. How far from the hole do they meet?</p>
+    <p>A peacock sits on a 9-cubit pillar above a snake’s hole (a cubit is about 45 cm). The snake glides home from 27 cubits away. The peacock swoops at the same speed. How far from the hole do they meet?</p>
   </div>
   <p class="goal">Your goal: Drag the meeting point until the snake and peacock travel the same distance.</p>
   <PeacockAndSnake />
@@ -29,14 +29,14 @@ const m = meeting(9, 27)!;
   </ol>
 
   <h2>Why it works</h2>
-  <p>Both animals travel the same distance. So the peacock’s hypotenuse and the ground to the hole add up to the snake’s full 27 cubits.</p>
-  <p>That is the <a href={link('/broken-bamboo/')}>broken bamboo</a> lying flat. Dividing the difference of two squares by their sum gives their difference, which separates the two lengths.</p>
+  <p>Both animals travel the same distance. So the peacock’s slanted path (the hypotenuse) and the ground to the hole add up to the snake’s full 27 cubits.</p>
+  <p>That is the <a href={link('/broken-bamboo/')}>broken bamboo</a> lying down. Dividing the difference of two squares by their sum gives their difference, which separates the two lengths.</p>
   <p>For the companion puzzle where the difference of the two lengths is known instead, see <a href={link('/lotus/')}>The lotus in the lake</a>.</p>
   <p class="credit">Proof idea: the commentator Gaṇeśa (1545); the cut-strip diagram is ours—see Sources below.</p>
 
   <details>
     <summary>The solution in words</summary>
-    <p>The square of 9 is {text(m.square)}. Divided by 27 it is {text(m.quotient)}. Take {text(m.quotient)} from 27 and {text(m.remainder)} is left. Half of that is {text(m.meets)}, so they meet {text(m.meets)} cubits from the hole. The snake has then gone 27 − {text(m.meets)} = {text(m.path)} cubits, and so has the peacock.</p>
+    <p>The square of 9 is {text(m.square)}. Divided by 27 it is {text(m.quotient)}. Take {text(m.quotient)} from 27 and {text(m.remainder)} remains. Half of that is {text(m.meets)}, so they meet {text(m.meets)} cubits from the hole. The snake has then gone 27 − {text(m.meets)} = {text(m.path)} cubits, and so has the peacock.</p>
     <p>In modern notation, with <i>x</i> for the distance from the hole:</p>
     <div class="scroll" set:html={tex('\\begin{gathered}9^2+x^2=(27-x)^2\\\\[4pt]x=\\tfrac12\\left(27-\\tfrac{9^2}{27}\\right)=12\\end{gathered}')} />
   </details>

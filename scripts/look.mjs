@@ -16,8 +16,8 @@ import { chromium } from 'playwright-core';
 const root = join(import.meta.dirname, '..'), dist = join(root, 'dist'), out = join(root, 'tmp_files/look');
 const base = (process.env.SITE_BASE ?? '').replace(/\/+$/, '');
 const WIDTHS = [[375, 812], [1280, 800]];
-/** Just above the width where drawing and controls stand side by side. Here each page is only opened: no keyboard, sliders or answers. */
-const GLANCE = [1024, 768];
+/** Just above the width where drawing and controls stand side by side, and a small phone, where the slider of a piece covers part of its drawing. Here each page is only opened: no keyboard, sliders or answers. */
+const GLANCES = [[1024, 768], [375, 667]];
 const AT_ONCE = 2;
 
 /** A page with one of each fault. If any of them is missed, the check itself is broken. */
@@ -267,7 +267,7 @@ async function look(browser, path, [width, height], { pictures = true, glance = 
   const open = async () => { await page.goto(urlOf(path)); await page.evaluate(() => document.fonts.ready); };
   // Chrome now and then stalls on a picture, so each gets a second try.
   const picture = async (path) => { const take = () => page.screenshot({ path, fullPage: true, timeout: 8000 }); await take().catch(take); };
-  const file = join(out, `${path.replaceAll('/', '-').replace(/\.html$/, '') || 'home'}-${width}`);
+  const file = join(out, `${path.replaceAll('/', '-').replace(/\.html$/, '') || 'home'}-${width}${height === 667 ? 'x667' : ''}`);
   await open();
   for (const f of await page.evaluate(faults)) say(f);
   for (const f of await page.evaluate(jumps, await (await fetch(urlOf(path))).text())) say(f);
@@ -289,7 +289,7 @@ async function look(browser, path, [width, height], { pictures = true, glance = 
     }
   }
   await context.close();
-  return { path, width, found, controls, states };
+  return { path, width, height, found, controls, states };
 }
 
 const scan = (dir = '') => readdirSync(join(dist, dir), { withFileTypes: true }).flatMap((e) => {
@@ -315,12 +315,12 @@ try {
   browser = await chromium.launch({ channel: 'chrome' });
   const bad = (await look(browser, 'bad', WIDTHS[0], { pictures: false })).found, missed = PLANTED.filter((p) => !bad.some((f) => f.includes(p)));
   if (missed.length) { console.error(`The check is broken. It missed: ${missed.join('; ')}\nIt found: ${bad.join('; ')}`); process.exitCode = 1; }
-  const queue = pages.flatMap((p) => [...WIDTHS.map((w) => [p, w]), [p, GLANCE, { glance: true }]]), results = [];
+  const queue = pages.flatMap((p) => [...WIDTHS.map((w) => [p, w]), ...GLANCES.map((g) => [p, g, { glance: true }])]), results = [];
   await Promise.all(Array.from({ length: AT_ONCE }, async () => { while (queue.length) { results.push(await look(browser, ...queue.shift())); } }));
-  results.sort((a, b) => a.path.localeCompare(b.path) || a.width - b.width);
+  results.sort((a, b) => a.path.localeCompare(b.path) || a.width - b.width || b.height - a.height);
   for (const r of results) {
     if (r.found.length) failed = true;
-    if (r.found.length || r.controls) console.log(`${r.found.length ? 'FAIL' : 'ok  '} /${r.path} at ${r.width}: ${r.controls} controls by keyboard, ${r.states} settings${r.found.map((f) => `\n       ${f}`).join('')}`);
+    if (r.found.length || r.controls) console.log(`${r.found.length ? 'FAIL' : 'ok  '} /${r.path} at ${r.width} by ${r.height}: ${r.controls} controls by keyboard, ${r.states} settings${r.found.map((f) => `\n       ${f}`).join('')}`);
   }
   console.log(`${results.length} views of ${pages.length} pages, ${results.filter((r) => r.found.length).length} with faults, ${((Date.now() - began) / 1000).toFixed(0)} s. Pictures: tmp_files/look/`);
   if (failed) process.exitCode = 1;

@@ -10,32 +10,32 @@ import { leap } from '../maths/ape-and-tree.ts';
 import { text } from '../pieces/show.ts';
 
 const tex = (s: string) => katex.renderToString(s, { displayMode: true });
-const m = leap(100, 200);
+const m = leap(100, 200), product = Number(m.product.n).toLocaleString('en-GB');
 ---
 <Page theme="field" heading="The two apes" title="The two apes · Līlāvatī" description="One ape climbs down and walks to the pond. The other leaps up and goes straight there. Find the leap for equal paths, and see why Bhāskara’s rule works.">
   <Field slot="scene" />
   <div class="problem" id="entry-155">
-    <p>Two apes sit atop a tree 100 cubits tall, 200 cubits from a pond (a cubit is a forearm’s length, about 45 cm). One climbs down and walks to the pond; the other leaps straight up and glides straight there. Both travel the same total distance—how high was the leap?</p>
+    <p>Two apes sit atop a 100-cubit tree, 200 cubits from a pond (a cubit is about 45 cm). One climbs down and walks. The other leaps straight up and glides there. Both go equally far. How high was the leap?</p>
   </div>
-  <p class="goal">Your goal: Drag the top of the leap until both apes travel the same total distance.</p>
+  <p class="goal">Your goal: Drag the top of the leap until both apes travel equally far.</p>
   <ApeAndTree />
   <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 155. Retold from Colebrooke (1817). · <a href={link('/book/6#entry-155')}>From the book: Chapter 6, entry 155 →</a></p>
 
   <h2>Bhāskara’s rule (entry 154)</h2>
   <ol class="rule-steps">
-    <li><strong>Multiply tree by distance:</strong> multiply the tree’s height by the distance to the pond (100 × 200 = 20,000).</li>
+    <li><strong>Multiply tree by distance:</strong> multiply the tree’s height by the distance to the pond (100 × 200 = {product}).</li>
     <li><strong>Find the divisor:</strong> double the tree’s height and add the distance (2 × 100 + 200 = {text(m.divisor)}).</li>
-    <li><strong>Divide:</strong> divide 20,000 by {text(m.divisor)} to get {text(m.leap)} cubits for the leap.</li>
+    <li><strong>Divide:</strong> divide {product} by {text(m.divisor)} to get {text(m.leap)} cubits for the leap.</li>
   </ol>
 
   <h2>Why it works</h2>
-  <p>Each ape travels 300 cubits in all. The leaper’s straight glide is the hypotenuse of a <a href={link('/triangle/')}>right triangle</a> whose upright is the tree plus the leap.</p>
+  <p>Each ape travels {text(m.each)} cubits in all. The leaper’s straight glide is the hypotenuse of a <a href={link('/triangle/')}>right triangle</a> whose upright is the tree plus the leap.</p>
   <p>Writing that hypotenuse squared in two ways puts the leap’s square on both sides, so it cancels out. Only one division remains.</p>
   <p class="credit">Equation setup: Bhāskara’s <cite>Vīja-gaṇita</cite> (section 126); square-and-strip proof diagram is ours—see Sources below.</p>
 
   <details>
     <summary>The solution in words</summary>
-    <p>100 times 200 is 20,000. Twice 100, plus 200, is {text(m.divisor)}. Divide 20,000 by {text(m.divisor)} to get {text(m.leap)}, so the leap is {text(m.leap)} cubits. The top of the leap is {text(m.upright)} cubits above the ground, and the slant from there to the pond is {text(m.slant)}. One ape goes 100 + 200 and the other {text(m.leap)} + {text(m.slant)}. Both are {text(m.each)}.</p>
+    <p>100 times 200 is {product}. Twice 100, plus 200, is {text(m.divisor)}. Divide {product} by {text(m.divisor)} to get {text(m.leap)}, so the leap is {text(m.leap)} cubits. The top of the leap is {text(m.upright)} cubits above the ground, and the slant from there to the pond is {text(m.slant)}. One ape goes 100 + 200 and the other {text(m.leap)} + {text(m.slant)}. Both are {text(m.each)}.</p>
     <p>In modern notation, with <i>x</i> for the leap:</p>
     <div class="scroll" set:html={tex('(300-x)^2=(100+x)^2+200^2')} />
     <div class="scroll" set:html={tex('x=\\frac{100\\cdot 200}{2\\cdot 100+200}=50')} />

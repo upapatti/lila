@@ -59,7 +59,7 @@
   {
     "entry": 269,
     "kind": "example",
-    "plain": "Śambhu holds ten emblems in his ten hands: a rope, an elephant hook, a serpent, a small drum, a skull, a trident, a bedstead, a dagger, an arrow and a bow. In how many ways can they be exchanged among his hands?\nAnd in how many ways can Hari's four emblems—mace, discus, lotus and conch—be arranged?",
+    "plain": "Śambhu holds ten emblems in his ten hands. Five are a rope, an elephant hook, a serpent, a small drum and a skull. The others are a trident, a khaṭvāṅga (a kind of club), a dagger, an arrow and a bow.\nIn how many ways can they be exchanged among his hands?\nHari holds four emblems: a mace, a discus, a lotus and a conch. In how many ways can they be arranged?",
     "answer": "Śambhu's ten emblems can be arranged in 1 × 2 × … × 10 = 3628800 ways.\nHari's four emblems can be arranged in 1 × 2 × 3 × 4 = 24 ways.",
     "speaker": "The question is the example. Worked solution; the page does not name its author. Note 1 names no commentator.",
     "sums": [
@@ -199,7 +199,7 @@
   {
     "entry": 277,
     "kind": "note",
-    "plain": "Joy and good fortune grow for those who keep the Līlāvatī close to their hearts.\nIts chapters shine with neat fractions, multiplication and powers; its solutions are clear and exact, and its examples are gracefully worded.",
+    "plain": "Joy and good fortune grow for those who keep the Līlāvatī close to their hearts.\nIts chapters shine with neat fractions, multiplication and powers. Its solutions are clear and exact, and its examples are gracefully worded.",
     "speaker": "Called a stanza in note 1, which explains its double meaning: the words also describe a charming woman held in a close embrace. The note cites Ganesa (\"See Gań.\"). 1893 adds another stanza in square brackets, praising Bháskara's learning. Its editor took it from another edition and thinks a pupil wrote it, so it is left out here.",
     "sums": [],
     "noSums": "A closing verse, with no numbers.",

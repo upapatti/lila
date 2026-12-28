@@ -61,8 +61,8 @@ const notes = power(2, 8).notes, up = [...notes].reverse().map((s) => s.value.n)
     <div class="scroll" set:html={tex(`${line}, \\quad \\ldots`)} />
     <p>The results are {list(row.map((s) => s.ways))}, for one long syllable up to six. One more line has all its syllables short. Together they make {String(every(6))}.</p>
     <p>For the whole gāyatrī stanza, the book does the same with all 24 syllables and gets {String(gayatri.all)}. It says that the same way serves every metre, from Uktā to Utkṛti. The translation adds that these have one syllable in a line and twenty-six. A line of twenty-six syllables has {String(every(26))} rhythms, by our count.</p>
-    <p>For the anuṣṭubh, the number of syllables is 8. Halve it three times to reach 1, noting “square” each time, and then note “multiply”. Going back up, the numbers are {list(up)}. So {String(eight.alike)} stanzas have all lines alike.</p>
-    <p>The square of {String(eight.alike)} is {String(eight.pairs)}. Less its root, it is {String(eight.alternate)}. The square of {String(eight.pairs)} is {String(eight.all)}. Less its root, it is {String(eight.unlike)}.</p>
+    <p>For the anuṣṭubh, the number of syllables is 8. Divide by 2 three times to reach 1, noting “square” each time, and then note “multiply”. Going back up, the numbers are {list(up)}. So {String(eight.alike)} stanzas have all lines alike.</p>
+    <p>The square of {String(eight.alike)} is {String(eight.pairs)}. Subtract its root to get {String(eight.alternate)}. The square of {String(eight.pairs)} is {String(eight.all)}. Subtract its root to get {String(eight.unlike)}.</p>
     <p>In modern notation, for n syllables in a line:</p>
     <div class="scroll" set:html={tex('\\binom{n}{0} + \\binom{n}{1} + \\dots + \\binom{n}{n} = 2^n')} />
     <div class="scroll" set:html={tex('2^n, \\qquad 2^{2n} - 2^n, \\qquad 2^{4n} - 2^{2n}')} />

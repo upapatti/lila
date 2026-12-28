@@ -27,14 +27,14 @@ const money = coins(book.sum.n), gifts = daily(2, 2, 30), same = daily(2, 1, 30)
   <details>
     <summary>Read Bhāskara’s rule without playing (entry 127)</summary>
     <ol class="rule-steps">
-      <li>Start with the number of days. While above 0: if odd, subtract 1 and note <strong>multiply</strong>; if even, halve it and note <strong>square</strong>.</li>
+      <li>Start with the number of days. While above 0: if odd, subtract 1 and note <strong>multiply</strong>; if even, divide by 2 and note <strong>square</strong>.</li>
       <li>Read the notes from bottom to top, starting with the daily multiplier on the last note.</li>
       <li>Subtract 1, divide by (multiplier − 1), and multiply by the first gift.</li>
     </ol>
   </details>
 
   <h2>Why it works</h2>
-  <p><strong>Squaring:</strong> six twos multiplied together, times itself, makes twelve twos. Squaring doubles the count and multiplying adds one, undoing the halving and subtracting on the way down.</p>
+  <p><strong>Squaring:</strong> six twos multiplied together, times itself, makes twelve twos. Squaring doubles the count and multiplying adds one, undoing the divisions by 2 and the subtractions on the way down.</p>
   <p><strong>The sum:</strong> when gifts double, each gift equals the jump to the next, so the first gift plus all 30 gifts equals day 31. Subtracting the first gift leaves the total; when gifts triple, each jump is twice the gift, so divide by 3 − 1.</p>
   <p class="credit">Squaring proof from Gaṇeśa; sum proof, beads, and bar pictures are ours (see Sources).</p>
 

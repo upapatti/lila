@@ -60,6 +60,25 @@
 }
 /* An opened panel spans both columns, so its figure needs a limit. This is the widest that any piece asks for, and a piece's own limit wins. */
 :where(.piece.split) :where(.how, [id$='-how']) :where(svg) { max-inline-size: 34rem; margin-inline: auto; }
+/* On a phone the one slider of a piece stays at the bottom of the screen while its drawing is in view, so both can be seen at once.
+   Not for two sliders, which would cover the drawing, and not for a low screen or large text (an em here follows the reader's own text size).
+   A sticky box can only move inside its parent, and a parent with overflow: hidden stops it. So .controls gives its children to the piece, which clips instead. */
+@media (max-width: 44rem) and (min-width: 19.5em) and (min-height: 34em) {
+  .piece:has(> .controls > .guess):not(:has(> .controls > .guess ~ .guess)) {
+    overflow: clip;
+    > .controls { display: contents; }
+    > .controls > * { margin-block-end: 0.75rem; }
+    > .controls > :last-child { margin-block-end: 0; }
+    > .controls > .guess {
+      position: sticky; inset-block-end: 0; z-index: 2;
+      row-gap: 0.15rem;
+      margin: 0 -1rem 0.35rem; padding: 0.4rem 1rem calc(0.4rem + env(safe-area-inset-bottom));
+      background: var(--card); border-block-start: 1px solid var(--line);
+    }
+  }
+  /* Whatever the keyboard or a link brings into view stops above the slider. */
+  html:has(.piece > .controls > .guess) { scroll-padding-block-end: 6rem; }
+}
 .tag { fill: #fff; fill-opacity: 0.92; }
 
 [data-theme='lake'] {

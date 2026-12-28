@@ -181,7 +181,7 @@
   {
     "entry": 97,
     "kind": "example",
-    "plain": "One dramma buys 3 1/2 māṇas of rice, or 8 māṇas of kidney beans. A traveller has 13 kākiṇīs (13/64 of a dramma) and wants 2 parts rice to 1 part beans—quickly, because his companion is about to leave.\nHow much does he spend on each, and how much of each does he get?",
+    "plain": "One dramma buys 3 1/2 māṇas of rice, or 8 māṇas of kidney beans.\nA traveller has 13 kākiṇīs (13/64 of a dramma) and wants 2 parts rice to 1 part beans. The meal must be quick, because his companion is about to leave.\nHow much does he spend on each, and how much of each does he get?",
     "answer": "Rice costs 1/6 of a dramma (10 kākiṇīs and 13 1/3 cowry shells) for 7/12 of a māṇa.\nKidney beans cost 7/192 of a dramma (2 kākiṇīs and 6 2/3 cowry shells) for 7/24 of a māṇa.\nThe two cost quotients are 2 ÷ 7/2 = 4/7 and 1 ÷ 8 = 1/8, summing to 39/56. Scaling 13/64 by these gives both prices and quantities.",
     "speaker": "The question is the author's text. The page does not say who wrote the statement and answer. The notes are unsigned. Note 5 reports the Manoranjana, Chaturveda and Ganesa on the size of the mana.",
     "sums": [
@@ -228,7 +228,7 @@
   {
     "entry": 98,
     "kind": "example",
-    "plain": "One pala of the best camphor costs 2 nishkas (32 drammas), 1 pala of sandalwood costs 1/8 of a dramma, and 1/2 pala of aloe-wood also costs 1/8 of a dramma.\nFor 1 nishka (16 drammas), how much of each ingredient—in the proportions 1, 16 and 8—can you buy to make a perfume, and what does each cost?",
+    "plain": "A pala of the best camphor costs 2 nishkas (32 drammas). For 1/8 of a dramma you can buy 1 pala of sandalwood. For another 1/8 of a dramma you can buy 1/2 pala of aloe-wood.\nA perfume needs the three in the proportions 1, 16 and 8. You have 1 nishka (16 drammas) to spend.\nHow much of each ingredient can you buy, and what does each cost?",
     "answer": "The costs are 14 2/9 drammas for camphor, 8/9 dramma for sandalwood and 8/9 dramma for aloe-wood.\nThe quantities are 4/9 pala of camphor, 64/9 palas of sandalwood and 32/9 palas of aloe-wood.\nThe three cost quotients are 32, 2 and 2 (total 36); multiplying by 16 and dividing by 36 gives every value.",
     "speaker": "The question is the author's text. The page does not say who wrote the statement and answer. The notes are unsigned.",
     "sums": [
@@ -305,7 +305,7 @@
   {
     "entry": 101,
     "kind": "rule",
-    "plain": "To find the purity (fineness or touch) of melted gold:\nMultiply each lump's purity by its weight, add those products, and divide by the total weight.\nIf refining reduces the weight, divide that same sum by the new weight to get the new purity—or divide by the new purity to find the refined weight.",
+    "plain": "To find the purity (fineness or touch) of melted gold, start with the separate lumps.\nMultiply each lump's purity by its weight. Add those products. Divide the sum by the total weight.\nIf refining reduces the weight, divide that same sum by the new weight. That gives the new purity. Or divide the sum by the new purity to find the refined weight.",
     "speaker": "The rule is the author's text. The words in square brackets are printed as additions, and note 4 credits \"weight of several parcels\" to Gang., for Gangadhara. Note 1, on the section title, is unsigned. Note 2 is signed Gan., for Ganesa. In note 3 only the quoted sentence is signed Gan. Note 5 is unsigned and reports Ranganatha and Ganesa.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entry 102.",
@@ -355,7 +355,7 @@
   {
     "entry": 105,
     "kind": "example",
-    "plain": "Three lumps of gold—8 māṣas of purity 10, 2 māṣas of purity 11, and 6 māṣas of unknown purity—melt into a mix of purity 12. What is the unknown purity?",
+    "plain": "Three lumps of gold melt into a mix of purity 12. One is 8 māṣas of purity 10. Another is 2 māṣas of purity 11. The last is 6 māṣas of unknown purity.\nWhat is the unknown purity?",
     "answer": "The unknown purity is 15.\nTotal weight is 16 māṣas, so 12 × 16 = 192. Subtracting 10 × 8 + 11 × 2 = 102 leaves 90, and 90 ÷ 6 = 15.",
     "speaker": "The question is the author's text. The page does not say who wrote the statement and answer.",
     "sums": [
@@ -372,7 +372,7 @@
   {
     "entry": 106,
     "kind": "rule",
-    "plain": "To find the unknown weight of one lump in a gold mix:\nMultiply the mix's purity by the weight of the known lumps, and take the difference between that product and the sum of weight × purity for the known lumps.\nDivide by the difference between the unknown lump's purity and the mix's purity.",
+    "plain": "This rule finds the unknown weight of one lump in a gold mix.\nMultiply the mix's purity by the total weight of the known lumps. Call that the first product.\nMultiply each known lump's weight by its purity. Add the results. Take the difference between this sum and the first product.\nDivide by the difference between the purity of the lump of unknown weight and the mix's purity.",
     "speaker": "The rule is the author's text. The words in square brackets are printed as additions. Note 3 is signed Gan., for Ganesa.",
     "sums": [],
     "noSums": "A rule in words. Its sums are under entry 107.",
@@ -382,7 +382,7 @@
   {
     "entry": 107,
     "kind": "example",
-    "plain": "3 māṣas of gold of purity 10 and 1 māṣa of purity 14 are melted with an unknown weight of purity 16 to make a mix of purity 12. How many māṣas of purity 16 were added?",
+    "plain": "3 māṣas of gold of purity 10 and 1 māṣa of purity 14 are melted together. An unknown weight of purity 16 is added, and the mix has purity 12.\nHow many māṣas of purity 16 were added?",
     "answer": "1 māṣa of purity 16 was added.\nThe known weight is 4 māṣas: 12 × 4 = 48 minus (10 × 3 + 14 × 1) = 44 leaves 4. Dividing 4 by (16 − 12) = 4 gives 1.",
     "speaker": "The question is the author's text. The page does not say who wrote the statement and answer.",
     "sums": [
@@ -460,7 +460,7 @@
   {
     "entry": 113,
     "kind": "example",
-    "plain": "In the gāyatrī metre, each line has 6 syllables, and each syllable can be long or short.\nHow many rhythms have 1, 2, 3, 4, 5 or 6 long syllables, how many rhythms are there for one line, and how many for a four-line stanza?",
+    "plain": "In the gāyatrī metre, each line has 6 syllables. Each syllable can be long or short.\nHow many rhythms have 1, 2, 3, 4, 5 or 6 long syllables? How many rhythms are there for one line? How many are there for a four-line stanza?",
     "answer": "For one line, the counts with 1 to 6 long syllables are 6, 15, 20, 15, 6 and 1—plus 1 with all short, making 64 rhythms in all.\nFor a full four-line stanza there are 64 × 64 × 64 × 64 = 16777216 forms.\nThe same rule works for every Sanskrit metre from 1 syllable per line (Uktā) up to 26 (Utkṛti).",
     "speaker": "The question is the author's text. The page does not say who wrote the statement and answer. The words in square brackets are printed as additions. Both notes are unsigned.",
     "sums": [

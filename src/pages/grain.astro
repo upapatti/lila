@@ -47,7 +47,7 @@ const barley = heap(30, 'coarse'), rice = heap(36, 'bearded'), riceWall = leanin
     <p>A tenth of 60 is {text(coarse.height)}, the height. A sixth of 60 is {text(coarse.sixth)}, and its square is {text(coarse.square)}. Times {text(coarse.height)}, that is {text(coarse.content)} solid cubits.</p>
     <p>The edge of 30 against the wall, doubled, is {text(wall.whole.round)}. Four times 15 is {text(inner.whole.round)}, and 45 times <span set:html={html(outer.multiplier)} /> is {text(outer.whole.round)}. Each time the whole heap holds {text(wall.whole.content)} solid cubits. Divided by 2, 4 and <span set:html={html(outer.multiplier)} />, that leaves {text(wall.content)}, {text(inner.content)} and {text(outer.content)}.</p>
     <p>In modern notation, with C for the way round and h for the height:</p>
-    <div class="scroll" set:html={tex('\\text{content} = \\left(\\frac{C}{6}\\right)^2 h,\\qquad h=\\frac{C}{10}')} />
+    <div class="scroll" set:html={tex('\\text{volume} = \\left(\\frac{C}{6}\\right)^2 h,\\qquad h=\\frac{C}{10}')} />
   </details>
   <details>
     <summary>Other grains</summary>

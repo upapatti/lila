@@ -100,7 +100,7 @@
       }
     ],
     "kind": "rule",
-    "plain": "For a grain mound against a wall, in an inside corner, or wrapped around an outside corner, multiply its circumference by 2, 4 or 1 1/3 first.\nFind the full cone's volume by entry 233, then divide by that same multiplier.",
+    "plain": "A grain mound may lie against a wall, in an inside corner, or around an outside corner. First multiply its circumference by 2, 4 or 1 1/3, in that order.\nUse entry 233 to find the volume of the full cone. Then divide by that same multiplier.",
     "speaker": "The rule is the author's. The note ends \"See Gan. &c.\", so it points to Ganesa and others and is not clearly a quotation.",
     "sums": [
       "1 / (1/2) = 2",
@@ -127,7 +127,7 @@
       }
     ],
     "kind": "example",
-    "plain": "Three mounds of coarse grain measure 30 cubits around against a wall, 15 cubits around in an inner corner, and 45 cubits around an outer corner.\nHow many cubic cubits (khārīs) does each mound hold?",
+    "plain": "Three mounds of coarse grain are measured around the outside. The one against a wall measures 30 cubits. The one in an inner corner measures 15 cubits. The one around an outer corner measures 45 cubits.\nHow many cubic cubits (khārīs) does each mound hold?",
     "answer": "They hold 300, 150 and 450 cubic cubits.\nMultiplying by 2, 4 and 4/3 turns each circumference into 60 cubits (volume 600); dividing 600 back by 2, 4 and 4/3 gives 300, 150 and 450.",
     "speaker": "The question is the example, two stanzas. Worked answer; the page does not name its author. The note, with the answers for fine grain and bearded corn, is signed \"Gan. &c.\"",
     "sums": [

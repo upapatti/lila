@@ -20,9 +20,9 @@ const three = number51(3), plain = scaled(68, 3, (x) => number51(x).result);
 <Page theme="garden" heading="The swarm of bees" title="The swarm of bees · Līlāvatī" description="The swarm of bees problem from Bhaskara's Lilavati: guess and scale by false position (supposition) across bees, lotuses, and a pilgrim's purse.">
   <Garden slot="scene" />
   <div class="problem" id="entry-54">
-    <p>A fifth of a swarm lands on a Kadamba blossom, and a third lands on a Silindhri flower. Find the difference between those two groups: three times that many bees fly to a Kutaja flower. Just one bee stays in the air, drawn by jasmine and pandanus at once. How many bees are in the whole swarm?</p>
+    <p>A fifth of a swarm lands on a Kadamba blossom and a third on a Silindhri flower. Three times the difference between those groups flies to a Kutaja. One bee stays in the air, torn between jasmine and pandanus. How many bees are there?</p>
   </div>
-  <p class="goal">Your goal: Move the slider until exactly 1 bee stays in the air.</p>
+  <p class="goal">Your goal: Slide until exactly 1 bee stays in the air.</p>
   <Swarm />
   <p class="credit">Bhāskara, <cite>Līlāvatī</cite> (c. 1150), entry 54. Retold from Colebrooke (1817). · <a href={link('/book/3#entry-54')}>From the book: Chapter 3, entry 54 →</a></p>
 
@@ -35,8 +35,8 @@ const three = number51(3), plain = scaled(68, 3, (x) => number51(x).result);
   <p>For the bees, Bhāskara tries 30. Your guess does not even need to be realistic. For the lotuses and purse below, the book tries 1—cutting a flower into sixtieths—and still gets the exact answer.</p>
 
   <h2>Why it works</h2>
-  <p>Every step here multiplies, divides, or takes a fraction of the starting amount. So doubling the swarm doubles every group—and doubles the bees left in the air. What remains is always the same share: <strong>{text(first.share)}</strong> of the bees, <strong>{text(heap.share)}</strong> of the lotuses, or <strong>{text(money.share)}</strong> of the purse. If your guess leaves twice too much, your guess is twice too big.</p>
-  <p class="credit">This rule breaks if a step adds a fixed number or takes a square root. Our explanation; Bhāskara states only the rule—see Sources below.</p>
+  <p>Every step here multiplies, divides, or takes a fraction of the starting amount. So doubling the swarm doubles every group—and doubles the bees left in the air. What remains is always the same share: <strong>{text(first.share)}</strong> of the bees, <strong>{text(heap.share)}</strong> of the lotuses, or <strong>{text(money.share)}</strong> of the purse. If your guess leaves twice too much, your guess is twice too big. This rule breaks if a step adds a fixed number or takes a square root.</p>
+  <p class="credit">Our explanation; Bhāskara states only the rule—see Sources below.</p>
 
   <details>
     <summary>The solution in words: the bees</summary>
@@ -57,13 +57,13 @@ const three = number51(3), plain = scaled(68, 3, (x) => number51(x).result);
 
   <details>
     <summary>The solution in words: the lotuses</summary>
-    <p>Suppose 1. The four parts together are {text(offered.given)}, so {text(heap.result)} is left. There should be 6. Multiply 6 by 1 and divide by {text(heap.result)}: the heap had {text(heap.answer)} flowers.</p>
+    <p>Start with a guess of 1. The four parts together are {text(offered.given)}, so {text(heap.result)} remains. There should be 6. Multiply 6 by 1 and divide by {text(heap.result)}: the heap had {text(heap.answer)} flowers.</p>
     <p>In modern notation:</p>
     <div class="scroll" set:html={tex('\\begin{gathered}x\\left(1-\\tfrac13-\\tfrac15-\\tfrac16-\\tfrac14\\right)=\\tfrac{x}{20}=6\\\\[4pt]x=120\\end{gathered}')} />
   </details>
   <details>
     <summary>The solution in words: the purse</summary>
-    <p>Suppose 1. He keeps {text(stops[0]!.kept)} after Prayāga, {text(stops[1]!.kept)} after Kāśī, {text(stops[2]!.kept)} after the taxes and {text(money.result)} after Gayā. The book goes straight to the last of these: take each numerator from its denominator, and multiply the fractions that remain. Multiply 63 by 1 and divide by {text(money.result)}: he set out with {text(money.answer)} nishkas. To check, he then has {text(spent[0]!.kept)}, {text(spent[1]!.kept)}, {text(spent[2]!.kept)} and {text(spent[3]!.kept)}.</p>
+    <p>Start with a guess of 1. He keeps {text(stops[0]!.kept)} after Prayāga, {text(stops[1]!.kept)} after Kāśī, {text(stops[2]!.kept)} after the taxes and {text(money.result)} after Gayā. The book goes straight to the last of these: take each numerator from its denominator, and multiply the fractions that remain. Multiply 63 by 1 and divide by {text(money.result)}: he set out with {text(money.answer)} nishkas. To check, he then has {text(spent[0]!.kept)}, {text(spent[1]!.kept)}, {text(spent[2]!.kept)} and {text(spent[3]!.kept)}.</p>
     <p>In modern notation:</p>
     <div class="scroll" set:html={tex('\\begin{gathered}x\\cdot\\tfrac12\\cdot\\tfrac79\\cdot\\tfrac34\\cdot\\tfrac{4}{10}=\\tfrac{7}{60}x=63\\\\[4pt]x=540\\end{gathered}')} />
     <p>The book adds that the purse can also be found by the rule for taking a fraction of a quantity from itself (entry 33), or by working backwards from the 63 (entry 47).</p>
@@ -71,7 +71,7 @@ const three = number51(3), plain = scaled(68, 3, (x) => number51(x).result);
   <details>
     <summary>One more, without a story</summary>
     <p>Multiply a number by five, take away a third of the product, and divide what remains by ten. Then add a third, a half and a quarter of the number you began with. The result is 68. What was the number? (Entry 51.)</p>
-    <p>The book supposes 3. Five times that is {text(three.five)}, less its third is {text(three.less)}, and a tenth of that is {text(three.tenth)}. Adding {text(three.third)}, {text(three.half)} and {text(three.quarter)} makes {text(three.result)}. Then 68 × 3 ÷ {text(three.result)} = {text(plain.answer)}. The answer is the same, it says, with 1 or any other trial.</p>
+    <p>The book tries 3. Five times that is {text(three.five)}. Subtract a third of it to get {text(three.less)}. A tenth of that is {text(three.tenth)}. Adding {text(three.third)}, {text(three.half)} and {text(three.quarter)} makes {text(three.result)}. Then 68 × 3 ÷ {text(three.result)} = {text(plain.answer)}. The answer is the same, it says, with 1 or any other trial.</p>
   </details>
   <details>
     <summary>When supposition fails</summary>
